@@ -12,8 +12,9 @@ import { useSession } from "@/components/SessionProvider";
  */
 export default function SettingsMenu() {
   const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const { settings, update } = useSettings();
-  const { user, player, isAdmin, signOut } = useSession();
+  const { user, player, session, isAdmin, signOut } = useSession();
   const router = useRouter();
 
   useEffect(() => {
@@ -23,8 +24,13 @@ export default function SettingsMenu() {
   }, []);
 
   const links = [
-    { href: "/table", label: "THE TABLE" },
-    { href: "/pinboard", label: "THE PINBOARD" },
+    // Someone with no case yet needs the picker, not the table.
+    ...(session
+      ? [
+          { href: "/table", label: "THE TABLE" },
+          { href: "/pinboard", label: "THE PINBOARD" },
+        ]
+      : [{ href: "/storylines", label: "PICK OR JOIN A CASE" }]),
     { href: "/profile", label: "YOUR PROFILE" },
     ...(isAdmin ? [{ href: "/manager", label: "CONTROL ROOM" }] : []),
   ];
@@ -108,6 +114,42 @@ export default function SettingsMenu() {
                   </Link>
                 )}
               </section>
+
+              {/* The case, and the code that gets other people onto it */}
+              {session && (
+                <section className="mt-5">
+                  <p className="typewriter text-[10px] tracking-[0.2em] text-[#6b5836]">
+                    YOUR CASE
+                  </p>
+                  <p className="typewriter mt-1 text-[13px] leading-tight text-[#2c231a]">
+                    {session.name}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(session.join_code);
+                        setCopied(true);
+                        window.setTimeout(() => setCopied(false), 1800);
+                      } catch {
+                        // clipboard blocked — the code is written out below anyway
+                      }
+                    }}
+                    className="typewriter mt-2 flex w-full items-center justify-between border border-dashed border-[#6b5836]/70 px-3 py-2 text-left transition hover:border-[#7d1f16]"
+                  >
+                    <span className="text-lg tracking-[0.3em] text-[#2c231a]">
+                      {session.join_code}
+                    </span>
+                    <span className="text-[9px] tracking-[0.14em] text-[#7d1f16]">
+                      {copied ? "COPIED" : "COPY"}
+                    </span>
+                  </button>
+                  <p className="typewriter mt-1 text-[9px] leading-relaxed tracking-[0.1em] text-[#6b5836]">
+                    SEND THIS TO THE OTHERS. THEY SIGN UP, THEN ENTER IT TO JOIN
+                    YOUR BOARD.
+                  </p>
+                </section>
+              )}
 
               {/* Navigation */}
               {player && (

@@ -150,9 +150,9 @@ export default function StorylinesPage() {
           <div className="min-w-0 flex-1">
             <label
               htmlFor="code"
-              className="typewriter block text-[9px] tracking-[0.24em] text-[#6b5836]"
+              className="typewriter block text-[11px] tracking-[0.2em] text-[#d8b268]"
             >
-              JOINING FRIENDS? CASE CODE
+              SOMEONE ALREADY STARTED? ENTER THEIR CASE CODE
             </label>
             <input
               id="code"
