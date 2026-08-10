@@ -341,22 +341,63 @@
   }
 }
 
-/* Dossier page turn — a leaf rotating about the spine on the left. */
-@keyframes leafOut {
-  from {
-    transform: rotateY(0deg);
+/* --------------------------------------------------------------------------
+   Dossier page turn
+
+   A two-sided sheet rotating about its left edge. Turning back is the same
+   animation played in reverse, which keeps every layer below in lockstep for
+   free — so each of these runs on the same duration, easing and direction.
+   -------------------------------------------------------------------------- */
+
+@keyframes leafTurn {
+  0% {
+    transform: rotateY(0deg) translateZ(0);
   }
-  to {
-    transform: rotateY(-172deg);
+  50% {
+    /* lifts off the stack as it passes upright */
+    transform: rotateY(-86deg) translateZ(16px);
+  }
+  100% {
+    transform: rotateY(-172deg) translateZ(0);
   }
 }
 
-@keyframes leafIn {
-  from {
-    transform: rotateY(-172deg);
+/* Printed side: lit at rest, falling into shadow as it turns away. */
+@keyframes leafFrontShade {
+  0% {
+    opacity: 0;
   }
-  to {
-    transform: rotateY(0deg);
+  55% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0.64;
+  }
+}
+
+/* Blank reverse: deep in shadow until it swings round to face the lamp. */
+@keyframes leafBackShade {
+  0% {
+    opacity: 0.72;
+  }
+  60% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0.12;
+  }
+}
+
+/* The shadow the moving sheet throws across the page underneath. */
+@keyframes leafCast {
+  0% {
+    opacity: 0.5;
+  }
+  70% {
+    opacity: 0.12;
+  }
+  100% {
+    opacity: 0;
   }
 }
 

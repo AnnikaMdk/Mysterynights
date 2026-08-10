@@ -5,9 +5,28 @@ import FilePage from "./FilePage";
 import { useSettings } from "@/lib/settings";
 import type { Folder, FolderPage } from "@/lib/types";
 
-const FLIP_MS = 700;
+const FLIP_MS = 760;
 
-type Anim = { from: number; to: number; dir: "next" | "prev" } | null;
+/** Paper eases: quick to lift, slow to settle. */
+const FLIP_EASE = "cubic-bezier(.36,.06,.28,1)";
+
+type Dir = "next" | "prev";
+type Anim = { from: number; to: number; dir: Dir } | null;
+
+/**
+ * Every layer of the turn shares one timeline. Going back is the same
+ * animation played in reverse, so the shading stays in step with the sheet
+ * without a second set of keyframes.
+ */
+function turnAnim(name: string, dir: Dir): React.CSSProperties {
+  return {
+    animationName: name,
+    animationDuration: `${FLIP_MS}ms`,
+    animationTimingFunction: FLIP_EASE,
+    animationFillMode: "forwards",
+    animationDirection: dir === "next" ? "normal" : "reverse",
+  };
+}
 
 /**
  * Page-turn viewer for a dossier.
@@ -100,24 +119,48 @@ export default function FileBook({
         {/* Page underneath */}
         <div className="absolute inset-0 shadow-[0_30px_70px_rgba(0,0,0,.85)]">
           {renderPage(baseIndex)}
-        </div>
-
-        {/* The turning leaf */}
-        {anim && movingIndex !== null && (
-          <div
-            className="absolute inset-0 origin-left [transform-style:preserve-3d] [backface-visibility:hidden]"
-            style={{
-              animation: `${
-                anim.dir === "next" ? "leafOut" : "leafIn"
-              } ${FLIP_MS}ms cubic-bezier(.4,.05,.35,1) forwards`,
-            }}
-          >
-            {renderPage(movingIndex)}
-            {/* Light raking across the paper as it lifts */}
+          {/* Shadow thrown across it by the sheet that's moving */}
+          {anim && (
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-0 bg-gradient-to-l from-black/45 via-transparent to-transparent"
+              style={turnAnim("leafCast", anim.dir)}
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/85 via-black/35 to-transparent"
             />
+          )}
+        </div>
+
+        {/* The turning sheet. Two faces, because a page you can see through
+            reads as a dissolve rather than a turn. */}
+        {anim && movingIndex !== null && (
+          <div
+            className="absolute inset-0 origin-left [transform-style:preserve-3d]"
+            style={turnAnim("leafTurn", anim.dir)}
+          >
+            {/* Printed side */}
+            <div className="absolute inset-0 [backface-visibility:hidden]">
+              {renderPage(movingIndex)}
+              <div
+                aria-hidden
+                style={turnAnim("leafFrontShade", anim.dir)}
+                className="pointer-events-none absolute inset-0 bg-gradient-to-l from-black/80 via-black/30 to-black/10"
+              />
+            </div>
+
+            {/* Blank reverse of the same sheet */}
+            <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)]">
+              <div className="paper h-full w-full">
+                {/* faint ghost of the ink bleeding through the back */}
+                <div
+                  aria-hidden
+                  className="absolute inset-6 opacity-[0.06] [background-image:repeating-linear-gradient(0deg,#2c231a_0,#2c231a_1px,transparent_1px,transparent_9px)]"
+                />
+              </div>
+              <div
+                aria-hidden
+                style={turnAnim("leafBackShade", anim.dir)}
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/80 via-black/30 to-black/10"
+              />
+            </div>
           </div>
         )}
 
