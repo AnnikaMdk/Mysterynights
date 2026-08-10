@@ -1,9 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
+/** Everything behind the front door. */
+const PROTECTED = ["/table", "/folder", "/pinboard", "/profile", "/manager"];
+
 /**
- * Refreshes the manager's Supabase Auth cookies on every request and gates
- * /manager behind a session. Players never hit this — they have no auth in v1.
+ * Refreshes the Supabase Auth cookies on every request, keeps signed-out
+ * visitors out of the game, and keeps non-admins out of the authoring area.
  */
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -34,16 +37,33 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const { pathname } = request.nextUrl;
+  const needsAuth = PROTECTED.some(
+    (p) => pathname === p || pathname.startsWith(`${p}/`),
+  );
 
-  if (pathname.startsWith("/manager") && pathname !== "/manager/login" && !user) {
+  if (needsAuth && !user) {
     const url = request.nextUrl.clone();
-    url.pathname = "/manager/login";
+    url.pathname = "/login";
+    url.search = `?next=${encodeURIComponent(pathname)}`;
     return NextResponse.redirect(url);
   }
 
-  if (pathname === "/manager/login" && user) {
+  // The authoring area is admin-only. RLS blocks the writes regardless, but
+  // there's no reason to show someone a door they can't open.
+  if (user && (pathname === "/manager" || pathname.startsWith("/manager/"))) {
+    const { data: isAdmin } = await supabase.rpc("is_admin");
+    if (isAdmin !== true) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/table";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+  }
+
+  if (pathname === "/login" && user) {
     const url = request.nextUrl.clone();
-    url.pathname = "/manager";
+    url.pathname = "/table";
+    url.search = "";
     return NextResponse.redirect(url);
   }
 
@@ -51,5 +71,12 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/manager/:path*"],
+  matcher: [
+    "/table/:path*",
+    "/folder/:path*",
+    "/pinboard/:path*",
+    "/profile/:path*",
+    "/manager/:path*",
+    "/login",
+  ],
 };

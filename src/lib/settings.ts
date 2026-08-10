@@ -1,14 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 export type Settings = {
   /** Vanta fog on the start screen. */
   fog: boolean;
   /** Film-grain overlay across the game screens. */
   grain: boolean;
-  /** Show the folder-flip page-turn animation. */
+  /** Page-turn animation in the dossier viewer. */
   pageFlip: boolean;
+  /** Fog wipe when moving between screens. */
+  transitions: boolean;
 };
 
 const KEY = "mn.settings";
@@ -18,36 +20,48 @@ export const DEFAULT_SETTINGS: Settings = {
   fog: true,
   grain: true,
   pageFlip: true,
+  transitions: true,
 };
 
-function read(): Settings {
-  if (typeof window === "undefined") return DEFAULT_SETTINGS;
-  try {
-    const raw = window.localStorage.getItem(KEY);
-    if (!raw) return DEFAULT_SETTINGS;
-    return { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<Settings>) };
-  } catch {
-    return DEFAULT_SETTINGS;
+// Cached so getSnapshot returns a stable reference between renders —
+// useSyncExternalStore loops forever otherwise.
+let cachedRaw: string | null = null;
+let cached: Settings = DEFAULT_SETTINGS;
+
+function getSnapshot(): Settings {
+  const raw = window.localStorage.getItem(KEY);
+  if (raw !== cachedRaw) {
+    cachedRaw = raw;
+    try {
+      cached = raw
+        ? { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<Settings>) }
+        : DEFAULT_SETTINGS;
+    } catch {
+      cached = DEFAULT_SETTINGS;
+    }
   }
+  return cached;
+}
+
+function getServerSnapshot(): Settings {
+  return DEFAULT_SETTINGS;
+}
+
+function subscribe(onChange: () => void) {
+  window.addEventListener(EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
 }
 
 /** localStorage-backed settings, kept in sync across components and tabs. */
 export function useSettings() {
-  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
-
-  useEffect(() => {
-    setSettings(read());
-    const sync = () => setSettings(read());
-    window.addEventListener(EVENT, sync);
-    window.addEventListener("storage", sync);
-    return () => {
-      window.removeEventListener(EVENT, sync);
-      window.removeEventListener("storage", sync);
-    };
-  }, []);
+  const settings = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const update = useCallback((patch: Partial<Settings>) => {
-    const next = { ...read(), ...patch };
+    const next = { ...getSnapshot(), ...patch };
     window.localStorage.setItem(KEY, JSON.stringify(next));
     window.dispatchEvent(new Event(EVENT));
   }, []);

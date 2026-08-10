@@ -1,19 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase/client";
-import { getStoredPlayer } from "@/lib/playerSession";
 import { useSettings } from "@/lib/settings";
+import { useSession } from "@/components/SessionProvider";
 import SettingsMenu from "@/components/SettingsMenu";
 import FileBook from "@/components/FileBook";
 import type { Folder, FolderPage } from "@/lib/types";
 
 export default function FolderViewerPage() {
   const { id } = useParams<{ id: string }>();
-  const router = useRouter();
   const { settings } = useSettings();
+  const { player, loading: sessionLoading } = useSession();
 
   const [folder, setFolder] = useState<Folder | null>(null);
   const [pages, setPages] = useState<FolderPage[]>([]);
@@ -22,11 +22,8 @@ export default function FolderViewerPage() {
   );
 
   useEffect(() => {
-    const player = getStoredPlayer();
-    if (!player) {
-      router.replace("/profile");
-      return;
-    }
+    if (sessionLoading) return;
+    if (!player) return;
 
     let cancelled = false;
 
@@ -49,12 +46,14 @@ export default function FolderViewerPage() {
 
       if (cancelled) return;
 
-      if (!folderRow) {
-        setState("missing");
-        return;
-      }
+      // RLS hides ungranted folders outright, so "not found" and "not yours"
+      // arrive the same way. The access row tells them apart.
       if (!access) {
         setState("denied");
+        return;
+      }
+      if (!folderRow) {
+        setState("missing");
         return;
       }
 
@@ -66,7 +65,7 @@ export default function FolderViewerPage() {
     return () => {
       cancelled = true;
     };
-  }, [id, router]);
+  }, [id, player, sessionLoading]);
 
   return (
     <main className="desk relative min-h-screen overflow-hidden">
@@ -78,23 +77,23 @@ export default function FolderViewerPage() {
 
       <SettingsMenu />
 
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col px-6 py-10">
-        <header className="flex flex-wrap items-center justify-between gap-4">
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col px-4 py-8 sm:px-6 sm:py-10">
+        <header className="flex flex-wrap items-center justify-between gap-3 pr-14 sm:pr-16">
           <Link
             href="/table"
-            className="typewriter text-[11px] tracking-[0.22em] text-[#8a7b60] transition hover:text-[#d8b268]"
+            className="typewriter text-[11px] tracking-[0.2em] text-[#8a7b60] transition hover:text-[#d8b268]"
           >
             ‹ BACK TO THE TABLE
           </Link>
           {folder && (
-            <h1 className="typewriter text-right text-sm tracking-[0.16em] text-[#e8dcc4] sm:text-base">
+            <h1 className="typewriter text-[11px] tracking-[0.14em] text-[#e8dcc4] sm:text-base sm:tracking-[0.16em]">
               {folder.title}
             </h1>
           )}
         </header>
 
-        <div className="flex flex-1 items-center justify-center py-10">
-          {state === "loading" && (
+        <div className="flex flex-1 items-center justify-center py-8 sm:py-10">
+          {(state === "loading" || sessionLoading) && (
             <p className="typewriter text-xs tracking-[0.3em] text-[#6b5f4a]">
               OPENING THE FOLDER…
             </p>
@@ -107,7 +106,7 @@ export default function FolderViewerPage() {
           )}
 
           {state === "denied" && (
-            <div className="paper grain max-w-sm rotate-[-1deg] p-8 text-center shadow-[0_20px_50px_rgba(0,0,0,.8)]">
+            <div className="paper grain animate-[riseIn_.5s_ease-out] max-w-sm rotate-[-1deg] p-8 text-center shadow-[0_20px_50px_rgba(0,0,0,.8)]">
               <div className="relative z-10">
                 <span className="stamp inline-block rotate-[-6deg] text-[10px]">
                   Access denied

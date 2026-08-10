@@ -15,19 +15,21 @@ export default function FogBackground() {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    if (reduceMotion) {
-      setFailed(true);
-      return;
-    }
-
     let cancelled = false;
 
     (async () => {
       try {
+        // Checked in here rather than in the effect body so the only state
+        // updates happen asynchronously, after the external system responds.
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        if (reduceMotion) {
+          if (!cancelled) setFailed(true);
+          return;
+        }
+
         const THREE = await import("three");
         const FOG = (await import("vanta/dist/vanta.fog.min")).default as (
           opts: Record<string, unknown>,

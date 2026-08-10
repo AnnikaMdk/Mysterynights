@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import ManagerBoard from "@/components/ManagerBoard";
+import ManagerShell from "@/components/admin/ManagerShell";
 
 export default async function ManagerPage() {
   const supabase = await createClient();
@@ -8,9 +8,11 @@ export default async function ManagerPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // The middleware already redirects, but a server-side check keeps this
-  // route honest if the matcher ever changes.
-  if (!user) redirect("/manager/login");
+  if (!user) redirect("/login?next=/manager");
 
-  return <ManagerBoard email={user.email ?? "manager"} />;
+  // The proxy already checks this, but the route shouldn't depend on it.
+  const { data: isAdmin } = await supabase.rpc("is_admin");
+  if (isAdmin !== true) redirect("/table");
+
+  return <ManagerShell email={user.email ?? "manager"} />;
 }

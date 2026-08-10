@@ -1,5 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Special_Elite, Courier_Prime } from "next/font/google";
+import SessionProvider from "@/components/SessionProvider";
+import FogTransition from "@/components/FogTransition";
 import "./globals.css";
 
 const specialElite = Special_Elite({
@@ -19,13 +21,26 @@ export const metadata: Metadata = {
   description: "An investigation. Bring your own conclusions.",
 };
 
+export const viewport: Viewport = {
+  themeColor: "#0b0a09",
+  width: "device-width",
+  initialScale: 1,
+  // The pinboard has its own pan/zoom, but the rest of the app should still
+  // let people pinch to read.
+  maximumScale: 5,
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${specialElite.variable} ${courierPrime.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#0b0a09]">{children}</body>
+      <body className="flex min-h-full flex-col bg-[#0b0a09]">
+        <SessionProvider>
+          <FogTransition>{children}</FogTransition>
+        </SessionProvider>
+      </body>
     </html>
   );
 }
