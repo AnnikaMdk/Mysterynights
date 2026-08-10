@@ -1,0 +1,280 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { supabase } from "@/lib/supabase/client";
+import SettingsMenu from "@/components/SettingsMenu";
+import FogBackground from "@/components/FogBackground";
+import { useSettings } from "@/lib/settings";
+import { useSession } from "@/components/SessionProvider";
+import type { Storyline } from "@/lib/types";
+
+export default function StorylinesPage() {
+  const router = useRouter();
+  const { settings } = useSettings();
+  const { player, session, loading: sessionLoading, refreshPlayer } = useSession();
+
+  const [storylines, setStorylines] = useState<Storyline[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [chosen, setChosen] = useState<Storyline | null>(null);
+  const [code, setCode] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    supabase
+      .from("storylines")
+      .select("*")
+      .order("sort_order")
+      .then(({ data, error }) => {
+        if (error) setError(error.message);
+        else setStorylines((data ?? []) as Storyline[]);
+        setLoading(false);
+      });
+  }, []);
+
+  async function startCase(storyline: Storyline) {
+    setBusy(true);
+    setError(null);
+
+    const { error } = await supabase.rpc("start_session", {
+      p_storyline_id: storyline.id,
+      p_name: storyline.title,
+    });
+
+    if (error) {
+      setError(error.message);
+      setBusy(false);
+      return;
+    }
+
+    await refreshPlayer();
+    router.replace("/table");
+  }
+
+  async function joinCase(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+
+    const { error } = await supabase.rpc("join_session", {
+      p_code: code.trim().toUpperCase(),
+    });
+
+    if (error) {
+      setError(error.message);
+      setBusy(false);
+      return;
+    }
+
+    await refreshPlayer();
+    router.replace("/table");
+  }
+
+  return (
+    <main className="relative min-h-screen overflow-hidden bg-[#070605] px-4 py-14 sm:px-6">
+      {settings.fog ? (
+        <FogBackground />
+      ) : (
+        <div
+          aria-hidden
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,#241b14_0%,#0d0b09_55%,#040303_100%)]"
+        />
+      )}
+      <div aria-hidden className="vignette pointer-events-none absolute inset-0" />
+
+      <SettingsMenu />
+
+      {/* Already on a case. Say so, rather than bouncing them away with no
+          explanation — the choice is one-way, so this needs to be legible. */}
+      {!sessionLoading && session && (
+        <div className="relative z-10 mx-auto max-w-md">
+          <div className="paper grain animate-[riseIn_.5s_ease-out] rotate-[-0.5deg] p-7 text-center shadow-[0_22px_54px_rgba(0,0,0,.85)]">
+            <div className="relative z-10">
+              <span className="stamp inline-block rotate-[-5deg] text-[9px]">
+                Assigned
+              </span>
+              <h1 className="typewriter mt-4 text-lg leading-tight tracking-[0.1em] text-[#2c231a]">
+                YOU&apos;RE ALREADY ON {session.name.toUpperCase()}
+              </h1>
+              <p className="dossier-body mt-3">
+                {
+                  "A case is a one-way door. If you need to be moved to a\ndifferent one, the game manager can do it from the\nControl Room."
+                }
+              </p>
+              <p className="typewriter mt-4 text-[11px] tracking-[0.2em] text-[#6b5836]">
+                CODE {session.join_code}
+              </p>
+              <button
+                type="button"
+                onClick={() => router.push("/table")}
+                className="typewriter mt-6 border-2 border-[#7d1f16] px-6 py-2.5 text-[11px] tracking-[0.2em] text-[#7d1f16] transition hover:bg-[#7d1f16] hover:text-[#e8dcc4]"
+              >
+                BACK TO THE TABLE
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div
+        className={`relative z-10 mx-auto max-w-4xl ${
+          !sessionLoading && session ? "hidden" : ""
+        }`}
+      >
+        <header className="text-center">
+          <p className="typewriter text-[10px] tracking-[0.4em] text-[#6b5836]">
+            CASE SELECTION
+          </p>
+          <h1 className="typewriter mt-2 text-[clamp(1.3rem,5vw,2.2rem)] tracking-[0.18em] text-[#e8dcc4]">
+            WHICH ONE ARE YOU TAKING?
+          </h1>
+          <p className="mx-auto mt-3 max-w-md text-[11px] leading-relaxed tracking-[0.12em] text-[#8d7f66]">
+            {player ? `${player.name.toUpperCase()} — ` : ""}
+            PICK A CASE TO OPEN A NEW BOARD, OR JOIN ONE ALREADY IN PROGRESS
+            WITH ITS CODE. YOU CAN&apos;T CHANGE IT AFTERWARDS.
+          </p>
+        </header>
+
+        {error && (
+          <p className="mx-auto mt-6 max-w-md border border-[#7d1f16]/60 bg-[#7d1f16]/10 p-3 text-center font-mono text-[11px] text-[#e08b82]">
+            {error}
+          </p>
+        )}
+
+        {/* Join an existing case */}
+        <form
+          onSubmit={joinCase}
+          className="mx-auto mt-8 flex max-w-md flex-wrap items-end justify-center gap-3"
+        >
+          <div className="min-w-0 flex-1">
+            <label
+              htmlFor="code"
+              className="typewriter block text-[9px] tracking-[0.24em] text-[#6b5836]"
+            >
+              JOINING FRIENDS? CASE CODE
+            </label>
+            <input
+              id="code"
+              value={code}
+              onChange={(e) => setCode(e.target.value.toUpperCase())}
+              maxLength={6}
+              placeholder="XXXXXX"
+              autoComplete="off"
+              className="typewriter mt-1 w-full border-0 border-b-2 border-dashed border-[#6b5836]/70 bg-transparent pb-1 text-center text-xl tracking-[0.4em] text-[#e8dcc4] placeholder:text-[#4a3a2a] focus:border-[#d8b268] focus:outline-none"
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={busy || code.trim().length < 4}
+            className="typewriter border border-[#8a6a2e] px-5 py-2.5 text-[11px] tracking-[0.2em] text-[#d8b268] transition hover:bg-[#8a6a2e]/25 disabled:opacity-30"
+          >
+            JOIN
+          </button>
+        </form>
+
+        <div className="mx-auto my-9 flex max-w-md items-center gap-3">
+          <span className="h-px flex-1 bg-[#6b5836]/30" />
+          <span className="typewriter text-[9px] tracking-[0.24em] text-[#6b5836]">
+            OR START A NEW ONE
+          </span>
+          <span className="h-px flex-1 bg-[#6b5836]/30" />
+        </div>
+
+        {/* Pick a storyline */}
+        {loading ? (
+          <p className="typewriter text-center text-xs tracking-[0.3em] text-[#6b5f4a]">
+            READING THE CASE LIST…
+          </p>
+        ) : storylines.length === 0 ? (
+          <p className="typewriter text-center text-[11px] leading-relaxed tracking-[0.16em] text-[#6b5f4a]">
+            NO CASES HAVE BEEN PUBLISHED YET.
+            <br />
+            THE GAME MANAGER WRITES THEM IN THE CONTROL ROOM.
+          </p>
+        ) : (
+          <ul className="grid gap-5 sm:grid-cols-2">
+            {storylines.map((s, i) => (
+              <li key={s.id}>
+                <button
+                  type="button"
+                  onClick={() => setChosen(s)}
+                  disabled={busy}
+                  style={
+                    {
+                      "--tilt": `${i % 2 ? 0.7 : -0.8}deg`,
+                      "--drift-delay": `${(i % 4) * 0.6}s`,
+                    } as React.CSSProperties
+                  }
+                  className={`paper grain drift group block w-full p-5 text-left shadow-[0_16px_40px_rgba(0,0,0,.8)] transition-shadow hover:[animation-play-state:paused] hover:shadow-[0_24px_54px_rgba(0,0,0,.9)] ${
+                    chosen?.id === s.id ? "ring-2 ring-[#7d1f16]" : ""
+                  }`}
+                >
+                  <div className="relative z-10">
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="typewriter text-[9px] tracking-[0.24em] text-[#6b5836]">
+                        CASE FILE {String(i + 1).padStart(2, "0")}
+                      </p>
+                      {!s.is_published && (
+                        <span className="stamp rotate-[-6deg] text-[7px]">
+                          Draft
+                        </span>
+                      )}
+                    </div>
+                    <h2 className="typewriter mt-1 text-lg leading-tight tracking-[0.08em] text-[#2c231a]">
+                      {s.title}
+                    </h2>
+                    {s.blurb && (
+                      <p className="dossier-body mt-2 line-clamp-4 text-[11px]">
+                        {s.blurb}
+                      </p>
+                    )}
+                  </div>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {/* Confirm — the choice is one-way, so make them mean it */}
+      {chosen && (
+        <div className="fixed inset-0 z-[80] grid place-items-center bg-black/75 p-4 backdrop-blur-sm">
+          <div className="paper grain animate-[riseIn_.3s_ease-out] w-full max-w-sm rotate-[-0.5deg] p-6 shadow-[0_24px_60px_rgba(0,0,0,.9)]">
+            <div className="relative z-10">
+              <p className="typewriter text-[9px] tracking-[0.24em] text-[#6b5836]">
+                CONFIRM ASSIGNMENT
+              </p>
+              <h2 className="typewriter mt-1 text-lg leading-tight text-[#2c231a]">
+                {chosen.title}
+              </h2>
+              <p className="dossier-body mt-3 text-[11px]">
+                {
+                  "This opens a fresh board and gives you a code to share with\nthe others. Once you're on a case you can't switch — only the\ngame manager can move you."
+                }
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => startCase(chosen)}
+                  disabled={busy}
+                  className="typewriter border-2 border-[#7d1f16] px-5 py-2.5 text-[11px] tracking-[0.2em] text-[#7d1f16] transition hover:bg-[#7d1f16] hover:text-[#e8dcc4] disabled:opacity-40"
+                >
+                  {busy ? "OPENING…" : "TAKE THE CASE"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setChosen(null)}
+                  disabled={busy}
+                  className="typewriter text-[11px] tracking-[0.16em] text-[#6b5836] underline underline-offset-4"
+                >
+                  NOT YET
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
+  );
+}

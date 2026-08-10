@@ -11,49 +11,83 @@ import type { Folder } from "@/lib/types";
 
 export default function TablePage() {
   const { settings } = useSettings();
-  const { player, isAdmin, loading: sessionLoading } = useSession();
+  const { player, session, isAdmin, loading: sessionLoading } = useSession();
 
   const [folders, setFolders] = useState<Folder[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [live, setLive] = useState(false);
   const [justArrived, setJustArrived] = useState<Set<string>>(new Set());
-  const folderIdsRef = useRef<Set<string>>(new Set());
+  const seenRef = useRef<Set<string>>(new Set());
+  const firstLoad = useRef(true);
 
-  const loadFolders = useCallback(async (playerId: string) => {
-    const { data, error } = await supabase
-      .from("player_access")
-      .select("folder:folders(*)")
-      .eq("player_id", playerId);
+  /**
+   * A file reaches the desk two ways: released to the whole case, or handed
+   * to this player alone. Either is enough, so the desk is the union.
+   */
+  const loadFolders = useCallback(async (sessionId: string, playerId: string) => {
+    const [groupRes, personalRes] = await Promise.all([
+      supabase
+        .from("session_access")
+        .select("folder:folders(*)")
+        .eq("session_id", sessionId),
+      supabase
+        .from("player_access")
+        .select("folder:folders(*)")
+        .eq("player_id", playerId),
+    ]);
 
-    if (error) {
-      setError(error.message);
+    const failure = groupRes.error ?? personalRes.error;
+    if (failure) {
+      setError(failure.message);
       setLoading(false);
       return;
     }
 
-    const rows = (data ?? []) as unknown as { folder: Folder | null }[];
-    const next = rows
-      .map((r) => r.folder)
-      .filter((f): f is Folder => Boolean(f))
-      .sort((a, b) => a.sort_order - b.sort_order);
+    const rows = [
+      ...(groupRes.data ?? []),
+      ...(personalRes.data ?? []),
+    ] as unknown as { folder: Folder | null }[];
 
-    folderIdsRef.current = new Set(next.map((f) => f.id));
+    const unique = new Map<string, Folder>();
+    for (const r of rows) if (r.folder) unique.set(r.folder.id, r.folder);
+
+    const next = [...unique.values()].sort((a, b) => a.sort_order - b.sort_order);
+
+    // Anything that wasn't here a moment ago gets the arrival animation.
+    if (!firstLoad.current) {
+      const fresh = next.filter((f) => !seenRef.current.has(f.id)).map((f) => f.id);
+      if (fresh.length) setJustArrived((prev) => new Set([...prev, ...fresh]));
+    }
+    firstLoad.current = false;
+    seenRef.current = new Set(next.map((f) => f.id));
+
     setFolders(next);
     setLoading(false);
   }, []);
 
-  // Initial load + realtime subscription on this player's access rows.
   useEffect(() => {
-    if (!player) return;
+    if (!session || !player) return;
 
     // Loader is async and awaits before touching state; the rule can't see
     // across the await, so it reads this as a synchronous update.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    loadFolders(player.id);
+    loadFolders(session.id, player.id);
 
+    // Refetch on any grant change rather than patching state by hand — two
+    // sources feeding one list makes incremental updates easy to get wrong.
     const channel = supabase
-      .channel(`player-access:${player.id}`)
+      .channel(`desk:${session.id}:${player.id}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "session_access",
+          filter: `session_id=eq.${session.id}`,
+        },
+        () => loadFolders(session.id, player.id),
+      )
       .on(
         "postgres_changes",
         {
@@ -62,45 +96,16 @@ export default function TablePage() {
           table: "player_access",
           filter: `player_id=eq.${player.id}`,
         },
-        async (payload) => {
-          if (payload.eventType === "INSERT") {
-            const folderId = (payload.new as { folder_id: string }).folder_id;
-            if (folderIdsRef.current.has(folderId)) return;
-
-            const { data } = await supabase
-              .from("folders")
-              .select("*")
-              .eq("id", folderId)
-              .single();
-
-            if (!data) return;
-            folderIdsRef.current.add(folderId);
-            setFolders((prev) =>
-              [...prev, data as Folder].sort((a, b) => a.sort_order - b.sort_order),
-            );
-            setJustArrived((prev) => new Set(prev).add(folderId));
-          }
-
-          if (payload.eventType === "DELETE") {
-            const folderId = (payload.old as { folder_id?: string }).folder_id;
-            if (!folderId) {
-              // replica identity wasn't full — fall back to a refetch
-              loadFolders(player.id);
-              return;
-            }
-            folderIdsRef.current.delete(folderId);
-            setFolders((prev) => prev.filter((f) => f.id !== folderId));
-          }
-        },
+        () => loadFolders(session.id, player.id),
       )
       .subscribe((status) => setLive(status === "SUBSCRIBED"));
 
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [player, loadFolders]);
+  }, [session, player, loadFolders]);
 
-  const busy = sessionLoading || (loading && !!player);
+  const busy = sessionLoading || (loading && !!session);
 
   return (
     <main className="desk relative min-h-screen overflow-hidden">
@@ -116,7 +121,7 @@ export default function TablePage() {
         <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[#8a6a2e]/30 pb-4">
           <div>
             <p className="typewriter text-[10px] tracking-[0.32em] text-[#8a7b60]">
-              THE TABLE
+              THE TABLE{session ? ` · ${session.name.toUpperCase()}` : ""}
             </p>
             <h1 className="typewriter mt-1 text-xl leading-tight tracking-[0.14em] text-[#e8dcc4] sm:text-3xl sm:tracking-[0.16em]">
               {player ? `EVENING, ${player.name.toUpperCase()}` : "…"}
@@ -151,7 +156,7 @@ export default function TablePage() {
 
         {error && (
           <p className="mt-8 font-mono text-xs text-[#b4231a]">
-            {error} — have you run supabase/schema-v2.sql?
+            {error} — have you run supabase/schema-v3.sql and schema-v3b.sql?
           </p>
         )}
 

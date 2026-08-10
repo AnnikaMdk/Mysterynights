@@ -3,11 +3,40 @@ export type Player = {
   user_id: string | null;
   name: string;
   avatar_url: string | null;
+  current_session_id: string | null;
   created_at: string;
+};
+
+export type Storyline = {
+  id: string;
+  title: string;
+  blurb: string | null;
+  cover_image_url: string | null;
+  is_published: boolean;
+  sort_order: number;
+  created_at: string;
+};
+
+/** A group playing one storyline. The session is also the board. */
+export type Session = {
+  id: string;
+  storyline_id: string;
+  name: string;
+  join_code: string;
+  status: "open" | "closed";
+  created_by: string | null;
+  created_at: string;
+};
+
+export type SessionMember = {
+  session_id: string;
+  player_id: string;
+  joined_at: string;
 };
 
 export type Folder = {
   id: string;
+  storyline_id: string | null;
   title: string;
   subject: string | null;
   kind: "person" | "topic";
@@ -26,8 +55,8 @@ export type FolderPage = {
   created_at: string;
 };
 
-export type PlayerAccess = {
-  player_id: string;
+export type SessionAccess = {
+  session_id: string;
   folder_id: string;
   granted_at: string;
 };
@@ -48,7 +77,10 @@ export type Evidence = {
 
 export type Pin = {
   id: string;
-  player_id: string;
+  session_id: string;
+  /** Kept for older rows; ownership now lives on the session. */
+  player_id: string | null;
+  created_by: string | null;
   evidence_id: string | null;
   x: number;
   y: number;
@@ -61,7 +93,9 @@ export type Pin = {
 
 export type PinConnection = {
   id: string;
-  player_id: string;
+  session_id: string;
+  player_id: string | null;
+  created_by: string | null;
   pin_a_id: string;
   pin_b_id: string;
   created_at: string;

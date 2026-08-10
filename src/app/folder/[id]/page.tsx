@@ -13,7 +13,7 @@ import type { Folder, FolderPage } from "@/lib/types";
 export default function FolderViewerPage() {
   const { id } = useParams<{ id: string }>();
   const { settings } = useSettings();
-  const { player, loading: sessionLoading } = useSession();
+  const { player, session, loading: sessionLoading } = useSession();
 
   const [folder, setFolder] = useState<Folder | null>(null);
   const [pages, setPages] = useState<FolderPage[]>([]);
@@ -23,13 +23,23 @@ export default function FolderViewerPage() {
 
   useEffect(() => {
     if (sessionLoading) return;
-    if (!player) return;
+    if (!session || !player) return;
 
     let cancelled = false;
 
     (async () => {
-      const [{ data: access }, { data: folderRow }, { data: pageRows }] =
-        await Promise.all([
+      const [
+        { data: groupGrant },
+        { data: personalGrant },
+        { data: folderRow },
+        { data: pageRows },
+      ] = await Promise.all([
+          supabase
+            .from("session_access")
+            .select("folder_id")
+            .eq("session_id", session.id)
+            .eq("folder_id", id)
+            .maybeSingle(),
           supabase
             .from("player_access")
             .select("folder_id")
@@ -48,7 +58,8 @@ export default function FolderViewerPage() {
 
       // RLS hides ungranted folders outright, so "not found" and "not yours"
       // arrive the same way. The access row tells them apart.
-      if (!access) {
+      // Released to the whole case, or handed to this player alone.
+      if (!groupGrant && !personalGrant) {
         setState("denied");
         return;
       }
@@ -65,7 +76,7 @@ export default function FolderViewerPage() {
     return () => {
       cancelled = true;
     };
-  }, [id, player, sessionLoading]);
+  }, [id, player, session, sessionLoading]);
 
   return (
     <main className="desk relative min-h-screen overflow-hidden">

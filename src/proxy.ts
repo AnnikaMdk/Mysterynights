@@ -2,7 +2,17 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
 /** Everything behind the front door. */
-const PROTECTED = ["/table", "/folder", "/pinboard", "/profile", "/manager"];
+const PROTECTED = [
+  "/table",
+  "/folder",
+  "/pinboard",
+  "/profile",
+  "/manager",
+  "/storylines",
+];
+
+/** Screens that make no sense until you're on a case. */
+const NEEDS_CASE = ["/table", "/folder", "/pinboard"];
 
 /**
  * Refreshes the Supabase Auth cookies on every request, keeps signed-out
@@ -48,6 +58,20 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // No case picked yet — send them to choose one before the table.
+  if (
+    user &&
+    NEEDS_CASE.some((p) => pathname === p || pathname.startsWith(`${p}/`))
+  ) {
+    const { data: sessionId } = await supabase.rpc("current_session_id");
+    if (!sessionId) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/storylines";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+  }
+
   // The authoring area is admin-only. RLS blocks the writes regardless, but
   // there's no reason to show someone a door they can't open.
   if (user && (pathname === "/manager" || pathname.startsWith("/manager/"))) {
@@ -77,6 +101,7 @@ export const config = {
     "/pinboard/:path*",
     "/profile/:path*",
     "/manager/:path*",
+    "/storylines/:path*",
     "/login",
   ],
 };

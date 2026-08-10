@@ -3,21 +3,31 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import AccessGrid from "./AccessGrid";
+import StorylineEditor from "./StorylineEditor";
+import SessionsPanel from "./SessionsPanel";
 import FolderEditor from "./FolderEditor";
 import EvidenceEditor from "./EvidenceEditor";
 import { useSession } from "@/components/SessionProvider";
 
 const TABS = [
+  {
+    id: "storylines",
+    label: "STORYLINES",
+    hint: "The cases players choose between",
+  },
   { id: "files", label: "FILES", hint: "Build the folders and their pages" },
-  { id: "access", label: "ACCESS", hint: "Decide who sees which file" },
   { id: "evidence", label: "EVIDENCE", hint: "Write clues players can pin" },
+  {
+    id: "sessions",
+    label: "CASES IN PLAY",
+    hint: "Who is playing what, and what they have been given",
+  },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
 
 export default function ManagerShell({ email }: { email: string }) {
-  const [tab, setTab] = useState<TabId>("files");
+  const [tab, setTab] = useState<TabId>("storylines");
   const { signOut } = useSession();
   const router = useRouter();
 
@@ -86,9 +96,10 @@ export default function ManagerShell({ email }: { email: string }) {
           {active.hint.toUpperCase()}
         </p>
 
+        {tab === "storylines" && <StorylineEditor />}
         {tab === "files" && <FolderEditor />}
-        {tab === "access" && <AccessGrid />}
         {tab === "evidence" && <EvidenceEditor />}
+        {tab === "sessions" && <SessionsPanel />}
       </div>
     </main>
   );

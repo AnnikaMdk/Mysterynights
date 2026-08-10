@@ -10,11 +10,13 @@ import {
 } from "react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase/client";
-import type { Player } from "@/lib/types";
+import type { Player, Session } from "@/lib/types";
 
 type SessionValue = {
   user: User | null;
   player: Player | null;
+  /** The case the player is currently in, if they've picked one. */
+  session: Session | null;
   isAdmin: boolean;
   loading: boolean;
   refreshPlayer: () => Promise<void>;
@@ -24,6 +26,7 @@ type SessionValue = {
 const SessionContext = createContext<SessionValue>({
   user: null,
   player: null,
+  session: null,
   isAdmin: false,
   loading: true,
   refreshPlayer: async () => {},
@@ -46,12 +49,14 @@ export default function SessionProvider({
 }) {
   const [user, setUser] = useState<User | null>(null);
   const [player, setPlayer] = useState<Player | null>(null);
+  const [session, setSession] = useState<Session | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const loadProfile = useCallback(async (nextUser: User | null) => {
     if (!nextUser) {
       setPlayer(null);
+      setSession(null);
       setIsAdmin(false);
       return;
     }
@@ -61,8 +66,20 @@ export default function SessionProvider({
       supabase.rpc("is_admin"),
     ]);
 
-    setPlayer((playerRes.data as Player | null) ?? null);
+    const nextPlayer = (playerRes.data as Player | null) ?? null;
+    setPlayer(nextPlayer);
     setIsAdmin(adminRes.data === true);
+
+    if (nextPlayer?.current_session_id) {
+      const { data } = await supabase
+        .from("sessions")
+        .select("*")
+        .eq("id", nextPlayer.current_session_id)
+        .maybeSingle();
+      setSession((data as Session | null) ?? null);
+    } else {
+      setSession(null);
+    }
   }, []);
 
   useEffect(() => {
@@ -98,12 +115,13 @@ export default function SessionProvider({
     await supabase.auth.signOut();
     setUser(null);
     setPlayer(null);
+    setSession(null);
     setIsAdmin(false);
   }, []);
 
   const value = useMemo(
-    () => ({ user, player, isAdmin, loading, refreshPlayer, signOut }),
-    [user, player, isAdmin, loading, refreshPlayer, signOut],
+    () => ({ user, player, session, isAdmin, loading, refreshPlayer, signOut }),
+    [user, player, session, isAdmin, loading, refreshPlayer, signOut],
   );
 
   return (

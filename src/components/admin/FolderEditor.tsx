@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import ImageDrop from "@/components/ImageDrop";
-import type { Folder, FolderPage } from "@/lib/types";
+import type { Folder, FolderPage, Storyline } from "@/lib/types";
 
 /**
  * Build the files players see on the table: a folder, and the pages of
@@ -11,6 +11,8 @@ import type { Folder, FolderPage } from "@/lib/types";
  */
 export default function FolderEditor() {
   const [folders, setFolders] = useState<Folder[]>([]);
+  const [storylines, setStorylines] = useState<Storyline[]>([]);
+  const [storyFilter, setStoryFilter] = useState<string>("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [pages, setPages] = useState<FolderPage[]>([]);
   const [loading, setLoading] = useState(true);
@@ -52,6 +54,14 @@ export default function FolderEditor() {
   }, [loadFolders]);
 
   useEffect(() => {
+    supabase
+      .from("storylines")
+      .select("*")
+      .order("sort_order")
+      .then(({ data }) => setStorylines((data ?? []) as Storyline[]));
+  }, []);
+
+  useEffect(() => {
     if (!selectedId) return;
     supabase
       .from("folder_pages")
@@ -79,6 +89,8 @@ export default function FolderEditor() {
         kind: "person",
         cover_label: "NEW FILE",
         sort_order: nextOrder,
+        storyline_id:
+          storyFilter !== "all" ? storyFilter : (storylines[0]?.id ?? null),
       })
       .select()
       .single();
@@ -236,8 +248,27 @@ export default function FolderEditor() {
             </button>
           </div>
 
+          {storylines.length > 1 && (
+            <select
+              value={storyFilter}
+              onChange={(e) => setStoryFilter(e.target.value)}
+              className="typewriter mt-3 w-full border border-[#4a3a2a] bg-[#0d0b09] px-2 py-1.5 text-[11px] text-[#d8b268] focus:outline-none"
+            >
+              <option value="all">All storylines</option>
+              {storylines.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.title}
+                </option>
+              ))}
+            </select>
+          )}
+
           <ul className="mt-3 grid gap-1.5">
-            {folders.map((f) => (
+            {folders
+              .filter(
+                (f) => storyFilter === "all" || f.storyline_id === storyFilter,
+              )
+              .map((f) => (
               <li key={f.id}>
                 <button
                   type="button"
@@ -304,6 +335,26 @@ export default function FolderEditor() {
                       value={selected.subject ?? ""}
                       onChange={(v) => updateFolder({ subject: v })}
                     />
+                    <div>
+                      <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                        PART OF WHICH STORYLINE
+                      </p>
+                      <select
+                        value={selected.storyline_id ?? ""}
+                        onChange={(e) =>
+                          updateFolder({ storyline_id: e.target.value || null })
+                        }
+                        className="typewriter mt-1 w-full border-b border-[#6b5836]/70 bg-transparent pb-1 text-[13px] text-[#2c231a] focus:outline-none"
+                      >
+                        <option value="">Unassigned — hidden from players</option>
+                        {storylines.map((s) => (
+                          <option key={s.id} value={s.id}>
+                            {s.title}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
                     <div>
                       <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
                         KIND
