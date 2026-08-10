@@ -181,6 +181,7 @@ export default function SettingsMenu() {
                   {(
                     [
                       ["music", "Music"],
+                      ["sfx", "Page & pin sounds"],
                       ["fog", "Fog effect"],
                       ["grain", "Film grain"],
                       ["pageFlip", "Page-turn animation"],
@@ -201,7 +202,7 @@ export default function SettingsMenu() {
                     </label>
                   ))}
 
-                  {settings.music && (
+                  {(settings.music || settings.sfx) && (
                     <label className="mt-1 block cursor-pointer text-[12px] text-[#2c231a]">
                       <span className="typewriter flex items-center justify-between text-[10px] tracking-[0.14em] text-[#6b5836]">
                         VOLUME

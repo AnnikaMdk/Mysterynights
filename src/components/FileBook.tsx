@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import FilePage from "./FilePage";
 import { useSettings } from "@/lib/settings";
+import { playSfx, SFX } from "@/lib/sfx";
 import type { Folder, FolderPage } from "@/lib/types";
 
 const FLIP_MS = 760;
@@ -56,6 +57,8 @@ export default function FileBook({
       const to = dir === "next" ? current + 1 : current - 1;
       if (to < 0 || to >= total) return;
 
+      if (settings.sfx) playSfx(SFX.pageFlip, settings.volume);
+
       if (!settings.pageFlip) {
         setCurrent(to);
         return;
@@ -67,7 +70,7 @@ export default function FileBook({
         setAnim(null);
       }, FLIP_MS);
     },
-    [anim, current, total, settings.pageFlip],
+    [anim, current, total, settings.pageFlip, settings.sfx, settings.volume],
   );
 
   useEffect(() => () => window.clearTimeout(timer.current), []);

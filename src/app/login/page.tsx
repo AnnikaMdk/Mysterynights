@@ -77,23 +77,6 @@ function LoginForm() {
     router.refresh();
   }
 
-  async function withGoogle() {
-    setBusy(true);
-    setError(null);
-
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: `${siteOrigin()}/auth/callback?next=${encodeURIComponent(nextPath)}`,
-      },
-    });
-
-    if (error) {
-      setError(error.message);
-      setBusy(false);
-    }
-  }
-
   return (
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#070605] px-5 py-12">
       {settings.fog ? (
@@ -116,30 +99,7 @@ function LoginForm() {
           </h1>
           <div className="mt-3 h-px w-full bg-[#6b5836]/45" />
 
-          <button
-            type="button"
-            onClick={withGoogle}
-            disabled={busy}
-            className="typewriter mt-6 flex w-full items-center justify-center gap-3 border-2 border-[#2c231a]/70 bg-[#e8dcc4]/40 px-4 py-3 text-[12px] tracking-[0.14em] text-[#2c231a] transition hover:bg-[#2c231a] hover:text-[#e8dcc4] disabled:opacity-40"
-          >
-            <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden>
-              <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.7v3h3.9c2.3-2.1 3.5-5.2 3.5-8.9z" />
-              <path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.2-4 1.2-3.1 0-5.7-2.1-6.6-4.9H1.4v3.1A12 12 0 0 0 12 24z" />
-              <path fill="#FBBC05" d="M5.4 14.4a7.2 7.2 0 0 1 0-4.6V6.7H1.4a12 12 0 0 0 0 10.8l4-3.1z" />
-              <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.7l4 3.1C6.3 6.9 8.9 4.8 12 4.8z" />
-            </svg>
-            CONTINUE WITH GOOGLE
-          </button>
-
-          <div className="my-5 flex items-center gap-3">
-            <span className="h-px flex-1 bg-[#6b5836]/40" />
-            <span className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
-              OR
-            </span>
-            <span className="h-px flex-1 bg-[#6b5836]/40" />
-          </div>
-
-          <form onSubmit={withEmail} className="grid gap-4">
+          <form onSubmit={withEmail} className="mt-6 grid gap-4">
             <div>
               <label
                 htmlFor="email"

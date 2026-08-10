@@ -13,6 +13,8 @@ export type Settings = {
   transitions: boolean;
   /** Background music. */
   music: boolean;
+  /** One-shot sounds, like the page turn. */
+  sfx: boolean;
   /** Music volume, 0 to 1. */
   volume: number;
 };
@@ -28,6 +30,9 @@ export const DEFAULT_SETTINGS: Settings = {
   // Off by default. Sound that starts on its own is worse than sound you
   // asked for, and browsers block it before a click anyway.
   music: false,
+  // On by default: unlike music, these only ever fire in response to
+  // something you just did.
+  sfx: true,
   volume: 0.4,
 };
 
