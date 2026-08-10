@@ -1,26 +1,286 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Mystery Nights — visual system
+   Aged paper, redacted dossiers, cork board, red thread, dim lighting.
+   ========================================================================== */
+
+@theme {
+  --color-ink: #171310;
+  --color-ink-soft: #3b322a;
+  --color-paper: #d9cbb0;
+  --color-paper-light: #e8dcc4;
+  --color-paper-dark: #b9a684;
+  --color-cork: #b07d42;
+  --color-oxblood: #7d1f16;
+  --color-thread: #b4231a;
+  --color-brass: #b08d4f;
+  --color-night: #0b0a09;
+  --color-night-soft: #16130f;
+
+  --font-typewriter: var(--font-special-elite), "Courier New", monospace;
+  --font-dossier: var(--font-courier-prime), "Courier New", monospace;
+}
+
+/* The @theme block above can't hold every value we need, so the raw palette
+   lives here too for use in plain CSS. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #d9cbb0;
+  --paper-light: #e8dcc4;
+  --paper-dark: #b9a684;
+  --ink: #171310;
+  --thread: #b4231a;
+  --night: #0b0a09;
+
+  --background: var(--night);
+  --foreground: var(--paper);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--night);
+  color: var(--paper);
+  font-family: var(--font-dossier);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   Grain / noise overlay. One shared SVG turbulence, reused by textures.
+   -------------------------------------------------------------------------- */
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='0.55'/></svg>");
+}
+
+/* --------------------------------------------------------------------------
+   Aged paper
+   -------------------------------------------------------------------------- */
+
+.paper {
+  position: relative;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(
+      ellipse at 18% 12%,
+      rgba(140, 104, 58, 0.28),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 84% 78%,
+      rgba(122, 88, 46, 0.3),
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 60% 40%,
+      rgba(255, 246, 224, 0.5),
+      transparent 60%
+    ),
+    linear-gradient(180deg, #e2d5bb 0%, #d3c3a4 55%, #c2ae8b 100%);
+  color: var(--ink);
+  box-shadow:
+    inset 0 0 60px rgba(90, 62, 30, 0.35),
+    inset 0 0 10px rgba(60, 40, 18, 0.4);
+}
+
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='5' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='300' height='300' filter='url(%23p)' opacity='0.4'/></svg>");
+}
+
+/* --------------------------------------------------------------------------
+   Cork board
+   -------------------------------------------------------------------------- */
+
+.cork {
+  background-color: #a9793f;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(74, 45, 18, 0.55) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 65%, rgba(74, 45, 18, 0.45) 0 3px, transparent 4px),
+    radial-gradient(circle at 45% 85%, rgba(120, 82, 40, 0.6) 0 2px, transparent 3px),
+    radial-gradient(circle at 88% 15%, rgba(60, 36, 14, 0.5) 0 2px, transparent 3px),
+    radial-gradient(ellipse at 50% 40%, rgba(216, 170, 110, 0.35), transparent 70%),
+    linear-gradient(160deg, #b8853f 0%, #9d6c34 45%, #7d5226 100%);
+  background-size:
+    37px 41px,
+    59px 53px,
+    43px 47px,
+    71px 67px,
+    100% 100%,
+    100% 100%;
+  box-shadow: inset 0 0 180px rgba(24, 12, 4, 0.75);
+}
+
+/* --------------------------------------------------------------------------
+   Detective's desk
+   -------------------------------------------------------------------------- */
+
+.desk {
+  background-color: #38251a;
+  background-image:
+    repeating-linear-gradient(
+      92deg,
+      rgba(0, 0, 0, 0.16) 0px,
+      rgba(0, 0, 0, 0) 3px,
+      rgba(255, 220, 170, 0.05) 6px,
+      rgba(0, 0, 0, 0.14) 11px
+    ),
+    repeating-linear-gradient(
+      88deg,
+      rgba(0, 0, 0, 0.1) 0px,
+      rgba(0, 0, 0, 0) 27px,
+      rgba(0, 0, 0, 0.12) 61px
+    ),
+    radial-gradient(ellipse at 50% 30%, rgba(255, 206, 138, 0.22), transparent 62%),
+    linear-gradient(180deg, #4b3122 0%, #332115 60%, #1d120b 100%);
+  box-shadow: inset 0 0 260px rgba(0, 0, 0, 0.85);
+}
+
+/* Warm lamp pool of light, sat above the desk surface. */
+.lamp-glow {
+  background: radial-gradient(
+    ellipse 60% 45% at 50% 22%,
+    rgba(255, 198, 120, 0.22) 0%,
+    rgba(255, 170, 80, 0.08) 38%,
+    transparent 72%
+  );
+}
+
+/* Vignette that darkens every screen's edges. */
+.vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 30%,
+    rgba(0, 0, 0, 0.55) 78%,
+    rgba(0, 0, 0, 0.9) 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Dossier typography
+   -------------------------------------------------------------------------- */
+
+.typewriter {
+  font-family: var(--font-typewriter);
+  letter-spacing: 0.06em;
+}
+
+.dossier-body {
+  font-family: var(--font-dossier);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  color: #2c231a;
+}
+
+/* Redacted text — wrap a run in <span class="redacted"> or use █ characters. */
+.redacted {
+  background: #171310;
+  color: transparent;
+  padding: 0 0.15em;
+  border-radius: 1px;
+  user-select: none;
+}
+
+/* CONFIDENTIAL-style rubber stamp. */
+.stamp {
+  font-family: var(--font-typewriter);
+  color: var(--thread);
+  border: 3px solid var(--thread);
+  padding: 0.2em 0.6em;
+  letter-spacing: 0.22em;
+  opacity: 0.62;
+  mix-blend-mode: multiply;
+  border-radius: 3px;
+  text-transform: uppercase;
+  box-shadow: inset 0 0 0 1px rgba(180, 35, 26, 0.4);
+}
+
+/* A strip of aged masking tape. */
+.tape {
+  background: linear-gradient(
+    180deg,
+    rgba(226, 210, 170, 0.82),
+    rgba(198, 178, 132, 0.78)
+  );
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  border-left: 1px dashed rgba(120, 100, 60, 0.4);
+  border-right: 1px dashed rgba(120, 100, 60, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   Misc
+   -------------------------------------------------------------------------- */
+
+/* Dossier page turn — a leaf rotating about the spine on the left. */
+@keyframes leafOut {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(-172deg);
+  }
+}
+
+@keyframes leafIn {
+  from {
+    transform: rotateY(-172deg);
+  }
+  to {
+    transform: rotateY(0deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 0.86; }
+  42% { opacity: 0.9; }
+  45% { opacity: 0.62; }
+  47% { opacity: 0.88; }
+  62% { opacity: 0.7; }
+  64% { opacity: 0.89; }
+}
+
+.flicker {
+  animation: flicker 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flicker {
+    animation: none;
+  }
+}
+
+::selection {
+  background: rgba(180, 35, 26, 0.4);
+}
+
+/* Thin, dim scrollbars so they don't break the mood. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(180, 150, 100, 0.35) transparent;
 }

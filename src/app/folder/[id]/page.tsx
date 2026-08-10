@@ -1,0 +1,129 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
+import Link from "next/link";
+import { supabase } from "@/lib/supabase/client";
+import { getStoredPlayer } from "@/lib/playerSession";
+import { useSettings } from "@/lib/settings";
+import SettingsMenu from "@/components/SettingsMenu";
+import FileBook from "@/components/FileBook";
+import type { Folder, FolderPage } from "@/lib/types";
+
+export default function FolderViewerPage() {
+  const { id } = useParams<{ id: string }>();
+  const router = useRouter();
+  const { settings } = useSettings();
+
+  const [folder, setFolder] = useState<Folder | null>(null);
+  const [pages, setPages] = useState<FolderPage[]>([]);
+  const [state, setState] = useState<"loading" | "denied" | "ready" | "missing">(
+    "loading",
+  );
+
+  useEffect(() => {
+    const player = getStoredPlayer();
+    if (!player) {
+      router.replace("/profile");
+      return;
+    }
+
+    let cancelled = false;
+
+    (async () => {
+      const [{ data: access }, { data: folderRow }, { data: pageRows }] =
+        await Promise.all([
+          supabase
+            .from("player_access")
+            .select("folder_id")
+            .eq("player_id", player.id)
+            .eq("folder_id", id)
+            .maybeSingle(),
+          supabase.from("folders").select("*").eq("id", id).maybeSingle(),
+          supabase
+            .from("folder_pages")
+            .select("*")
+            .eq("folder_id", id)
+            .order("page_order", { ascending: true }),
+        ]);
+
+      if (cancelled) return;
+
+      if (!folderRow) {
+        setState("missing");
+        return;
+      }
+      if (!access) {
+        setState("denied");
+        return;
+      }
+
+      setFolder(folderRow as Folder);
+      setPages((pageRows ?? []) as FolderPage[]);
+      setState("ready");
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [id, router]);
+
+  return (
+    <main className="desk relative min-h-screen overflow-hidden">
+      <div aria-hidden className="lamp-glow pointer-events-none absolute inset-0" />
+      <div aria-hidden className="vignette pointer-events-none absolute inset-0" />
+      {settings.grain && (
+        <div aria-hidden className="grain pointer-events-none absolute inset-0" />
+      )}
+
+      <SettingsMenu />
+
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col px-6 py-10">
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <Link
+            href="/table"
+            className="typewriter text-[11px] tracking-[0.22em] text-[#8a7b60] transition hover:text-[#d8b268]"
+          >
+            ‹ BACK TO THE TABLE
+          </Link>
+          {folder && (
+            <h1 className="typewriter text-right text-sm tracking-[0.16em] text-[#e8dcc4] sm:text-base">
+              {folder.title}
+            </h1>
+          )}
+        </header>
+
+        <div className="flex flex-1 items-center justify-center py-10">
+          {state === "loading" && (
+            <p className="typewriter text-xs tracking-[0.3em] text-[#6b5f4a]">
+              OPENING THE FOLDER…
+            </p>
+          )}
+
+          {state === "missing" && (
+            <p className="typewriter text-xs tracking-[0.24em] text-[#b4231a]">
+              NO SUCH FILE.
+            </p>
+          )}
+
+          {state === "denied" && (
+            <div className="paper grain max-w-sm rotate-[-1deg] p-8 text-center shadow-[0_20px_50px_rgba(0,0,0,.8)]">
+              <div className="relative z-10">
+                <span className="stamp inline-block rotate-[-6deg] text-[10px]">
+                  Access denied
+                </span>
+                <p className="dossier-body mt-5">
+                  {
+                    "This folder has not been released to you.\n\nIf you think that's a mistake, it isn't."
+                  }
+                </p>
+              </div>
+            </div>
+          )}
+
+          {state === "ready" && folder && <FileBook folder={folder} pages={pages} />}
+        </div>
+      </div>
+    </main>
+  );
+}
