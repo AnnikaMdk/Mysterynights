@@ -29,13 +29,13 @@ export default function SessionsPanel() {
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    const [sessionRes, storyRes, folderRes, accessRes, memberRes, personalRes] =
+    const [sessionRes, storyRes, folderRes, accessRes, playersRes, personalRes] =
       await Promise.all([
         supabase.from("sessions").select("*").order("created_at", { ascending: false }),
         supabase.from("storylines").select("*"),
         supabase.from("folders").select("*").order("sort_order"),
         supabase.from("session_access").select("session_id, folder_id"),
-        supabase.from("session_members").select("session_id, player:players(*)"),
+        supabase.from("players").select("*"),
         supabase.from("player_access").select("player_id, folder_id"),
       ]);
 
@@ -51,15 +51,15 @@ export default function SessionsPanel() {
       ((storyRes.data ?? []) as Storyline[]).map((s) => [s.id, s]),
     );
 
+    // Who is on a case *now* comes from players.current_session_id, not from
+    // session_members — that row is kept as history when someone steps off, so
+    // reading it here left people listed after they'd been moved.
     const membersBySession = new Map<string, Player[]>();
-    for (const m of (memberRes.data ?? []) as unknown as {
-      session_id: string;
-      player: Player | null;
-    }[]) {
-      if (!m.player) continue;
-      const list = membersBySession.get(m.session_id) ?? [];
-      list.push(m.player);
-      membersBySession.set(m.session_id, list);
+    for (const p of (playersRes.data ?? []) as Player[]) {
+      if (!p.current_session_id) continue;
+      const list = membersBySession.get(p.current_session_id) ?? [];
+      list.push(p);
+      membersBySession.set(p.current_session_id, list);
     }
 
     setRows(
@@ -314,7 +314,7 @@ export default function SessionsPanel() {
                           title="Take them off this case"
                           className="typewriter text-[9px] text-[#7d1f16] underline hover:text-[#b4231a]"
                         >
-                          MOVE
+                          TAKE OFF
                         </button>
                       </li>
                     ))}

@@ -7,22 +7,52 @@ import OldClock from "@/components/OldClock";
 import SettingsMenu from "@/components/SettingsMenu";
 import { useSettings } from "@/lib/settings";
 import { useSession } from "@/components/SessionProvider";
+import { supabase } from "@/lib/supabase/client";
 
 export default function StartScreen() {
   const router = useRouter();
   const { settings } = useSettings();
-  const { user, player, loading } = useSession();
+  const { user, player, session, loading, refreshPlayer } = useSession();
   const [quit, setQuit] = useState(false);
+  const [confirmLeave, setConfirmLeave] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   function enterGame() {
     router.push(user ? "/table" : "/login");
   }
 
   function quitGame() {
+    // On a case, quitting means stepping off it — not just closing the tab.
+    if (session) {
+      setConfirmLeave(true);
+      return;
+    }
+    blackout();
+  }
+
+  function blackout() {
     setQuit(true);
     // A tab the browser didn't open via script usually refuses to close, so the
     // blackout below is the real "quit". This is just best effort.
     window.setTimeout(() => window.close(), 900);
+  }
+
+  async function leaveCase() {
+    setLeaving(true);
+    setError(null);
+
+    const { error } = await supabase.rpc("leave_session");
+    if (error) {
+      setError(error.message);
+      setLeaving(false);
+      return;
+    }
+
+    await refreshPlayer();
+    setLeaving(false);
+    setConfirmLeave(false);
+    blackout();
   }
 
   if (quit) {
@@ -102,6 +132,56 @@ export default function StartScreen() {
               : ""}
         </p>
       </div>
+
+      {/* Quitting a case is a real thing to do, so make them mean it. */}
+      {confirmLeave && session && (
+        <div className="fixed inset-0 z-[80] grid place-items-center bg-black/80 p-4 backdrop-blur-sm">
+          <div className="paper grain animate-[riseIn_.3s_ease-out] w-full max-w-sm rotate-[-0.5deg] p-6 shadow-[0_24px_60px_rgba(0,0,0,.9)] sm:p-7">
+            <div className="relative z-10">
+              <p className="typewriter text-[9px] tracking-[0.24em] text-[#6b5836]">
+                LEAVING THE CASE
+              </p>
+              <h2 className="typewriter mt-1 text-lg leading-tight text-[#2c231a]">
+                STEP OFF {session.name.toUpperCase()}?
+              </h2>
+              <p className="dossier-body mt-3">
+                {
+                  "The board stays exactly as you left it, and so does\neverything you pinned. You can walk back in with the\ncode whenever you want."
+                }
+              </p>
+              <p className="typewriter mt-3 text-[11px] tracking-[0.24em] text-[#7d1f16]">
+                CODE {session.join_code}
+              </p>
+
+              {error && (
+                <p className="mt-3 font-mono text-[11px] text-[#7d1f16]">{error}</p>
+              )}
+
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={leaveCase}
+                  disabled={leaving}
+                  className="typewriter border-2 border-[#7d1f16] px-5 py-2.5 text-[11px] tracking-[0.2em] text-[#7d1f16] transition hover:bg-[#7d1f16] hover:text-[#e8dcc4] disabled:opacity-40"
+                >
+                  {leaving ? "LEAVING…" : "LEAVE THE CASE"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setConfirmLeave(false);
+                    setError(null);
+                  }}
+                  disabled={leaving}
+                  className="typewriter text-[11px] tracking-[0.16em] text-[#6b5836] underline underline-offset-4"
+                >
+                  STAY ON IT
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

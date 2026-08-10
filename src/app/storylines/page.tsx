@@ -85,8 +85,9 @@ export default function StorylinesPage() {
 
       <SettingsMenu />
 
-      {/* Already on a case. Say so, rather than bouncing them away with no
-          explanation — the choice is one-way, so this needs to be legible. */}
+      {/* Already on a case. This waits for a decision — no timer, no redirect,
+          because being told where you are shouldn't be something you can miss
+          by looking away. */}
       {!sessionLoading && session && (
         <div className="relative z-10 mx-auto max-w-md">
           <div className="paper grain animate-[riseIn_.5s_ease-out] rotate-[-0.5deg] p-7 text-center shadow-[0_22px_54px_rgba(0,0,0,.85)]">
@@ -99,19 +100,29 @@ export default function StorylinesPage() {
               </h1>
               <p className="dossier-body mt-3">
                 {
-                  "A case is a one-way door. If you need to be moved to a\ndifferent one, the game manager can do it from the\nControl Room."
+                  "You can only work one case at a time. To take a different\none, quit this case from the front door first — your board\nkeeps everything on it, and the code below walks you\nstraight back in."
                 }
               </p>
               <p className="typewriter mt-4 text-[11px] tracking-[0.2em] text-[#6b5836]">
                 CODE {session.join_code}
               </p>
-              <button
-                type="button"
-                onClick={() => router.push("/table")}
-                className="typewriter mt-6 border-2 border-[#7d1f16] px-6 py-2.5 text-[11px] tracking-[0.2em] text-[#7d1f16] transition hover:bg-[#7d1f16] hover:text-[#e8dcc4]"
-              >
-                BACK TO THE TABLE
-              </button>
+
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => router.push("/table")}
+                  className="typewriter border-2 border-[#7d1f16] px-6 py-2.5 text-[11px] tracking-[0.2em] text-[#7d1f16] transition hover:bg-[#7d1f16] hover:text-[#e8dcc4]"
+                >
+                  OKAY
+                </button>
+                <button
+                  type="button"
+                  onClick={() => router.push("/")}
+                  className="typewriter border border-[#6b5836]/70 px-5 py-2.5 text-[11px] tracking-[0.16em] text-[#6b5836] transition hover:border-[#2c231a] hover:text-[#2c231a]"
+                >
+                  TAKE ME BACK
+                </button>
+              </div>
             </div>
           </div>
         </div>
