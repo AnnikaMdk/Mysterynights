@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase/client";
 import SettingsMenu from "@/components/SettingsMenu";
 import { useSettings } from "@/lib/settings";
 import { useSession } from "@/components/SessionProvider";
+import { playerPrefix, uploadImage } from "@/lib/storage";
 
 type Stats = { folders: number; pins: number; threads: number };
 
@@ -21,7 +22,50 @@ export default function ProfilePage() {
   const [error, setError] = useState<string | null>(null);
   const [stats, setStats] = useState<Stats | null>(null);
 
+  const photoInput = useRef<HTMLInputElement>(null);
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const [dragging, setDragging] = useState(false);
+
   const name = draft ?? player?.name ?? "";
+
+  /**
+   * ID photograph. Uploads land under players/<uid>/, which is the only place
+   * Storage lets a player write, then the URL goes on their own players row.
+   */
+  async function setPhoto(file: File | undefined) {
+    if (!file || !player || !user) return;
+
+    setPhotoBusy(true);
+    setError(null);
+
+    const result = await uploadImage(file, playerPrefix(user.id));
+    if ("error" in result) {
+      setError(result.error);
+      setPhotoBusy(false);
+      return;
+    }
+
+    const { error } = await supabase
+      .from("players")
+      .update({ avatar_url: result.url })
+      .eq("id", player.id);
+
+    if (error) setError(error.message);
+    else await refreshPlayer();
+    setPhotoBusy(false);
+  }
+
+  async function clearPhoto() {
+    if (!player) return;
+    setPhotoBusy(true);
+    const { error } = await supabase
+      .from("players")
+      .update({ avatar_url: null })
+      .eq("id", player.id);
+    if (error) setError(error.message);
+    else await refreshPlayer();
+    setPhotoBusy(false);
+  }
 
   useEffect(() => {
     if (!player) return;
@@ -140,7 +184,29 @@ export default function ProfilePage() {
                 <div className="mt-6 flex flex-col gap-6 sm:flex-row">
                   {/* Photo */}
                   <figure className="mx-auto w-32 shrink-0 sm:mx-0">
-                    <div className="border-[6px] border-[#efe6cf] shadow-[0_5px_14px_rgba(0,0,0,.5)]">
+                    <button
+                      type="button"
+                      onClick={() => photoInput.current?.click()}
+                      disabled={photoBusy}
+                      onDragOver={(e) => {
+                        e.preventDefault();
+                        setDragging(true);
+                      }}
+                      onDragLeave={() => setDragging(false)}
+                      onDrop={(e) => {
+                        e.preventDefault();
+                        setDragging(false);
+                        setPhoto(e.dataTransfer.files?.[0]);
+                      }}
+                      aria-label={
+                        player?.avatar_url
+                          ? "Replace your ID photograph"
+                          : "Add an ID photograph"
+                      }
+                      className={`group relative block w-full cursor-pointer border-[6px] shadow-[0_5px_14px_rgba(0,0,0,.5)] transition ${
+                        dragging ? "border-[#7d1f16]" : "border-[#efe6cf]"
+                      }`}
+                    >
                       {player?.avatar_url ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -155,9 +221,51 @@ export default function ProfilePage() {
                           </span>
                         </div>
                       )}
-                    </div>
-                    <figcaption className="typewriter mt-1 text-center text-[8px] tracking-[0.16em] text-[#6b5836]">
+
+                      {/* The instruction only shows up when you go looking. */}
+                      <span
+                        className={`absolute inset-0 grid place-items-center bg-black/70 transition-opacity ${
+                          photoBusy
+                            ? "opacity-100"
+                            : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+                        }`}
+                      >
+                        <span className="typewriter px-2 text-center text-[9px] leading-tight tracking-[0.14em] text-[#e8dcc4]">
+                          {photoBusy
+                            ? "DEVELOPING…"
+                            : player?.avatar_url
+                              ? "REPLACE"
+                              : "ADD A PHOTO"}
+                        </span>
+                      </span>
+                    </button>
+
+                    <input
+                      ref={photoInput}
+                      type="file"
+                      accept="image/*"
+                      hidden
+                      onChange={(e) => {
+                        setPhoto(e.target.files?.[0]);
+                        e.target.value = "";
+                      }}
+                    />
+
+                    <figcaption className="typewriter mt-1 text-center text-[8px] leading-tight tracking-[0.16em] text-[#6b5836]">
                       ID PHOTOGRAPH
+                      {player?.avatar_url && (
+                        <>
+                          {" · "}
+                          <button
+                            type="button"
+                            onClick={clearPhoto}
+                            disabled={photoBusy}
+                            className="underline underline-offset-2 hover:text-[#7d1f16]"
+                          >
+                            REMOVE
+                          </button>
+                        </>
+                      )}
                     </figcaption>
                   </figure>
 
