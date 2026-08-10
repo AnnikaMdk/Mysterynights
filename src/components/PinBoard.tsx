@@ -197,6 +197,9 @@ export default function PinBoard({
       .insert({
         session_id: session.id,
         created_by: player.id,
+        // Legacy column from when a board belonged to one player. Still NOT
+        // NULL, so keep it in step with created_by.
+        player_id: player.id,
         x: Math.round(c.x - PIN_W / 2),
         y: Math.round(c.y - 60),
         kind: "note",
@@ -221,6 +224,7 @@ export default function PinBoard({
       .insert({
         session_id: session.id,
         created_by: player.id,
+        player_id: player.id,
         evidence_id: item.id,
         x: Math.round(c.x - PIN_W / 2 + (Math.random() * 120 - 60)),
         y: Math.round(c.y - 60 + (Math.random() * 90 - 45)),
@@ -445,6 +449,7 @@ export default function PinBoard({
       .insert({
         session_id: session.id,
         created_by: player.id,
+        player_id: player.id,
         pin_a_id: a,
         pin_b_id: b,
       })
