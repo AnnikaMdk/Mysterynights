@@ -25,6 +25,10 @@ const TRACKS = {
 
 const FADE_MS = 900;
 
+/** A track opens at full volume, then drops back to sit under the room. */
+const SETTLE_AFTER_MS = 10_000;
+const SETTLE_TO = 0.5;
+
 function trackFor(pathname: string) {
   if (pathname === "/" || pathname.startsWith("/login") || pathname.startsWith("/storylines")) {
     return TRACKS.door;
@@ -38,6 +42,10 @@ export default function Ambience() {
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const fadeRef = useRef<number | undefined>(undefined);
+  const settleRef = useRef<number | undefined>(undefined);
+  // Whether the current track has already dropped to its background level.
+  // A ref, so nudging the volume slider doesn't make it swell up again.
+  const settledRef = useRef(false);
   const [unlocked, setUnlocked] = useState(false);
   const [missing, setMissing] = useState(false);
 
@@ -58,6 +66,7 @@ export default function Ambience() {
       el.pause();
       el.src = "";
       audioRef.current = null;
+      window.clearTimeout(settleRef.current);
     };
   }, []);
 
@@ -104,7 +113,18 @@ export default function Ambience() {
       }, 40);
     }
 
+    /** Ten seconds in, drop under the room and stay there. */
+    function scheduleSettle() {
+      window.clearTimeout(settleRef.current);
+      settleRef.current = window.setTimeout(() => {
+        if (cancelled) return;
+        settledRef.current = true;
+        fadeTo(target * SETTLE_TO);
+      }, SETTLE_AFTER_MS);
+    }
+
     if (target === 0) {
+      window.clearTimeout(settleRef.current);
       fadeTo(0, () => el.pause());
       return () => {
         cancelled = true;
@@ -118,8 +138,14 @@ export default function Ambience() {
         if (cancelled) return;
         el.src = wanted;
         setMissing(false);
+        // A new track opens at full and settles on its own clock.
+        settledRef.current = false;
         el.play()
-          .then(() => !cancelled && fadeTo(target))
+          .then(() => {
+            if (cancelled) return;
+            fadeTo(target);
+            scheduleSettle();
+          })
           .catch(() => {
             /* blocked or missing — stay silent */
           });
@@ -128,12 +154,20 @@ export default function Ambience() {
       if (el.paused) {
         el.play().catch(() => {});
       }
-      fadeTo(target);
+      // Already settled? Go straight to the quieter level, so changing the
+      // volume mid-track adjusts it rather than swelling back up.
+      if (settledRef.current) {
+        fadeTo(target * SETTLE_TO);
+      } else {
+        fadeTo(target);
+        scheduleSettle();
+      }
     }
 
     return () => {
       cancelled = true;
       window.clearInterval(fadeRef.current);
+      window.clearTimeout(settleRef.current);
     };
   }, [wanted, target, unlocked]);
 
