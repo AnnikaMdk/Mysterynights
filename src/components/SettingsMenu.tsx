@@ -180,6 +180,7 @@ export default function SettingsMenu() {
                 <div className="mt-2 grid gap-2.5">
                   {(
                     [
+                      ["music", "Music"],
                       ["fog", "Fog effect"],
                       ["grain", "Film grain"],
                       ["pageFlip", "Page-turn animation"],
@@ -199,6 +200,26 @@ export default function SettingsMenu() {
                       />
                     </label>
                   ))}
+
+                  {settings.music && (
+                    <label className="mt-1 block cursor-pointer text-[12px] text-[#2c231a]">
+                      <span className="typewriter flex items-center justify-between text-[10px] tracking-[0.14em] text-[#6b5836]">
+                        VOLUME
+                        <span>{Math.round(settings.volume * 100)}%</span>
+                      </span>
+                      <input
+                        type="range"
+                        min={0}
+                        max={1}
+                        step={0.05}
+                        value={settings.volume}
+                        onChange={(e) =>
+                          update({ volume: Number(e.target.value) })
+                        }
+                        className="mt-1 w-full accent-[#7d1f16]"
+                      />
+                    </label>
+                  )}
                 </div>
               </section>
 

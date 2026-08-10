@@ -9,6 +9,23 @@ import { useSettings } from "@/lib/settings";
 
 type Mode = "signin" | "signup";
 
+/**
+ * Where auth should come back to.
+ *
+ * window.location.origin is right in almost every case — localhost in dev,
+ * the deployed domain in production, and preview URLs sort themselves out.
+ * NEXT_PUBLIC_SITE_URL overrides it when you need every link to point at the
+ * canonical domain no matter which host served the page.
+ *
+ * Whatever this resolves to must also be listed under
+ * Supabase → Authentication → URL Configuration → Redirect URLs, or Supabase
+ * discards it and falls back to the project's Site URL.
+ */
+function siteOrigin() {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "");
+  return configured || window.location.origin;
+}
+
 function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
@@ -32,7 +49,7 @@ function LoginForm() {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: `${window.location.origin}/auth/callback` },
+        options: { emailRedirectTo: `${siteOrigin()}/auth/callback` },
       });
 
       if (error) {
@@ -67,7 +84,7 @@ function LoginForm() {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(nextPath)}`,
+        redirectTo: `${siteOrigin()}/auth/callback?next=${encodeURIComponent(nextPath)}`,
       },
     });
 

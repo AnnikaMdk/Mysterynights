@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bezel" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#d8b268" />
+      <stop offset="30%" stop-color="#8a6a2e" />
+      <stop offset="55%" stop-color="#e2c07c" />
+      <stop offset="100%" stop-color="#6d5122" />
+    </linearGradient>
+  </defs>
+
+  <rect width="64" height="64" rx="12" fill="#0b0a09" />
+  <circle cx="32" cy="32" r="24" fill="url(#bezel)" />
+  <circle cx="32" cy="32" r="19" fill="#d9cbb0" />
+
+  <!-- quarter marks -->
+  <g stroke="#2b2214" stroke-width="2" stroke-linecap="round" opacity="0.8">
+    <line x1="32" y1="15.5" x2="32" y2="19" />
+    <line x1="48.5" y1="32" x2="45" y2="32" />
+    <line x1="32" y1="48.5" x2="32" y2="45" />
+    <line x1="15.5" y1="32" x2="19" y2="32" />
+  </g>
+
+  <!-- stopped at 3:14 -->
+  <line x1="32" y1="32" x2="44" y2="34" stroke="#1d1710" stroke-width="3" stroke-linecap="round" />
+  <line x1="32" y1="32" x2="25" y2="21" stroke="#1d1710" stroke-width="2.4" stroke-linecap="round" />
+  <line x1="32" y1="32" x2="27" y2="41" stroke="#7d1f16" stroke-width="1.4" stroke-linecap="round" />
+  <circle cx="32" cy="32" r="2.4" fill="#241c11" />
+</svg>

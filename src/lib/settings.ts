@@ -11,6 +11,10 @@ export type Settings = {
   pageFlip: boolean;
   /** Fog wipe when moving between screens. */
   transitions: boolean;
+  /** Background music. */
+  music: boolean;
+  /** Music volume, 0 to 1. */
+  volume: number;
 };
 
 const KEY = "mn.settings";
@@ -21,6 +25,10 @@ export const DEFAULT_SETTINGS: Settings = {
   grain: true,
   pageFlip: true,
   transitions: true,
+  // Off by default. Sound that starts on its own is worse than sound you
+  // asked for, and browsers block it before a click anyway.
+  music: false,
+  volume: 0.4,
 };
 
 // Cached so getSnapshot returns a stable reference between renders —

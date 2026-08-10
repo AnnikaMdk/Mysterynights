@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Special_Elite, Courier_Prime } from "next/font/google";
 import SessionProvider from "@/components/SessionProvider";
 import FogTransition from "@/components/FogTransition";
+import Ambience from "@/components/Ambience";
 import "./globals.css";
 
 const specialElite = Special_Elite({
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-[#0b0a09]">
         <SessionProvider>
+          <Ambience />
           <FogTransition>{children}</FogTransition>
         </SessionProvider>
       </body>
