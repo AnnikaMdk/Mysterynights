@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
-import type { Folder, Player, Session, Storyline } from "@/lib/types";
+import type { Folder, FloorPlan, Player, Session, Storyline } from "@/lib/types";
 
 type Row = {
   session: Session;
@@ -10,7 +10,7 @@ type Row = {
   members: Player[];
 };
 
-const key = (ownerId: string, folderId: string) => `${ownerId}:${folderId}`;
+const key = (ownerId: string, itemId: string) => `${ownerId}:${itemId}`;
 
 /**
  * Running a game: who's in which case, and what's been released to them.
@@ -19,9 +19,15 @@ const key = (ownerId: string, folderId: string) => `${ownerId}:${folderId}`;
 export default function SessionsPanel() {
   const [rows, setRows] = useState<Row[]>([]);
   const [folders, setFolders] = useState<Folder[]>([]);
-  const [access, setAccess] = useState<Set<string>>(new Set());
-  /** Per-player overrides, on top of whatever the group has. */
-  const [personal, setPersonal] = useState<Set<string>>(new Set());
+  const [plans, setPlans] = useState<FloorPlan[]>([]);
+
+  const [folderAccess, setFolderAccess] = useState<Set<string>>(new Set());
+  const [folderPersonal, setFolderPersonal] = useState<Set<string>>(new Set());
+  const [planAccess, setPlanAccess] = useState<Set<string>>(new Set());
+  const [planPersonal, setPlanPersonal] = useState<Set<string>>(new Set());
+
+  const [foundOn, setFoundOn] = useState<Record<string, Set<string>>>({});
+
   const [soloFor, setSoloFor] = useState<Record<string, string>>({});
   const [pending, setPending] = useState<Set<string>>(new Set());
   const [openId, setOpenId] = useState<string | null>(null);
@@ -29,18 +35,42 @@ export default function SessionsPanel() {
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
-    const [sessionRes, storyRes, folderRes, accessRes, playersRes, personalRes] =
-      await Promise.all([
-        supabase.from("sessions").select("*").order("created_at", { ascending: false }),
-        supabase.from("storylines").select("*"),
-        supabase.from("folders").select("*").order("sort_order"),
-        supabase.from("session_access").select("session_id, folder_id"),
-        supabase.from("players").select("*"),
-        supabase.from("player_access").select("player_id, folder_id"),
-      ]);
+    const [
+      sessionRes,
+      storyRes,
+      folderRes,
+      planRes,
+      folderAccessRes,
+      folderPersonalRes,
+      planAccessRes,
+      planPersonalRes,
+      playersRes,
+      foundRes,
+    ] = await Promise.all([
+      supabase.from("sessions").select("*").order("created_at", { ascending: false }),
+      supabase.from("storylines").select("*"),
+      supabase.from("folders").select("*").order("sort_order"),
+      supabase.from("floor_plans").select("*").order("sort_order"),
+      supabase.from("session_access").select("session_id, folder_id"),
+      supabase.from("player_access").select("player_id, folder_id"),
+      supabase.from("session_floor_plan_access").select("session_id, floor_plan_id"),
+      supabase.from("player_floor_plan_access").select("player_id, floor_plan_id"),
+      supabase.from("players").select("*"),
+      // Who has a correct attempt, per scene — pacing info only, nothing here
+      // unlocks anything by itself.
+      supabase
+        .from("player_hotspot_attempts")
+        .select("player_id, floor_plan_id")
+        .eq("was_correct", true),
+    ]);
 
     const firstError =
-      sessionRes.error ?? storyRes.error ?? folderRes.error ?? accessRes.error;
+      sessionRes.error ??
+      storyRes.error ??
+      folderRes.error ??
+      planRes.error ??
+      folderAccessRes.error ??
+      planAccessRes.error;
     if (firstError) {
       setError(firstError.message);
       setLoading(false);
@@ -70,56 +100,54 @@ export default function SessionsPanel() {
       })),
     );
     setFolders((folderRes.data ?? []) as Folder[]);
-    setAccess(
+    setPlans((planRes.data ?? []) as FloorPlan[]);
+
+    setFolderAccess(
       new Set(
-        (accessRes.data ?? []).map((r: { session_id: string; folder_id: string }) =>
-          key(r.session_id, r.folder_id),
+        (folderAccessRes.data ?? []).map(
+          (r: { session_id: string; folder_id: string }) =>
+            key(r.session_id, r.folder_id),
         ),
       ),
     );
-    setPersonal(
+    setFolderPersonal(
       new Set(
-        (personalRes.data ?? []).map((r: { player_id: string; folder_id: string }) =>
-          key(r.player_id, r.folder_id),
+        (folderPersonalRes.data ?? []).map(
+          (r: { player_id: string; folder_id: string }) =>
+            key(r.player_id, r.folder_id),
         ),
       ),
     );
+    setPlanAccess(
+      new Set(
+        (planAccessRes.data ?? []).map(
+          (r: { session_id: string; floor_plan_id: string }) =>
+            key(r.session_id, r.floor_plan_id),
+        ),
+      ),
+    );
+    setPlanPersonal(
+      new Set(
+        (planPersonalRes.data ?? []).map(
+          (r: { player_id: string; floor_plan_id: string }) =>
+            key(r.player_id, r.floor_plan_id),
+        ),
+      ),
+    );
+
+    const found: Record<string, Set<string>> = {};
+    for (const r of (foundRes.data ?? []) as {
+      player_id: string;
+      floor_plan_id: string;
+    }[]) {
+      const set = found[r.floor_plan_id] ?? new Set<string>();
+      set.add(r.player_id);
+      found[r.floor_plan_id] = set;
+    }
+    setFoundOn(found);
+
     setLoading(false);
   }, []);
-
-  /** Hand one player a file the rest of the table doesn't get. */
-  async function togglePersonal(playerId: string, folderId: string) {
-    const k = key(playerId, folderId);
-    const granted = personal.has(k);
-
-    setPersonal((prev) => {
-      const next = new Set(prev);
-      if (granted) next.delete(k);
-      else next.add(k);
-      return next;
-    });
-    setError(null);
-
-    const { error } = granted
-      ? await supabase
-          .from("player_access")
-          .delete()
-          .eq("player_id", playerId)
-          .eq("folder_id", folderId)
-      : await supabase
-          .from("player_access")
-          .insert({ player_id: playerId, folder_id: folderId });
-
-    if (error) {
-      setPersonal((prev) => {
-        const next = new Set(prev);
-        if (granted) next.add(k);
-        else next.delete(k);
-        return next;
-      });
-      setError(error.message);
-    }
-  }
 
   useEffect(() => {
     // Loader is async and awaits before touching state; the rule can't see
@@ -128,38 +156,38 @@ export default function SessionsPanel() {
     load();
   }, [load]);
 
-  async function toggle(sessionId: string, folderId: string, force?: boolean) {
-    const k = key(sessionId, folderId);
-    const granted = access.has(k);
+  async function toggleGroup(
+    table: "session_access" | "session_floor_plan_access",
+    itemColumn: "folder_id" | "floor_plan_id",
+    set: Set<string>,
+    setSet: (s: Set<string>) => void,
+    sessionId: string,
+    itemId: string,
+    force?: boolean,
+  ) {
+    const k = key(sessionId, itemId);
+    const granted = set.has(k);
     const grant = force ?? !granted;
     if (grant === granted) return;
 
-    setAccess((prev) => {
-      const next = new Set(prev);
-      if (grant) next.add(k);
-      else next.delete(k);
-      return next;
-    });
+    const optimistic = new Set(set);
+    if (grant) optimistic.add(k);
+    else optimistic.delete(k);
+    setSet(optimistic);
     setPending((prev) => new Set(prev).add(k));
     setError(null);
 
     const { error } = grant
-      ? await supabase
-          .from("session_access")
-          .insert({ session_id: sessionId, folder_id: folderId })
+      ? await supabase.from(table).insert({ session_id: sessionId, [itemColumn]: itemId })
       : await supabase
-          .from("session_access")
+          .from(table)
           .delete()
           .eq("session_id", sessionId)
-          .eq("folder_id", folderId);
+          .eq(itemColumn, itemId);
 
     if (error) {
-      setAccess((prev) => {
-        const next = new Set(prev);
-        if (grant) next.delete(k);
-        else next.add(k);
-        return next;
-      });
+      const rollback = new Set(set);
+      setSet(rollback);
       setError(error.message);
     }
 
@@ -168,6 +196,34 @@ export default function SessionsPanel() {
       next.delete(k);
       return next;
     });
+  }
+
+  async function togglePersonal(
+    table: "player_access" | "player_floor_plan_access",
+    itemColumn: "folder_id" | "floor_plan_id",
+    set: Set<string>,
+    setSet: (s: Set<string>) => void,
+    playerId: string,
+    itemId: string,
+  ) {
+    const k = key(playerId, itemId);
+    const granted = set.has(k);
+
+    const optimistic = new Set(set);
+    if (granted) optimistic.delete(k);
+    else optimistic.add(k);
+    setSet(optimistic);
+    setError(null);
+
+    const { error } = granted
+      ? await supabase.from(table).delete().eq("player_id", playerId).eq(itemColumn, itemId)
+      : await supabase.from(table).insert({ player_id: playerId, [itemColumn]: itemId });
+
+    if (error) {
+      const rollback = new Set(set);
+      setSet(rollback);
+      setError(error.message);
+    }
   }
 
   async function setStatus(session: Session, status: "open" | "closed") {
@@ -226,6 +282,8 @@ export default function SessionsPanel() {
 
   const storyFolders = (storylineId: string | undefined) =>
     folders.filter((f) => !storylineId || f.storyline_id === storylineId);
+  const storyPlans = (storylineId: string | undefined) =>
+    plans.filter((p) => !storylineId || p.storyline_id === storylineId);
 
   return (
     <div className="mt-6">
@@ -238,7 +296,9 @@ export default function SessionsPanel() {
       <div className="grid gap-4">
         {rows.map(({ session, storyline, members }) => {
           const open = openId === session.id;
-          const relevant = storyFolders(storyline?.id);
+          const relevantFolders = storyFolders(storyline?.id);
+          const relevantPlans = storyPlans(storyline?.id);
+          const solo = soloFor[session.id];
 
           return (
             <article
@@ -288,7 +348,7 @@ export default function SessionsPanel() {
                     onClick={() => setOpenId(open ? null : session.id)}
                     className="typewriter border border-[#8a6a2e] px-3 py-1.5 text-[10px] tracking-[0.16em] text-[#d8b268] hover:bg-[#8a6a2e]/20"
                   >
-                    {open ? "HIDE" : "RELEASE FILES"}
+                    {open ? "HIDE" : "RELEASE THINGS"}
                   </button>
                 </div>
               </div>
@@ -326,155 +386,166 @@ export default function SessionsPanel() {
                   </ul>
 
                   {/* Files */}
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
-                    <p className="typewriter text-[10px] tracking-[0.2em] text-[#8a7b60]">
-                      FILES RELEASED TO THE WHOLE GROUP
-                    </p>
-                    <div className="flex gap-2">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          relevant.forEach((f) => toggle(session.id, f.id, true))
-                        }
-                        className="typewriter border border-[#5f8a3a]/60 px-2 py-1 text-[9px] tracking-[0.14em] text-[#9ecb6e]"
-                      >
-                        ALL
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          relevant.forEach((f) => toggle(session.id, f.id, false))
-                        }
-                        className="typewriter border border-[#7d1f16]/60 px-2 py-1 text-[9px] tracking-[0.14em] text-[#b4231a]"
-                      >
-                        NONE
-                      </button>
-                    </div>
-                  </div>
+                  <ReleaseGroupGrid
+                    title="FILES RELEASED TO THE WHOLE GROUP"
+                    items={relevantFolders.map((f) => ({
+                      id: f.id,
+                      label: f.cover_label ?? f.title,
+                    }))}
+                    access={folderAccess}
+                    pending={pending}
+                    sessionId={session.id}
+                    onToggle={(itemId, force) =>
+                      toggleGroup(
+                        "session_access",
+                        "folder_id",
+                        folderAccess,
+                        setFolderAccess,
+                        session.id,
+                        itemId,
+                        force,
+                      )
+                    }
+                    emptyText="THIS STORYLINE HAS NO FILES YET."
+                  />
 
-                  <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-                    {relevant.map((f) => {
-                      const k = key(session.id, f.id);
-                      const granted = access.has(k);
-                      return (
-                        <li key={f.id}>
-                          <label className="flex items-center justify-between gap-3 border border-[#3a2e22] px-3 py-2">
-                            <span className="typewriter min-w-0 flex-1 text-[12px] leading-tight tracking-[0.06em] text-[#d8b268]">
-                              {f.cover_label ?? f.title}
-                            </span>
-                            <button
-                              type="button"
-                              role="switch"
-                              aria-checked={granted}
-                              aria-label={`${granted ? "Revoke" : "Release"} ${f.cover_label ?? f.title} for ${session.name}`}
-                              disabled={pending.has(k)}
-                              onClick={() => toggle(session.id, f.id)}
-                              className={`h-7 w-14 shrink-0 rounded-full border transition disabled:opacity-50 ${
-                                granted
-                                  ? "border-[#5f8a3a] bg-[#5f8a3a]/30"
-                                  : "border-[#4a3a2a] bg-black/40"
-                              }`}
-                            >
-                              <span
-                                className={`block h-5 w-5 rounded-full transition-transform ${
-                                  granted
-                                    ? "translate-x-[1.9rem] bg-[#9ecb6e]"
-                                    : "translate-x-1 bg-[#6b5f4a]"
-                                }`}
-                              />
-                            </button>
-                          </label>
-                        </li>
-                      );
-                    })}
-                    {relevant.length === 0 && (
-                      <li className="typewriter text-[10px] text-[#6b5f4a]">
-                        THIS STORYLINE HAS NO FILES YET.
-                      </li>
-                    )}
-                  </ul>
+                  {/* Floor plan scenes */}
+                  <ReleaseGroupGrid
+                    title="SCENES RELEASED TO THE WHOLE GROUP"
+                    items={relevantPlans.map((p) => ({ id: p.id, label: p.title }))}
+                    access={planAccess}
+                    pending={pending}
+                    sessionId={session.id}
+                    onToggle={(itemId, force) =>
+                      toggleGroup(
+                        "session_floor_plan_access",
+                        "floor_plan_id",
+                        planAccess,
+                        setPlanAccess,
+                        session.id,
+                        itemId,
+                        force,
+                      )
+                    }
+                    emptyText="THIS STORYLINE HAS NO SCENES YET."
+                    className="mt-6"
+                  />
 
-                  {/* Per-player overrides, for when one person is meant to
-                      know something the rest of the table doesn't. */}
-                  {members.length > 0 && relevant.length > 0 && (
+                  {/* Who has found what, per scene — pacing info only */}
+                  {relevantPlans.length > 0 && (
                     <div className="mt-6 border-t border-[#3a2e22] pt-4">
                       <p className="typewriter text-[10px] tracking-[0.2em] text-[#8a7b60]">
-                        JUST FOR ONE PERSON
+                        WHO HAS FOUND THE CORRECT SPOT
                       </p>
-                      <p className="typewriter mt-1 text-[9px] leading-relaxed tracking-[0.12em] text-[#5c5344]">
-                        ON TOP OF THE GROUP RELEASE ABOVE. NOBODY ELSE SEES IT.
+                      <ul className="mt-2 grid gap-2">
+                        {relevantPlans.map((p) => {
+                          const finders = [...(foundOn[p.id] ?? [])]
+                            .map((pid) => members.find((m) => m.id === pid)?.name)
+                            .filter((n): n is string => Boolean(n));
+                          return (
+                            <li
+                              key={p.id}
+                              className="flex flex-wrap items-center justify-between gap-2 border border-[#3a2e22] px-3 py-2"
+                            >
+                              <span className="typewriter text-[12px] text-[#d8b268]">
+                                {p.title}
+                              </span>
+                              <span className="typewriter text-[10px] tracking-[0.1em] text-[#9ecb6e]">
+                                {finders.length > 0
+                                  ? finders.join(", ").toUpperCase()
+                                  : "NOBODY YET"}
+                              </span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                      <p className="typewriter mt-2 text-[9px] leading-relaxed tracking-[0.12em] text-[#5c5344]">
+                        THIS IS FOR YOU TO SEE — FINDING A SPOT DOESN&apos;T
+                        UNLOCK ANYTHING. RELEASE WHATEVER IT LEADS TO
+                        YOURSELF, WHEN YOU&apos;RE READY.
                       </p>
-
-                      <select
-                        value={soloFor[session.id] ?? ""}
-                        onChange={(e) =>
-                          setSoloFor((prev) => ({
-                            ...prev,
-                            [session.id]: e.target.value,
-                          }))
-                        }
-                        className="typewriter mt-2 w-full max-w-xs border border-[#4a3a2a] bg-[#0d0b09] px-2 py-1.5 text-[11px] text-[#d8b268] focus:outline-none"
-                      >
-                        <option value="">Pick a player…</option>
-                        {members.map((m) => (
-                          <option key={m.id} value={m.id}>
-                            {m.name}
-                          </option>
-                        ))}
-                      </select>
-
-                      {soloFor[session.id] && (
-                        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                          {relevant.map((f) => {
-                            const pid = soloFor[session.id];
-                            const pk = key(pid, f.id);
-                            const solo = personal.has(pk);
-                            const group = access.has(key(session.id, f.id));
-                            return (
-                              <li key={f.id}>
-                                <label
-                                  className={`flex items-center justify-between gap-3 border px-3 py-2 ${
-                                    group
-                                      ? "border-[#2a2218] opacity-45"
-                                      : "border-[#3a2e22]"
-                                  }`}
-                                >
-                                  <span className="typewriter min-w-0 flex-1 text-[12px] leading-tight tracking-[0.06em] text-[#d8b268]">
-                                    {f.cover_label ?? f.title}
-                                    {group && (
-                                      <span className="block text-[8px] tracking-[0.14em] text-[#5c5344]">
-                                        ALREADY WITH THE GROUP
-                                      </span>
-                                    )}
-                                  </span>
-                                  <button
-                                    type="button"
-                                    role="switch"
-                                    aria-checked={solo}
-                                    aria-label={`${solo ? "Revoke" : "Give"} ${f.cover_label ?? f.title} to this player only`}
-                                    onClick={() => togglePersonal(pid, f.id)}
-                                    className={`h-7 w-14 shrink-0 rounded-full border transition ${
-                                      solo
-                                        ? "border-[#d8b268] bg-[#8a6a2e]/40"
-                                        : "border-[#4a3a2a] bg-black/40"
-                                    }`}
-                                  >
-                                    <span
-                                      className={`block h-5 w-5 rounded-full transition-transform ${
-                                        solo
-                                          ? "translate-x-[1.9rem] bg-[#ffe9bd]"
-                                          : "translate-x-1 bg-[#6b5f4a]"
-                                      }`}
-                                    />
-                                  </button>
-                                </label>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      )}
                     </div>
                   )}
+
+                  {/* Per-player overrides */}
+                  {members.length > 0 &&
+                    (relevantFolders.length > 0 || relevantPlans.length > 0) && (
+                      <div className="mt-6 border-t border-[#3a2e22] pt-4">
+                        <p className="typewriter text-[10px] tracking-[0.2em] text-[#8a7b60]">
+                          JUST FOR ONE PERSON
+                        </p>
+                        <p className="typewriter mt-1 text-[9px] leading-relaxed tracking-[0.12em] text-[#5c5344]">
+                          ON TOP OF THE GROUP RELEASE ABOVE. NOBODY ELSE SEES
+                          IT.
+                        </p>
+
+                        <select
+                          value={solo ?? ""}
+                          onChange={(e) =>
+                            setSoloFor((prev) => ({
+                              ...prev,
+                              [session.id]: e.target.value,
+                            }))
+                          }
+                          className="typewriter mt-2 w-full max-w-xs border border-[#4a3a2a] bg-[#0d0b09] px-2 py-1.5 text-[11px] text-[#d8b268] focus:outline-none"
+                        >
+                          <option value="">Pick a player…</option>
+                          {members.map((m) => (
+                            <option key={m.id} value={m.id}>
+                              {m.name}
+                            </option>
+                          ))}
+                        </select>
+
+                        {solo && (
+                          <>
+                            <ReleasePersonalGrid
+                              title="FILES"
+                              items={relevantFolders.map((f) => ({
+                                id: f.id,
+                                label: f.cover_label ?? f.title,
+                              }))}
+                              personal={folderPersonal}
+                              groupAccess={folderAccess}
+                              playerId={solo}
+                              sessionId={session.id}
+                              onToggle={(itemId) =>
+                                togglePersonal(
+                                  "player_access",
+                                  "folder_id",
+                                  folderPersonal,
+                                  setFolderPersonal,
+                                  solo,
+                                  itemId,
+                                )
+                              }
+                            />
+                            <ReleasePersonalGrid
+                              title="SCENES"
+                              items={relevantPlans.map((p) => ({
+                                id: p.id,
+                                label: p.title,
+                              }))}
+                              personal={planPersonal}
+                              groupAccess={planAccess}
+                              playerId={solo}
+                              sessionId={session.id}
+                              onToggle={(itemId) =>
+                                togglePersonal(
+                                  "player_floor_plan_access",
+                                  "floor_plan_id",
+                                  planPersonal,
+                                  setPlanPersonal,
+                                  solo,
+                                  itemId,
+                                )
+                              }
+                              className="mt-3"
+                            />
+                          </>
+                        )}
+                      </div>
+                    )}
                 </div>
               )}
             </article>
@@ -483,9 +554,175 @@ export default function SessionsPanel() {
       </div>
 
       <p className="typewriter mt-8 text-[10px] leading-relaxed tracking-[0.14em] text-[#5c5344]">
-        RELEASING A FILE WRITES TO session_access. EVERY PLAYER IN THAT CASE
-        SEES IT LAND ON THEIR DESK OVER REALTIME — NO REFRESH.
+        RELEASING SOMETHING WRITES TO THE ACCESS TABLE FOR IT. EVERY PLAYER IN
+        THAT CASE SEES IT LAND ON THEIR DESK OVER REALTIME — NO REFRESH.
       </p>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+
+type Item = { id: string; label: string };
+
+function ReleaseGroupGrid({
+  title,
+  items,
+  access,
+  pending,
+  sessionId,
+  onToggle,
+  emptyText,
+  className = "",
+}: {
+  title: string;
+  items: Item[];
+  access: Set<string>;
+  pending: Set<string>;
+  sessionId: string;
+  onToggle: (itemId: string, force?: boolean) => void;
+  emptyText: string;
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="typewriter text-[10px] tracking-[0.2em] text-[#8a7b60]">
+          {title}
+        </p>
+        {items.length > 0 && (
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => items.forEach((i) => onToggle(i.id, true))}
+              className="typewriter border border-[#5f8a3a]/60 px-2 py-1 text-[9px] tracking-[0.14em] text-[#9ecb6e]"
+            >
+              ALL
+            </button>
+            <button
+              type="button"
+              onClick={() => items.forEach((i) => onToggle(i.id, false))}
+              className="typewriter border border-[#7d1f16]/60 px-2 py-1 text-[9px] tracking-[0.14em] text-[#b4231a]"
+            >
+              NONE
+            </button>
+          </div>
+        )}
+      </div>
+
+      <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+        {items.map((item) => {
+          const k = key(sessionId, item.id);
+          const granted = access.has(k);
+          return (
+            <li key={item.id}>
+              <label className="flex items-center justify-between gap-3 border border-[#3a2e22] px-3 py-2">
+                <span className="typewriter min-w-0 flex-1 text-[12px] leading-tight tracking-[0.06em] text-[#d8b268]">
+                  {item.label}
+                </span>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={granted}
+                  aria-label={`${granted ? "Revoke" : "Release"} ${item.label}`}
+                  disabled={pending.has(k)}
+                  onClick={() => onToggle(item.id)}
+                  className={`h-7 w-14 shrink-0 rounded-full border transition disabled:opacity-50 ${
+                    granted
+                      ? "border-[#5f8a3a] bg-[#5f8a3a]/30"
+                      : "border-[#4a3a2a] bg-black/40"
+                  }`}
+                >
+                  <span
+                    className={`block h-5 w-5 rounded-full transition-transform ${
+                      granted
+                        ? "translate-x-[1.9rem] bg-[#9ecb6e]"
+                        : "translate-x-1 bg-[#6b5f4a]"
+                    }`}
+                  />
+                </button>
+              </label>
+            </li>
+          );
+        })}
+        {items.length === 0 && (
+          <li className="typewriter text-[10px] text-[#6b5f4a]">{emptyText}</li>
+        )}
+      </ul>
+    </div>
+  );
+}
+
+function ReleasePersonalGrid({
+  title,
+  items,
+  personal,
+  groupAccess,
+  playerId,
+  sessionId,
+  onToggle,
+  className = "",
+}: {
+  title: string;
+  items: Item[];
+  personal: Set<string>;
+  groupAccess: Set<string>;
+  playerId: string;
+  sessionId: string;
+  onToggle: (itemId: string) => void;
+  className?: string;
+}) {
+  if (items.length === 0) return null;
+
+  return (
+    <div className={className}>
+      <p className="typewriter text-[9px] tracking-[0.18em] text-[#6b5f4a]">
+        {title}
+      </p>
+      <ul className="mt-1 grid gap-2 sm:grid-cols-2">
+        {items.map((item) => {
+          const solo = personal.has(key(playerId, item.id));
+          const group = groupAccess.has(key(sessionId, item.id));
+          return (
+            <li key={item.id}>
+              <label
+                className={`flex items-center justify-between gap-3 border px-3 py-2 ${
+                  group ? "border-[#2a2218] opacity-45" : "border-[#3a2e22]"
+                }`}
+              >
+                <span className="typewriter min-w-0 flex-1 text-[12px] leading-tight tracking-[0.06em] text-[#d8b268]">
+                  {item.label}
+                  {group && (
+                    <span className="block text-[8px] tracking-[0.14em] text-[#5c5344]">
+                      ALREADY WITH THE GROUP
+                    </span>
+                  )}
+                </span>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={solo}
+                  aria-label={`${solo ? "Revoke" : "Give"} ${item.label} to this player only`}
+                  onClick={() => onToggle(item.id)}
+                  className={`h-7 w-14 shrink-0 rounded-full border transition ${
+                    solo
+                      ? "border-[#d8b268] bg-[#8a6a2e]/40"
+                      : "border-[#4a3a2a] bg-black/40"
+                  }`}
+                >
+                  <span
+                    className={`block h-5 w-5 rounded-full transition-transform ${
+                      solo
+                        ? "translate-x-[1.9rem] bg-[#ffe9bd]"
+                        : "translate-x-1 bg-[#6b5f4a]"
+                    }`}
+                  />
+                </button>
+              </label>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

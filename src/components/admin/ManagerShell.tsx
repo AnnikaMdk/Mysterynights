@@ -7,6 +7,7 @@ import StorylineEditor from "./StorylineEditor";
 import SessionsPanel from "./SessionsPanel";
 import FolderEditor from "./FolderEditor";
 import EvidenceEditor from "./EvidenceEditor";
+import FloorPlanEditor from "./FloorPlanEditor";
 import { useSession } from "@/components/SessionProvider";
 
 const TABS = [
@@ -17,6 +18,11 @@ const TABS = [
   },
   { id: "files", label: "FILES", hint: "Build the folders and their pages" },
   { id: "evidence", label: "EVIDENCE", hint: "Write clues players can pin" },
+  {
+    id: "scenes",
+    label: "SCENES",
+    hint: "Floor plans players search for hidden things",
+  },
   {
     id: "sessions",
     label: "CASES IN PLAY",
@@ -99,6 +105,7 @@ export default function ManagerShell({ email }: { email: string }) {
         {tab === "storylines" && <StorylineEditor />}
         {tab === "files" && <FolderEditor />}
         {tab === "evidence" && <EvidenceEditor />}
+        {tab === "scenes" && <FloorPlanEditor />}
         {tab === "sessions" && <SessionsPanel />}
       </div>
     </main>

@@ -5,6 +5,7 @@ import { createServerClient } from "@supabase/ssr";
 const PROTECTED = [
   "/table",
   "/folder",
+  "/floorplan",
   "/pinboard",
   "/profile",
   "/manager",
@@ -12,7 +13,7 @@ const PROTECTED = [
 ];
 
 /** Screens that make no sense until you're on a case. */
-const NEEDS_CASE = ["/table", "/folder", "/pinboard"];
+const NEEDS_CASE = ["/table", "/folder", "/floorplan", "/pinboard"];
 
 /**
  * Refreshes the Supabase Auth cookies on every request, keeps signed-out
@@ -98,6 +99,7 @@ export const config = {
   matcher: [
     "/table/:path*",
     "/folder/:path*",
+    "/floorplan/:path*",
     "/pinboard/:path*",
     "/profile/:path*",
     "/manager/:path*",

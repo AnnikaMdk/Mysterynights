@@ -7,13 +7,18 @@ import { useSettings } from "@/lib/settings";
 import { useSession } from "@/components/SessionProvider";
 import SettingsMenu from "@/components/SettingsMenu";
 import DeskFolder from "@/components/DeskFolder";
-import type { Folder } from "@/lib/types";
+import DeskFloorPlan from "@/components/DeskFloorPlan";
+import type { Folder, FloorPlan } from "@/lib/types";
+
+type DeskItem =
+  | { kind: "folder"; sortOrder: number; data: Folder }
+  | { kind: "floorplan"; sortOrder: number; data: FloorPlan };
 
 export default function TablePage() {
   const { settings } = useSettings();
   const { player, session, isAdmin, loading: sessionLoading } = useSession();
 
-  const [folders, setFolders] = useState<Folder[]>([]);
+  const [items, setItems] = useState<DeskItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [live, setLive] = useState(false);
@@ -22,47 +27,76 @@ export default function TablePage() {
   const firstLoad = useRef(true);
 
   /**
-   * A file reaches the desk two ways: released to the whole case, or handed
-   * to this player alone. Either is enough, so the desk is the union.
+   * Anything on the desk reaches it two ways: released to the whole case, or
+   * handed to this player alone. Either is enough, so each object type is a
+   * union of its two grant tables, and the desk is those two lists merged.
    */
-  const loadFolders = useCallback(async (sessionId: string, playerId: string) => {
-    const [groupRes, personalRes] = await Promise.all([
-      supabase
-        .from("session_access")
-        .select("folder:folders(*)")
-        .eq("session_id", sessionId),
-      supabase
-        .from("player_access")
-        .select("folder:folders(*)")
-        .eq("player_id", playerId),
-    ]);
+  const loadDesk = useCallback(async (sessionId: string, playerId: string) => {
+    const [folderGroup, folderPersonal, planGroup, planPersonal] =
+      await Promise.all([
+        supabase
+          .from("session_access")
+          .select("folder:folders(*)")
+          .eq("session_id", sessionId),
+        supabase
+          .from("player_access")
+          .select("folder:folders(*)")
+          .eq("player_id", playerId),
+        supabase
+          .from("session_floor_plan_access")
+          .select("floor_plan:floor_plans(*)")
+          .eq("session_id", sessionId),
+        supabase
+          .from("player_floor_plan_access")
+          .select("floor_plan:floor_plans(*)")
+          .eq("player_id", playerId),
+      ]);
 
-    const failure = groupRes.error ?? personalRes.error;
+    const failure =
+      folderGroup.error ??
+      folderPersonal.error ??
+      planGroup.error ??
+      planPersonal.error;
     if (failure) {
       setError(failure.message);
       setLoading(false);
       return;
     }
 
-    const rows = [
-      ...(groupRes.data ?? []),
-      ...(personalRes.data ?? []),
+    const folderRows = [
+      ...(folderGroup.data ?? []),
+      ...(folderPersonal.data ?? []),
     ] as unknown as { folder: Folder | null }[];
+    const uniqueFolders = new Map<string, Folder>();
+    for (const r of folderRows) if (r.folder) uniqueFolders.set(r.folder.id, r.folder);
 
-    const unique = new Map<string, Folder>();
-    for (const r of rows) if (r.folder) unique.set(r.folder.id, r.folder);
+    const planRows = [
+      ...(planGroup.data ?? []),
+      ...(planPersonal.data ?? []),
+    ] as unknown as { floor_plan: FloorPlan | null }[];
+    const uniquePlans = new Map<string, FloorPlan>();
+    for (const r of planRows) if (r.floor_plan) uniquePlans.set(r.floor_plan.id, r.floor_plan);
 
-    const next = [...unique.values()].sort((a, b) => a.sort_order - b.sort_order);
+    const next: DeskItem[] = [
+      ...[...uniqueFolders.values()].map(
+        (data): DeskItem => ({ kind: "folder", sortOrder: data.sort_order, data }),
+      ),
+      ...[...uniquePlans.values()].map(
+        (data): DeskItem => ({ kind: "floorplan", sortOrder: data.sort_order, data }),
+      ),
+    ].sort((a, b) => a.sortOrder - b.sortOrder);
 
     // Anything that wasn't here a moment ago gets the arrival animation.
     if (!firstLoad.current) {
-      const fresh = next.filter((f) => !seenRef.current.has(f.id)).map((f) => f.id);
+      const fresh = next
+        .filter((i) => !seenRef.current.has(i.data.id))
+        .map((i) => i.data.id);
       if (fresh.length) setJustArrived((prev) => new Set([...prev, ...fresh]));
     }
     firstLoad.current = false;
-    seenRef.current = new Set(next.map((f) => f.id));
+    seenRef.current = new Set(next.map((i) => i.data.id));
 
-    setFolders(next);
+    setItems(next);
     setLoading(false);
   }, []);
 
@@ -72,9 +106,9 @@ export default function TablePage() {
     // Loader is async and awaits before touching state; the rule can't see
     // across the await, so it reads this as a synchronous update.
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    loadFolders(session.id, player.id);
+    loadDesk(session.id, player.id);
 
-    // Refetch on any grant change rather than patching state by hand — two
+    // Refetch on any grant change rather than patching state by hand — four
     // sources feeding one list makes incremental updates easy to get wrong.
     const channel = supabase
       .channel(`desk:${session.id}:${player.id}`)
@@ -86,7 +120,7 @@ export default function TablePage() {
           table: "session_access",
           filter: `session_id=eq.${session.id}`,
         },
-        () => loadFolders(session.id, player.id),
+        () => loadDesk(session.id, player.id),
       )
       .on(
         "postgres_changes",
@@ -96,14 +130,34 @@ export default function TablePage() {
           table: "player_access",
           filter: `player_id=eq.${player.id}`,
         },
-        () => loadFolders(session.id, player.id),
+        () => loadDesk(session.id, player.id),
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "session_floor_plan_access",
+          filter: `session_id=eq.${session.id}`,
+        },
+        () => loadDesk(session.id, player.id),
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "player_floor_plan_access",
+          filter: `player_id=eq.${player.id}`,
+        },
+        () => loadDesk(session.id, player.id),
       )
       .subscribe((status) => setLive(status === "SUBSCRIBED"));
 
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [session, player, loadFolders]);
+  }, [session, player, loadDesk]);
 
   const busy = sessionLoading || (loading && !!session);
 
@@ -156,7 +210,7 @@ export default function TablePage() {
 
         {error && (
           <p className="mt-8 font-mono text-xs text-[#b4231a]">
-            {error} — have you run supabase/schema-v3.sql and schema-v3b.sql?
+            {error} — have you run every file in supabase/, in order?
           </p>
         )}
 
@@ -164,7 +218,7 @@ export default function TablePage() {
           <p className="typewriter mt-24 text-center text-xs tracking-[0.3em] text-[#6b5f4a]">
             SEARCHING THE DRAWER…
           </p>
-        ) : folders.length === 0 ? (
+        ) : items.length === 0 ? (
           <div className="mt-20 flex flex-col items-center text-center">
             <div className="paper grain animate-[riseIn_.6s_ease-out] w-full max-w-md rotate-[-1deg] p-7 shadow-[0_20px_50px_rgba(0,0,0,.8)] sm:p-8">
               <div className="relative z-10">
@@ -184,14 +238,23 @@ export default function TablePage() {
           </div>
         ) : (
           <div className="mt-12 flex flex-wrap items-start justify-center gap-x-8 gap-y-14 sm:mt-14 sm:justify-start sm:gap-x-10 sm:gap-y-16">
-            {folders.map((folder, i) => (
-              <DeskFolder
-                key={folder.id}
-                folder={folder}
-                index={i}
-                isNew={justArrived.has(folder.id)}
-              />
-            ))}
+            {items.map((item, i) =>
+              item.kind === "folder" ? (
+                <DeskFolder
+                  key={item.data.id}
+                  folder={item.data}
+                  index={i}
+                  isNew={justArrived.has(item.data.id)}
+                />
+              ) : (
+                <DeskFloorPlan
+                  key={item.data.id}
+                  plan={item.data}
+                  index={i}
+                  isNew={justArrived.has(item.data.id)}
+                />
+              ),
+            )}
           </div>
         )}
       </div>
