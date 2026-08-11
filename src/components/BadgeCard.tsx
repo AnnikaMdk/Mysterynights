@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Player } from "@/lib/types";
 
 /**
@@ -13,17 +13,42 @@ export default function BadgeCard({
   player,
   email,
   onSign,
+  onPhoto,
 }: {
   player: Player;
   email?: string | null;
   onSign: (name: string) => Promise<string | null>;
+  /** Returns the new public URL, or an error to show on the card. */
+  onPhoto?: (file: File) => Promise<{ url: string } | { error: string }>;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [signed, setSigned] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const photoInput = useRef<HTMLInputElement>(null);
+  const [photoOverride, setPhotoOverride] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [dragging, setDragging] = useState(false);
+
   const name = draft ?? player.name ?? "";
+  const photo = photoOverride ?? player.avatar_url;
+
+  async function takePhoto(file: File | undefined) {
+    if (!file || !onPhoto) return;
+
+    setUploading(true);
+    setError(null);
+
+    const result = await onPhoto(file);
+    setUploading(false);
+
+    if ("error" in result) {
+      setError(result.error);
+      return;
+    }
+    setPhotoOverride(result.url);
+  }
 
   const issued = new Date(player.created_at).toLocaleDateString(undefined, {
     year: "numeric",
@@ -84,11 +109,29 @@ export default function BadgeCard({
           {/* Body */}
           <div className="relative z-10 flex gap-4 p-4 sm:gap-5 sm:p-5">
             <figure className="w-[5.5rem] shrink-0 sm:w-24">
-              <div className="border-2 border-[#8a8175] bg-[#2f2a22] shadow-inner">
-                {player.avatar_url ? (
+              <button
+                type="button"
+                onClick={() => photoInput.current?.click()}
+                disabled={!onPhoto || uploading || signed}
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  setDragging(true);
+                }}
+                onDragLeave={() => setDragging(false)}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  setDragging(false);
+                  takePhoto(e.dataTransfer.files?.[0]);
+                }}
+                aria-label={photo ? "Replace your photograph" : "Add your photograph"}
+                className={`group relative block w-full border-2 bg-[#2f2a22] shadow-inner transition disabled:cursor-default ${
+                  dragging ? "border-[#7d1f16]" : "border-[#8a8175]"
+                }`}
+              >
+                {photo ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={player.avatar_url}
+                    src={photo}
                     alt=""
                     className="h-24 w-full object-cover grayscale sm:h-28"
                   />
@@ -99,7 +142,34 @@ export default function BadgeCard({
                     </span>
                   </div>
                 )}
-              </div>
+
+                {/* Only asks to be pressed when you go looking for it */}
+                {onPhoto && !signed && (
+                  <span
+                    className={`absolute inset-0 grid place-items-center bg-black/70 px-1 text-center transition-opacity ${
+                      uploading
+                        ? "opacity-100"
+                        : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
+                    }`}
+                  >
+                    <span className="typewriter text-[8px] leading-tight tracking-[0.12em] text-[#e8dcc4]">
+                      {uploading ? "DEVELOPING…" : photo ? "REPLACE" : "ADD PHOTO"}
+                    </span>
+                  </span>
+                )}
+              </button>
+
+              <input
+                ref={photoInput}
+                type="file"
+                accept="image/*"
+                hidden
+                onChange={(e) => {
+                  takePhoto(e.target.files?.[0]);
+                  e.target.value = "";
+                }}
+              />
+
               <figcaption className="typewriter mt-1 text-center text-[8px] tracking-[0.16em] text-[#4a473f]">
                 {player.badge_no ?? "—"}
               </figcaption>

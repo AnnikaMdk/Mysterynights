@@ -4,6 +4,7 @@ import { supabase } from "@/lib/supabase/client";
 import { useSession } from "@/components/SessionProvider";
 import { playSfx, SFX } from "@/lib/sfx";
 import { useSettings } from "@/lib/settings";
+import { playerPrefix, uploadImage } from "@/lib/storage";
 import BadgeCard from "./BadgeCard";
 
 /**
@@ -39,5 +40,32 @@ export default function BadgeIntake() {
     return null;
   }
 
-  return <BadgeCard player={player} email={user?.email} onSign={sign} />;
+  /** Storage only lets a player write under players/<their-uid>/. */
+  async function takePhoto(file: File) {
+    if (!player || !user) return { error: "Not signed in." };
+
+    const uploaded = await uploadImage(file, playerPrefix(user.id));
+    if ("error" in uploaded) return uploaded;
+
+    const { error } = await supabase
+      .from("players")
+      .update({ avatar_url: uploaded.url })
+      .eq("id", player.id);
+
+    if (error) return { error: error.message };
+
+    // Keep the provider in step, so the photo is already there on the profile
+    // screen and on anything showing their face later.
+    refreshPlayer();
+    return uploaded;
+  }
+
+  return (
+    <BadgeCard
+      player={player}
+      email={user?.email}
+      onSign={sign}
+      onPhoto={takePhoto}
+    />
+  );
 }
