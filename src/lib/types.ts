@@ -4,6 +4,12 @@ export type Player = {
   name: string;
   avatar_url: string | null;
   current_session_id: string | null;
+  /** Issued at signup, so the card is already filled in when they see it. */
+  badge_no: string | null;
+  station: string | null;
+  rank: string;
+  /** False until they've signed their card. */
+  onboarded: boolean;
   created_at: string;
 };
 

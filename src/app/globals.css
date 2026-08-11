@@ -237,6 +237,39 @@
   }
 
   /* ------------------------------------------------------------------------
+     Laminated ID card — deliberately grey, so it reads as plastic issued to
+     you rather than another sheet of the paper the rest of the game is made
+     of.
+     ------------------------------------------------------------------------ */
+
+  .id-card {
+    position: relative;
+    background:
+      linear-gradient(158deg, #d9d8d1 0%, #c4c3bb 48%, #aeada4 100%);
+    color: #1e1c18;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+      0 28px 70px rgba(0, 0, 0, 0.9);
+  }
+
+  /* Sheen across the laminate. */
+  .id-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      104deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.16) 38%,
+      rgba(255, 255, 255, 0.04) 52%,
+      transparent 68%
+    );
+  }
+
+  /* ------------------------------------------------------------------------
      Motion
      ------------------------------------------------------------------------ */
 
@@ -284,6 +317,49 @@
   }
   to {
     opacity: 0;
+  }
+}
+
+/* The ID card swinging in from the left, as if handed over. */
+@keyframes badgeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-60%) rotateY(-38deg) rotate(-6deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(3%) rotateY(4deg) rotate(0.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotateY(0) rotate(0deg);
+  }
+}
+
+/* Signed, cleared, and tucked away. */
+@keyframes badgeOut {
+  from {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  30% {
+    transform: translateX(0) rotate(0deg) scale(1.02);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-55%) rotateY(-30deg) scale(0.94);
+  }
+}
+
+/* Rubber stamp coming down on the card. */
+@keyframes stampDown {
+  from {
+    opacity: 0;
+    transform: rotate(-14deg) scale(2.4);
+  }
+  to {
+    opacity: 0.62;
+    transform: rotate(-14deg) scale(1);
   }
 }
 

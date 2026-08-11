@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { RealtimeChannel } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase/client";
 import PinEditor from "./PinEditor";
 import EvidenceDrawer from "./EvidenceDrawer";
@@ -42,6 +43,11 @@ export default function PinBoard({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [live, setLive] = useState(false);
+  /** Everyone with this board open right now, and what they're holding. */
+  const [viewers, setViewers] = useState<
+    { id: string; name: string; holding: string | null }[]
+  >([]);
+  const channelRef = useRef<RealtimeChannel | null>(null);
 
   const [connectMode, setConnectMode] = useState(false);
   const [threadFrom, setThreadFrom] = useState<string | null>(null);
@@ -53,6 +59,15 @@ export default function PinBoard({
   const [view, setView] = useState<View>({ x: 0, y: 0, scale: 1 });
 
   const viewportRef = useRef<HTMLDivElement>(null);
+
+  /** Tell the others which pin is under our hand, if any. */
+  function announce(holding: string | null) {
+    channelRef.current?.track({
+      id: player.id,
+      name: player.name,
+      holding,
+    });
+  }
 
   const dragRef = useRef<{
     id: string;
@@ -129,7 +144,9 @@ export default function PinBoard({
 
   useEffect(() => {
     const channel = supabase
-      .channel(`board:${session.id}`)
+      .channel(`board:${session.id}`, {
+        config: { presence: { key: player.id } },
+      })
       .on(
         "postgres_changes",
         {
@@ -181,12 +198,35 @@ export default function PinBoard({
           }
         },
       )
-      .subscribe((status) => setLive(status === "SUBSCRIBED"));
+      .on("presence", { event: "sync" }, () => {
+        const state = channel.presenceState<{
+          id: string;
+          name: string;
+          holding: string | null;
+        }>();
+        // One entry per person, even if they have two tabs open.
+        setViewers(
+          Object.values(state)
+            .map((entries) => entries[entries.length - 1])
+            .filter(Boolean)
+            .map((e) => ({ id: e.id, name: e.name, holding: e.holding })),
+        );
+      })
+      .subscribe((status) => {
+        const ready = status === "SUBSCRIBED";
+        setLive(ready);
+        if (ready) {
+          channel.track({ id: player.id, name: player.name, holding: null });
+        }
+      });
+
+    channelRef.current = channel;
 
     return () => {
+      channelRef.current = null;
       supabase.removeChannel(channel);
     };
-  }, [session.id]);
+  }, [session.id, player.id, player.name]);
 
   // ---- pins -------------------------------------------------------------
 
@@ -285,6 +325,7 @@ export default function PinBoard({
       moved: false,
     };
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    announce(pin.id);
   }
 
   function onPinPointerMove(e: React.PointerEvent) {
@@ -313,6 +354,7 @@ export default function PinBoard({
     const drag = dragRef.current;
     dragRef.current = null;
     (e.currentTarget as HTMLElement).releasePointerCapture?.(e.pointerId);
+    announce(null);
 
     if (connectMode) {
       handleConnect(pin);
@@ -479,6 +521,17 @@ export default function PinBoard({
   }, [members]);
 
   const editing = pins.find((p) => p.id === editingId) ?? null;
+
+  /** Pin id -> the name of whoever else has hold of it right now. */
+  const heldBy = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const v of viewers) {
+      if (v.holding && v.id !== player.id) m.set(v.holding, v.name);
+    }
+    return m;
+  }, [viewers, player.id]);
+
+  const others = viewers.filter((v) => v.id !== player.id);
   const pinnedEvidenceIds = new Set(
     pins.map((p) => p.evidence_id).filter((id): id is string => Boolean(id)),
   );
@@ -574,10 +627,30 @@ export default function PinBoard({
                 : "TAP THE FIRST PIN"
               : `${pins.length} PINS · ${connections.length} THREADS`}
           </span>
-          {members.length > 1 && (
-            <span className="hidden md:inline">· {members.length} ON THE BOARD</span>
-          )}
         </span>
+
+        {/* Who has the board open right now */}
+        {others.length > 0 && (
+          <span className="flex items-center gap-1" title={others.map((o) => o.name).join(", ")}>
+            {others.slice(0, 4).map((o) => (
+              <span
+                key={o.id}
+                className={`grid h-7 w-7 place-items-center rounded-full border text-[10px] transition ${
+                  o.holding
+                    ? "border-[#d33227] bg-[#7d1f16]/40 text-[#f0a49c]"
+                    : "border-[#8a6a2e] bg-[#241c11] text-[#d8b268]"
+                }`}
+              >
+                {o.name.charAt(0).toUpperCase()}
+              </span>
+            ))}
+            {others.length > 4 && (
+              <span className="typewriter text-[10px] text-[#6b5f4a]">
+                +{others.length - 4}
+              </span>
+            )}
+          </span>
+        )}
       </div>
 
       {connectMode && (
@@ -730,6 +803,7 @@ export default function PinBoard({
                 pin={pin}
                 selected={threadFrom === pin.id}
                 author={nameOf(pin.created_by)}
+                heldBy={heldBy.get(pin.id) ?? null}
                 readOnly={readOnly}
                 onDelete={() => removePin(pin.id)}
               />
@@ -787,12 +861,14 @@ function PinCard({
   pin,
   selected,
   author,
+  heldBy,
   readOnly,
   onDelete,
 }: {
   pin: Pin;
   selected: boolean;
   author: string | null;
+  heldBy: string | null;
   readOnly: boolean;
   onDelete: () => void;
 }) {
@@ -803,8 +879,14 @@ function PinCard({
       style={{ transform: `rotate(${tilt}deg)` }}
       className={`relative transition-shadow duration-200 ${
         selected ? "ring-2 ring-[#d33227] ring-offset-2 ring-offset-[#8b5f2c]" : ""
-      }`}
+      } ${heldBy ? "ring-2 ring-[#d33227]/80" : ""}`}
     >
+      {/* Somebody else has hold of this one */}
+      {heldBy && (
+        <span className="typewriter absolute -top-6 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-sm border border-[#d33227] bg-[#1a1310] px-2 py-0.5 text-[8px] tracking-[0.14em] text-[#f0a49c]">
+          {heldBy.toUpperCase()} IS MOVING THIS
+        </span>
+      )}
       <div className="absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2">
         <div className="h-4 w-4 rounded-full bg-gradient-to-br from-[#e35b4d] to-[#7d1f16] shadow-[0_2px_4px_rgba(0,0,0,.7)]" />
         <div className="mx-auto h-1 w-1 -translate-y-0.5 rounded-full bg-white/50" />
