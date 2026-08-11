@@ -66,7 +66,36 @@ export default function SessionProvider({
       supabase.rpc("is_admin"),
     ]);
 
-    const nextPlayer = (playerRes.data as Player | null) ?? null;
+    // A failed lookup is not proof of being signed out. Blanking the profile
+    // here made a transient error look exactly like a sign-out: the server
+    // still had the session, but every screen said "not signed in".
+    if (playerRes.error) {
+      console.error("[mn] could not load profile:", playerRes.error.message);
+      setIsAdmin(adminRes.data === true);
+      return;
+    }
+
+    let nextPlayer = (playerRes.data as Player | null) ?? null;
+
+    // No row at all means the signup trigger never ran for this account —
+    // build one rather than leaving them stranded with no profile.
+    if (!nextPlayer) {
+      const { data: created, error: createError } = await supabase
+        .from("players")
+        .insert({
+          user_id: nextUser.id,
+          name: nextUser.email?.split("@")[0] ?? "Operative",
+        })
+        .select()
+        .single();
+
+      if (createError) {
+        console.error("[mn] could not create profile:", createError.message);
+      } else {
+        nextPlayer = created as Player;
+      }
+    }
+
     setPlayer(nextPlayer);
     setIsAdmin(adminRes.data === true);
 
