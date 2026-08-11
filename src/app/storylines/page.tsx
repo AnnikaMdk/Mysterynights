@@ -17,6 +17,7 @@ export default function StorylinesPage() {
   const [storylines, setStorylines] = useState<Storyline[]>([]);
   const [loading, setLoading] = useState(true);
   const [chosen, setChosen] = useState<Storyline | null>(null);
+  const [justJoined, setJustJoined] = useState(false);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -49,7 +50,11 @@ export default function StorylinesPage() {
     }
 
     await refreshPlayer();
-    router.replace("/table");
+    // Deliberately no redirect. The card below explains the case and waits
+    // for a decision — navigating away turned it into a flash you could miss.
+    setJustJoined(true);
+    setChosen(null);
+    setBusy(false);
   }
 
   async function joinCase(e: React.FormEvent) {
@@ -68,7 +73,8 @@ export default function StorylinesPage() {
     }
 
     await refreshPlayer();
-    router.replace("/table");
+    setJustJoined(true);
+    setBusy(false);
   }
 
   return (
@@ -93,19 +99,25 @@ export default function StorylinesPage() {
           <div className="paper grain animate-[riseIn_.5s_ease-out] rotate-[-0.5deg] p-7 text-center shadow-[0_22px_54px_rgba(0,0,0,.85)]">
             <div className="relative z-10">
               <span className="stamp inline-block rotate-[-5deg] text-[9px]">
-                Assigned
+                {justJoined ? "Assigned to you" : "Assigned"}
               </span>
               <h1 className="typewriter mt-4 text-lg leading-tight tracking-[0.1em] text-[#2c231a]">
-                YOU&apos;RE ALREADY ON {session.name.toUpperCase()}
+                {justJoined ? "YOU'RE ON " : "YOU'RE ALREADY ON "}
+                {session.name.toUpperCase()}
               </h1>
               <p className="dossier-body mt-3">
-                {
-                  "You can only work one case at a time. To take a different\none, quit this case from the front door first — your board\nkeeps everything on it, and the code below walks you\nstraight back in."
-                }
+                {justJoined
+                  ? "Everyone working this case shares one board, so pins and\nthreads show up for the others as you make them.\n\nYou can only work one case at a time. To take a different\none, quit this case from the front door first — nothing on\nthe board is lost, and the code below walks you back in."
+                  : "You can only work one case at a time. To take a different\none, quit this case from the front door first — your board\nkeeps everything on it, and the code below walks you\nstraight back in."}
               </p>
               <p className="typewriter mt-4 text-[11px] tracking-[0.2em] text-[#6b5836]">
                 CODE {session.join_code}
               </p>
+              {justJoined && (
+                <p className="typewriter mt-1 text-[9px] leading-relaxed tracking-[0.12em] text-[#6b5836]">
+                  SEND IT TO ANYONE ELSE WHO SHOULD BE ON THIS BOARD.
+                </p>
+              )}
 
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                 <button
