@@ -90,7 +90,18 @@ export default function SessionProvider({
         .single();
 
       if (createError) {
-        console.error("[mn] could not create profile:", createError.message);
+        // 23505 means the row is already there — so the read didn't fail, it
+        // was filtered to nothing. That's RLS on players, not a missing
+        // profile, and it needs fixing in the database rather than here.
+        if (createError.code === "23505") {
+          console.error(
+            "[mn] your profile exists but this account can't read it. " +
+              "The players SELECT policy is missing or wrong — run " +
+              "supabase/schema-v4b.sql.",
+          );
+        } else {
+          console.error("[mn] could not create profile:", createError.message);
+        }
       } else {
         nextPlayer = created as Player;
       }
