@@ -2,7 +2,15 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
-import type { Folder, FloorPlan, Player, Session, Storyline } from "@/lib/types";
+import type {
+  Folder,
+  FloorPlan,
+  LockPublic,
+  Player,
+  PlayerLockProgress,
+  Session,
+  Storyline,
+} from "@/lib/types";
 
 type Row = {
   session: Session;
@@ -26,6 +34,14 @@ export default function SessionsPanel() {
   const [planAccess, setPlanAccess] = useState<Set<string>>(new Set());
   const [planPersonal, setPlanPersonal] = useState<Set<string>>(new Set());
 
+  const [locks, setLocks] = useState<LockPublic[]>([]);
+  const [lockAccess, setLockAccess] = useState<Set<string>>(new Set());
+  const [lockPersonal, setLockPersonal] = useState<Set<string>>(new Set());
+  /** Everyone's progress, keyed player:lock — how far they've got, and stuck. */
+  const [lockProgress, setLockProgress] = useState<
+    Record<string, PlayerLockProgress>
+  >({});
+
   const [foundOn, setFoundOn] = useState<Record<string, Set<string>>>({});
 
   const [soloFor, setSoloFor] = useState<Record<string, string>>({});
@@ -44,6 +60,10 @@ export default function SessionsPanel() {
       folderPersonalRes,
       planAccessRes,
       planPersonalRes,
+      lockRes,
+      lockAccessRes,
+      lockPersonalRes,
+      lockProgressRes,
       playersRes,
       foundRes,
     ] = await Promise.all([
@@ -55,6 +75,10 @@ export default function SessionsPanel() {
       supabase.from("player_access").select("player_id, folder_id"),
       supabase.from("session_floor_plan_access").select("session_id, floor_plan_id"),
       supabase.from("player_floor_plan_access").select("player_id, floor_plan_id"),
+      supabase.from("locks_public").select("*").order("sort_order"),
+      supabase.from("session_lock_access").select("session_id, lock_id"),
+      supabase.from("player_lock_access").select("player_id, lock_id"),
+      supabase.from("player_lock_progress").select("*"),
       supabase.from("players").select("*"),
       // Who has a correct attempt, per scene — pacing info only, nothing here
       // unlocks anything by itself.
@@ -135,6 +159,32 @@ export default function SessionsPanel() {
       ),
     );
 
+    setLocks((lockRes.data ?? []) as LockPublic[]);
+    setLockAccess(
+      new Set(
+        (lockAccessRes.data ?? []).map(
+          (r: { session_id: string; lock_id: string }) =>
+            key(r.session_id, r.lock_id),
+        ),
+      ),
+    );
+    setLockPersonal(
+      new Set(
+        (lockPersonalRes.data ?? []).map(
+          (r: { player_id: string; lock_id: string }) =>
+            key(r.player_id, r.lock_id),
+        ),
+      ),
+    );
+    setLockProgress(
+      Object.fromEntries(
+        ((lockProgressRes.data ?? []) as PlayerLockProgress[]).map((g) => [
+          key(g.player_id, g.lock_id),
+          g,
+        ]),
+      ),
+    );
+
     const found: Record<string, Set<string>> = {};
     for (const r of (foundRes.data ?? []) as {
       player_id: string;
@@ -157,8 +207,11 @@ export default function SessionsPanel() {
   }, [load]);
 
   async function toggleGroup(
-    table: "session_access" | "session_floor_plan_access",
-    itemColumn: "folder_id" | "floor_plan_id",
+    table:
+      | "session_access"
+      | "session_floor_plan_access"
+      | "session_lock_access",
+    itemColumn: "folder_id" | "floor_plan_id" | "lock_id",
     set: Set<string>,
     setSet: (s: Set<string>) => void,
     sessionId: string,
@@ -199,8 +252,11 @@ export default function SessionsPanel() {
   }
 
   async function togglePersonal(
-    table: "player_access" | "player_floor_plan_access",
-    itemColumn: "folder_id" | "floor_plan_id",
+    table:
+      | "player_access"
+      | "player_floor_plan_access"
+      | "player_lock_access",
+    itemColumn: "folder_id" | "floor_plan_id" | "lock_id",
     set: Set<string>,
     setSet: (s: Set<string>) => void,
     playerId: string,
@@ -239,6 +295,28 @@ export default function SessionsPanel() {
       .update({ status })
       .eq("id", session.id);
     if (error) setError(error.message);
+  }
+
+  /** Hand one player more tries at a lock, without touching anyone else. */
+  async function grantAttempts(player: Player, lockId: string, lockTitle: string) {
+    if (
+      !window.confirm(
+        `Give ${player.name} 3 more attempts at "${lockTitle}"?`,
+      )
+    )
+      return;
+
+    const { error } = await supabase.rpc("grant_lock_attempts", {
+      p_player_id: player.id,
+      p_lock_id: lockId,
+      p_extra: 3,
+    });
+
+    if (error) {
+      setError(error.message);
+      return;
+    }
+    load();
   }
 
   /** Frees a player to pick again — the only way past the one-way choice. */
@@ -285,6 +363,9 @@ export default function SessionsPanel() {
   const storyPlans = (storylineId: string | undefined) =>
     plans.filter((p) => !storylineId || p.storyline_id === storylineId);
 
+  const storyLocks = (storylineId: string | undefined) =>
+    locks.filter((l) => !storylineId || l.storyline_id === storylineId);
+
   return (
     <div className="mt-6">
       {error && (
@@ -298,6 +379,7 @@ export default function SessionsPanel() {
           const open = openId === session.id;
           const relevantFolders = storyFolders(storyline?.id);
           const relevantPlans = storyPlans(storyline?.id);
+          const relevantLocks = storyLocks(storyline?.id);
           const solo = soloFor[session.id];
 
           return (
@@ -431,6 +513,93 @@ export default function SessionsPanel() {
                     className="mt-6"
                   />
 
+                  {/* Locks */}
+                  <ReleaseGroupGrid
+                    title="LOCKS RELEASED TO THE WHOLE GROUP"
+                    items={relevantLocks.map((l) => ({ id: l.id, label: l.title }))}
+                    access={lockAccess}
+                    pending={pending}
+                    sessionId={session.id}
+                    onToggle={(itemId, force) =>
+                      toggleGroup(
+                        "session_lock_access",
+                        "lock_id",
+                        lockAccess,
+                        setLockAccess,
+                        session.id,
+                        itemId,
+                        force,
+                      )
+                    }
+                    emptyText="THIS STORYLINE HAS NO LOCKS YET."
+                    className="mt-6"
+                  />
+
+                  {/* How everyone is getting on with the locks. Attempts are
+                      per player, so this is where you spot someone stuck. */}
+                  {relevantLocks.length > 0 && members.length > 0 && (
+                    <div className="mt-6 border-t border-[#3a2e22] pt-4">
+                      <p className="typewriter text-[10px] tracking-[0.2em] text-[#8a7b60]">
+                        WHO IS STUCK ON WHAT
+                      </p>
+                      <ul className="mt-2 grid gap-2">
+                        {relevantLocks.map((l) => (
+                          <li key={l.id} className="border border-[#3a2e22] p-3">
+                            <p className="typewriter text-[11px] tracking-[0.08em] text-[#d8b268]">
+                              {l.title}
+                            </p>
+                            <ul className="mt-2 flex flex-wrap gap-2">
+                              {members.map((m) => {
+                                const g = lockProgress[key(m.id, l.id)];
+                                const used = g?.attempts_used ?? 0;
+                                const left =
+                                  l.max_attempts + (g?.extra_attempts ?? 0) - used;
+                                const solved = g?.solved ?? false;
+                                const out = !solved && left <= 0;
+
+                                return (
+                                  <li
+                                    key={m.id}
+                                    className={`flex items-center gap-2 border px-2 py-1 ${
+                                      solved
+                                        ? "border-[#5f8a3a]/60 text-[#9ecb6e]"
+                                        : out
+                                          ? "border-[#7d1f16]/60 text-[#e08b82]"
+                                          : "border-[#3a2e22] text-[#8a7b60]"
+                                    }`}
+                                  >
+                                    <span className="typewriter text-[10px]">
+                                      {m.name}
+                                    </span>
+                                    <span className="font-mono text-[9px]">
+                                      {solved
+                                        ? "OPENED"
+                                        : out
+                                          ? "OUT OF TRIES"
+                                          : `${left} LEFT`}
+                                    </span>
+                                    {!solved && (
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          grantAttempts(m, l.id, l.title)
+                                        }
+                                        title="Give this player more attempts"
+                                        className="typewriter text-[9px] text-[#d8b268] underline hover:text-[#ffe9bd]"
+                                      >
+                                        +3
+                                      </button>
+                                    )}
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
                   {/* Who has found what, per scene — pacing info only */}
                   {relevantPlans.length > 0 && (
                     <div className="mt-6 border-t border-[#3a2e22] pt-4">
@@ -536,6 +705,28 @@ export default function SessionsPanel() {
                                   "floor_plan_id",
                                   planPersonal,
                                   setPlanPersonal,
+                                  solo,
+                                  itemId,
+                                )
+                              }
+                              className="mt-3"
+                            />
+                            <ReleasePersonalGrid
+                              title="LOCKS"
+                              items={relevantLocks.map((l) => ({
+                                id: l.id,
+                                label: l.title,
+                              }))}
+                              personal={lockPersonal}
+                              groupAccess={lockAccess}
+                              playerId={solo}
+                              sessionId={session.id}
+                              onToggle={(itemId) =>
+                                togglePersonal(
+                                  "player_lock_access",
+                                  "lock_id",
+                                  lockPersonal,
+                                  setLockPersonal,
                                   solo,
                                   itemId,
                                 )
