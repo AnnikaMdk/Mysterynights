@@ -136,6 +136,50 @@ export type FloorPlanHotspot = FloorPlanHotspotPublic & {
   created_at: string;
 };
 
+export type LockKind = "keypad" | "dial" | "text";
+
+/** What a player is allowed to see: the puzzle, none of the answer. */
+export type LockPublic = {
+  id: string;
+  storyline_id: string | null;
+  title: string;
+  prompt: string | null;
+  image_url: string | null;
+  kind: LockKind;
+  code_length: number;
+  max_attempts: number;
+  sort_order: number;
+};
+
+/** Admin-only. Never fetched by a player — see try_lock() instead. */
+export type Lock = LockPublic & {
+  solution: string;
+  case_sensitive: boolean;
+  success_text: string;
+  failure_text: string;
+  hint_text: string | null;
+  created_at: string;
+};
+
+export type PlayerLockProgress = {
+  player_id: string;
+  lock_id: string;
+  attempts_used: number;
+  extra_attempts: number;
+  solved: boolean;
+  solved_at: string | null;
+  last_guess: string | null;
+  updated_at: string;
+};
+
+/** What try_lock() hands back. */
+export type LockAttemptResult = {
+  correct: boolean;
+  attempts_left: number;
+  message: string;
+  reward_text: string | null;
+};
+
 export type PlayerHotspotAttempt = {
   id: string;
   player_id: string;

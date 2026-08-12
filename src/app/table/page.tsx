@@ -8,17 +8,20 @@ import { useSession } from "@/components/SessionProvider";
 import SettingsMenu from "@/components/SettingsMenu";
 import DeskFolder from "@/components/DeskFolder";
 import DeskFloorPlan from "@/components/DeskFloorPlan";
-import type { Folder, FloorPlan } from "@/lib/types";
+import DeskLock from "@/components/DeskLock";
+import type { Folder, FloorPlan, LockPublic } from "@/lib/types";
 
 type DeskItem =
   | { kind: "folder"; sortOrder: number; data: Folder }
-  | { kind: "floorplan"; sortOrder: number; data: FloorPlan };
+  | { kind: "floorplan"; sortOrder: number; data: FloorPlan }
+  | { kind: "lock"; sortOrder: number; data: LockPublic };
 
 export default function TablePage() {
   const { settings } = useSettings();
   const { player, session, isAdmin, loading: sessionLoading } = useSession();
 
   const [items, setItems] = useState<DeskItem[]>([]);
+  const [solvedLocks, setSolvedLocks] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [live, setLive] = useState(false);
@@ -32,8 +35,15 @@ export default function TablePage() {
    * union of its two grant tables, and the desk is those two lists merged.
    */
   const loadDesk = useCallback(async (sessionId: string, playerId: string) => {
-    const [folderGroup, folderPersonal, planGroup, planPersonal] =
-      await Promise.all([
+    const [
+      folderGroup,
+      folderPersonal,
+      planGroup,
+      planPersonal,
+      lockGroup,
+      lockPersonal,
+      lockProgress,
+    ] = await Promise.all([
         supabase
           .from("session_access")
           .select("folder:folders(*)")
@@ -50,13 +60,27 @@ export default function TablePage() {
           .from("player_floor_plan_access")
           .select("floor_plan:floor_plans(*)")
           .eq("player_id", playerId),
+        supabase
+          .from("session_lock_access")
+          .select("lock:locks_public(*)")
+          .eq("session_id", sessionId),
+        supabase
+          .from("player_lock_access")
+          .select("lock:locks_public(*)")
+          .eq("player_id", playerId),
+        supabase
+          .from("player_lock_progress")
+          .select("lock_id, solved")
+          .eq("player_id", playerId),
       ]);
 
     const failure =
       folderGroup.error ??
       folderPersonal.error ??
       planGroup.error ??
-      planPersonal.error;
+      planPersonal.error ??
+      lockGroup.error ??
+      lockPersonal.error;
     if (failure) {
       setError(failure.message);
       setLoading(false);
@@ -77,12 +101,30 @@ export default function TablePage() {
     const uniquePlans = new Map<string, FloorPlan>();
     for (const r of planRows) if (r.floor_plan) uniquePlans.set(r.floor_plan.id, r.floor_plan);
 
+    const lockRows = [
+      ...(lockGroup.data ?? []),
+      ...(lockPersonal.data ?? []),
+    ] as unknown as { lock: LockPublic | null }[];
+    const uniqueLocks = new Map<string, LockPublic>();
+    for (const r of lockRows) if (r.lock) uniqueLocks.set(r.lock.id, r.lock);
+
+    setSolvedLocks(
+      new Set(
+        ((lockProgress.data ?? []) as { lock_id: string; solved: boolean }[])
+          .filter((r) => r.solved)
+          .map((r) => r.lock_id),
+      ),
+    );
+
     const next: DeskItem[] = [
       ...[...uniqueFolders.values()].map(
         (data): DeskItem => ({ kind: "folder", sortOrder: data.sort_order, data }),
       ),
       ...[...uniquePlans.values()].map(
         (data): DeskItem => ({ kind: "floorplan", sortOrder: data.sort_order, data }),
+      ),
+      ...[...uniqueLocks.values()].map(
+        (data): DeskItem => ({ kind: "lock", sortOrder: data.sort_order, data }),
       ),
     ].sort((a, b) => a.sortOrder - b.sortOrder);
 
@@ -148,6 +190,26 @@ export default function TablePage() {
           event: "*",
           schema: "public",
           table: "player_floor_plan_access",
+          filter: `player_id=eq.${player.id}`,
+        },
+        () => loadDesk(session.id, player.id),
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "session_lock_access",
+          filter: `session_id=eq.${session.id}`,
+        },
+        () => loadDesk(session.id, player.id),
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "player_lock_access",
           filter: `player_id=eq.${player.id}`,
         },
         () => loadDesk(session.id, player.id),
@@ -246,12 +308,20 @@ export default function TablePage() {
                   index={i}
                   isNew={justArrived.has(item.data.id)}
                 />
-              ) : (
+              ) : item.kind === "floorplan" ? (
                 <DeskFloorPlan
                   key={item.data.id}
                   plan={item.data}
                   index={i}
                   isNew={justArrived.has(item.data.id)}
+                />
+              ) : (
+                <DeskLock
+                  key={item.data.id}
+                  lock={item.data}
+                  index={i}
+                  isNew={justArrived.has(item.data.id)}
+                  solved={solvedLocks.has(item.data.id)}
                 />
               ),
             )}

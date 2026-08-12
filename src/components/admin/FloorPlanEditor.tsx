@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import ImageDrop from "@/components/ImageDrop";
 import type { FloorPlan, FloorPlanHotspot, Storyline } from "@/lib/types";
@@ -20,6 +20,21 @@ export default function FloorPlanEditor() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [savingId, setSavingId] = useState<string | null>(null);
+
+  // Dragging a region straight on the preview. Percentages are what's stored,
+  // so everything here converts through the preview's own box rather than
+  // assuming a pixel size.
+  const previewRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{
+    id: string;
+    mode: "move" | "resize";
+    startX: number;
+    startY: number;
+    origin: { x: number; y: number; w: number; h: number };
+    latest: { x: number; y: number; w: number; h: number };
+    moved: boolean;
+  } | null>(null);
+  const [draggingId, setDraggingId] = useState<string | null>(null);
 
   const selected = plans.find((p) => p.id === selectedId) ?? null;
 
@@ -162,6 +177,75 @@ export default function FloorPlanEditor() {
 
   function editHotspot(id: string, patch: Partial<FloorPlanHotspot>) {
     setHotspots((prev) => prev.map((h) => (h.id === id ? { ...h, ...patch } : h)));
+  }
+
+  // ---- dragging regions on the preview ----------------------------------
+
+  const clamp = (v: number, min: number, max: number) =>
+    Math.max(min, Math.min(max, v));
+
+  function startDrag(
+    e: React.PointerEvent,
+    spot: FloorPlanHotspot,
+    mode: "move" | "resize",
+  ) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    dragRef.current = {
+      id: spot.id,
+      mode,
+      startX: e.clientX,
+      startY: e.clientY,
+      origin: { x: spot.x, y: spot.y, w: spot.w, h: spot.h },
+      latest: { x: spot.x, y: spot.y, w: spot.w, h: spot.h },
+      moved: false,
+    };
+    setDraggingId(spot.id);
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+  }
+
+  function onDragMove(e: React.PointerEvent) {
+    const drag = dragRef.current;
+    const box = previewRef.current?.getBoundingClientRect();
+    if (!drag || !box) return;
+
+    // Pixels travelled, expressed as a percentage of the preview.
+    const dx = ((e.clientX - drag.startX) / box.width) * 100;
+    const dy = ((e.clientY - drag.startY) / box.height) * 100;
+    if (Math.abs(dx) > 0.2 || Math.abs(dy) > 0.2) drag.moved = true;
+
+    const next =
+      drag.mode === "move"
+        ? {
+            ...drag.origin,
+            x: clamp(drag.origin.x + dx, 0, 100),
+            y: clamp(drag.origin.y + dy, 0, 100),
+          }
+        : {
+            ...drag.origin,
+            // The region is centred on x/y, so a corner drag moves each edge
+            // by half — doubling the delta keeps the handle under the cursor.
+            w: clamp(drag.origin.w + dx * 2, 2, 100),
+            h: clamp(drag.origin.h + dy * 2, 2, 100),
+          };
+
+    drag.latest = next;
+    editHotspot(drag.id, next);
+  }
+
+  function endDrag(e: React.PointerEvent) {
+    const drag = dragRef.current;
+    dragRef.current = null;
+    setDraggingId(null);
+    (e.currentTarget as HTMLElement).releasePointerCapture?.(e.pointerId);
+    if (!drag || !drag.moved) return;
+
+    // Persist where it landed — one write per drag, not per frame. Read the
+    // position off the drag rather than state, which may not have committed.
+    const spot = hotspots.find((h) => h.id === drag.id);
+    if (!spot) return;
+    saveHotspot({ ...spot, ...drag.latest });
   }
 
   async function saveHotspot(spot: FloorPlanHotspot) {
@@ -339,11 +423,13 @@ export default function FloorPlanEditor() {
               {/* Live preview with the regions drawn on */}
               <div className="mt-6">
                 <p className="typewriter text-[10px] tracking-[0.2em] text-[#8a7b60]">
-                  PREVIEW — REGIONS ARE PERCENTAGES, SO THEY SCALE WITH THE ART
+                  DRAG A REGION TO MOVE IT · DRAG ITS CORNER TO RESIZE
                 </p>
                 <div
-                  className="relative mt-2 w-full overflow-hidden rounded-sm border-2 border-[#0e1e2b]"
+                  ref={previewRef}
+                  className="relative mt-2 w-full touch-none overflow-hidden rounded-sm border-2 border-[#0e1e2b] select-none"
                   style={{ aspectRatio: "4 / 3" }}
+                  onPointerMove={onDragMove}
                 >
                   {selected.image_url ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -368,21 +454,33 @@ export default function FloorPlanEditor() {
                   {visibleHotspots.map((h) => (
                     <div
                       key={h.id}
+                      onPointerDown={(e) => startDrag(e, h, "move")}
+                      onPointerUp={endDrag}
+                      onPointerCancel={endDrag}
                       style={{
                         left: `${h.x}%`,
                         top: `${h.y}%`,
                         width: `${h.w}%`,
                         height: `${h.h}%`,
                       }}
-                      className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-sm border-2 ${
+                      className={`absolute -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none rounded-sm border-2 active:cursor-grabbing ${
                         h.is_correct
                           ? "border-[#9ecb6e] bg-[#5f8a3a]/25"
                           : "border-[#9fc4dd]/70 bg-[#9fc4dd]/10"
-                      }`}
+                      } ${draggingId === h.id ? "ring-2 ring-[#ffe9bd]" : ""}`}
                     >
-                      <span className="typewriter absolute left-1 top-1 text-[8px] tracking-[0.1em] text-[#eaf2f8]">
+                      <span className="typewriter pointer-events-none absolute left-1 top-1 text-[8px] tracking-[0.1em] text-[#eaf2f8]">
                         {h.label}
                       </span>
+
+                      {/* Corner handle, for size */}
+                      <span
+                        onPointerDown={(e) => startDrag(e, h, "resize")}
+                        onPointerUp={endDrag}
+                        onPointerCancel={endDrag}
+                        role="presentation"
+                        className="absolute -right-1.5 -bottom-1.5 h-3 w-3 cursor-nwse-resize touch-none rounded-full border border-[#0e1e2b] bg-[#ffe9bd]"
+                      />
                     </div>
                   ))}
                 </div>

@@ -6,6 +6,7 @@ const PROTECTED = [
   "/table",
   "/folder",
   "/floorplan",
+  "/lock",
   "/pinboard",
   "/profile",
   "/manager",
@@ -13,7 +14,7 @@ const PROTECTED = [
 ];
 
 /** Screens that make no sense until you're on a case. */
-const NEEDS_CASE = ["/table", "/folder", "/floorplan", "/pinboard"];
+const NEEDS_CASE = ["/table", "/folder", "/floorplan", "/lock", "/pinboard"];
 
 /**
  * Refreshes the Supabase Auth cookies on every request, keeps signed-out
@@ -100,6 +101,7 @@ export const config = {
     "/table/:path*",
     "/folder/:path*",
     "/floorplan/:path*",
+    "/lock/:path*",
     "/pinboard/:path*",
     "/profile/:path*",
     "/manager/:path*",

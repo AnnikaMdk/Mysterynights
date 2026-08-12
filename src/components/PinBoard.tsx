@@ -310,8 +310,17 @@ export default function PinBoard({
   // ---- dragging a pin ---------------------------------------------------
 
   function onPinPointerDown(e: React.PointerEvent, pin: Pin) {
-    if (connectMode || readOnly) return;
-    e.stopPropagation(); // don't start a pan as well
+    if (readOnly) return;
+
+    // Always claim the pointer, whatever we're about to do with it. Bailing
+    // out early here let the event reach the viewport, which captured the
+    // pointer for panning — and a captured pointer sends its pointerup to the
+    // viewport instead of the pin, so tying a thread never registered.
+    e.stopPropagation();
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+
+    // Tying threads needs the tap, not the drag bookkeeping.
+    if (connectMode) return;
 
     const board = toBoard(e.clientX, e.clientY);
     dragRef.current = {
@@ -324,7 +333,6 @@ export default function PinBoard({
       startY: e.clientY,
       moved: false,
     };
-    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
     announce(pin.id);
   }
 
@@ -367,6 +375,13 @@ export default function PinBoard({
       return;
     }
     persistPosition(drag.id, Math.round(drag.x), Math.round(drag.y));
+  }
+
+  /** Gesture taken away mid-flight — drop the drag without saving anything. */
+  function onPinPointerCancel(e: React.PointerEvent) {
+    dragRef.current = null;
+    (e.currentTarget as HTMLElement).releasePointerCapture?.(e.pointerId);
+    announce(null);
   }
 
   // ---- panning the board ------------------------------------------------
@@ -798,6 +813,9 @@ export default function PinBoard({
               }`}
               onPointerDown={(e) => onPinPointerDown(e, pin)}
               onPointerUp={(e) => onPinPointerUp(e, pin)}
+              // Touch fires this on the smallest stray movement. Without it a
+              // tap can vanish mid-gesture and leave a drag half-open.
+              onPointerCancel={(e) => onPinPointerCancel(e)}
             >
               <PinCard
                 pin={pin}
