@@ -683,7 +683,7 @@ export default function PinBoard({
       {/* The window onto an endless board */}
       <div
         ref={viewportRef}
-        className="cork touch-board relative min-h-0 flex-1 cursor-grab overflow-hidden active:cursor-grabbing"
+        className="board touch-board relative min-h-0 flex-1 cursor-grab overflow-hidden active:cursor-grabbing"
         style={{ backgroundPosition: `${view.x}px ${view.y}px` }}
         onPointerDown={onViewportPointerDown}
         onPointerMove={onViewportPointerMove}
@@ -845,7 +845,7 @@ export default function PinBoard({
                 ? "THIS GROUP HASN'T STARTED YET."
                 : "OPEN THE EVIDENCE DRAWER, OR ADD A NOTE."}
               <br />
-              DRAG THE CORK TO MOVE AROUND — THE BOARD DOESN&apos;T END.
+              DRAG THE BOARD TO MOVE AROUND — IT DOESN&apos;T END.
             </p>
           </div>
         )}

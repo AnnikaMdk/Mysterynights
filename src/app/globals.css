@@ -2,7 +2,7 @@
 
 /* ==========================================================================
    Mystery Nights — visual system
-   Aged paper, redacted dossiers, cork board, red thread, dim lighting.
+   Aged paper, redacted dossiers, a dark wood board, red thread, dim lighting.
 
    Everything class-based lives in @layer components on purpose. Tailwind v4
    puts its utilities in a cascade layer, and unlayered CSS beats layered CSS
@@ -16,7 +16,7 @@
   --color-paper: #d9cbb0;
   --color-paper-light: #e8dcc4;
   --color-paper-dark: #b9a684;
-  --color-cork: #b07d42;
+  --color-board: #3a2718;
   --color-oxblood: #7d1f16;
   --color-thread: #b4231a;
   --color-brass: #b08d4f;
@@ -120,26 +120,47 @@
   }
 
   /* ------------------------------------------------------------------------
-     Cork board
+     The board
      ------------------------------------------------------------------------ */
 
-  .cork {
-    background-color: #a9793f;
+  /* Dark walnut panelling, not cork. The board's whole job is reading cream
+     paper and following red thread across it, so the ground recedes as far
+     as it can — the pins carry the contrast, not the wall behind them.
+
+     Grain is set at 87deg rather than 90 so the striations drift slowly out
+     of step with the plank seams instead of forming a visible lattice. */
+  .board {
+    background-color: #2b1d15;
     background-image:
-      radial-gradient(circle at 20% 30%, rgba(74, 45, 18, 0.55) 0 2px, transparent 3px),
-      radial-gradient(circle at 70% 65%, rgba(74, 45, 18, 0.45) 0 3px, transparent 4px),
-      radial-gradient(circle at 45% 85%, rgba(120, 82, 40, 0.6) 0 2px, transparent 3px),
-      radial-gradient(circle at 88% 15%, rgba(60, 36, 14, 0.5) 0 2px, transparent 3px),
-      radial-gradient(ellipse at 50% 40%, rgba(216, 170, 110, 0.35), transparent 70%),
-      linear-gradient(160deg, #b8853f 0%, #9d6c34 45%, #7d5226 100%);
-    background-size:
-      37px 41px,
-      59px 53px,
-      43px 47px,
-      71px 67px,
-      100% 100%,
-      100% 100%;
-    box-shadow: inset 0 0 180px rgba(24, 12, 4, 0.75);
+      /* grain */
+      repeating-linear-gradient(
+        87deg,
+        rgba(0, 0, 0, 0.055) 0 1px,
+        transparent 1px 4px,
+        rgba(255, 255, 255, 0.022) 4px 5px,
+        transparent 5px 9px,
+        rgba(0, 0, 0, 0.04) 9px 11px,
+        transparent 11px 18px,
+        rgba(255, 255, 255, 0.014) 18px 19px,
+        transparent 19px 27px
+      ),
+      /* figure — long, flat ellipses, the way sawn board actually looks */
+      radial-gradient(ellipse 300px 20px at 22% 30%, rgba(126, 84, 50, 0.45), transparent 70%),
+      radial-gradient(ellipse 260px 16px at 68% 52%, rgba(134, 90, 54, 0.4), transparent 70%),
+      radial-gradient(ellipse 340px 22px at 45% 78%, rgba(110, 72, 42, 0.4), transparent 70%),
+      /* plank seams: a lit edge above the shadow, or they read as flat rules */
+      repeating-linear-gradient(
+        0deg,
+        transparent 0 132px,
+        rgba(255, 255, 255, 0.05) 132px 133px,
+        rgba(0, 0, 0, 0.5) 133px 136px,
+        transparent 136px 142px
+      ),
+      /* Pitched about 10% brighter than it wants to look, because PinBoard
+         lays a multiplying grain over the whole board. Judged at this value
+         alone it reads slightly warm; judged through the grain it's right. */
+      linear-gradient(158deg, #5a4029 0%, #472f1f 52%, #2e1e14 100%);
+    box-shadow: inset 0 0 190px rgba(8, 4, 2, 0.7);
   }
 
   /* ------------------------------------------------------------------------

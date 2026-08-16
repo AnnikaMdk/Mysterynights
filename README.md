@@ -1,7 +1,7 @@
 # Mystery Nights
 
 A multiplayer investigation game. The game manager writes case files; players
-read them page by page and work the connections out on a cork pinboard strung
+read them page by page and work the connections out on a pinboard strung
 with red thread.
 
 Next.js 16 (App Router) · Tailwind CSS v4 · Supabase (Postgres + Auth + Realtime
@@ -87,7 +87,7 @@ npm run dev
 | `/login`         | Email or Google, sign in and register                              |
 | `/table`         | The desk. Files you've been granted, arriving live over Realtime   |
 | `/folder/[id]`   | The dossier, page by page, with a CSS 3D page turn                 |
-| `/pinboard`      | Cork board — pin evidence and notes, tie red thread between them   |
+| `/pinboard`      | The board — pin evidence and notes, tie red thread between them    |
 | `/accusation`    | One name and one reason. Private until it's called in               |
 | `/profile`       | Your operative record and case activity                            |
 | `/manager`       | Admin only: build files, grant access, write evidence              |
