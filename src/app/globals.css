@@ -39,9 +39,15 @@
     --night: #0b0a09;
   }
 
+  /* min-height, not height. A fixed height here pins the body to exactly the
+     viewport, so anything taller spills out of it — and every screen's main
+     carries overflow-hidden to clip its own lamp glow and grain, which then
+     clips the spilled content too. The result is a page you can see the top
+     of and cannot scroll. The pinboard sets its own h-[100dvh] and nothing
+     else inherits a percentage height, so growing is safe. */
   html,
   body {
-    height: 100%;
+    min-height: 100%;
   }
 
   /* Stop iOS inflating our small-caps dossier type. */
