@@ -45,15 +45,25 @@ export default function FogBackground() {
           gyroControls: false,
           minHeight: 200,
           minWidth: 200,
-          highlightColor: 0x3a2f24,
-          midtoneColor: 0x1c1713,
-          lowlightColor: 0x000000,
-          baseColor: 0x070605,
-          blurFactor: 0.62,
-          speed: 0.9,
-          zoom: 0.7,
+          // Bright for a night scene on purpose. Two layers sit on top of
+          // this — a vignette that reaches 90% black at the edge, and grain
+          // that multiplies — so anything mixed at "lamplight" level lands on
+          // screen as near-black. These are the values *before* that toll.
+          highlightColor: 0xc2a171,
+          midtoneColor: 0x745c38,
+          lowlightColor: 0x1a140e,
+          baseColor: 0x0b0908,
+          // Low blur keeps the banks' edges. Blurred fog reads as a gradient
+          // even while it's moving, which is what made it look switched off.
+          blurFactor: 0.36,
+          speed: 1.2,
+          zoom: 0.85,
         });
-      } catch {
+      } catch (err) {
+        // The haze fallback is deliberate, but a silent one hides a broken
+        // effect indefinitely — this failing is how the fog went missing
+        // without anybody seeing a reason for it.
+        console.error("[mn] fog effect failed, falling back to the haze:", err);
         if (!cancelled) setFailed(true);
       }
     })();

@@ -87,7 +87,12 @@ export default function StorylinesPage() {
           className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,#241b14_0%,#0d0b09_55%,#040303_100%)]"
         />
       )}
-      <div aria-hidden className="vignette pointer-events-none absolute inset-0" />
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-0 ${
+          settings.fog ? "vignette-soft" : "vignette"
+        }`}
+      />
 
       <SettingsMenu />
 

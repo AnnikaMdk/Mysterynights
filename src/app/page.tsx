@@ -83,7 +83,12 @@ export default function StartScreen() {
         />
       )}
 
-      <div aria-hidden className="vignette pointer-events-none absolute inset-0 z-10" />
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-0 z-10 ${
+          settings.fog ? "vignette-soft" : "vignette"
+        }`}
+      />
       {settings.grain && (
         <div aria-hidden className="grain pointer-events-none absolute inset-0 z-10" />
       )}
@@ -103,7 +108,7 @@ export default function StartScreen() {
           MYSTERY NIGHTS
         </h1>
         <p className="mt-3 max-w-md text-center text-[10px] leading-relaxed tracking-[0.16em] text-[#8d7f66] sm:text-xs sm:tracking-[0.18em]">
-          SOMEBODY MOVED THE HANDS. EVERYTHING ELSE FOLLOWS FROM THAT.
+          SOMEBODY IS ALWAYS LYING. EVERYTHING ELSE FOLLOWS FROM THAT.
         </p>
 
         <div className="mt-10 flex w-full max-w-xs flex-col items-stretch justify-center gap-4 sm:mt-12 sm:max-w-none sm:flex-row sm:gap-6">

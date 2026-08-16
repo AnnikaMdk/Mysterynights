@@ -187,6 +187,18 @@
     );
   }
 
+  /* For screens where something is moving behind it. The full-strength
+     vignette reaches 55% black across most of the frame, which is exactly
+     where the fog banks live — it flattened them into a plain dark gradient. */
+  .vignette-soft {
+    background: radial-gradient(
+      ellipse at center,
+      transparent 48%,
+      rgba(0, 0, 0, 0.3) 84%,
+      rgba(0, 0, 0, 0.72) 100%
+    );
+  }
+
   /* ------------------------------------------------------------------------
      Dossier typography
      ------------------------------------------------------------------------ */
