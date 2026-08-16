@@ -121,7 +121,11 @@ export default function Notebook({
             className="absolute inset-0 cursor-default"
           />
 
-          <div className="animate-[riseIn_.3s_ease-out] relative flex max-h-[88vh] w-full max-w-2xl rotate-[-0.6deg] flex-col rounded-[3px] border border-[#b9a684]/40 shadow-[0_30px_70px_rgba(0,0,0,.9)]">
+          {/* A definite height, not just a cap. The leaf below is flex-1 with
+              an absolutely-positioned textarea inside it, so it has no
+              intrinsic height of its own — give the pad only a max-height and
+              the whole writing area collapses to nothing. */}
+          <div className="animate-[riseIn_.3s_ease-out] relative flex h-[min(88vh,44rem)] w-full max-w-2xl rotate-[-0.6deg] flex-col rounded-[3px] border border-[#b9a684]/40 shadow-[0_30px_70px_rgba(0,0,0,.9)]">
             {/* Wire binding along the top */}
             <div
               aria-hidden
