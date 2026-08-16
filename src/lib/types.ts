@@ -23,6 +23,15 @@ export type Storyline = {
   created_at: string;
 };
 
+/**
+ * How far through the ending a case is. The manager moves it by hand.
+ *
+ * `revealed` shows everyone's accusation at once and says nothing about who
+ * is right — the last lock is the ending, not this. `settled` is pressed
+ * afterwards, and is the only stage at which the app names anybody.
+ */
+export type AccusationStage = "closed" | "open" | "revealed" | "settled";
+
 /** A group playing one storyline. The session is also the board. */
 export type Session = {
   id: string;
@@ -30,6 +39,7 @@ export type Session = {
   name: string;
   join_code: string;
   status: "open" | "closed";
+  accusation_stage: AccusationStage;
   created_by: string | null;
   created_at: string;
 };
@@ -47,6 +57,8 @@ export type Folder = {
   subject: string | null;
   kind: "person" | "topic";
   cover_label: string | null;
+  /** Offered as a name on the accusation form. Not every person folder is. */
+  is_suspect: boolean;
   sort_order: number;
   created_at: string;
 };
@@ -178,6 +190,41 @@ export type LockAttemptResult = {
   attempts_left: number;
   message: string;
   reward_text: string | null;
+};
+
+/** One name and one reason. One per player, per case. */
+export type Accusation = {
+  id: string;
+  session_id: string;
+  player_id: string;
+  /** Null when they typed a name instead of picking one, which is allowed. */
+  suspect_folder_id: string | null;
+  suspect_name: string;
+  reason: string;
+  /**
+   * Written by settle_case() and nothing else. Null means either "not settled
+   * yet" or "no answer on file" — the screen says nothing in both cases.
+   */
+  was_correct: boolean | null;
+  created_at: string;
+  updated_at: string;
+};
+
+/** Admin-only. Never fetched by a player — see session_verdict instead. */
+export type StorylineSolution = {
+  storyline_id: string;
+  culprit_folder_id: string | null;
+  closing_text: string | null;
+  updated_at: string;
+};
+
+/** Readable only once the case is settled. Enforced by the view, not here. */
+export type SessionVerdict = {
+  session_id: string;
+  culprit_folder_id: string | null;
+  culprit_name: string | null;
+  culprit_subject: string | null;
+  closing_text: string | null;
 };
 
 export type PlayerHotspotAttempt = {

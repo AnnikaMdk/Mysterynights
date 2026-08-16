@@ -242,7 +242,7 @@ export default function FolderEditor() {
             <button
               type="button"
               onClick={addFolder}
-              className="typewriter border border-[#5f8a3a]/60 px-2 py-1 text-[9px] tracking-[0.14em] text-[#9ecb6e] hover:bg-[#5f8a3a]/20"
+              className="btn btn-go btn-sm"
             >
               + NEW FILE
             </button>
@@ -313,7 +313,7 @@ export default function FolderEditor() {
                     <button
                       type="button"
                       onClick={deleteFolder}
-                      className="typewriter border border-[#7d1f16] px-2 py-1 text-[9px] tracking-[0.14em] text-[#7d1f16] hover:bg-[#7d1f16] hover:text-[#e8dcc4]"
+                      className="btn btn-danger btn-sm"
                     >
                       DELETE FILE
                     </button>
@@ -371,6 +371,31 @@ export default function FolderEditor() {
                       </select>
                     </div>
                   </div>
+
+                  {/* Not every person file is a name you can put forward —
+                      second interviews are person files too, and offering
+                      both halves of one suspect asks a question nobody meant
+                      to ask. */}
+                  {selected.kind === "person" && (
+                    <label className="mt-4 flex cursor-pointer items-start gap-2 text-[12px] text-[#2c231a]">
+                      <input
+                        type="checkbox"
+                        checked={selected.is_suspect}
+                        onChange={(e) =>
+                          updateFolder({ is_suspect: e.target.checked })
+                        }
+                        className="mt-0.5 h-4 w-4 shrink-0 accent-[#7d1f16]"
+                      />
+                      <span>
+                        <span className="typewriter block text-[10px] tracking-[0.14em]">
+                          CAN BE ACCUSED
+                        </span>
+                        <span className="typewriter block text-[9px] leading-relaxed tracking-[0.1em] text-[#6b5836]">
+                          OFFERED AS A NAME ON THE ACCUSATION FORM
+                        </span>
+                      </span>
+                    </label>
+                  )}
                 </div>
               </div>
 
@@ -382,7 +407,7 @@ export default function FolderEditor() {
                 <button
                   type="button"
                   onClick={addPage}
-                  className="typewriter border border-[#5f8a3a]/60 px-3 py-1.5 text-[9px] tracking-[0.14em] text-[#9ecb6e] hover:bg-[#5f8a3a]/20"
+                  className="btn btn-go btn-sm"
                 >
                   + ADD PAGE
                 </button>
@@ -402,7 +427,7 @@ export default function FolderEditor() {
                               onClick={() => movePage(page, -1)}
                               disabled={i === 0}
                               aria-label="Move page up"
-                              className="typewriter border border-[#6b5836]/60 px-2 py-0.5 text-[10px] text-[#2c231a] disabled:opacity-25"
+                              className="btn btn-ghost btn-sm px-2"
                             >
                               ↑
                             </button>
@@ -411,14 +436,14 @@ export default function FolderEditor() {
                               onClick={() => movePage(page, 1)}
                               disabled={i === arr.length - 1}
                               aria-label="Move page down"
-                              className="typewriter border border-[#6b5836]/60 px-2 py-0.5 text-[10px] text-[#2c231a] disabled:opacity-25"
+                              className="btn btn-ghost btn-sm px-2"
                             >
                               ↓
                             </button>
                             <button
                               type="button"
                               onClick={() => deletePage(page.id)}
-                              className="typewriter ml-2 border border-[#7d1f16]/70 px-2 py-0.5 text-[9px] tracking-[0.1em] text-[#7d1f16] hover:bg-[#7d1f16] hover:text-[#e8dcc4]"
+                              className="btn btn-danger btn-sm ml-2"
                             >
                               DELETE
                             </button>
@@ -459,7 +484,7 @@ export default function FolderEditor() {
                           type="button"
                           onClick={() => savePage(page)}
                           disabled={savingPageId === page.id}
-                          className="typewriter mt-4 border-2 border-[#7d1f16] px-5 py-2 text-[11px] tracking-[0.2em] text-[#7d1f16] transition hover:bg-[#7d1f16] hover:text-[#e8dcc4] disabled:opacity-40"
+                          className="btn btn-primary mt-4"
                         >
                           {savingPageId === page.id ? "SAVING…" : "SAVE PAGE"}
                         </button>

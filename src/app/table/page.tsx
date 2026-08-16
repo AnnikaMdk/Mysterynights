@@ -9,7 +9,15 @@ import SettingsMenu from "@/components/SettingsMenu";
 import DeskFolder from "@/components/DeskFolder";
 import DeskFloorPlan from "@/components/DeskFloorPlan";
 import DeskLock from "@/components/DeskLock";
-import type { Folder, FloorPlan, LockPublic } from "@/lib/types";
+import DeskAccusation from "@/components/DeskAccusation";
+import type {
+  Accusation,
+  AccusationStage,
+  Folder,
+  FloorPlan,
+  LockPublic,
+  Player,
+} from "@/lib/types";
 
 type DeskItem =
   | { kind: "folder"; sortOrder: number; data: Folder }
@@ -22,6 +30,9 @@ export default function TablePage() {
 
   const [items, setItems] = useState<DeskItem[]>([]);
   const [solvedLocks, setSolvedLocks] = useState<Set<string>>(new Set());
+  const [stage, setStage] = useState<AccusationStage>("closed");
+  const [filed, setFiled] = useState(false);
+  const [waitingOn, setWaitingOn] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [live, setLive] = useState(false);
@@ -142,6 +153,53 @@ export default function TablePage() {
     setLoading(false);
   }, []);
 
+  /**
+   * How far through the ending this case is. Separate from the desk loader
+   * because it turns over on a different clock — the manager moves the stage
+   * by hand, and everyone's answers land while the desk itself is unchanged.
+   */
+  const loadAccusation = useCallback(
+    async (sessionId: string, playerId: string) => {
+      const [sessionRes, accusationRes, memberRes] = await Promise.all([
+        supabase
+          .from("sessions")
+          .select("accusation_stage")
+          .eq("id", sessionId)
+          .maybeSingle(),
+        // Before the reveal this comes back holding only our own row, which
+        // is exactly what "have I answered yet" needs.
+        supabase
+          .from("accusations")
+          .select("player_id")
+          .eq("session_id", sessionId),
+        // Who is on the case *now*. session_members keeps a row behind when
+        // somebody is moved off, and waiting on them would never end.
+        supabase
+          .from("players")
+          .select("id, name")
+          .eq("current_session_id", sessionId),
+      ]);
+
+      const nextStage = ((
+        sessionRes.data as { accusation_stage: AccusationStage } | null
+      )?.accusation_stage ?? "closed") as AccusationStage;
+
+      const answered = new Set(
+        ((accusationRes.data ?? []) as Pick<Accusation, "player_id">[]).map(
+          (a) => a.player_id,
+        ),
+      );
+      const members = (memberRes.data ?? []) as Pick<Player, "id" | "name">[];
+
+      setStage(nextStage);
+      setFiled(answered.has(playerId));
+      setWaitingOn(
+        members.filter((m) => !answered.has(m.id)).map((m) => m.name),
+      );
+    },
+    [],
+  );
+
   useEffect(() => {
     if (!session || !player) return;
 
@@ -149,6 +207,7 @@ export default function TablePage() {
     // across the await, so it reads this as a synchronous update.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     loadDesk(session.id, player.id);
+    loadAccusation(session.id, player.id);
 
     // Refetch on any grant change rather than patching state by hand — four
     // sources feeding one list makes incremental updates easy to get wrong.
@@ -214,12 +273,35 @@ export default function TablePage() {
         },
         () => loadDesk(session.id, player.id),
       )
+      // The ending. The stage moving is what puts the call on the desk and
+      // what takes it off again; the answers arriving is what turns "still
+      // writing" into a shorter list.
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "sessions",
+          filter: `id=eq.${session.id}`,
+        },
+        () => loadAccusation(session.id, player.id),
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "accusations",
+          filter: `session_id=eq.${session.id}`,
+        },
+        () => loadAccusation(session.id, player.id),
+      )
       .subscribe((status) => setLive(status === "SUBSCRIBED"));
 
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [session, player, loadDesk]);
+  }, [session, player, loadDesk, loadAccusation]);
 
   const busy = sessionLoading || (loading && !!session);
 
@@ -256,14 +338,14 @@ export default function TablePage() {
             {isAdmin && (
               <Link
                 href="/manager"
-                className="typewriter border border-[#7d1f16] px-3 py-2 text-[10px] tracking-[0.18em] text-[#b4231a] transition hover:bg-[#7d1f16]/20"
+                className="btn btn-danger btn-sm"
               >
                 CONTROL ROOM
               </Link>
             )}
             <Link
               href="/pinboard"
-              className="typewriter border border-[#8a6a2e] px-4 py-2 text-[10px] tracking-[0.2em] text-[#d8b268] transition hover:bg-[#8a6a2e]/20 hover:text-[#ffe9bd] sm:text-[11px] sm:tracking-[0.22em]"
+              className="btn btn-primary"
             >
               PINBOARD ›
             </Link>
@@ -274,6 +356,10 @@ export default function TablePage() {
           <p className="mt-8 font-mono text-xs text-[#b4231a]">
             {error} — have you run every file in supabase/, in order?
           </p>
+        )}
+
+        {!busy && (
+          <DeskAccusation stage={stage} filed={filed} waitingOn={waitingOn} />
         )}
 
         {busy ? (

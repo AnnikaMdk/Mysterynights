@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import ImageDrop from "@/components/ImageDrop";
-import type { Storyline } from "@/lib/types";
+import type { Folder, Storyline, StorylineSolution } from "@/lib/types";
 
 /**
  * The cases players can pick from. A storyline holds folders, and folders
@@ -16,11 +16,24 @@ export default function StorylineEditor() {
   const [savingId, setSavingId] = useState<string | null>(null);
   const [counts, setCounts] = useState<Record<string, number>>({});
 
+  /** The names a player can be accused of, per storyline. */
+  const [suspects, setSuspects] = useState<
+    Record<string, Pick<Folder, "id" | "title">[]>
+  >({});
+  /** Who did it, per storyline. Admin-only table — see schema-v7.sql. */
+  const [solutions, setSolutions] = useState<Record<string, StorylineSolution>>(
+    {},
+  );
+
   useEffect(() => {
     (async () => {
-      const [storyRes, folderRes] = await Promise.all([
+      const [storyRes, folderRes, solutionRes] = await Promise.all([
         supabase.from("storylines").select("*").order("sort_order"),
-        supabase.from("folders").select("id, storyline_id"),
+        supabase
+          .from("folders")
+          .select("id, title, storyline_id, is_suspect")
+          .order("sort_order"),
+        supabase.from("storyline_solutions").select("*"),
       ]);
 
       if (storyRes.error) {
@@ -32,10 +45,28 @@ export default function StorylineEditor() {
       setItems((storyRes.data ?? []) as Storyline[]);
 
       const tally: Record<string, number> = {};
-      for (const f of (folderRes.data ?? []) as { storyline_id: string | null }[]) {
-        if (f.storyline_id) tally[f.storyline_id] = (tally[f.storyline_id] ?? 0) + 1;
+      const named: Record<string, Pick<Folder, "id" | "title">[]> = {};
+      for (const f of (folderRes.data ?? []) as (Pick<
+        Folder,
+        "id" | "title" | "is_suspect"
+      > & { storyline_id: string | null })[]) {
+        if (!f.storyline_id) continue;
+        tally[f.storyline_id] = (tally[f.storyline_id] ?? 0) + 1;
+        if (f.is_suspect) {
+          (named[f.storyline_id] ??= []).push({ id: f.id, title: f.title });
+        }
       }
       setCounts(tally);
+      setSuspects(named);
+
+      setSolutions(
+        Object.fromEntries(
+          ((solutionRes.data ?? []) as StorylineSolution[]).map((s) => [
+            s.storyline_id,
+            s,
+          ]),
+        ),
+      );
       setLoading(false);
     })();
   }, []);
@@ -62,8 +93,24 @@ export default function StorylineEditor() {
     setItems((prev) => prev.map((i) => (i.id === id ? { ...i, ...patch } : i)));
   }
 
+  function editSolution(
+    storylineId: string,
+    patch: Partial<StorylineSolution>,
+  ) {
+    setSolutions((prev) => {
+      const base: StorylineSolution = prev[storylineId] ?? {
+        storyline_id: storylineId,
+        culprit_folder_id: null,
+        closing_text: null,
+        updated_at: new Date().toISOString(),
+      };
+      return { ...prev, [storylineId]: { ...base, ...patch } };
+    });
+  }
+
   async function save(item: Storyline) {
     setSavingId(item.id);
+
     const { error } = await supabase
       .from("storylines")
       .update({
@@ -73,7 +120,31 @@ export default function StorylineEditor() {
         is_published: item.is_published,
       })
       .eq("id", item.id);
-    if (error) setError(error.message);
+
+    if (error) {
+      setError(error.message);
+      setSavingId(null);
+      return;
+    }
+
+    // The answer lives in its own table so that it isn't sitting on a row
+    // every player can read. Only written if the case has one on file.
+    const solution = solutions[item.id];
+    if (solution) {
+      const { error: solutionError } = await supabase
+        .from("storyline_solutions")
+        .upsert(
+          {
+            storyline_id: item.id,
+            culprit_folder_id: solution.culprit_folder_id,
+            closing_text: solution.closing_text,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: "storyline_id" },
+        );
+      if (solutionError) setError(solutionError.message);
+    }
+
     setSavingId(null);
   }
 
@@ -113,7 +184,7 @@ export default function StorylineEditor() {
         <button
           type="button"
           onClick={add}
-          className="typewriter border border-[#5f8a3a]/60 px-3 py-1.5 text-[10px] tracking-[0.14em] text-[#9ecb6e] hover:bg-[#5f8a3a]/20"
+          className="btn btn-go btn-sm"
         >
           + NEW STORYLINE
         </button>
@@ -130,7 +201,7 @@ export default function StorylineEditor() {
                 <button
                   type="button"
                   onClick={() => remove(item.id)}
-                  className="typewriter border border-[#7d1f16]/70 px-2 py-0.5 text-[9px] tracking-[0.1em] text-[#7d1f16] hover:bg-[#7d1f16] hover:text-[#e8dcc4]"
+                  className="btn btn-danger btn-sm"
                 >
                   DELETE
                 </button>
@@ -179,11 +250,59 @@ export default function StorylineEditor() {
                 </span>
               </label>
 
+              {/* The answer. Lives in storyline_solutions, which has no
+                  player SELECT policy at all — this never reaches a browser
+                  until settle_case() puts it there. */}
+              <div className="mt-4 border-t-2 border-dashed border-[#7d1f16]/40 pt-3">
+                <p className="typewriter text-[9px] tracking-[0.2em] text-[#7d1f16]">
+                  WHO DID IT — NEVER SENT TO A PLAYER
+                </p>
+                <select
+                  value={solutions[item.id]?.culprit_folder_id ?? ""}
+                  onChange={(e) =>
+                    editSolution(item.id, {
+                      culprit_folder_id: e.target.value || null,
+                    })
+                  }
+                  className="typewriter mt-1 w-full border-b border-[#6b5836]/70 bg-transparent pb-1 text-[13px] text-[#2c231a] focus:outline-none"
+                >
+                  <option value="">
+                    Nobody on file — the app scores nothing
+                  </option>
+                  {(suspects[item.id] ?? []).map((f) => (
+                    <option key={f.id} value={f.id}>
+                      {f.title}
+                    </option>
+                  ))}
+                </select>
+
+                {(suspects[item.id] ?? []).length === 0 && (
+                  <p className="typewriter mt-1.5 text-[9px] leading-relaxed tracking-[0.1em] text-[#6b5836]">
+                    NO NAMES TO PICK FROM. TICK{" "}
+                    <span className="text-[#7d1f16]">CAN BE ACCUSED</span> ON
+                    THE SUSPECTS&apos; FILES FIRST.
+                  </p>
+                )}
+
+                <p className="typewriter mt-3 text-[9px] tracking-[0.2em] text-[#6b5836]">
+                  READ OUT WHEN THE CASE IS SETTLED
+                </p>
+                <textarea
+                  value={solutions[item.id]?.closing_text ?? ""}
+                  rows={3}
+                  placeholder="Optional. Leave it blank if the last lock is already the read-out."
+                  onChange={(e) =>
+                    editSolution(item.id, { closing_text: e.target.value })
+                  }
+                  className="dossier-body mt-1 w-full resize-y border border-[#6b5836]/50 bg-[#e8dcc4]/40 p-2 placeholder:text-[#6b5836]/60 focus:border-[#7d1f16] focus:outline-none"
+                />
+              </div>
+
               <button
                 type="button"
                 onClick={() => save(item)}
                 disabled={savingId === item.id}
-                className="typewriter mt-4 border-2 border-[#7d1f16] px-5 py-2 text-[11px] tracking-[0.2em] text-[#7d1f16] transition hover:bg-[#7d1f16] hover:text-[#e8dcc4] disabled:opacity-40"
+                className="btn btn-primary mt-4"
               >
                 {savingId === item.id ? "SAVING…" : "SAVE"}
               </button>

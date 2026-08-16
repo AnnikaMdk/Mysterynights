@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import type {
+  Accusation,
+  AccusationStage,
   Folder,
   FloorPlan,
   LockPublic,
@@ -44,6 +46,17 @@ export default function SessionsPanel() {
 
   const [foundOn, setFoundOn] = useState<Record<string, Set<string>>>({});
 
+  /** Everyone's answer, keyed by session. The admin sees these all along. */
+  const [accusations, setAccusations] = useState<Record<string, Accusation[]>>(
+    {},
+  );
+  /**
+   * Kept apart from the panel's main error: the accusation tables arrived in
+   * schema-v7, so a database that hasn't had it run yet should say exactly
+   * that rather than blanking the whole screen over it.
+   */
+  const [accusationError, setAccusationError] = useState<string | null>(null);
+
   const [soloFor, setSoloFor] = useState<Record<string, string>>({});
   const [pending, setPending] = useState<Set<string>>(new Set());
   const [openId, setOpenId] = useState<string | null>(null);
@@ -66,6 +79,7 @@ export default function SessionsPanel() {
       lockProgressRes,
       playersRes,
       foundRes,
+      accusationRes,
     ] = await Promise.all([
       supabase.from("sessions").select("*").order("created_at", { ascending: false }),
       supabase.from("storylines").select("*"),
@@ -86,6 +100,7 @@ export default function SessionsPanel() {
         .from("player_hotspot_attempts")
         .select("player_id, floor_plan_id")
         .eq("was_correct", true),
+      supabase.from("accusations").select("*").order("created_at"),
     ]);
 
     const firstError =
@@ -195,6 +210,14 @@ export default function SessionsPanel() {
       found[r.floor_plan_id] = set;
     }
     setFoundOn(found);
+
+    setAccusationError(accusationRes.error?.message ?? null);
+
+    const byCase: Record<string, Accusation[]> = {};
+    for (const a of (accusationRes.data ?? []) as Accusation[]) {
+      (byCase[a.session_id] ??= []).push(a);
+    }
+    setAccusations(byCase);
 
     setLoading(false);
   }, []);
@@ -319,6 +342,58 @@ export default function SessionsPanel() {
     load();
   }
 
+  /** Move a case between closed / open / revealed. Settling is separate. */
+  async function moveStage(session: Session, stage: AccusationStage) {
+    if (
+      stage === "revealed" &&
+      !window.confirm(
+        "Call it in? Everyone sees everyone's answer, and nobody can change theirs afterwards.",
+      )
+    )
+      return;
+
+    setRows((prev) =>
+      prev.map((r) =>
+        r.session.id === session.id
+          ? { ...r, session: { ...r.session, accusation_stage: stage } }
+          : r,
+      ),
+    );
+
+    const { error } = await supabase.rpc("set_accusation_stage", {
+      p_session_id: session.id,
+      p_stage: stage,
+    });
+
+    if (error) {
+      setError(error.message);
+      load();
+    }
+  }
+
+  /**
+   * The end of the night. Only this marks anybody right or wrong, and it is
+   * meant to come after the last lock is open — not before.
+   */
+  async function settle(session: Session) {
+    if (
+      !window.confirm(
+        "Settle the case? This names the culprit and marks who had them. Do it after the last lock is open, not before.",
+      )
+    )
+      return;
+
+    const { error } = await supabase.rpc("settle_case", {
+      p_session_id: session.id,
+    });
+
+    if (error) {
+      setError(error.message);
+      return;
+    }
+    load();
+  }
+
   /** Frees a player to pick again — the only way past the one-way choice. */
   async function releasePlayer(player: Player) {
     if (
@@ -421,14 +496,14 @@ export default function SessionsPanel() {
                     onClick={() =>
                       setStatus(session, session.status === "open" ? "closed" : "open")
                     }
-                    className="typewriter border border-[#4a3a2a] px-3 py-1.5 text-[9px] tracking-[0.14em] text-[#8a7b60] hover:border-[#8a6a2e] hover:text-[#d8b268]"
+                    className="btn btn-ghost btn-sm"
                   >
                     {session.status === "open" ? "CLOSE" : "REOPEN"}
                   </button>
                   <button
                     type="button"
                     onClick={() => setOpenId(open ? null : session.id)}
-                    className="typewriter border border-[#8a6a2e] px-3 py-1.5 text-[10px] tracking-[0.16em] text-[#d8b268] hover:bg-[#8a6a2e]/20"
+                    className={`btn ${open ? "btn-ghost" : "btn-primary"}`}
                   >
                     {open ? "HIDE" : "RELEASE THINGS"}
                   </button>
@@ -737,8 +812,21 @@ export default function SessionsPanel() {
                         )}
                       </div>
                     )}
+
                 </div>
               )}
+
+              {/* Outside the accordion on purpose. This is how the night
+                  ends, and it was unreachable in practice while it sat at
+                  the bottom of a long panel behind another button. */}
+              <AccusationPanel
+                session={session}
+                members={members}
+                accusations={accusations[session.id] ?? []}
+                schemaError={accusationError}
+                onMove={(stage) => moveStage(session, stage)}
+                onSettle={() => settle(session)}
+              />
             </article>
           );
         })}
@@ -786,14 +874,14 @@ function ReleaseGroupGrid({
             <button
               type="button"
               onClick={() => items.forEach((i) => onToggle(i.id, true))}
-              className="typewriter border border-[#5f8a3a]/60 px-2 py-1 text-[9px] tracking-[0.14em] text-[#9ecb6e]"
+              className="btn btn-go btn-sm"
             >
               ALL
             </button>
             <button
               type="button"
               onClick={() => items.forEach((i) => onToggle(i.id, false))}
-              className="typewriter border border-[#7d1f16]/60 px-2 py-1 text-[9px] tracking-[0.14em] text-[#b4231a]"
+              className="btn btn-danger btn-sm"
             >
               NONE
             </button>
@@ -840,6 +928,187 @@ function ReleaseGroupGrid({
           <li className="typewriter text-[10px] text-[#6b5f4a]">{emptyText}</li>
         )}
       </ul>
+    </div>
+  );
+}
+
+/**
+ * The ending, run from here.
+ *
+ * The order is the point: ask, then call it in, then — once the last lock is
+ * open — settle. Nothing on a player's screen marks anybody right until that
+ * final press, so revealing early costs you the reveal but not the ending.
+ */
+function AccusationPanel({
+  session,
+  members,
+  accusations,
+  schemaError,
+  onMove,
+  onSettle,
+}: {
+  session: Session;
+  members: Player[];
+  accusations: Accusation[];
+  /** Set when the accusation tables aren't there yet. */
+  schemaError: string | null;
+  onMove: (stage: AccusationStage) => void;
+  onSettle: () => void;
+}) {
+  // A database still on schema-v6 has no accusation_stage column, so this
+  // arrives undefined. Falling back to 'closed' keeps the opening button on
+  // screen — pressing it then fails loudly, which is the useful outcome.
+  const stage: AccusationStage = session.accusation_stage ?? "closed";
+  const answered = new Set(accusations.map((a) => a.player_id));
+  const waiting = members.filter((m) => !answered.has(m.id));
+  const nameOf = (id: string) =>
+    members.find((m) => m.id === id)?.name ?? "Someone";
+
+  const STAGE_COPY: Record<AccusationStage, string> = {
+    closed: "NOT ASKED YET",
+    open: "WRITING — NOBODY SEES ANYONE ELSE'S",
+    revealed: "ON THE TABLE, ALL AT ONCE",
+    settled: "CLOSED",
+  };
+
+  return (
+    <div className="border-t border-[#4a3a2a] bg-black/20 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="typewriter text-[10px] tracking-[0.2em] text-[#8a7b60]">
+          THE ACCUSATION
+        </p>
+        <span
+          className={`typewriter border px-2 py-0.5 text-[9px] tracking-[0.14em] ${
+            stage === "settled"
+              ? "border-[#5f8a3a]/60 text-[#9ecb6e]"
+              : stage === "closed"
+                ? "border-[#4a3a2a] text-[#6b5f4a]"
+                : "border-[#b4231a]/60 text-[#e08b82]"
+          }`}
+        >
+          {STAGE_COPY[stage]}
+        </span>
+      </div>
+
+      {schemaError && (
+        <p className="mt-2 border border-[#7d1f16]/60 bg-[#7d1f16]/10 p-3 font-mono text-[11px] leading-relaxed text-[#e08b82]">
+          {schemaError}
+          <br />
+          <span className="typewriter tracking-[0.12em]">
+            THE ACCUSATION ARRIVED IN SCHEMA-V7.SQL — RUN IT IN THE SUPABASE
+            SQL EDITOR, THEN RELOAD THIS PAGE.
+          </span>
+        </p>
+      )}
+
+      <div className="mt-3 flex flex-wrap gap-2">
+        {stage === "closed" && (
+          <button
+            type="button"
+            onClick={() => onMove("open")}
+            className="btn btn-danger btn-sm"
+          >
+            ASK THE ROOM
+          </button>
+        )}
+
+        {stage === "open" && (
+          <>
+            <button
+              type="button"
+              onClick={() => onMove("revealed")}
+              disabled={accusations.length === 0}
+              className="btn btn-danger btn-sm"
+            >
+              CALL IT IN
+            </button>
+            <button
+              type="button"
+              onClick={() => onMove("closed")}
+              className="btn btn-ghost btn-sm"
+            >
+              CALL IT OFF
+            </button>
+          </>
+        )}
+
+        {stage === "revealed" && (
+          <>
+            <button
+              type="button"
+              onClick={onSettle}
+              className="btn btn-go btn-sm"
+            >
+              SETTLE THE CASE
+            </button>
+            <button
+              type="button"
+              onClick={() => onMove("open")}
+              className="btn btn-ghost btn-sm"
+            >
+              REOPEN FOR AMENDMENTS
+            </button>
+          </>
+        )}
+
+        {stage === "settled" && (
+          <button
+            type="button"
+            onClick={() => onMove("revealed")}
+            className="btn btn-ghost btn-sm"
+          >
+            UNSETTLE
+          </button>
+        )}
+      </div>
+
+      {stage === "open" && (
+        <p className="typewriter mt-3 text-[9px] leading-relaxed tracking-[0.12em] text-[#5c5344]">
+          {waiting.length === 0
+            ? members.length === 0
+              ? "NOBODY IS ON THIS CASE YET."
+              : "EVERYONE HAS ANSWERED. CALL IT IN WHEN YOU'RE READY."
+            : `STILL WRITING — ${waiting
+                .map((m) => m.name.toUpperCase())
+                .join(", ")}`}
+        </p>
+      )}
+
+      {stage === "revealed" && (
+        <p className="typewriter mt-3 text-[9px] leading-relaxed tracking-[0.12em] text-[#5c5344]">
+          NOTHING ON THEIR SCREENS SAYS WHO IS RIGHT. OPEN THE LAST LOCK
+          FIRST, THEN SETTLE.
+        </p>
+      )}
+
+      {accusations.length > 0 && (
+        <ul className="mt-3 grid gap-2">
+          {accusations.map((a) => (
+            <li key={a.id} className="border border-[#3a2e22] px-3 py-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="typewriter text-[11px] tracking-[0.08em] text-[#e8dcc4]">
+                  {nameOf(a.player_id)}
+                </span>
+                <span
+                  className={`typewriter text-[11px] tracking-[0.06em] ${
+                    a.was_correct === true
+                      ? "text-[#9ecb6e]"
+                      : a.was_correct === false
+                        ? "text-[#e08b82]"
+                        : "text-[#d8b268]"
+                  }`}
+                >
+                  {a.suspect_name}
+                  {a.was_correct === true ? " ✓" : ""}
+                </span>
+              </div>
+              <p className="dossier-body mt-1 text-[10px] text-[#8a7b60]">
+                {a.reason}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
