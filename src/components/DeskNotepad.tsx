@@ -3,13 +3,16 @@
 import { useSession } from "@/components/SessionProvider";
 import { openNotebook, useNotebook } from "@/lib/notebook";
 
-const RULES = [0, 1, 2, 3, 4];
+const RINGS = [0, 1, 2, 3, 4];
 
 /**
- * The notepad, lying on the desk with everything else. It reads as an object
- * you pick up rather than a panel you summon, which is the whole point — the
- * folders, the locks and the plans are all things on a table, and your own
- * notes shouldn't be the one item that lives in a menu.
+ * The notepad, lying shut on the desk with everything else. It reads as an
+ * object you pick up rather than a panel you summon, which is the whole point
+ * — the folders, the locks and the plans are all things on a table, and your
+ * own notes shouldn't be the one item that lives in a menu.
+ *
+ * Shut, so it shows a cover and not a ruled leaf. A pad lying open on a desk
+ * you haven't touched yet is the odd thing, not the reverse.
  */
 export default function DeskNotepad({
   index,
@@ -21,7 +24,7 @@ export default function DeskNotepad({
   const { session } = useSession();
   const { pages } = useNotebook(session?.id ?? null);
 
-  const written = pages.filter((p) => p.body.trim() || p.title.trim()).length;
+  const written = pages.filter((p) => p.body.trim()).length;
 
   return (
     <button
@@ -41,9 +44,15 @@ export default function DeskNotepad({
       />
 
       <div className="relative transition-transform duration-300 ease-out group-hover:-translate-y-2 group-focus-visible:-translate-y-2">
+        {/* The leaves underneath, just showing past the cover's edge */}
+        <div
+          aria-hidden
+          className="absolute inset-x-[3px] top-[3px] bottom-[-3px] rounded-[3px] bg-[#e4d7b8] shadow-[0_2px_0_#cbbd9a]"
+        />
+
         {/* Wire binding along the top */}
         <div className="absolute -top-1.5 right-5 left-5 z-20 flex justify-between">
-          {RULES.map((i) => (
+          {RINGS.map((i) => (
             <span
               key={i}
               className="h-3.5 w-1.5 rounded-full bg-gradient-to-b from-[#cbb98f] to-[#6b5836] shadow-[0_1px_2px_rgba(0,0,0,.8)]"
@@ -51,38 +60,35 @@ export default function DeskNotepad({
           ))}
         </div>
 
+        {/* The cover: pressed board, the way a field pad is bound */}
         <div
-          className="relative h-[9.75rem] overflow-hidden rounded-[3px] border border-[#b9a684]/40 shadow-[0_10px_30px_rgba(0,0,0,.7)] transition-shadow duration-300 group-hover:shadow-[0_18px_44px_rgba(0,0,0,.8)]"
-          style={{ background: "linear-gradient(170deg,#f3ead3,#ddd0ae)" }}
+          className="relative h-[9.75rem] overflow-hidden rounded-[3px] border border-black/50 shadow-[0_10px_30px_rgba(0,0,0,.7)] transition-shadow duration-300 group-hover:shadow-[0_18px_44px_rgba(0,0,0,.8)]"
+          style={{
+            background:
+              "linear-gradient(158deg,#4a3a2a 0%,#33271c 55%,#221a12 100%)",
+          }}
         >
-          {/* Ruled leaf */}
+          {/* Mottling, so the board isn't a flat brown rectangle */}
           <div
             aria-hidden
-            className="absolute inset-0"
+            className="pointer-events-none absolute inset-0 opacity-50"
             style={{
               backgroundImage:
-                "repeating-linear-gradient(to bottom, transparent 0 17px, rgba(90,120,150,.28) 17px 18px)",
-              backgroundPosition: "0 34px",
+                "radial-gradient(ellipse 60px 22px at 22% 28%, rgba(180,150,110,.22), transparent 70%), radial-gradient(ellipse 70px 26px at 74% 66%, rgba(160,130,95,.18), transparent 70%), radial-gradient(ellipse 50px 18px at 55% 88%, rgba(120,96,70,.2), transparent 70%)",
             }}
           />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 left-7 w-px bg-[#b4231a]/40"
-          />
 
-          <div className="relative z-10 flex h-full flex-col justify-between p-4 pt-6">
-            <div>
-              <p className="typewriter text-[9px] tracking-[0.22em] text-[#6b5836]">
-                YOURS ALONE
-              </p>
-              <p className="typewriter mt-1 text-[15px] leading-tight tracking-[0.06em] text-[#2c231a]">
-                Notepad
-              </p>
-            </div>
-
-            <p className="typewriter text-[9px] tracking-[0.16em] text-[#6b5836]">
+          {/* Pasted label */}
+          <div className="absolute inset-x-6 top-9 rotate-[-0.8deg] border border-[#b9a684]/50 bg-[#efe6cf] px-3 py-2.5 shadow-[0_2px_6px_rgba(0,0,0,.5)]">
+            <p className="typewriter text-[8px] tracking-[0.24em] text-[#6b5836]">
+              YOURS ALONE
+            </p>
+            <p className="typewriter mt-0.5 text-[15px] leading-tight text-[#2c231a]">
+              Notepad
+            </p>
+            <p className="typewriter mt-1.5 border-t border-dashed border-[#6b5836]/40 pt-1 text-[8px] tracking-[0.14em] text-[#6b5836]">
               {written === 0
-                ? "NOTHING WRITTEN YET"
+                ? "NOT OPENED YET"
                 : `${written} LEAF${written === 1 ? "" : "S"} WRITTEN ON`}
             </p>
           </div>

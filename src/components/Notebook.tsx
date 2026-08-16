@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSession } from "@/components/SessionProvider";
 import { useSettings } from "@/lib/settings";
 import { playSfx, SFX } from "@/lib/sfx";
@@ -41,8 +41,17 @@ export default function Notebook({
 
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
+  /** The cover is still over the leaf. Cleared when it finishes lifting. */
+  const [covered, setCovered] = useState(false);
 
-  useEffect(() => onOpenNotebook(() => setOpen(true)), []);
+  const openPad = useCallback(() => {
+    setOpen(true);
+    // Same switch the dossier's page turn answers to, and the same sound.
+    setCovered(settings.pageFlip);
+    if (settings.sfx) playSfx(SFX.pageFlip, settings.volume);
+  }, [settings.pageFlip, settings.sfx, settings.volume]);
+
+  useEffect(() => onOpenNotebook(openPad), [openPad]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -94,7 +103,7 @@ export default function Notebook({
       {showStud && (
         <button
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={openPad}
           aria-label="Your notepad"
           className="fixed top-[4.25rem] right-4 z-[60] grid h-11 w-11 place-items-center rounded-full border border-[#8a6a2e] bg-gradient-to-br from-[#4a3a1c] to-[#221909] text-[#d8b268] shadow-[0_2px_10px_rgba(0,0,0,.7)] transition hover:from-[#5d4823] hover:text-[#f0d59a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d8b268] sm:top-[4.75rem] sm:right-5"
         >
@@ -125,7 +134,31 @@ export default function Notebook({
               an absolutely-positioned textarea inside it, so it has no
               intrinsic height of its own — give the pad only a max-height and
               the whole writing area collapses to nothing. */}
-          <div className="animate-[riseIn_.3s_ease-out] relative flex h-[min(88vh,44rem)] w-full max-w-2xl rotate-[-0.6deg] flex-col rounded-[3px] border border-[#b9a684]/40 shadow-[0_30px_70px_rgba(0,0,0,.9)]">
+          <div className="animate-[riseIn_.3s_ease-out] relative flex h-[min(88vh,44rem)] w-full max-w-2xl rotate-[-0.6deg] flex-col rounded-[3px] border border-[#b9a684]/40 shadow-[0_30px_70px_rgba(0,0,0,.9)] [perspective:2200px]">
+            {/* The cover, coming up off the leaf. Unmounted the moment it has
+                finished so it can't sit invisibly over the writing area and
+                swallow clicks. */}
+            {covered && (
+              <div
+                aria-hidden
+                onAnimationEnd={() => setCovered(false)}
+                className="absolute inset-0 z-30 rounded-[3px] border border-black/50 [animation:coverLift_.55s_cubic-bezier(.4,.05,.2,1)_forwards] [backface-visibility:hidden] [transform-origin:top_center]"
+                style={{
+                  background:
+                    "linear-gradient(158deg,#4a3a2a 0%,#33271c 55%,#221a12 100%)",
+                }}
+              >
+                <div className="absolute inset-x-10 top-14 rotate-[-0.8deg] border border-[#b9a684]/50 bg-[#efe6cf] px-4 py-3 shadow-[0_2px_6px_rgba(0,0,0,.5)]">
+                  <p className="typewriter text-[9px] tracking-[0.24em] text-[#6b5836]">
+                    YOURS ALONE
+                  </p>
+                  <p className="typewriter mt-0.5 text-xl leading-tight text-[#2c231a]">
+                    Notepad
+                  </p>
+                </div>
+              </div>
+            )}
+
             {/* Wire binding along the top */}
             <div
               aria-hidden

@@ -580,6 +580,19 @@
    free — so each of these runs on the same duration, easing and direction.
    -------------------------------------------------------------------------- */
 
+/* The notepad's cover coming up and over. Hinged at the top, like the wire
+   binding it hangs from, rather than at a spine — this is a pad, not a book.
+   Its backface is hidden, so it takes itself out of the way as it passes
+   vertical instead of lying over the leaf face-down. */
+@keyframes coverLift {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-168deg);
+  }
+}
+
 @keyframes leafTurn {
   0% {
     transform: rotateY(0deg) translateZ(0);
