@@ -1,6 +1,8 @@
-# Background audio
+# Audio
 
-Drop two files here and the music turns on for anyone who enables it in the
+## Background music
+
+Drop these two here and the music turns on for anyone who enables it in the
 Field Kit menu:
 
 | File            | Plays on                                  |
@@ -15,6 +17,21 @@ you'll see a small `NO TRACK AT …` note in the corner so you can tell
 
 Music is **off by default** and only ever starts after the first click, since
 browsers block audio before any interaction.
+
+## One-shot effects
+
+| File             | Plays on                                        |
+| ---------------- | ----------------------------------------------- |
+| `pageflip.mp3`   | turning a page in a dossier; finding a hotspot  |
+| `page-tear.mp3`  | tearing a leaf out of your notepad              |
+
+These are registered in [`src/lib/sfx.ts`](../../src/lib/sfx.ts) and fire on a
+click, which is already the gesture browsers demand, so they never need
+unlocking. Unlike the music they are **on by default** — they only ever sound
+in response to something you just did. Each play uses a clone of a cached
+element, so repeats overlap rather than cutting each other short.
+
+Keep them short and dry. A one-shot with a long tail steps on the next one.
 
 ## Licensing
 

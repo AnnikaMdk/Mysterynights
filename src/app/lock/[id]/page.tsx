@@ -7,6 +7,7 @@ import { supabase } from "@/lib/supabase/client";
 import { useSettings } from "@/lib/settings";
 import { useSession } from "@/components/SessionProvider";
 import SettingsMenu from "@/components/SettingsMenu";
+import Notebook from "@/components/Notebook";
 import LockCase from "@/components/LockCase";
 import type {
   LockAttemptResult,
@@ -107,6 +108,8 @@ export default function LockPage() {
       )}
 
       <SettingsMenu />
+
+      <Notebook />
 
       <div className="relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-center justify-between gap-3 pr-14 sm:pr-16">

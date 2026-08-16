@@ -7,6 +7,7 @@ import { supabase } from "@/lib/supabase/client";
 import { useSettings } from "@/lib/settings";
 import { useSession } from "@/components/SessionProvider";
 import SettingsMenu from "@/components/SettingsMenu";
+import Notebook from "@/components/Notebook";
 import FileBook from "@/components/FileBook";
 import type { Folder, FolderPage } from "@/lib/types";
 
@@ -87,6 +88,8 @@ export default function FolderViewerPage() {
       )}
 
       <SettingsMenu />
+
+      <Notebook />
 
       <div className="relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-center justify-between gap-3 pr-14 sm:pr-16">

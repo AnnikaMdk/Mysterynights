@@ -15,6 +15,7 @@ const cache = new Map<string, HTMLAudioElement>();
 
 export const SFX = {
   pageFlip: "/audio/pageflip.mp3",
+  pageTear: "/audio/page-tear.mp3",
 } as const;
 
 export function playSfx(src: string, volume = 0.5) {

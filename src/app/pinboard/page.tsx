@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import PinBoard from "@/components/PinBoard";
 import SettingsMenu from "@/components/SettingsMenu";
+import Notebook from "@/components/Notebook";
 import { useSession } from "@/components/SessionProvider";
 
 export default function PinboardPage() {
@@ -24,6 +25,7 @@ export default function PinboardPage() {
   return (
     <main className="flex h-[100dvh] flex-col bg-[#0d0b09]">
       <SettingsMenu />
+      <Notebook />
 
       <header className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 pr-16 sm:px-5 sm:pr-20">
         <Link
