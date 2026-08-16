@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useSettings } from "@/lib/settings";
+import { primeSfx } from "@/lib/sfx";
 
 /**
  * Background sound.
@@ -38,6 +39,14 @@ function trackFor(pathname: string) {
 
 export default function Ambience() {
   const pathname = usePathname();
+
+  // The one-shots live here too, in the sense that this is the only audio
+  // component mounted above the router. Fetching them now rather than at the
+  // first click is what keeps a page turn or a tear from arriving late.
+  useEffect(() => {
+    primeSfx();
+  }, []);
+
   const { settings } = useSettings();
 
   const audioRef = useRef<HTMLAudioElement | null>(null);

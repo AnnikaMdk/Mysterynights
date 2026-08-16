@@ -11,6 +11,7 @@ import DeskFolder from "@/components/DeskFolder";
 import DeskFloorPlan from "@/components/DeskFloorPlan";
 import DeskLock from "@/components/DeskLock";
 import DeskAccusation from "@/components/DeskAccusation";
+import DeskNotepad from "@/components/DeskNotepad";
 import type {
   Accusation,
   AccusationStage,
@@ -316,7 +317,7 @@ export default function TablePage() {
 
       <SettingsMenu />
 
-      <Notebook />
+      <Notebook showStud={false} />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-12 pr-16 sm:px-6 sm:py-14 sm:pr-20">
         <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[#8a6a2e]/30 pb-4">
@@ -386,6 +387,11 @@ export default function TablePage() {
                 </p>
               </div>
             </div>
+
+            {/* The one thing on this desk that doesn't wait on the manager. */}
+            <div className="mt-16">
+              <DeskNotepad index={0} />
+            </div>
           </div>
         ) : (
           <div className="mt-12 flex flex-wrap items-start justify-center gap-x-8 gap-y-14 sm:mt-14 sm:justify-start sm:gap-x-10 sm:gap-y-16">
@@ -414,6 +420,9 @@ export default function TablePage() {
                 />
               ),
             )}
+
+            {/* Always on the desk, released or not — it's yours, not theirs. */}
+            <DeskNotepad index={items.length} />
           </div>
         )}
       </div>

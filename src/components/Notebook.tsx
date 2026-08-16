@@ -4,11 +4,20 @@ import { useEffect, useMemo, useState } from "react";
 import { useSession } from "@/components/SessionProvider";
 import { useSettings } from "@/lib/settings";
 import { playSfx, SFX } from "@/lib/sfx";
-import { blankPage, useNotebook, type NotebookPage } from "@/lib/notebook";
+import {
+  blankPage,
+  onOpenNotebook,
+  useNotebook,
+  type NotebookPage,
+} from "@/lib/notebook";
 
 /**
  * The operative's notepad. Private, local, and never sent anywhere — the
  * board is where the table thinks together, this is where you think alone.
+ *
+ * Opened it reads as a pad picked up off the desk rather than a panel slid
+ * in from the edge: everything else in this game is an object on a table,
+ * and your own notes shouldn't be the one thing that lives in a menu.
  *
  * Ruled rather than blank because its real job is working a Vigenère by
  * hand: you write the keyword under the ciphertext and the columns have to
@@ -18,13 +27,22 @@ import { blankPage, useNotebook, type NotebookPage } from "@/lib/notebook";
  */
 const RULE_PX = 28;
 
-export default function Notebook() {
+const RINGS = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+
+export default function Notebook({
+  /** Off on the desk, where the pad itself is lying there to be picked up. */
+  showStud = true,
+}: {
+  showStud?: boolean;
+}) {
   const { session } = useSession();
   const { settings } = useSettings();
   const { pages, write } = useNotebook(session?.id ?? null);
 
   const [open, setOpen] = useState(false);
   const [activeId, setActiveId] = useState<string | null>(null);
+
+  useEffect(() => onOpenNotebook(() => setOpen(true)), []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -73,110 +91,121 @@ export default function Notebook() {
 
   return (
     <>
-      {/* Sits directly under the field-kit stud, same brass. */}
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-label="Your notepad"
-        aria-expanded={open}
-        className="fixed top-[4.25rem] right-4 z-[60] grid h-11 w-11 place-items-center rounded-full border border-[#8a6a2e] bg-gradient-to-br from-[#4a3a1c] to-[#221909] text-[#d8b268] shadow-[0_2px_10px_rgba(0,0,0,.7)] transition hover:from-[#5d4823] hover:text-[#f0d59a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d8b268] sm:top-[4.75rem] sm:right-5"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          className="h-5 w-5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.6"
+      {showStud && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Your notepad"
+          className="fixed top-[4.25rem] right-4 z-[60] grid h-11 w-11 place-items-center rounded-full border border-[#8a6a2e] bg-gradient-to-br from-[#4a3a1c] to-[#221909] text-[#d8b268] shadow-[0_2px_10px_rgba(0,0,0,.7)] transition hover:from-[#5d4823] hover:text-[#f0d59a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d8b268] sm:top-[4.75rem] sm:right-5"
         >
-          <path d="M6 4.5h12v15H6z" strokeLinejoin="round" />
-          <path d="M9 9h6M9 12.5h6M9 16h3.5" strokeLinecap="round" />
-          <path d="M9 2.8v2.6M15 2.8v2.6" strokeLinecap="round" />
-        </svg>
-      </button>
+          <svg
+            viewBox="0 0 24 24"
+            className="h-5 w-5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+          >
+            <path d="M6 4.5h12v15H6z" strokeLinejoin="round" />
+            <path d="M9 9h6M9 12.5h6M9 16h3.5" strokeLinecap="round" />
+            <path d="M9 2.8v2.6M15 2.8v2.6" strokeLinecap="round" />
+          </svg>
+        </button>
+      )}
 
       {open && (
-        <>
+        <div className="fixed inset-0 z-[70] grid place-items-center bg-black/75 p-3 backdrop-blur-sm sm:p-6">
           <button
             type="button"
-            aria-label="Close the notepad"
+            aria-label="Put the notepad down"
             onClick={() => setOpen(false)}
-            className="fixed inset-0 z-[65] cursor-default bg-black/60"
+            className="absolute inset-0 cursor-default"
           />
 
-          <aside className="animate-[riseIn_.3s_ease-out] fixed inset-y-0 right-0 z-[66] flex w-full max-w-lg flex-col border-l border-[#8a6a2e]/40 bg-[#12100d] shadow-[-20px_0_60px_rgba(0,0,0,.8)]">
-            <header className="flex items-center justify-between gap-3 border-b border-[#8a6a2e]/30 px-5 py-4">
-              <div>
-                <p className="typewriter text-[10px] tracking-[0.28em] text-[#8a7b60]">
-                  KEPT ON THIS DEVICE ONLY
-                </p>
-                <h2 className="typewriter mt-0.5 text-lg tracking-[0.14em] text-[#e8dcc4]">
-                  YOUR NOTEPAD
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Close"
-                className="typewriter text-xl leading-none text-[#8a7b60] hover:text-[#d8b268]"
-              >
-                ✕
-              </button>
-            </header>
-
-            {/* Leaves */}
-            <div className="flex flex-wrap items-center gap-1.5 border-b border-[#8a6a2e]/20 px-4 py-2.5">
-              {pages.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => setActiveId(p.id)}
-                  className={`typewriter max-w-[9rem] truncate border px-2.5 py-1 text-[10px] tracking-[0.1em] transition ${
-                    active?.id === p.id
-                      ? "border-[#d8b268] bg-[#8a6a2e]/25 text-[#ffe9bd]"
-                      : "border-[#4a3a2a] text-[#8a7b60] hover:border-[#8a6a2e]"
-                  }`}
-                >
-                  {p.title || "Untitled"}
-                </button>
+          <div className="animate-[riseIn_.3s_ease-out] relative flex max-h-[88vh] w-full max-w-2xl rotate-[-0.6deg] flex-col rounded-[3px] border border-[#b9a684]/40 shadow-[0_30px_70px_rgba(0,0,0,.9)]">
+            {/* Wire binding along the top */}
+            <div
+              aria-hidden
+              className="absolute -top-2 right-8 left-8 z-20 flex justify-between"
+            >
+              {RINGS.map((i) => (
+                <span
+                  key={i}
+                  className="h-4 w-2 rounded-full bg-gradient-to-b from-[#d6c49a] to-[#6b5836] shadow-[0_1px_3px_rgba(0,0,0,.9)]"
+                />
               ))}
-              <button
-                type="button"
-                onClick={addPage}
-                className="btn btn-ghost btn-sm"
-              >
-                + LEAF
-              </button>
             </div>
 
-            {active ? (
-              <>
-                <div className="flex items-center gap-2 px-4 pt-3">
-                  <input
-                    value={active.title}
-                    onChange={(e) => edit({ title: e.target.value })}
-                    maxLength={40}
-                    aria-label="What this leaf is about"
-                    className="typewriter min-w-0 flex-1 border-0 border-b border-dashed border-[#6b5836]/70 bg-transparent pb-1 text-[13px] tracking-[0.1em] text-[#e8dcc4] focus:border-[#d8b268] focus:outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => removePage(active.id)}
-                    className="typewriter shrink-0 text-[9px] tracking-[0.14em] text-[#7d1f16] underline underline-offset-4 hover:text-[#b4231a]"
-                  >
-                    TEAR OUT
-                  </button>
+            <div
+              className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[3px]"
+              style={{ background: "linear-gradient(170deg,#f3ead3,#e4d7b8)" }}
+            >
+              <header className="flex items-start justify-between gap-3 px-5 pt-6 pb-2">
+                <div>
+                  <p className="typewriter text-[9px] tracking-[0.24em] text-[#6b5836]">
+                    KEPT ON THIS DEVICE ONLY
+                  </p>
+                  <h2 className="typewriter mt-0.5 text-lg tracking-[0.14em] text-[#2c231a]">
+                    YOUR NOTEPAD
+                  </h2>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Put it down"
+                  className="typewriter text-xl leading-none text-[#6b5836] hover:text-[#7d1f16]"
+                >
+                  ✕
+                </button>
+              </header>
 
-                {/* The leaf itself. The rules are painted on the wrapper and
-                    the textarea sits transparent on top, so the text lands on
-                    the lines instead of floating between them. */}
-                <div className="min-h-0 flex-1 p-4">
-                  <div
-                    className="relative h-full overflow-hidden rounded-[2px] shadow-[0_10px_30px_rgba(0,0,0,.6)]"
-                    style={{
-                      background: "linear-gradient(170deg,#f3ead3,#e4d7b8)",
-                    }}
+              {/* Leaves */}
+              <div className="flex flex-wrap items-center gap-1.5 border-b border-[#6b5836]/30 px-5 pb-2.5">
+                {pages.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setActiveId(p.id)}
+                    className={`typewriter max-w-[9rem] truncate border px-2.5 py-1 text-[10px] tracking-[0.1em] transition ${
+                      active?.id === p.id
+                        ? "border-[#7d1f16] bg-[#7d1f16]/10 text-[#2c231a]"
+                        : "border-[#6b5836]/40 text-[#6b5836] hover:border-[#6b5836]"
+                    }`}
                   >
+                    {p.title || "Untitled"}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={addPage}
+                  className="typewriter border border-dashed border-[#6b5836]/60 px-2.5 py-1 text-[10px] tracking-[0.1em] text-[#6b5836] transition hover:border-[#7d1f16] hover:text-[#7d1f16]"
+                >
+                  + LEAF
+                </button>
+              </div>
+
+              {active ? (
+                <>
+                  <div className="flex items-center gap-2 px-5 pt-3">
+                    <input
+                      value={active.title}
+                      onChange={(e) => edit({ title: e.target.value })}
+                      maxLength={40}
+                      aria-label="What this leaf is about"
+                      className="typewriter min-w-0 flex-1 border-0 border-b border-dashed border-[#6b5836]/60 bg-transparent pb-1 text-[13px] tracking-[0.1em] text-[#2c231a] focus:border-[#7d1f16] focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => removePage(active.id)}
+                      className="typewriter shrink-0 text-[9px] tracking-[0.14em] text-[#7d1f16] underline underline-offset-4 hover:text-[#b4231a]"
+                    >
+                      TEAR OUT
+                    </button>
+                  </div>
+
+                  {/* The leaf. Rules are painted on the wrapper and the
+                      textarea sits transparent on top, so the text lands on
+                      the lines instead of floating between them. */}
+                  <div className="relative min-h-0 flex-1">
                     <div
                       aria-hidden
                       className="pointer-events-none absolute inset-0"
@@ -187,10 +216,9 @@ export default function Notebook() {
                         backgroundPosition: "0 12px",
                       }}
                     />
-                    {/* Margin rule */}
                     <div
                       aria-hidden
-                      className="pointer-events-none absolute inset-y-0 left-[2.6rem] w-px bg-[#b4231a]/45"
+                      className="pointer-events-none absolute inset-y-0 left-[3.4rem] w-px bg-[#b4231a]/45"
                     />
 
                     <textarea
@@ -203,38 +231,38 @@ export default function Notebook() {
                       placeholder={
                         "NIYQQ LTUQJ FCUBH QUEC\nMERID IANME RIDIA NMER"
                       }
-                      className="absolute inset-0 h-full w-full resize-none overflow-auto border-0 bg-transparent pr-4 pb-4 text-[13px] text-[#2c231a] placeholder:text-[#2c231a]/25 focus:outline-none"
+                      className="absolute inset-0 h-full w-full resize-none overflow-auto border-0 bg-transparent pr-5 pb-5 text-[13px] text-[#2c231a] placeholder:text-[#2c231a]/25 focus:outline-none"
                       style={{
                         fontFamily:
                           "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
                         lineHeight: `${RULE_PX}px`,
                         paddingTop: "12px",
-                        paddingLeft: "3.1rem",
+                        paddingLeft: "3.9rem",
                       }}
                     />
                   </div>
+                </>
+              ) : (
+                <div className="flex flex-1 flex-col items-center justify-center px-8 py-16 text-center">
+                  <p className="typewriter text-[11px] leading-relaxed tracking-[0.16em] text-[#6b5836]">
+                    NOTHING WRITTEN DOWN YET.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={addPage}
+                    className="btn btn-primary mt-5"
+                  >
+                    START A LEAF
+                  </button>
+                  <p className="typewriter mt-6 max-w-xs text-[9px] leading-relaxed tracking-[0.12em] text-[#6b5836]">
+                    THIS STAYS IN THIS BROWSER. THE OTHERS CAN&apos;T SEE IT,
+                    AND IT WON&apos;T FOLLOW YOU TO ANOTHER DEVICE.
+                  </p>
                 </div>
-              </>
-            ) : (
-              <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
-                <p className="typewriter text-[11px] leading-relaxed tracking-[0.16em] text-[#6b5f4a]">
-                  NOTHING WRITTEN DOWN YET.
-                </p>
-                <button
-                  type="button"
-                  onClick={addPage}
-                  className="btn btn-primary mt-5"
-                >
-                  START A LEAF
-                </button>
-                <p className="typewriter mt-6 text-[9px] leading-relaxed tracking-[0.12em] text-[#5c5344]">
-                  THIS STAYS IN THIS BROWSER. THE OTHERS CAN&apos;T SEE IT, AND
-                  IT WON&apos;T FOLLOW YOU TO ANOTHER DEVICE.
-                </p>
-              </div>
-            )}
-          </aside>
-        </>
+              )}
+            </div>
+          </div>
+        </div>
       )}
     </>
   );

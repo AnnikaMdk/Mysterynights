@@ -11,6 +11,21 @@ export type NotebookPage = {
 
 const PREFIX = "mn.notebook.v1";
 const EVENT = "mn:notebook-changed";
+const OPEN_EVENT = "mn:notebook-open";
+
+/**
+ * Ask for the notepad from anywhere. A window event rather than context so
+ * the object on the desk and the panel that opens don't have to be wired
+ * together through every screen that renders one of them.
+ */
+export function openNotebook() {
+  window.dispatchEvent(new Event(OPEN_EVENT));
+}
+
+export function onOpenNotebook(handler: () => void) {
+  window.addEventListener(OPEN_EVENT, handler);
+  return () => window.removeEventListener(OPEN_EVENT, handler);
+}
 
 /** Stable reference for the server snapshot — a new [] every call loops. */
 const EMPTY: NotebookPage[] = [];
