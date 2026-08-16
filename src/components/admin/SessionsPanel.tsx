@@ -477,6 +477,14 @@ export default function SessionsPanel() {
                     >
                       {session.status.toUpperCase()}
                     </span>
+                    {session.auto_run && (
+                      <span
+                        title="This case releases its own beats on a timer and as locks are opened. The switches below still work, and still add to what it has released."
+                        className="typewriter border border-[#5f8a3a]/60 px-2 py-0.5 text-[9px] tracking-[0.14em] text-[#9ecb6e]"
+                      >
+                        RUNS ITSELF
+                      </span>
+                    )}
                   </div>
                   <p className="typewriter mt-0.5 text-[10px] tracking-[0.14em] text-[#8a7b60]">
                     {storyline?.title ?? "—"}

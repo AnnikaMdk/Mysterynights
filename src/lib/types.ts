@@ -40,8 +40,43 @@ export type Session = {
   join_code: string;
   status: "open" | "closed";
   accusation_stage: AccusationStage;
+  /** The case releases its own beats and needs no game manager. */
+  auto_run: boolean;
   created_by: string | null;
   created_at: string;
+};
+
+/** What makes a beat land. See supabase/schema-v9.sql. */
+export type BeatTrigger =
+  | "start"
+  | "elapsed"
+  | "lock_solved"
+  | "accusation_revealed";
+
+/**
+ * One moment in a self-running night: some words to read, and the things that
+ * arrive with them. What a beat releases is deliberately not readable by a
+ * player — they find out by seeing it land on the desk.
+ */
+export type StorylineBeat = {
+  id: string;
+  storyline_id: string;
+  sort_order: number;
+  title: string;
+  narration: string;
+  trigger_kind: BeatTrigger;
+  trigger_minutes: number | null;
+  trigger_lock_id: string | null;
+  opens_accusation: boolean;
+  supersedes_beat_id: string | null;
+  created_at: string;
+};
+
+/** A beat that has actually happened, to one case. */
+export type SessionBeat = {
+  session_id: string;
+  beat_id: string;
+  fired_at: string;
 };
 
 export type SessionMember = {

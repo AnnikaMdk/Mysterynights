@@ -7,6 +7,7 @@ import { useSettings } from "@/lib/settings";
 import { useSession } from "@/components/SessionProvider";
 import SettingsMenu from "@/components/SettingsMenu";
 import Notebook from "@/components/Notebook";
+import StoryBeats from "@/components/StoryBeats";
 import DeskFolder from "@/components/DeskFolder";
 import DeskFloorPlan from "@/components/DeskFloorPlan";
 import DeskLock from "@/components/DeskLock";
@@ -318,6 +319,7 @@ export default function TablePage() {
       <SettingsMenu />
 
       <Notebook showStud={false} />
+      <StoryBeats />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-12 pr-16 sm:px-6 sm:py-14 sm:pr-20">
         <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[#8a6a2e]/30 pb-4">

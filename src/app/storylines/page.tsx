@@ -34,13 +34,14 @@ export default function StorylinesPage() {
       });
   }, []);
 
-  async function startCase(storyline: Storyline) {
+  async function startCase(storyline: Storyline, autoRun: boolean) {
     setBusy(true);
     setError(null);
 
     const { error } = await supabase.rpc("start_session", {
       p_storyline_id: storyline.id,
       p_name: storyline.title,
+      p_auto_run: autoRun,
     });
 
     if (error) {
@@ -281,14 +282,28 @@ export default function StorylinesPage() {
                   "This opens a fresh board and gives you a code to share with\nthe others. Once you're on a case you can't switch — only the\ngame manager can move you."
                 }
               </p>
+              <p className="typewriter mt-3 border-t border-[#6b5836]/40 pt-3 text-[9px] leading-relaxed tracking-[0.12em] text-[#6b5836]">
+                TAKE THE CASE AND IT RUNS ITSELF — THE FILES ARRIVE AS YOU GO,
+                AND YOU NEED NOBODY IN THE CHAIR. CHOOSE THE OTHER IF SOMEBODY
+                IS GOING TO RUN IT FOR YOU.
+              </p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => startCase(chosen)}
+                  onClick={() => startCase(chosen, true)}
                   disabled={busy}
                   className="btn btn-primary"
                 >
                   {busy ? "OPENING…" : "TAKE THE CASE"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => startCase(chosen, false)}
+                  disabled={busy}
+                  title="Nothing arrives until a game manager releases it"
+                  className="btn btn-ghost"
+                >
+                  A MANAGER WILL RUN IT
                 </button>
                 <button
                   type="button"
