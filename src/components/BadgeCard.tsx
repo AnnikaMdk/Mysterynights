@@ -243,7 +243,7 @@ export default function BadgeCard({
             <button
               type="submit"
               disabled={saving || signed || !name.trim()}
-              className="typewriter mt-4 w-full border-2 border-[#7d1f16] bg-transparent px-6 py-3 text-[11px] tracking-[0.24em] text-[#7d1f16] transition hover:bg-[#7d1f16] hover:text-[#e8dcc4] disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-[#7d1f16]"
+              className="btn btn-primary mt-4 w-full"
             >
               {signed ? "WELCOME ABOARD" : saving ? "FILING…" : "REPORT FOR DUTY"}
             </button>

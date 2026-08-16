@@ -140,7 +140,7 @@ function LoginForm() {
             <button
               type="submit"
               disabled={busy}
-              className="typewriter mt-1 border-2 border-[#7d1f16] px-6 py-3 text-[12px] tracking-[0.26em] text-[#7d1f16] transition hover:bg-[#7d1f16] hover:text-[#e8dcc4] disabled:opacity-40"
+              className="btn btn-primary mt-1 w-full"
             >
               {busy ? "…" : mode === "signin" ? "SIGN IN" : "CREATE ACCOUNT"}
             </button>

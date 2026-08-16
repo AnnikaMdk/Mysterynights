@@ -138,7 +138,7 @@ export default function LockCase({
                   key={k}
                   type="button"
                   onClick={() => press(k)}
-                  className="typewriter rounded-sm border border-[#6d5122] bg-[#241c11] py-3 text-lg text-[#e8dcc4] transition hover:bg-[#3b2f16] active:translate-y-px"
+                  className="btn btn-ghost py-3 text-lg tracking-normal"
                 >
                   {k}
                 </button>
@@ -146,14 +146,14 @@ export default function LockCase({
               <button
                 type="button"
                 onClick={() => setGuess("")}
-                className="typewriter rounded-sm border border-[#7d1f16] bg-[#241c11] py-3 text-[10px] tracking-[0.14em] text-[#b4231a] transition hover:bg-[#7d1f16]/30"
+                className="btn btn-danger py-3"
               >
                 CLEAR
               </button>
               <button
                 type="button"
                 onClick={() => press("0")}
-                className="typewriter rounded-sm border border-[#6d5122] bg-[#241c11] py-3 text-lg text-[#e8dcc4] transition hover:bg-[#3b2f16] active:translate-y-px"
+                className="btn btn-ghost py-3 text-lg tracking-normal"
               >
                 0
               </button>
@@ -161,7 +161,7 @@ export default function LockCase({
                 type="button"
                 onClick={() => submit()}
                 disabled={busy || guess.length === 0}
-                className="typewriter rounded-sm border border-[#5f8a3a] bg-[#241c11] py-3 text-[10px] tracking-[0.14em] text-[#9ecb6e] transition hover:bg-[#5f8a3a]/30 disabled:opacity-35"
+                className="btn btn-go py-3"
               >
                 {busy ? "…" : "TRY"}
               </button>
@@ -180,7 +180,7 @@ export default function LockCase({
             <button
               type="submit"
               disabled={busy || !guess.trim()}
-              className="typewriter mt-3 w-full rounded-sm border border-[#5f8a3a] py-2.5 text-[11px] tracking-[0.2em] text-[#9ecb6e] transition hover:bg-[#5f8a3a]/25 disabled:opacity-35"
+              className="btn btn-go mt-3 w-full"
             >
               {busy ? "TRYING…" : "TRY IT"}
             </button>

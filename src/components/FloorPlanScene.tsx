@@ -202,7 +202,7 @@ export default function FloorPlanScene({
               <button
                 type="button"
                 onClick={() => setReveal(null)}
-                className="typewriter mt-5 border-2 border-[#7d1f16] px-5 py-2 text-[11px] tracking-[0.2em] text-[#7d1f16] transition hover:bg-[#7d1f16] hover:text-[#e8dcc4]"
+                className="btn btn-primary mt-5"
               >
                 KEEP LOOKING
               </button>

@@ -290,7 +290,7 @@ export default function ProfilePage() {
                         <button
                           type="submit"
                           disabled={saving || !name.trim() || name === player?.name}
-                          className="typewriter border border-[#7d1f16] px-3 py-1.5 text-[10px] tracking-[0.18em] text-[#7d1f16] transition hover:bg-[#7d1f16] hover:text-[#e8dcc4] disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-[#7d1f16]"
+                          className="btn btn-primary btn-sm"
                         >
                           {saving ? "…" : saved ? "SAVED" : "AMEND"}
                         </button>

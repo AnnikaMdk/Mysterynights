@@ -110,7 +110,7 @@ export default function StartScreen() {
           <button
             type="button"
             onClick={enterGame}
-            className="typewriter group relative min-w-[13rem] border border-[#8a6a2e] bg-[#171310]/70 px-8 py-4 text-sm tracking-[0.24em] text-[#e8dcc4] backdrop-blur-[2px] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d8b268] hover:bg-[#241c11]/85 hover:text-[#ffe9bd] hover:shadow-[0_10px_30px_rgba(216,178,104,.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d8b268] sm:py-3 sm:tracking-[0.28em]"
+            className="btn btn-primary min-w-[13rem] py-4 text-sm tracking-[0.24em] transition-transform duration-300 hover:-translate-y-0.5 sm:py-3"
           >
             {user ? "RESUME" : "ENTER GAME"}
           </button>
@@ -118,7 +118,7 @@ export default function StartScreen() {
           <button
             type="button"
             onClick={quitGame}
-            className="typewriter min-w-[13rem] border border-[#4a3a2a] bg-transparent px-8 py-4 text-sm tracking-[0.24em] text-[#7d7160] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#7d1f16] hover:text-[#b4231a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#7d1f16] sm:py-3 sm:tracking-[0.28em]"
+            className="btn btn-ghost min-w-[13rem] py-4 text-sm tracking-[0.24em] transition-transform duration-300 hover:-translate-y-0.5 sm:py-3"
           >
             QUIT
           </button>
@@ -162,7 +162,7 @@ export default function StartScreen() {
                   type="button"
                   onClick={leaveCase}
                   disabled={leaving}
-                  className="typewriter border-2 border-[#7d1f16] px-5 py-2.5 text-[11px] tracking-[0.2em] text-[#7d1f16] transition hover:bg-[#7d1f16] hover:text-[#e8dcc4] disabled:opacity-40"
+                  className="btn btn-primary"
                 >
                   {leaving ? "LEAVING…" : "LEAVE THE CASE"}
                 </button>

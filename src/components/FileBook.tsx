@@ -190,7 +190,7 @@ export default function FileBook({
           type="button"
           onClick={() => go("prev")}
           disabled={current === 0}
-          className="typewriter border border-[#8a6a2e] px-5 py-2 text-[11px] tracking-[0.22em] text-[#d8b268] transition hover:bg-[#8a6a2e]/20 disabled:opacity-30"
+          className="btn btn-ghost"
         >
           ‹ BACK
         </button>
@@ -201,7 +201,7 @@ export default function FileBook({
           type="button"
           onClick={() => go("next")}
           disabled={current >= total - 1}
-          className="typewriter border border-[#8a6a2e] px-5 py-2 text-[11px] tracking-[0.22em] text-[#d8b268] transition hover:bg-[#8a6a2e]/20 disabled:opacity-30"
+          className="btn btn-ghost"
         >
           NEXT ›
         </button>

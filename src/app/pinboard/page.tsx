@@ -39,7 +39,7 @@ export default function PinboardPage() {
               type="button"
               onClick={copyCode}
               title="Share this code so others can join your board"
-              className="typewriter border border-[#4a3a2a] px-2.5 py-1 text-[10px] tracking-[0.2em] text-[#8a7b60] transition hover:border-[#8a6a2e] hover:text-[#d8b268]"
+              className="btn btn-ghost btn-sm"
             >
               {copied ? "COPIED" : `CODE ${session.join_code}`}
             </button>
@@ -64,7 +64,7 @@ export default function PinboardPage() {
             </p>
             <Link
               href="/storylines"
-              className="typewriter mt-4 inline-block border border-[#8a6a2e] px-4 py-2 text-[11px] tracking-[0.2em] text-[#d8b268] hover:bg-[#8a6a2e]/20"
+              className="btn btn-primary mt-4"
             >
               PICK ONE
             </Link>

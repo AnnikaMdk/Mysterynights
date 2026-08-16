@@ -68,7 +68,7 @@ export default function ManagerShell({ email }: { email: string }) {
             </span>
             <Link
               href="/table"
-              className="typewriter border border-[#8a6a2e] px-3 py-1.5 text-[10px] tracking-[0.18em] text-[#d8b268] hover:bg-[#8a6a2e]/20"
+              className="btn btn-ghost btn-sm"
             >
               THE TABLE
             </Link>
@@ -79,7 +79,7 @@ export default function ManagerShell({ email }: { email: string }) {
                 router.push("/");
                 router.refresh();
               }}
-              className="typewriter border border-[#7d1f16] px-3 py-1.5 text-[10px] tracking-[0.18em] text-[#b4231a] hover:bg-[#7d1f16]/20"
+              className="btn btn-ghost btn-sm"
             >
               SIGN OUT
             </button>
@@ -93,11 +93,7 @@ export default function ManagerShell({ email }: { email: string }) {
               type="button"
               onClick={() => setTab(t.id)}
               aria-current={tab === t.id ? "page" : undefined}
-              className={`typewriter border px-4 py-2 text-[11px] tracking-[0.2em] transition ${
-                tab === t.id
-                  ? "border-[#d8b268] bg-[#8a6a2e]/25 text-[#ffe9bd]"
-                  : "border-[#4a3a2a] text-[#8a7b60] hover:border-[#8a6a2e] hover:text-[#d8b268]"
-              }`}
+              className={`btn ${tab === t.id ? "btn-primary" : "btn-ghost"}`}
             >
               {t.label}
             </button>

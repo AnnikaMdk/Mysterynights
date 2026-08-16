@@ -123,14 +123,14 @@ export default function StorylinesPage() {
                 <button
                   type="button"
                   onClick={() => router.push("/table")}
-                  className="typewriter border-2 border-[#7d1f16] px-6 py-2.5 text-[11px] tracking-[0.2em] text-[#7d1f16] transition hover:bg-[#7d1f16] hover:text-[#e8dcc4]"
+                  className="btn btn-primary"
                 >
                   OKAY
                 </button>
                 <button
                   type="button"
                   onClick={() => router.push("/")}
-                  className="typewriter border border-[#6b5836]/70 px-5 py-2.5 text-[11px] tracking-[0.16em] text-[#6b5836] transition hover:border-[#2c231a] hover:text-[#2c231a]"
+                  className="btn btn-ghost"
                 >
                   TAKE ME BACK
                 </button>
@@ -190,7 +190,7 @@ export default function StorylinesPage() {
           <button
             type="submit"
             disabled={busy || code.trim().length < 4}
-            className="typewriter border border-[#8a6a2e] px-5 py-2.5 text-[11px] tracking-[0.2em] text-[#d8b268] transition hover:bg-[#8a6a2e]/25 disabled:opacity-30"
+            className="btn btn-primary"
           >
             JOIN
           </button>
@@ -281,7 +281,7 @@ export default function StorylinesPage() {
                   type="button"
                   onClick={() => startCase(chosen)}
                   disabled={busy}
-                  className="typewriter border-2 border-[#7d1f16] px-5 py-2.5 text-[11px] tracking-[0.2em] text-[#7d1f16] transition hover:bg-[#7d1f16] hover:text-[#e8dcc4] disabled:opacity-40"
+                  className="btn btn-primary"
                 >
                   {busy ? "OPENING…" : "TAKE THE CASE"}
                 </button>

@@ -571,14 +571,14 @@ export default function PinBoard({
             <button
               type="button"
               onClick={addNote}
-              className="typewriter border border-[#8a6a2e] px-3 py-2 text-[10px] tracking-[0.16em] text-[#d8b268] transition hover:bg-[#8a6a2e]/25 hover:text-[#ffe9bd]"
+              className="btn btn-ghost btn-sm"
             >
               + NOTE
             </button>
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="typewriter border border-[#8a6a2e] px-3 py-2 text-[10px] tracking-[0.16em] text-[#d8b268] transition hover:bg-[#8a6a2e]/25 hover:text-[#ffe9bd]"
+              className="btn btn-ghost btn-sm"
             >
               EVIDENCE
             </button>
@@ -605,7 +605,7 @@ export default function PinBoard({
             type="button"
             onClick={() => zoomBy(0.85)}
             aria-label="Zoom out"
-            className="typewriter h-8 w-8 border border-[#4a3a2a] text-[#8a7b60] transition hover:border-[#8a6a2e] hover:text-[#d8b268]"
+            className="btn btn-ghost btn-sm w-9 px-0 text-base"
           >
             −
           </button>
@@ -616,14 +616,14 @@ export default function PinBoard({
             type="button"
             onClick={() => zoomBy(1.18)}
             aria-label="Zoom in"
-            className="typewriter h-8 w-8 border border-[#4a3a2a] text-[#8a7b60] transition hover:border-[#8a6a2e] hover:text-[#d8b268]"
+            className="btn btn-ghost btn-sm w-9 px-0 text-base"
           >
             +
           </button>
           <button
             type="button"
             onClick={recentre}
-            className="typewriter ml-1 border border-[#4a3a2a] px-2 py-1.5 text-[9px] tracking-[0.14em] text-[#8a7b60] transition hover:border-[#8a6a2e] hover:text-[#d8b268]"
+            className="btn btn-ghost btn-sm ml-1"
           >
             FIT
           </button>

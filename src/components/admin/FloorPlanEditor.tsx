@@ -313,7 +313,7 @@ export default function FloorPlanEditor() {
             <button
               type="button"
               onClick={addPlan}
-              className="typewriter border border-[#5f8a3a]/60 px-2 py-1 text-[9px] tracking-[0.14em] text-[#9ecb6e] hover:bg-[#5f8a3a]/20"
+              className="btn btn-go btn-sm"
             >
               + NEW SCENE
             </button>
@@ -365,7 +365,7 @@ export default function FloorPlanEditor() {
                     <button
                       type="button"
                       onClick={deletePlan}
-                      className="typewriter border border-[#7d1f16] px-2 py-1 text-[9px] tracking-[0.14em] text-[#7d1f16] hover:bg-[#7d1f16] hover:text-[#e8dcc4]"
+                      className="btn btn-danger btn-sm"
                     >
                       DELETE SCENE
                     </button>
@@ -494,7 +494,7 @@ export default function FloorPlanEditor() {
                 <button
                   type="button"
                   onClick={addHotspot}
-                  className="typewriter border border-[#5f8a3a]/60 px-3 py-1.5 text-[9px] tracking-[0.14em] text-[#9ecb6e] hover:bg-[#5f8a3a]/20"
+                  className="btn btn-go btn-sm"
                 >
                   + ADD HOTSPOT
                 </button>
@@ -511,7 +511,7 @@ export default function FloorPlanEditor() {
                         <button
                           type="button"
                           onClick={() => deleteHotspot(spot.id)}
-                          className="typewriter border border-[#7d1f16]/70 px-2 py-0.5 text-[9px] tracking-[0.1em] text-[#7d1f16] hover:bg-[#7d1f16] hover:text-[#e8dcc4]"
+                          className="btn btn-danger btn-sm"
                         >
                           DELETE
                         </button>
@@ -586,7 +586,7 @@ export default function FloorPlanEditor() {
                         type="button"
                         onClick={() => saveHotspot(spot)}
                         disabled={savingId === spot.id}
-                        className="typewriter mt-4 border-2 border-[#7d1f16] px-5 py-2 text-[11px] tracking-[0.2em] text-[#7d1f16] transition hover:bg-[#7d1f16] hover:text-[#e8dcc4] disabled:opacity-40"
+                        className="btn btn-primary mt-4"
                       >
                         {savingId === spot.id ? "SAVING…" : "SAVE HOTSPOT"}
                       </button>

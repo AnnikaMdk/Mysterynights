@@ -127,7 +127,7 @@ export default function EvidenceDrawer({
                           type="button"
                           onClick={() => onPin(item)}
                           disabled={already}
-                          className="typewriter mt-2 border border-[#7d1f16] px-3 py-1 text-[9px] tracking-[0.14em] text-[#7d1f16] transition hover:bg-[#7d1f16] hover:text-[#e8dcc4] disabled:border-[#6b5836]/50 disabled:text-[#6b5836] disabled:hover:bg-transparent disabled:hover:text-[#6b5836]"
+                          className="btn btn-primary btn-sm mt-2"
                         >
                           {already ? "ON THE BOARD" : "PIN IT"}
                         </button>

@@ -140,21 +140,21 @@ export default function PinEditor({
                   kind,
                 })
               }
-              className="typewriter border-2 border-[#7d1f16] px-6 py-2.5 text-[11px] tracking-[0.22em] text-[#7d1f16] transition hover:bg-[#7d1f16] hover:text-[#e8dcc4]"
+              className="btn btn-primary"
             >
               SAVE
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="typewriter text-[11px] tracking-[0.16em] text-[#6b5836] underline underline-offset-4"
+              className="btn btn-ghost btn-sm"
             >
               CANCEL
             </button>
             <button
               type="button"
               onClick={onDelete}
-              className="typewriter ml-auto text-[11px] tracking-[0.16em] text-[#7d1f16] underline underline-offset-4"
+              className="btn btn-danger btn-sm ml-auto"
             >
               TAKE IT DOWN
             </button>
