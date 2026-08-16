@@ -42,24 +42,19 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000101$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000001$t$::uuid, 1,
         $t$The house$t$,
-        $t$Ashgrove House stands at the shut end of Candle Lane and has stood empty of
-family for eleven years. Sir Edmund Vane left it, and everything in it, to his
-widow; and everything in it is clocks.
+        $t$Ashgrove House, Candle Lane. Two hundred and fourteen clocks, left to Lady
+Constance Vane by her husband.
 
-Two hundred and fourteen of them. Long-case, bracket, lantern, carriage, one
-water clock that has never worked. They fill the hall, the Long Gallery, the
-morning room and two landings. The house is opened to subscribers on Tuesday
-evenings between six and ten, at a guinea the year, and the subscription list
-is the only income the house has.
+Open to subscribers Tuesday evenings, six to ten, a guinea the year. It is the
+only income the house has.
 
-The clocks are wound weekly, at night, when there is nobody in the rooms. That
-is one man's work and it takes him from midnight until three.
+The clocks are wound weekly at night, midnight until three, with nobody in the
+rooms. One man's work.
 
 His name was Nicholas Fenner.
 
-The alarm was raised at twenty to four on the morning of the twelfth of March
-by Lady Constance Vane, who came down for water and saw a lamp burning in a
-room where no lamp should be burning at that hour.$t$)
+Lady Constance raised the alarm at **3.40 a.m.**, coming down for water and
+seeing a lamp lit where none should be.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -67,21 +62,18 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000102$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000001$t$::uuid, 2,
         $t$The winding room$t$,
-        $t$The winding room is off the Long Gallery, eight feet by ten, with one door and
-no window. It is where the Keeper of the Clocks keeps his bench, his tools, his
-oil, his spare gut and his winding book.
+        $t$Off the Long Gallery. Eight feet by ten, one door, no window.
 
-Everything in it is in order except three things.
+In order except three things.
 
-On the bench: a lamp still burning, a cup of tea gone cold, and the winding
-book open at the night's page.
+**On the bench** — a lamp still burning, a cup of tea gone cold, the winding
+book open.
 
-On the floor: a brass driving weight from a long-case movement, eleven pounds,
-lying where it fell. It is not the weight of any clock in this room. It has
-been carried in.
+**On the floor** — a brass driving weight, eleven pounds. Not the weight of any
+clock in this room. Carried in.
 
-Under the bench, against the wall, where a dropped thing rolls: a brass vesta
-case. Worn, engraved, and not the property of the deceased, who did not smoke.$t$)
+**Under the bench** — a brass vesta case. Worn, engraved. Not the deceased's,
+who did not smoke.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -89,23 +81,19 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000103$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000001$t$::uuid, 3,
         $t$The deceased$t$,
-        $t$**FENNER, Nicholas.** Thirty-four. Keeper of the Clocks these four years.
-Unmarried. Two rooms on Wray Street, ten minutes' walk.
+        $t$**FENNER, Nicholas.** Thirty-four. Keeper of the Clocks four years.
 
-One blow, from behind and a little above, consistent with the weight recovered
-beside him. There are no marks on his forearms at all. The surgeon notes that a
-man who sees a blow coming puts his arms up, and that this man did not — that
-he had turned away from whoever was standing in the room with him.
+One blow, from behind and above, consistent with the weight. No marks on his
+forearms — the surgeon notes a man who sees a blow coming puts his arms up.
+This man had turned away.
 
-**Death is placed between ten minutes to three and ten minutes past.**
+**Death between 2.50 and 3.10 a.m.**
 
-His right hand was closed around a small brass key. The key is bent, some
-fifteen degrees along the shaft — the bend a key takes when it is standing in a
-lock and the lock is forced shut against it.
+His right hand was closed round a small brass key, bent fifteen degrees — the
+bend a key takes when a lock is forced shut against it.
 
-His coat hung on the back of the door. The inside pocket has been drawn out and
-is empty. Nothing else in the coat is disturbed, and the coat itself has not
-been rummaged.$t$)
+His coat hung on the door. The inside pocket has been drawn out and is empty.
+Nothing else disturbed.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -113,25 +101,22 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000104$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000001$t$::uuid, 4,
         $t$The clocks in the hall$t$,
-        $t$There are two clocks in the hall of Ashgrove House, and one looking-glass.
+        $t$Two clocks in the hall, and one looking-glass.
 
-**The dead one** is a small brass presentation dial screwed to the wall above
-the coat pegs, given by the subscribers in the collection's fortieth year. It
-has never gone. Its hands are fixed and have been fixed longer than anyone here
-has been employed, at **a quarter past three**. Every man in this house hangs
-his hat beneath it.
+**The dead one** — a small brass presentation dial above the coat pegs. It has
+never gone. Its hands have been fixed at **a quarter past three** longer than
+anyone here has been employed. Every man in this house hangs his hat beneath it.
 
 **The looking-glass** is beside it, and the little dial stands in it.
 
-**The great clock** is an eight-day long-case by Vane's own maker, and it keeps
-excellent time. Lady Constance winds it herself, by hand, every night before
-she goes up, and lets nobody else touch it.
+**The great clock** — eight-day long-case, excellent time. Lady Constance winds
+it by hand every night and lets nobody else touch it.
 
 When the constables arrived, **the great clock had stopped, at a quarter past
 three.**
 
-Its case door was closed but not latched. There are marks in the dust along the
-lower rail the shape of a hand laid inside it. The pendulum was still.
+Case door closed but not latched. Marks in the dust along the lower rail, the
+shape of a hand laid inside. The pendulum still.
 
 An eight-day movement, wound, runs for eight days.$t$)
 on conflict (id) do update set
@@ -155,23 +140,17 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000201$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000002$t$::uuid, 1,
         $t$Character and service$t$,
-        $t$**FENNER, Nicholas Arthur.** Thirty-four.
-Keeper of the Clocks, Ashgrove House, four years this March.
-Two rooms on Wray Street. Unmarried. No family in the country; a sister at
-Naples, who has been written to.
+        $t$**FENNER, Nicholas Arthur.** Thirty-four. Keeper of the Clocks four years.
+Unmarried. Two rooms on Wray Street.
 
-Before Ashgrove: six years travelling for a firm of clock factors, setting up
-turret movements in parish churches, which is work for a man who does not mind
-being alone at a height in the cold.
+Before Ashgrove: six years travelling for clock factors, setting up turret
+movements in parish churches.
 
-Before that, an apprenticeship at a telegraph instrument works, which he left
-without finishing. He never said why, and nobody in this house ever asked.
+Before that, an apprenticeship at a **telegraph instrument works**, left
+unfinished. He never said why.
 
-No trouble with the law. One appearance at nineteen, over a matter not worth
-the ink.
-
-He held keys to the winding room, the Long Gallery and the cellar stair. He did
-**not** hold a key to the steward's room or the strongbox.$t$)
+Keys to the winding room, the Long Gallery, the cellar stair. **No key** to the
+steward's room or the strongbox.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -179,25 +158,14 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000202$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000002$t$::uuid, 2,
         $t$His habits$t$,
-        $t$Four members of the household describe the same man, which is rarer than it
-sounds.
+        $t$He wound on Tuesday nights, midnight until three. Would not be helped, would
+not be watched.
 
-He came in at six and ate alone. He wound on Tuesday nights, from midnight
-until three, and would not be helped and would not be watched. The housemaid
-says he shut the winding-room door even when he was only sitting in it.
+He wrote things down. His predecessor filled one winding book in five years;
+Fenner filled a thicker one in four. The steward: *"the sort of man who writes
+down what hour the milk came."*
 
-He wrote things down. The winding book is a house document and his predecessor
-filled one in five years; Fenner filled a thicker one in four. Faults, oil,
-weather, who came through the gallery. The steward describes him, not unkindly,
-as "the sort of man who writes down what hour the milk came."
-
-He did not drink and he did not smoke. He drank tea all night and left the cups
-where they stood.
-
-Twice this winter a servant found him in the Long Gallery after his round was
-finished, with the lamp out, doing nothing. He said he was listening for a
-clock that was running a half-beat wrong, and she believed him, because he was
-the sort of man that would be true of.$t$)
+He did not drink and **he did not smoke**.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -205,20 +173,19 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000203$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000002$t$::uuid, 3,
         $t$His money$t$,
-        $t$A pass book at the Candle Lane branch and nothing else — no securities, no
-loans, no debts, nothing that a Keeper's salary of eighty pounds a year does
-not explain.
+        $t$A pass book at the Candle Lane branch. No securities, no loans, no debts —
+nothing a Keeper's eighty pounds a year does not explain.
 
-Except: four cash payments in over fourteen months, between four and nine
-pounds each, every one made across the counter on a **Wednesday morning**.
+Except: **four cash payments over fourteen months**, four to nine pounds each,
+every one paid in on a **Wednesday morning**.
 
-The house was not paying him anything beyond his quarter, and the house
-accounts are clean; Mrs Amberley produced them without being asked twice.
+The house was not paying him beyond his quarter, and the house accounts are
+clean.
 
-Asked about it, Lady Constance said: "If he was picking money up on a Tuesday
-night, he was not picking it up from me."
+Lady Constance: *"If he was picking money up on a Tuesday night, he was not
+picking it up from me."*
 
-There is no letter, no note and no draft of a demand anywhere in his rooms.$t$)
+No letter, no note, no draft of a demand anywhere.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -226,20 +193,20 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000204$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000002$t$::uuid, 4,
         $t$What he was writing$t$,
-        $t$No pocket-book, no journal and no ledger were found in his rooms, in his
-locker, or on him. His coat pocket had been drawn out at the scene.
+        $t$No pocket-book, no journal, no ledger — not in his rooms, his locker, or on
+him. His coat pocket had been drawn out at the scene.
 
-What was found — pressed between the leaves of a trade catalogue on the bench —
-is one loose sheet in his hand. It is not in English. It is blocks of five
-capital letters, ruled into columns, with a date at the head of each column.
+Pressed inside a trade catalogue on the bench: one loose sheet in his hand. Not
+English. **Blocks of five capital letters**, ruled into columns, a date at the
+head of each.
 
 The dates are Tuesdays. Fourteen months of them.
 
-A note from the examining clerk at the Yard is attached:
+The examining clerk:
 
-> "The hand is unhurried, and the letters are separated deliberately and
-> evenly, which is characteristic of a man who has been *taught* to write out
-> an encipherment rather than one inventing a private scribble of his own."$t$)
+> "The letters are separated deliberately and evenly — characteristic of a man
+> *taught* to write out an encipherment, not one inventing a scribble of his
+> own."$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -261,24 +228,17 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000301$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000003$t$::uuid, 1,
         $t$Character and standing$t$,
-        $t$**VANE, Constance, Lady.** Sixty-one. Widow of Sir Edmund Vane these eleven
-years. Resident at Ashgrove House, which is hers absolutely, together with the
-collection.
+        $t$**VANE, Constance, Lady.** Sixty-one. Widow eleven years. The house and the
+collection are hers absolutely.
 
-She has run the subscription herself since her husband died. The great
-long-case clock in the hall came from her father's house before it came here;
-she winds it by hand every night and permits nobody else to touch it, including
-the man whose employment was winding clocks.
+She has run the subscription herself since her husband died. She winds the
+great clock by hand every night and lets nobody else touch it — including the
+man employed to wind clocks.
 
 **The subscription renews at Lady Day, in three weeks.** Two subscribers of
-consequence withdrew in January. A third has written to ask whether the
-collection is "soundly kept," and her solicitor's opinion, on the file, is that
-any breath of irregularity in the accounts "would make the list very difficult
-to hold together."
-
-No trouble with the law. She has twice declined to admit officers to the
-steward's room without a warrant, politely, and was within her rights both
-times.$t$)
+consequence withdrew in January. Her solicitor's opinion, on the file: any
+breath of irregularity in the accounts "would make the list very difficult to
+hold together."$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -286,32 +246,20 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000302$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000003$t$::uuid, 2,
         $t$Statement$t$,
-        $t$> "I wound the clock at half past two, near enough, and I went up. It is the
-> last thing I do. It has been the last thing I do for nineteen years, and it
-> was the last thing I did the night my husband died, and I should like you to
-> sit with that a moment before you ask me your next question.
+        $t$> "I wound the clock at half past two and went up. It is the last thing I do,
+> and has been for nineteen years.
 >
 > I came down at twenty to four for water. There was a lamp burning in the
-> winding room, which there should not have been, because Fenner puts his lamp
-> out. He is careful.
+> winding room, which there should not have been. Fenner puts his lamp out.
 >
-> I went in.
+> I went in. I touched nothing. I touched him.
 >
-> No, I touched nothing. I touched him. There" — she indicates the side of her
-> own throat — "and then I sent Ellen for the constable.
+> And I shall say the other thing myself. The Tuesdays have been short for a
+> long while. I know. I told Mrs Amberley to stop pulling at it.
 >
-> Fenner had been in this house four years. He was difficult about instruments
-> and about nothing else on earth. I do not know one person who would want
-> that.
->
-> And I shall say the other thing myself, since you will come to it. The
-> Tuesdays have been short for a long while. I know they have been short. I
-> told Mrs Amberley to stop pulling at it.
->
-> You will make that sound like something. It is not. It is a widow with a
-> subscription list to hold together at Lady Day, who did not want a *written
-> record* of a hole in her own house. If you think that is a reason to have a
-> man killed on my own landing, then you have never had anything to keep up."$t$)
+> You will make that sound like something. It is a widow with a subscription
+> list to hold together, who did not want a *written record* of a hole in her
+> own house."$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -319,13 +267,12 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000303$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000003$t$::uuid, 3,
         $t$The instruction to Mrs Amberley$t$,
-        $t$Recovered from the bookkeeper's file. Undated; Mrs Amberley puts it at
-"Michaelmas, or a little after."
+        $t$From the bookkeeper's file. Undated.
 
 > Mrs Amberley —
 >
-> Leave the Tuesdays. I shall deal with the Tuesdays myself after Lady Day.
-> Reconcile the rest, and do not put the Tuesdays in a note.
+> Leave the Tuesdays. I shall deal with them myself after Lady Day. Reconcile
+> the rest, and do not put the Tuesdays in a note.
 >
 > C.V.$t$)
 on conflict (id) do update set
@@ -337,9 +284,9 @@ values ($t$0c1a0003-0000-4000-8000-000000000304$t$::uuid, $t$0c1a0002-0000-4000-
         $t$Movements$t$,
         $t$| | |
 | --- | --- |
-| 23:15 | Steward's room. Present while the subscription box is counted. |
-| 02:10 | Says goodnight to Mrs Amberley at the porter's desk. Confirmed by the porter's book. |
-| 02:25–02:30 | Winds the great clock. Seen doing it by the steward from the far end of the hall. |
+| 23:15 | Steward's room, while the box is counted. |
+| 02:10 | Goodnight to Mrs Amberley. In the porter's book. |
+| 02:25–02:30 | Winds the great clock. Seen by the steward. |
 | 02:30 | Goes up. |
 | 03:40 | Comes down for water. Sees the lamp. |
 | 03:45 | The constable is sent for. |
@@ -367,23 +314,14 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000401$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000004$t$::uuid, 1,
         $t$Character and situation$t$,
-        $t$**MARCHMONT, Isolde.** Forty-one. Reader and companion to Lady Constance these
-six years; rooms on the second floor of Ashgrove House, and no income beyond
-her place there — and one other, which she does not advertise.
+        $t$**MARCHMONT, Isolde.** Forty-one. Reader and companion to Lady Constance six
+years. No income beyond her place — and one other, which she does not advertise.
 
 She sets the weekly acrostic in *The Lady's Casket*, a penny periodical, under
-the name **AUGUR**. Three years, never a week late. The paper's puzzle editor
-describes her, in a letter on the file, as "the most punctual setter I have had
-in thirty years, and the only one who sends me her work three weeks before I
-want it."
+the name **AUGUR**. Three years, never a week late. Nobody in the house knows.
 
-Nobody in the house knows. She is quite clear about why: a lady's companion who
-is discovered writing for a penny paper is a lady's companion who is not one
-much longer.
-
-She and Nicholas Fenner were engaged. It was broken off fourteen months ago.
-Both remained in the house. The servants describe the arrangement as "awkward a
-fortnight, and then nothing."$t$)
+She and Nicholas Fenner were engaged. Broken off **fourteen months ago**. Both
+stayed in the house.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -391,25 +329,16 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000402$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000004$t$::uuid, 2,
         $t$Statement$t$,
-        $t$> "The viewing ended at ten and the gallery was cleared by half past. I read to
-> her ladyship until midnight, which I do.
+        $t$> "I read to her ladyship until midnight, which I do.
 >
-> Fenner was winding. He was always winding on a Tuesday. I did not go down to
-> him. We do not — we did not — do the goodnight thing any more. It was easier
-> not to.
+> Fenner was winding. He was always winding on a Tuesday. I did not go down.
 >
 > I went to my room, and I was in my room, and I read.
 >
-> No. Nobody saw me. What would there be to see? A woman of forty-one alone
-> upstairs on a Tuesday.
->
-> Fourteen months. It ended because he went quiet on me and I could not get at
-> what he had gone quiet about, and I am not built for quiet. That is the whole
-> of it, and it is not interesting, and you may ask me something useful."
+> No. Nobody saw me. What would there be to see?"
 
-**Note for the file:** the garden door at Ashgrove House is bolted at midnight
-by the porter and unbolted by the first housemaid at six. On the morning of the
-twelfth it was found **unbolted**, and the housemaid says so plainly.$t$)
+**Note for the file:** the garden door is bolted at midnight by the porter and
+unbolted at six. On the morning of the twelfth it was found **unbolted**.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -417,34 +346,30 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000403$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000004$t$::uuid, 3,
         $t$The acrostic$t$,
-        $t$Recovered from the deceased's coat — the outside pocket, not the emptied one. A
-page of *The Lady's Casket*, three weeks old. The setter is AUGUR.
+        $t$From the deceased's coat — the outside pocket, not the emptied one. *The Lady's
+Casket*, three weeks old. The setter is AUGUR.
 
-The grid is filled in, in his hand, and the first light is filled in and ringed
-about twice:
+The grid is filled in, in his hand. The first light is ringed twice:
 
 > **I.** *The noon line; a great circle through the poles (8)*
 >
 > **MERIDIAN**
 
-Beneath the grid, in the same pencil, in his blocks of capitals:
+Beneath it, same pencil, his blocks of capitals:
 
 ```
 NIYQQ LTUQJ FCUBH QUEC
 ```
 
-and one line under that, underscored twice:
+and under that, underscored twice:
 
 > *the key is a word and not a number, and thou hast it already.*
 
-Shown the page, Miss Marchmont was — the interviewing officer's phrase —
-"struck quite silent, and then not silent at all."
+Shown the page:
 
-> "That is mine. I set that in January. He has been *keeping* them?
+> "That is mine. I set it in January. He has been *keeping* them?
 >
-> I do not know what the letters are. I make anagrams and puns for ladies who
-> do them over their tea, and that is not the same thing at all, and I will
-> thank you not to look at me as though it were."$t$)
+> I do not know what the letters are."$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -452,12 +377,13 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000404$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000004$t$::uuid, 4,
         $t$What she gave him without knowing$t$,
-        $t$Officers found forty-one of her acrostics in his rooms. Cut out, dated, laid in
-a deal box in the order they were published. Every one worked through. On
-thirty-eight of them, one light is ringed twice, as MERIDIAN is ringed here.
+        $t$**Forty-one** of her acrostics were in his rooms — cut out, dated, in order of
+publication. Every one worked through.
 
-The ringed answers are all single words. All of eight letters. All the sort of
-word a man might say aloud in a passage without anybody looking up.
+On thirty-eight, one light is ringed twice, as MERIDIAN is ringed here.
+
+All single words. All of eight letters. All the sort of word a man might say
+aloud in a passage without anybody looking up.
 
 The rest of each paper had been burnt. Only the puzzle was kept.$t$)
 on conflict (id) do update set
@@ -530,24 +456,18 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000601$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000006$t$::uuid, 1,
         $t$Character and service$t$,
-        $t$**GRIEVE, Tobias Aurel.** Fifty-three. Steward of Ashgrove House, nine years.
-Lodges alone in Marston Road.
+        $t$**GRIEVE, Tobias Aurel.** Fifty-three. Steward nine years.
 
 **Previous service:** Corps of Royal Engineers, **Telegraph Battalion**, eleven
-years. Trade on discharge: **cipher clerk**. Discharged at his own request;
-conduct exemplary; a testimonial from a major on the file which uses the word
-"exact" twice.
+years. Trade on discharge: **cipher clerk**.
 
-He holds keys to the steward's room, the cellars, the plate cupboard and **the
-strongbox**. He and Lady Constance are the only two people in the house who
-know the strongbox's four figures, and neither of them set them; they were set
-years ago by the Keeper before Fenner and have never been altered.
+Keys to the steward's room, the cellars and **the strongbox**. He and Lady
+Constance are the only two who know its four figures, and neither of them set
+them.
 
-He keeps the house day-book himself, and has kept it every night for nine
-years.
+He keeps the house day-book, every night for nine years.
 
-No trouble with the law. No debts on file. He has not missed a duty in nine
-years and there is not a word said against him by anyone in the household.$t$)
+No debts. Not a word said against him.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -555,29 +475,21 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000602$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000006$t$::uuid, 2,
         $t$Statement$t$,
-        $t$He gave it standing, with his hands behind him, and gave it once.
+        $t$Given standing, hands behind him, once.
 
 > "The box was counted at a quarter past eleven and locked. I did the ordinary
-> round of the ground floor, put out the hall gas but for the one jet, and went
-> back to my room to write the day-book.
+> round and went back to write the day-book.
 >
-> Her ladyship wound the great clock about half past two and went up — I saw
-> her do it from the far end of the hall. Mrs Amberley had gone before that,
-> ten past, and she signs the porter's book. Miss Marchmont I did not see go,
-> but her cloak was off the peg.
+> Her ladyship wound the great clock about half past two — I saw her from the
+> far end of the hall. Mrs Amberley had gone at ten past. Miss Marchmont I did
+> not see go.
 >
-> That is three of them placed for you, and I do not know what else you want off
-> me.
+> I locked my room at ten minutes to three and left by the area door at ten
+> past. A constable on Candle Lane wished me goodnight at twenty past.
 >
-> I locked my room at ten minutes to three and I left the house by the area
-> door at ten past, and there is a constable on Candle Lane who wished me
-> goodnight at twenty past, and you may ask him.
->
-> I did not go into the winding room. I have never in nine years had cause to go
-> into the winding room. Fenner had his work and I have mine."
+> I did not go into the winding room. I have never in nine years had cause to."
 
-*[Attached: statement of PC 114 D, who confirms passing the subject on Candle
-Lane at about 3.20 a.m., walking, unhurried, and returning his goodnight.]*$t$)
+*[Attached: PC 114 D confirms passing him on Candle Lane about 3.20 a.m.]*$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -585,12 +497,10 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000603$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000006$t$::uuid, 3,
         $t$The Tuesday rota$t$,
-        $t$The house duty board carries **two** names against the counting of the box on
-every night of the week the collection takes money.
+        $t$The board carries **two** names against the counting of the box on every night
+the collection takes money.
 
-Except Tuesday.
-
-Tuesday has carried one name for fourteen months, and it is the same name.
+Except Tuesday. Tuesday has carried one name for **fourteen months**.
 
 | | Counts the box | Second |
 | --- | --- | --- |
@@ -599,9 +509,7 @@ Tuesday has carried one name for fourteen months, and it is the same name.
 | Friday | J. Peck | A. Ellery |
 | Saturday | A. Ellery | T. Grieve |
 
-Asked about it, the footman: "Tuesday's nothing, sir. Tuesday's a dozen old
-gentlemen and a guinea a head. Mr Grieve settled it years back so the rest of
-us get our night. Nobody's complaining, are they."$t$)
+The footman: *"Mr Grieve settled it years back so the rest of us get our night."*$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -609,12 +517,11 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000604$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000006$t$::uuid, 4,
         $t$The day-book, and the numeral$t$,
-        $t$Grieve keeps the house day-book. On the night of the eleventh he closed his
-entry as he always does, with the hour he left the house — and, as he sometimes
-does when he is being particular, he drew the hall dial in the margin rather
-than writing the time in figures.
+        $t$On the night of the eleventh he closed his entry as always — and, as he does
+when being particular, drew the hall dial in the margin instead of writing
+figures.
 
-The sketch is neat. The hands stand at a quarter past three.
+The hands stand at **a quarter past three**.
 
 And the four on his dial is drawn **IV**.
 
@@ -692,19 +599,15 @@ insert into public.folder_pages
 values ($t$0c1a0003-0000-4000-8000-000000000801$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000008$t$::uuid, 1,
         $t$Character and situation$t$,
         $t$**AMBERLEY, Mrs Ruth.** Forty-seven. Widow. Bookkeeper to the collection, two
-evenings a week, six years.
+evenings a week, six years. She keeps books for three other concerns besides.
 
-She also keeps the books for a corn factor, a girls' school and the parish
-vestry. Four sets of books in one town, and — the constable's own note on the
-file — "the most orderly person in this case by a distance."
+The constable's note: *"the most orderly person in this case by a distance."*
 
-She reconciles the subscription takings against the sums banked and writes a
-quarterly note for her ladyship. She holds no key to the strongbox, the
-steward's room or the winding room. She is not permitted to carry money to the
-bank and never has.
+She reconciles the takings against the sums banked. **No key** to the strongbox,
+the steward's room or the winding room, and never permitted to carry money to
+the bank.
 
-She signed out at the porter's desk at ten past two. A neighbour puts her at her
-own door by five and thirty minutes past.$t$)
+Signed out at ten past two. A neighbour puts her at her own door by half past.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -712,21 +615,17 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000802$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000008$t$::uuid, 2,
         $t$Statement$t$,
-        $t$> "I do the takings and the banking sheet and that is all I do. I do not handle
-> money. I have not handled money in six years and I should like that written
-> down first, if you please.
+        $t$> "I do the takings and the banking sheet. I do not handle money, and have not
+> in six years.
 >
-> I went at ten past two. I said goodnight to her ladyship at the porter's desk.
+> I went at ten past two.
 >
 > Mr Fenner I knew to speak to."
 
 She stops.
 
-> "He brought me tea once, when I was at the quarter, and he sat down while I
-> did it, which nobody has ever done in six years. And he asked me how the
-> reconciling worked. Properly asked. Made me draw it out for him.
->
-> [pause]
+> "He brought me tea once, and sat down while I worked, which nobody has done in
+> six years. And he asked how the reconciling worked. Properly asked.
 >
 > I thought at the time he was being kind to me."$t$)
 on conflict (id) do update set
@@ -736,27 +635,21 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000803$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000008$t$::uuid, 3,
         $t$The note she was not allowed to write$t$,
-        $t$The quarterly notes she filed are clean. Folded twice at the back of the file,
-never given to anybody, is a sheet in her own hand:
+        $t$Folded at the back of her file, never given to anybody:
 
 > Tuesdays only. Fourteen months.
 >
 > Short every Tuesday. Never the same sum. Never a round sum — 3s. 4d.,
-> 11s. 9d., £1 1s., £2 5s. A round sum would show. Somebody is taking a
-> *proportion* and rounding it off so that it reads as ordinary drift.
+> 11s. 9d., £2 5s. A round sum would show. Somebody takes a *proportion* and
+> rounds it off so it reads as ordinary drift.
 >
 > Not the box. The box agrees with the tally. It goes between **the tally and
 > the box**.
 >
-> £4 18s. and upward each Tuesday, at a guess. £49 in the year, and I am being
-> generous.
->
-> I was told to leave the Tuesdays. I have left the Tuesdays. I am setting this
-> down for myself.
+> £49 in the year, and I am being generous.
 
-She never wrote a name on it. Asked why: "Because I should have had to be
-certain. And if I am certain I must say it, and if I say it I lose four sets of
-books in a town this size, and I am a widow, and there it is."$t$)
+No name on it. Asked why: *"Because I should have had to be certain. And if I
+say it I lose four sets of books in a town this size."*$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -764,22 +657,17 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000804$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000008$t$::uuid, 4,
         $t$The last thing he asked her$t$,
-        $t$She produced this unprompted at the end of the second interview. She had been
-carrying it in her bag for three weeks.
+        $t$Carried in her bag three weeks.
 
-> "He asked me to draw him how the money moves. From the hand, to the tally, to
-> the bag, to the box, to the bank. I drew it on that.
+> "He asked me to draw how the money moves. Hand, tally, bag, box, bank.
 >
-> And then he asked me the only other thing he ever asked me, which was: *if
-> somebody were taking it, which arrow would it be?*
+> Then he asked the only other thing he ever asked me: *if somebody were taking
+> it, which arrow would it be?*
 >
-> And I put my finger on the one between the tally and the box. Because that is
-> the only arrow with one man standing on it.
+> I put my finger on the one between the tally and the box. Because that is the
+> only arrow with one man standing on it.
 >
-> And he said thank you, and he folded my paper up, and he gave it back to me.
->
-> I thought that was a strange thing to do at the time." She looks at it. "I do
-> not think it strange now."$t$)
+> And he said thank you, and folded my paper up, and gave it back."$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -801,26 +689,20 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000901$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000009$t$::uuid, 1,
         $t$What was behind it$t$,
-        $t$Twelve long-case clocks stand in a row down the Long Gallery. The fourth from
-the door has its dial plate held to the movement by four **brass pins**, and
-the pins are finger-tight. The other eleven are pinned properly and have been
-since Sir Edmund's day.
+        $t$Twelve long-case clocks stand down the Long Gallery. The **fourth from the
+door** has its dial plate held by four brass pins, finger-tight. The other
+eleven are pinned properly.
 
-The tin of four brass dial pins from the winding-room drawer matches them
-exactly.
+The tin of brass pins from the winding-room drawer matches exactly.
 
-The plate lifts clean away. Behind it, in the hollow of the case above the
-movement, in a space about the size of a shoe box:
+Behind the plate:
 
-1. A marbled pocket-book, quarter-bound, much used.
-2. A photograph, cabinet size, of the hall dial.
-3. A second brass key — the twin of the one in his hand, and this one is not
-   bent.
+1. A marbled pocket-book, much used.
+2. A cabinet photograph of the hall dial.
+3. A second brass key — twin of the one in his hand, and not bent.
 
-The dust behind that dial is disturbed in one place only, in the middle, where
-something has sat for a long time. Nobody's hand but Fenner's has been in here.
-
-There is not a single page of any ledger in the cavity.$t$)
+The dust is disturbed in one place only. No hand but Fenner's has been in here.
+No page of any ledger is in the cavity.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -828,12 +710,11 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000902$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000009$t$::uuid, 2,
         $t$The pocket-book: the flyleaf$t$,
-        $t$The flyleaf is blank but for one word, written large, in pencil, and underscored
-twice:
+        $t$Blank but for one word, large, in pencil, underscored twice:
 
 > **LEDGER**
 
-And under it, very small, in the same hand:
+And under it, very small:
 
 > *change it. change it every week. thou wast told.*$t$)
 on conflict (id) do update set
@@ -843,27 +724,20 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000903$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000009$t$::uuid, 3,
         $t$The pocket-book: the honest pages$t$,
-        $t$The first eleven leaves are in plain English. They are not the ledger; they are
-his working.
+        $t$The first eleven leaves are plain English — his working, not the ledger.
+Fourteen months of Tuesdays.
 
-Fourteen months of Tuesdays, one line apiece.
-
-> **T.G.** — Tues. Tally £14 2s. Bagged £13 8s. Short 14s. Nobody counts the bag
-> but him.
+> **T.G.** — Tally £14 2s. Bagged £13 8s. Short 14s. Nobody counts the bag but
+> him.
 >
-> **T.G.** — Tues. Tally £27 10s. Bagged £25 5s. Short £2 5s. A full room, a
-> large lift. He takes a share and not a sum. Never round. Never twice alike.
+> **T.G.** — Tally £27 10s. Bagged £25 5s. Short £2 5s. A share, not a sum.
+> Never round. Never twice alike.
 >
-> **R.A.** — she knows. She has been told to stop. She has stopped. She is not
-> in this. She is underneath it.
+> **R.A.** — she knows. Told to stop. Not in this. She is underneath it.
 >
-> **C.V.** — told R.A. to leave it. Three weeks to Lady Day. She is defending
-> the list and not the man. I keep wanting her to be in it and she is not.
+> **C.V.** — told R.A. to leave it. Defending the list, not the man.
 >
-> **I.M.** — not in it. Not in any part of it. Keep her name out of this book.
-
-Fourteen months of Tuesdays, in a pocket-book, behind the dial of a clock, kept
-by a man who wrote down what hour the milk came.$t$)
+> **I.M.** — not in it. Keep her name out of this book.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -871,37 +745,30 @@ insert into public.folder_pages
   (id, folder_id, page_order, heading, content)
 values ($t$0c1a0003-0000-4000-8000-000000000904$t$::uuid, $t$0c1a0002-0000-4000-8000-000000000009$t$::uuid, 4,
         $t$The photograph$t$,
-        $t$A cabinet photograph, taken with a borrowed camera, of the small brass
-presentation dial in the hall — the dead one, over the coat pegs, that has read
-a quarter past three for twenty years.
+        $t$A photograph of the dead brass dial over the coat pegs — the one that has read
+**a quarter past three** for twenty years.
 
 The coat pegs are on the wrong side of the frame, and the words cut into the
-brass along the bottom of the dial run backwards.
+brass run backwards.
 
 On the reverse, in pencil:
 
 > *the strongbox. what it truly says.*
 
-The strongbox in the steward's room takes four figures. Mr Grieve and Lady
-Constance are the only two people who know them, and neither of them chose
-them: they were set years ago by the Keeper before Fenner and have never been
-changed.
+The strongbox takes **four figures**. Grieve and Lady Constance are the only two
+who know them, and neither chose them.
 
-Fenner did not know them. But the box has a **posting slit** cut in the top —
-so that a man may put a thing in and no man may take a thing out.
+Fenner did not know them. But the box has a **posting slit** in the top — a man
+may put a thing in and no man may take a thing out. A corner of an envelope
+shows from above, and cannot be reached.
 
-The slit is not empty. A corner of an envelope shows from above, and cannot be
-reached.
-
-The Keeper before Fenner set those figures as a joke, and told half the servants'
-hall the joke and never once told anybody the number. Three separate statements
-remember the same sentence:
+The Keeper before Fenner set those figures as a joke and never told anybody the
+number. Three statements remember the same sentence:
 
 > *"The number's on the wall in the hall, if you can read a clock."*
 
-Everyone who heard it looked at the little dead dial, read a quarter past three,
-tried three-one-four, and got nothing. After a while everyone stopped trying
-and asked Mr Grieve to open it instead.$t$)
+Everyone looked at the dead dial, read a quarter past three, tried
+three-one-four, and got nothing.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;

@@ -5,9 +5,8 @@
 - **Kind:** person
 - **Cover label:** No. 4471 · F-04
 
-**The killer.** Grant late — when the players begin asking for him, or at 1:25
-elapsed, whichever comes first. His file reads as the dullest of the five until
-the vesta case is identified, and that is the design.
+**The killer.** Grant late. His file reads as the dullest of the five until the
+vesta case is identified, and that is the design.
 
 ---
 
@@ -15,51 +14,37 @@ the vesta case is identified, and that is the design.
 *[photo: a photograph taken for a servant's character — a man of fifty-three,
 very neat, no expression at all.]*
 
-**GRIEVE, Tobias Aurel.** Fifty-three. Steward of Ashgrove House, nine years.
-Lodges alone in Marston Road.
+**GRIEVE, Tobias Aurel.** Fifty-three. Steward nine years.
 
 **Previous service:** Corps of Royal Engineers, **Telegraph Battalion**, eleven
-years. Trade on discharge: **cipher clerk**. Discharged at his own request;
-conduct exemplary; a testimonial from a major on the file which uses the word
-"exact" twice.
+years. Trade on discharge: **cipher clerk**.
 
-He holds keys to the steward's room, the cellars, the plate cupboard and **the
-strongbox**. He and Lady Constance are the only two people in the house who
-know the strongbox's four figures, and neither of them set them; they were set
-years ago by the Keeper before Fenner and have never been altered.
+Keys to the steward's room, the cellars and **the strongbox**. He and Lady
+Constance are the only two who know its four figures, and neither of them set
+them.
 
-He keeps the house day-book himself, and has kept it every night for nine
-years.
+He keeps the house day-book, every night for nine years.
 
-No trouble with the law. No debts on file. He has not missed a duty in nine
-years and there is not a word said against him by anyone in the household.
+No debts. Not a word said against him.
 
 ---
 
 ## Page 2 — Statement
-He gave it standing, with his hands behind him, and gave it once.
+Given standing, hands behind him, once.
 
 > "The box was counted at a quarter past eleven and locked. I did the ordinary
-> round of the ground floor, put out the hall gas but for the one jet, and went
-> back to my room to write the day-book.
+> round and went back to write the day-book.
 >
-> Her ladyship wound the great clock about half past two and went up — I saw
-> her do it from the far end of the hall. Mrs Amberley had gone before that,
-> ten past, and she signs the porter's book. Miss Marchmont I did not see go,
-> but her cloak was off the peg.
+> Her ladyship wound the great clock about half past two — I saw her from the
+> far end of the hall. Mrs Amberley had gone at ten past. Miss Marchmont I did
+> not see go.
 >
-> That is three of them placed for you, and I do not know what else you want off
-> me.
+> I locked my room at ten minutes to three and left by the area door at ten
+> past. A constable on Candle Lane wished me goodnight at twenty past.
 >
-> I locked my room at ten minutes to three and I left the house by the area
-> door at ten past, and there is a constable on Candle Lane who wished me
-> goodnight at twenty past, and you may ask him.
->
-> I did not go into the winding room. I have never in nine years had cause to go
-> into the winding room. Fenner had his work and I have mine."
+> I did not go into the winding room. I have never in nine years had cause to."
 
-*[Attached: statement of PC 114 D, who confirms passing the subject on Candle
-Lane at about 3.20 a.m., walking, unhurried, and returning his goodnight.]*
+*[Attached: PC 114 D confirms passing him on Candle Lane about 3.20 a.m.]*
 
 ---
 
@@ -67,12 +52,10 @@ Lane at about 3.20 a.m., walking, unhurried, and returning his goodnight.]*
 *[photo: a servants' duty board in a passage, names in chalk, months of
 smudging.]*
 
-The house duty board carries **two** names against the counting of the box on
-every night of the week the collection takes money.
+The board carries **two** names against the counting of the box on every night
+the collection takes money.
 
-Except Tuesday.
-
-Tuesday has carried one name for fourteen months, and it is the same name.
+Except Tuesday. Tuesday has carried one name for **fourteen months**.
 
 | | Counts the box | Second |
 | --- | --- | --- |
@@ -81,9 +64,7 @@ Tuesday has carried one name for fourteen months, and it is the same name.
 | Friday | J. Peck | A. Ellery |
 | Saturday | A. Ellery | T. Grieve |
 
-Asked about it, the footman: "Tuesday's nothing, sir. Tuesday's a dozen old
-gentlemen and a guinea a head. Mr Grieve settled it years back so the rest of
-us get our night. Nobody's complaining, are they."
+The footman: *"Mr Grieve settled it years back so the rest of us get our night."*
 
 ---
 
@@ -91,12 +72,11 @@ us get our night. Nobody's complaining, are they."
 *[photo: a day-book page in a very regular hand, and in the margin a small
 careful sketch of a clock dial.]*
 
-Grieve keeps the house day-book. On the night of the eleventh he closed his
-entry as he always does, with the hour he left the house — and, as he sometimes
-does when he is being particular, he drew the hall dial in the margin rather
-than writing the time in figures.
+On the night of the eleventh he closed his entry as always — and, as he does
+when being particular, drew the hall dial in the margin instead of writing
+figures.
 
-The sketch is neat. The hands stand at a quarter past three.
+The hands stand at **a quarter past three**.
 
 And the four on his dial is drawn **IV**.
 
