@@ -13,6 +13,7 @@ import DeskFloorPlan from "@/components/DeskFloorPlan";
 import DeskLock from "@/components/DeskLock";
 import DeskAccusation from "@/components/DeskAccusation";
 import DeskNotepad from "@/components/DeskNotepad";
+import DeskReady from "@/components/DeskReady";
 import type {
   Accusation,
   AccusationStage,
@@ -427,6 +428,10 @@ export default function TablePage() {
             <DeskNotepad index={items.length} />
           </div>
         )}
+
+        {/* Only ever shown on a case that runs itself. This is the thing that
+            moves it along, in place of a manager reaching for a switch. */}
+        {!busy && <DeskReady />}
       </div>
     </main>
   );

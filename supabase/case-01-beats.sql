@@ -4,12 +4,17 @@
 -- This is docs/case-01/09-run-sheet.md with the manager's judgement replaced
 -- by triggers, so a group on a call with nobody spare can play it through.
 --
--- Each lock is paired: a beat that fires the moment it opens, and a later
--- timed one that hands over the same material having failed. Whichever lands
--- first spends the other, so a group that burns five attempts still sees the
--- rest of the night — which is the thing the manager was there to guarantee.
+-- Nothing here runs on a clock. Every beat that isn't fired by a lock waits
+-- for the whole table to say it is done with what it has.
 --
--- Run AFTER schema-v9.sql and case-01-seed.sql. Idempotent.
+-- Each lock is paired: a beat that fires the moment it opens, and one behind
+-- it that hands over the same material having given up. Whichever lands first
+-- spends the other, so a group that burns five attempts still sees the rest
+-- of the night — which is the thing the manager was there to guarantee. The
+-- give-up beat sits directly behind its success beat in sort order, which is
+-- why only one 'ready' beat may fire per round.
+--
+-- Run AFTER schema-v10.sql and case-01-seed.sql. Idempotent.
 -- ============================================================================
 
 do $$
@@ -66,14 +71,14 @@ The file is on your desk. Start there.$t$,
      $t$Two more files have come up from the registry.
 
 The Keeper himself — and Lady Constance Vane, who winds the great clock every night of her life and lets nobody else touch it.$t$,
-     'elapsed', 10, null, false),
+     'ready', null, null, false),
 
     (b3, v_story, 2,
      $t$Something in pencil$t$,
      $t$The winding book has been examined. On the flyleaf, in the dead man's hand, eight letters that are not a word.
 
 He was hiding something, in a house where he saw everybody every day.$t$,
-     'elapsed', 20, null, false),
+     'ready', null, null, false),
 
     (b4, v_story, 3,
      $t$MERIDIAN$t$,
@@ -87,14 +92,14 @@ It is not his word. It was set by somebody else, in print, three weeks before he
      $t$The Yard's cipher clerk has broken the flyleaf for you, and is not pleased about it. The word was MERIDIAN.
 
 Miss Marchmont's file comes up with it, and a page inside written in the same blocks of five.$t$,
-     'elapsed', 40, null, false),
+     'ready', null, null, false),
 
     (b6, v_story, 5,
      $t$Bell Court$t$,
      $t$A second interview with Miss Marchmont has been taken, and it does not say what she said the first time.
 
 She was not in her room.$t$,
-     'elapsed', 50, null, false),
+     'ready', null, null, false),
 
     (b7, v_story, 6,
      $t$Behind the fourth dial$t$,
@@ -108,21 +113,21 @@ There is a pocket-book behind it, and a photograph, and a key that is not bent.$
      $t$She has told a constable she twice watched Mr Fenner walk the Long Gallery counting along the cases with his hand, and stop at the fourth.
 
 They have lifted its dial plate. It was finger-tight.$t$,
-     'elapsed', 70, null, false),
+     'ready', null, null, false),
 
     (b9, v_story, 8,
      $t$The steward, and the bookkeeper$t$,
      $t$Two more files. Mr Tobias Grieve, steward nine years, against whom there is not one word said by anybody in the household.
 
 And Mrs Amberley, who keeps the books, and who wrote a note she was not allowed to write.$t$,
-     'elapsed', 62, null, false),
+     'ready', null, null, false),
 
     (b10, v_story, 9,
      $t$What is cut into the vesta case$t$,
      $t$QUO FAS ET GLORIA DUCUNT. Where right and glory lead.
 
 It is the motto of the Corps of Royal Engineers — and the case was lying under a bench in a room one man has twice sworn he never entered. He has been asked about it a second time.$t$,
-     'elapsed', 80, null, false),
+     'ready', null, null, false),
 
     (b11, v_story, 10,
      $t$Stop everything$t$,
@@ -133,10 +138,10 @@ Before anybody opens anything else: one name, and one reason, from each of you. 
 
     (b12, v_story, 11,
      $t$Stop everything$t$,
-     $t$You have run out of night.
+     $t$The last leaf stays shut, then. It will keep.
 
-One name, and one reason, from each of you. Nobody sees yours until every answer is in.$t$,
-     'elapsed', 95, null, true),
+You have enough. One name, and one reason, from each of you. Nobody sees yours until every answer is in.$t$,
+     'ready', null, null, true),
 
     (b13, v_story, 12,
      $t$The strongbox$t$,
