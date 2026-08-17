@@ -342,6 +342,67 @@ export default function SessionsPanel() {
     load();
   }
 
+  /**
+   * Hand the case over to itself, or take it back.
+   *
+   * Switching it on advances immediately rather than leaving the table on an
+   * empty desk until somebody's browser next asks — the opening beat should
+   * be there by the time they look.
+   */
+  async function toggleAutoRun(session: Session, next: boolean) {
+    setRows((prev) =>
+      prev.map((r) =>
+        r.session.id === session.id
+          ? { ...r, session: { ...r.session, auto_run: next } }
+          : r,
+      ),
+    );
+
+    const { error } = await supabase
+      .from("sessions")
+      .update({ auto_run: next })
+      .eq("id", session.id);
+
+    if (error) {
+      setError(error.message);
+      load();
+      return;
+    }
+
+    if (next) {
+      const { error: advanceError } = await supabase.rpc("advance_session", {
+        p_session_id: session.id,
+      });
+      if (advanceError) setError(advanceError.message);
+    }
+  }
+
+  /**
+   * Forget which beats this case has had, so the story runs from the top.
+   * Doesn't un-release anything — what is on the desk stays on the desk.
+   */
+  async function replayBeats(session: Session) {
+    if (
+      !window.confirm(
+        `Run ${session.name} from the first beat again? Nothing already released is taken away — they'll just see the story from the start.`,
+      )
+    )
+      return;
+
+    const { error } = await supabase
+      .from("session_beats")
+      .delete()
+      .eq("session_id", session.id);
+
+    if (error) {
+      setError(error.message);
+      return;
+    }
+
+    await supabase.rpc("advance_session", { p_session_id: session.id });
+    load();
+  }
+
   /** Move a case between closed / open / revealed. Settling is separate. */
   async function moveStage(session: Session, stage: AccusationStage) {
     if (
@@ -477,14 +538,6 @@ export default function SessionsPanel() {
                     >
                       {session.status.toUpperCase()}
                     </span>
-                    {session.auto_run && (
-                      <span
-                        title="This case releases its own beats on a timer and as locks are opened. The switches below still work, and still add to what it has released."
-                        className="typewriter border border-[#5f8a3a]/60 px-2 py-0.5 text-[9px] tracking-[0.14em] text-[#9ecb6e]"
-                      >
-                        RUNS ITSELF
-                      </span>
-                    )}
                   </div>
                   <p className="typewriter mt-0.5 text-[10px] tracking-[0.14em] text-[#8a7b60]">
                     {storyline?.title ?? "—"}
@@ -499,6 +552,46 @@ export default function SessionsPanel() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
+                  {/* The case pacing itself, or you pacing it. */}
+                  <label className="flex items-center gap-2 border border-[#3a2e22] px-2.5 py-1.5">
+                    <span className="typewriter text-[9px] leading-tight tracking-[0.14em] text-[#8a7b60]">
+                      RUNS
+                      <br />
+                      ITSELF
+                    </span>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={session.auto_run}
+                      aria-label={`${session.auto_run ? "Take back" : "Hand over"} the pacing of ${session.name}`}
+                      onClick={() => toggleAutoRun(session, !session.auto_run)}
+                      className={`h-6 w-12 shrink-0 rounded-full border transition ${
+                        session.auto_run
+                          ? "border-[#5f8a3a] bg-[#5f8a3a]/30"
+                          : "border-[#4a3a2a] bg-black/40"
+                      }`}
+                    >
+                      <span
+                        className={`block h-4 w-4 rounded-full transition-transform ${
+                          session.auto_run
+                            ? "translate-x-[1.6rem] bg-[#9ecb6e]"
+                            : "translate-x-1 bg-[#6b5f4a]"
+                        }`}
+                      />
+                    </button>
+                  </label>
+
+                  {session.auto_run && (
+                    <button
+                      type="button"
+                      onClick={() => replayBeats(session)}
+                      title="Forget which beats this case has had and run the story from the top. Nothing already released is taken away."
+                      className="btn btn-ghost btn-sm"
+                    >
+                      FROM THE TOP
+                    </button>
+                  )}
+
                   <button
                     type="button"
                     onClick={() =>
