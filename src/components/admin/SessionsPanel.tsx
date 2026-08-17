@@ -378,28 +378,30 @@ export default function SessionsPanel() {
   }
 
   /**
-   * Forget which beats this case has had, so the story runs from the top.
-   * Doesn't un-release anything — what is on the desk stays on the desk.
+   * Put a case back to its first beat.
+   *
+   * This has to unwind what the triggers read, not just which beats have
+   * fired. Forgetting the beats alone re-fires every lock_solved beat at
+   * once, because the locks are still open — which is what it did before.
    */
-  async function replayBeats(session: Session) {
+  async function restartCase(session: Session) {
     if (
       !window.confirm(
-        `Run ${session.name} from the first beat again? Nothing already released is taken away — they'll just see the story from the start.`,
+        `Restart ${session.name} from the first beat?\n\n` +
+          `This takes back everything released, wipes the locks they have opened and their attempts, and clears the accusation.\n\n` +
+          `Their pinboard is left alone.`,
       )
     )
       return;
 
-    const { error } = await supabase
-      .from("session_beats")
-      .delete()
-      .eq("session_id", session.id);
+    const { error } = await supabase.rpc("restart_session", {
+      p_session_id: session.id,
+    });
 
     if (error) {
       setError(error.message);
       return;
     }
-
-    await supabase.rpc("advance_session", { p_session_id: session.id });
     load();
   }
 
@@ -581,16 +583,14 @@ export default function SessionsPanel() {
                     </button>
                   </label>
 
-                  {session.auto_run && (
-                    <button
-                      type="button"
-                      onClick={() => replayBeats(session)}
-                      title="Forget which beats this case has had and run the story from the top. Nothing already released is taken away."
-                      className="btn btn-ghost btn-sm"
-                    >
-                      FROM THE TOP
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => restartCase(session)}
+                    title="Put this case back to its first beat: take back what has been released, wipe the locks they have opened, and clear the accusation. Their pinboard is left alone."
+                    className="btn btn-danger btn-sm"
+                  >
+                    RESTART
+                  </button>
 
                   <button
                     type="button"
