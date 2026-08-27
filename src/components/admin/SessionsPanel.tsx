@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabase/client";
 import type {
   Accusation,
   AccusationStage,
+  Evidence,
   Folder,
   FloorPlan,
   LockPublic,
@@ -57,6 +58,13 @@ export default function SessionsPanel() {
    */
   const [accusationError, setAccusationError] = useState<string | null>(null);
 
+  /**
+   * Set of folder IDs that have at least one evidence card. Used so the
+   * "Release All Evidence" button only touches folders that carry clues.
+   */
+  const [evidenceFolderIds, setEvidenceFolderIds] = useState<Set<string>>(new Set());
+  const [evidenceItems, setEvidenceItems] = useState<Evidence[]>([]);
+
   const [soloFor, setSoloFor] = useState<Record<string, string>>({});
   const [pending, setPending] = useState<Set<string>>(new Set());
   const [openId, setOpenId] = useState<string | null>(null);
@@ -80,6 +88,7 @@ export default function SessionsPanel() {
       playersRes,
       foundRes,
       accusationRes,
+      evidenceRes,
     ] = await Promise.all([
       supabase.from("sessions").select("*").order("created_at", { ascending: false }),
       supabase.from("storylines").select("*"),
@@ -101,6 +110,8 @@ export default function SessionsPanel() {
         .select("player_id, floor_plan_id")
         .eq("was_correct", true),
       supabase.from("accusations").select("*").order("created_at"),
+      // Admin reads all evidence regardless of RLS (is_admin() is true here).
+      supabase.from("evidence").select("id, folder_id, title, sort_order").order("sort_order"),
     ]);
 
     const firstError =
@@ -115,6 +126,16 @@ export default function SessionsPanel() {
       setLoading(false);
       return;
     }
+
+    const ev = (evidenceRes.data ?? []) as Evidence[];
+    setEvidenceItems(ev);
+    setEvidenceFolderIds(
+      new Set(
+        ev
+          .map((e) => e.folder_id)
+          .filter((id): id is string => id !== null),
+      ),
+    );
 
     const storylines = new Map(
       ((storyRes.data ?? []) as Storyline[]).map((s) => [s.id, s]),
@@ -457,6 +478,60 @@ export default function SessionsPanel() {
     load();
   }
 
+  /**
+   * Grant all folders that have at least one evidence card to a session.
+   * One press puts every clue in the drawer at once.
+   */
+  async function grantAllEvidence(sessionId: string) {
+    const foldersWithEvidence = folders.filter((f) => evidenceFolderIds.has(f.id));
+    if (foldersWithEvidence.length === 0) return;
+    await Promise.all(
+      foldersWithEvidence.map((f) =>
+        toggleGroup(
+          "session_access",
+          "folder_id",
+          folderAccess,
+          setFolderAccess,
+          sessionId,
+          f.id,
+          true,
+        ),
+      ),
+    );
+  }
+
+  /**
+   * Revoke all evidence-holding folders from a session, then delete every
+   * evidence pin already placed on the board. Calls the revoke_evidence_access
+   * RPC introduced in schema-v12.
+   */
+  async function revokeAllEvidence(sessionId: string) {
+    if (
+      !window.confirm(
+        "Retract all evidence? This removes the clue folders from the group\u2019s desk AND deletes any evidence cards they have already pinned to the board.",
+      )
+    )
+      return;
+
+    const { error: rpcError } = await supabase.rpc("revoke_evidence_access", {
+      p_session_id: sessionId,
+    });
+
+    if (rpcError) {
+      setError(rpcError.message);
+      return;
+    }
+
+    // Optimistically clear local folder-access state for evidence folders.
+    setFolderAccess((prev) => {
+      const next = new Set(prev);
+      for (const folderId of evidenceFolderIds) {
+        next.delete(key(sessionId, folderId));
+      }
+      return next;
+    });
+  }
+
   /** Frees a player to pick again — the only way past the one-way choice. */
   async function releasePlayer(player: Player) {
     if (
@@ -642,6 +717,123 @@ export default function SessionsPanel() {
                       </li>
                     )}
                   </ul>
+
+                  {/* Evidence — bulk release / retract */}
+                  {(() => {
+                    const evidenceFoldersHere = relevantFolders.filter((f) =>
+                      evidenceFolderIds.has(f.id),
+                    );
+                    const allReleased =
+                      evidenceFoldersHere.length > 0 &&
+                      evidenceFoldersHere.every((f) =>
+                        folderAccess.has(key(session.id, f.id)),
+                      );
+                    return (
+                      <div className="mb-6 border-b border-[#3a2e22] pb-6">
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <div>
+                            <p className="typewriter text-[10px] tracking-[0.2em] text-[#d8b268]">
+                              EVIDENCE
+                            </p>
+                            <p className="typewriter mt-0.5 text-[9px] leading-relaxed tracking-[0.12em] text-[#5c5344]">
+                              {evidenceItems.filter(
+                                (e) =>
+                                  e.folder_id &&
+                                  relevantFolders.some((f) => f.id === e.folder_id),
+                              ).length}{" "}
+                              CLUE
+                              {evidenceItems.filter(
+                                (e) =>
+                                  e.folder_id &&
+                                  relevantFolders.some((f) => f.id === e.folder_id),
+                              ).length === 1
+                                ? ""
+                                : "S"}{" "}
+                              ACROSS {evidenceFoldersHere.length} FOLDER
+                              {evidenceFoldersHere.length === 1 ? "" : "S"}
+                            </p>
+                          </div>
+                          <div className="flex flex-wrap gap-2">
+                            <button
+                              type="button"
+                              disabled={allReleased || evidenceFoldersHere.length === 0}
+                              onClick={() => grantAllEvidence(session.id)}
+                              className="btn btn-go btn-sm disabled:opacity-40"
+                            >
+                              RELEASE ALL
+                            </button>
+                            <button
+                              type="button"
+                              disabled={evidenceFoldersHere.length === 0}
+                              onClick={() => revokeAllEvidence(session.id)}
+                              className="btn btn-danger btn-sm disabled:opacity-40"
+                            >
+                              RETRACT ALL + WIPE PINS
+                            </button>
+                          </div>
+                        </div>
+
+                        {evidenceFoldersHere.length > 0 ? (
+                          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                            {evidenceFoldersHere.map((f) => {
+                              const released = folderAccess.has(
+                                key(session.id, f.id),
+                              );
+                              const clueCount = evidenceItems.filter(
+                                (e) => e.folder_id === f.id,
+                              ).length;
+                              return (
+                                <li key={f.id}>
+                                  <label className="flex items-center justify-between gap-3 border border-[#3a2e22] px-3 py-2">
+                                    <span className="typewriter min-w-0 flex-1 text-[12px] leading-tight tracking-[0.06em] text-[#d8b268]">
+                                      {f.cover_label ?? f.title}
+                                      <span className="block text-[9px] tracking-[0.1em] text-[#5c5344]">
+                                        {clueCount} CLUE{clueCount === 1 ? "" : "S"}
+                                      </span>
+                                    </span>
+                                    <button
+                                      type="button"
+                                      role="switch"
+                                      aria-checked={released}
+                                      aria-label={`${released ? "Retract" : "Release"} evidence in ${f.cover_label ?? f.title}`}
+                                      disabled={pending.has(key(session.id, f.id))}
+                                      onClick={() =>
+                                        toggleGroup(
+                                          "session_access",
+                                          "folder_id",
+                                          folderAccess,
+                                          setFolderAccess,
+                                          session.id,
+                                          f.id,
+                                        )
+                                      }
+                                      className={`h-7 w-14 shrink-0 rounded-full border transition disabled:opacity-50 ${
+                                        released
+                                          ? "border-[#5f8a3a] bg-[#5f8a3a]/30"
+                                          : "border-[#4a3a2a] bg-black/40"
+                                      }`}
+                                    >
+                                      <span
+                                        className={`block h-5 w-5 rounded-full transition-transform ${
+                                          released
+                                            ? "translate-x-[1.9rem] bg-[#9ecb6e]"
+                                            : "translate-x-1 bg-[#6b5f4a]"
+                                        }`}
+                                      />
+                                    </button>
+                                  </label>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        ) : (
+                          <p className="typewriter mt-2 text-[10px] text-[#6b5f4a]">
+                            THIS STORYLINE HAS NO EVIDENCE YET.
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })()}
 
                   {/* Files */}
                   <ReleaseGroupGrid

@@ -186,6 +186,10 @@ row where a player has set it.
 
 ## Notes
 
+- **Planned event mode:** make the shared pinboard read-only for players by
+  default. The game manager retains full control and may nominate one or more
+  team scribes to add, move, edit, and remove pins. This keeps hosted events
+  orderly and reduces Realtime traffic.
 - **The page turn is hand-rolled**, not `react-pageflip`. That package targets
   React 17; under React 19 it duplicates its children and never unhides the
   first page. `FileBook.tsx` does it with CSS 3D instead — no dependency, and
