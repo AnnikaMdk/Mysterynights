@@ -1,22 +1,42 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import FogBackground from "@/components/FogBackground";
-import OldClock from "@/components/OldClock";
+import { useRouter, useSearchParams } from "next/navigation";
 import SettingsMenu from "@/components/SettingsMenu";
+import ClassicNoirLanding from "@/components/ClassicNoirLanding";
+import CyberCiaLanding from "@/components/CyberCiaLanding";
 import { useSettings } from "@/lib/settings";
 import { useSession } from "@/components/SessionProvider";
 import { supabase } from "@/lib/supabase/client";
+import { useTheme } from "@/components/ThemeProvider";
+import { isTheme, type Theme } from "@/lib/theme";
 
 export default function StartScreen() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { settings } = useSettings();
+  const { theme: resolvedTheme, setOverride, canOverride } = useTheme();
   const { user, player, session, loading, refreshPlayer } = useSession();
+
   const [quit, setQuit] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // ?theme= is a look-at-it shortcut for sharing a link, so it wins for this
+  // render only and is never written anywhere. Everything else — the override,
+  // the case, the cookie — is already resolved by ThemeProvider, which is also
+  // what the server painted from. Resolving it a second time here is what
+  // caused the hydration mismatch this replaced.
+  const paramTheme = searchParams.get("theme");
+  const activeTheme: Theme = isTheme(paramTheme) ? paramTheme : resolvedTheme;
+
+  function toggleTheme() {
+    // Flipping it by hand is an explicit choice, so it is stored as the
+    // override and outranks whatever the case asks for until it's cleared
+    // from the field kit.
+    setOverride(activeTheme === "noir" ? "cyber_cia" : "noir");
+  }
 
   function enterGame() {
     router.push(user ? "/table" : "/login");
@@ -57,109 +77,94 @@ export default function StartScreen() {
 
   if (quit) {
     return (
-      <main className="relative flex min-h-screen flex-col items-center justify-center bg-black px-6">
-        <p className="typewriter animate-pulse text-center text-xs tracking-[0.4em] text-[#6b5836] sm:text-sm">
-          THE LIGHT GOES OUT.
+      <main className="relative flex min-h-screen flex-col items-center justify-center bg-black px-6 font-mono">
+        <p className="animate-pulse text-center text-xs tracking-[0.35em] text-[var(--th-accent-soft)] sm:text-sm">
+          {activeTheme === "cyber_cia"
+            ? "CARRIER LOST. TERMINAL OFFLINE."
+            : "THE LIGHT GOES OUT."}
         </p>
         <button
           type="button"
           onClick={() => setQuit(false)}
-          className="typewriter mt-8 text-[11px] tracking-[0.25em] text-[#3a3128] transition hover:text-[#8a6a2e]"
+          className="mt-8 text-[11px] tracking-[0.25em] text-[var(--th-text-dim)] transition hover:text-[var(--th-accent)]"
         >
-          [ COME BACK ]
+          {activeTheme === "cyber_cia" ? "[ RECONNECT TO SECURE NODE ]" : "[ COME BACK ]"}
         </button>
       </main>
     );
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#070605]">
-      {settings.fog ? (
-        <FogBackground />
-      ) : (
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,#241d16_0%,#100d0a_45%,#050404_100%)]"
-        />
-      )}
-
-      <div
-        aria-hidden
-        className={`pointer-events-none absolute inset-0 z-10 ${
-          settings.fog ? "vignette-soft" : "vignette"
-        }`}
-      />
-      {settings.grain && (
-        <div aria-hidden className="grain pointer-events-none absolute inset-0 z-10" />
-      )}
-
+    <main className="relative min-h-screen overflow-hidden">
+      {/* Universal Settings Menu (field kit) */}
       <SettingsMenu />
 
-      <div className="relative z-20 flex min-h-screen flex-col items-center justify-center px-5 py-16 sm:px-6">
-        <p className="typewriter mb-6 text-center text-[9px] tracking-[0.4em] text-[#6b5836] sm:text-xs sm:tracking-[0.55em]">
-          CONFIDENTIAL · DO NOT REMOVE FROM PREMISES
-        </p>
-
-        <div className="flicker drift relative">
-          <OldClock className="h-[clamp(180px,44vmin,340px)] w-[clamp(180px,44vmin,340px)] drop-shadow-[0_18px_50px_rgba(0,0,0,0.9)]" />
-        </div>
-
-        <h1 className="typewriter mt-8 text-center text-[clamp(1.6rem,7vw,3rem)] leading-tight tracking-[0.22em] text-[#d9cbb0] drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)] sm:tracking-[0.3em]">
-          MYSTERY NIGHTS
-        </h1>
-        <p className="mt-3 max-w-md text-center text-[10px] leading-relaxed tracking-[0.16em] text-[#8d7f66] sm:text-xs sm:tracking-[0.18em]">
-          SOMEBODY IS ALWAYS LYING. EVERYTHING ELSE FOLLOWS FROM THAT.
-        </p>
-
-        <div className="mt-10 flex w-full max-w-xs flex-col items-stretch justify-center gap-4 sm:mt-12 sm:max-w-none sm:flex-row sm:gap-6">
+      {/* A preview switch, for the game manager only. What players get is
+          the house setting in the Control Room — this is so you can look at
+          the other entrance without changing what the door says. */}
+      {canOverride && (
+        <div className="fixed top-4 left-4 z-[60] sm:top-5 sm:left-6">
           <button
             type="button"
-            onClick={enterGame}
-            className="btn btn-primary min-w-[13rem] py-4 text-sm tracking-[0.24em] transition-transform duration-300 hover:-translate-y-0.5 sm:py-3"
+            onClick={toggleTheme}
+            title="Preview the other entrance — players see the house setting"
+            className="flex items-center gap-2 border border-[var(--th-line)] bg-[var(--th-night-soft)]/85 px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-[var(--th-text-dim)] shadow-lg backdrop-blur-md transition duration-300 hover:border-[var(--th-accent)] hover:text-[var(--th-accent)]"
           >
-            {user ? "RESUME" : "ENTER GAME"}
-          </button>
-
-          <button
-            type="button"
-            onClick={quitGame}
-            className="btn btn-ghost min-w-[13rem] py-4 text-sm tracking-[0.24em] transition-transform duration-300 hover:-translate-y-0.5 sm:py-3"
-          >
-            QUIT
+            <span className="opacity-60">PREVIEW</span>
+            <span className="font-bold text-[var(--th-text)]">
+              {activeTheme === "cyber_cia" ? "CIA TERMINAL" : "1947 NOIR"}
+            </span>
+            <span className="text-[9px] opacity-75">⇄</span>
           </button>
         </div>
+      )}
 
-        <p className="typewriter mt-10 h-4 text-center text-[9px] tracking-[0.22em] text-[#5c5344] sm:text-[10px] sm:tracking-[0.25em]">
-          {loading
-            ? ""
-            : player
-              ? `SIGNED IN AS ${player.name.toUpperCase()}`
-              : ""}
-        </p>
+      {/* The Landing View */}
+      <div className="transition-opacity duration-500">
+        {activeTheme === "cyber_cia" ? (
+          <CyberCiaLanding
+            onEnter={enterGame}
+            onQuit={quitGame}
+            user={user}
+            player={player}
+            session={session}
+            loading={loading}
+          />
+        ) : (
+          <ClassicNoirLanding
+            onEnter={enterGame}
+            onQuit={quitGame}
+            user={user}
+            player={player}
+            session={session}
+            loading={loading}
+            settings={settings}
+          />
+        )}
       </div>
 
-      {/* Quitting a case is a real thing to do, so make them mean it. */}
+      {/* Leave Case Confirmation Dialog (Shared logic and RPC with theme-adaptive styling) */}
       {confirmLeave && session && (
-        <div className="fixed inset-0 z-[80] grid place-items-center bg-black/80 p-4 backdrop-blur-sm">
-          <div className="paper grain animate-[riseIn_.3s_ease-out] w-full max-w-sm rotate-[-0.5deg] p-6 shadow-[0_24px_60px_rgba(0,0,0,.9)] sm:p-7">
-            <div className="relative z-10">
-              <p className="typewriter text-[9px] tracking-[0.24em] text-[#6b5836]">
-                LEAVING THE CASE
-              </p>
-              <h2 className="typewriter mt-1 text-lg leading-tight text-[#2c231a]">
-                STEP OFF {session.name.toUpperCase()}?
+        <div className="fixed inset-0 z-[80] grid place-items-center bg-black/85 p-4 backdrop-blur-sm">
+          {activeTheme === "cyber_cia" ? (
+            <div className="w-full max-w-sm rounded border border-[#00e5ff]/40 bg-[#06121f] p-6 font-mono shadow-[0_0_40px_rgba(0,0,0,0.95)] sm:p-7">
+              <div className="flex items-center gap-2 text-[9px] tracking-[0.25em] text-[#ff3b30]">
+                <span className="rec-pulse h-2 w-2 rounded-full bg-[#ff3b30]" />
+                TERMINATING ACTIVE SESSION
+              </div>
+              <h2 className="mt-2 text-base font-bold tracking-wider text-[#e3f4f2]">
+                STEP OFF OPERATION {session.name.toUpperCase()}?
               </h2>
-              <p className="dossier-body mt-3">
-                {
-                  "The board stays exactly as you left it, and so does\neverything you pinned. You can walk back in with the\ncode whenever you want."
-                }
+              <p className="mt-3 text-[11px] leading-relaxed text-[#7ea1a6]">
+                The pinboard and all decrypted evidence remain intact on the secure server.
+                You can re-authenticate with the operation join code at any time.
               </p>
-              <p className="typewriter mt-3 text-[11px] tracking-[0.24em] text-[#7d1f16]">
-                CODE {session.join_code}
+              <p className="mt-3 text-[11px] tracking-widest text-[#00ff9d]">
+                JOIN CODE: {session.join_code}
               </p>
 
               {error && (
-                <p className="mt-3 font-mono text-[11px] text-[#7d1f16]">{error}</p>
+                <p className="mt-3 text-[11px] text-[#ff3b30]">{error}</p>
               )}
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -167,9 +172,9 @@ export default function StartScreen() {
                   type="button"
                   onClick={leaveCase}
                   disabled={leaving}
-                  className="btn btn-primary"
+                  className="rounded border border-[#ff3b30] bg-[#ff3b30]/20 px-4 py-2 text-xs font-bold tracking-wider text-[#ff3b30] transition hover:bg-[#ff3b30] hover:text-[#04080e]"
                 >
-                  {leaving ? "LEAVING…" : "LEAVE THE CASE"}
+                  {leaving ? "SEVERING…" : "SEVER UPLINK"}
                 </button>
                 <button
                   type="button"
@@ -178,13 +183,58 @@ export default function StartScreen() {
                     setError(null);
                   }}
                   disabled={leaving}
-                  className="typewriter text-[11px] tracking-[0.16em] text-[#6b5836] underline underline-offset-4"
+                  className="text-[11px] tracking-wider text-[#6f8f92] hover:text-[#cfe6e2] underline underline-offset-4"
                 >
-                  STAY ON IT
+                  MAINTAIN CONNECTION
                 </button>
               </div>
             </div>
-          </div>
+          ) : (
+            <div className="paper grain animate-[riseIn_.3s_ease-out] w-full max-w-sm rotate-[-0.5deg] p-6 shadow-[0_24px_60px_rgba(0,0,0,.9)] sm:p-7">
+              <div className="relative z-10">
+                <p className="typewriter text-[9px] tracking-[0.24em] text-[#6b5836]">
+                  LEAVING THE CASE
+                </p>
+                <h2 className="typewriter mt-1 text-lg leading-tight text-[#2c231a]">
+                  STEP OFF {session.name.toUpperCase()}?
+                </h2>
+                <p className="dossier-body mt-3">
+                  {
+                    "The board stays exactly as you left it, and so does\neverything you pinned. You can walk back in with the\ncode whenever you want."
+                  }
+                </p>
+                <p className="typewriter mt-3 text-[11px] tracking-[0.24em] text-[#7d1f16]">
+                  CODE {session.join_code}
+                </p>
+
+                {error && (
+                  <p className="mt-3 font-mono text-[11px] text-[#7d1f16]">{error}</p>
+                )}
+
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={leaveCase}
+                    disabled={leaving}
+                    className="btn btn-primary"
+                  >
+                    {leaving ? "LEAVING…" : "LEAVE THE CASE"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setConfirmLeave(false);
+                      setError(null);
+                    }}
+                    disabled={leaving}
+                    className="typewriter text-[11px] tracking-[0.16em] text-[#6b5836] underline underline-offset-4"
+                  >
+                    STAY ON IT
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       )}
     </main>

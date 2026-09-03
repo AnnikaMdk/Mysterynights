@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { THEMES, THEME_LABELS, type Theme } from "@/lib/theme";
 import { useSettings } from "@/lib/settings";
 import { useSession } from "@/components/SessionProvider";
 
@@ -223,6 +224,33 @@ export default function SettingsMenu() {
                   )}
                 </div>
               </section>
+
+              {/* Admins only. The entrance is the game manager's to set —
+                  a player who could flip it here would be overriding the
+                  house setting for themselves. See supabase/schema-v14.sql. */}
+              {isAdmin && (
+              <section className="mt-5">
+                <p className="typewriter text-[10px] tracking-[0.2em] text-[#6b5836]">
+                  STATION THEME
+                </p>
+                <select
+                  value={settings.theme ?? ""}
+                  onChange={(e) =>
+                    update({
+                      theme: e.target.value === "" ? null : (e.target.value as Theme),
+                    })
+                  }
+                  className="dossier-body mt-2 w-full border border-[#6b5836]/50 bg-[#e8dcc4]/40 p-1.5 text-[12px] focus:border-[#7d1f16] focus:outline-none"
+                >
+                  <option value="">Follow the case</option>
+                  {THEMES.map((t) => (
+                    <option key={t} value={t}>
+                      {THEME_LABELS[t]}
+                    </option>
+                  ))}
+                </select>
+              </section>
+              )}
 
               <p className="typewriter mt-5 border-t border-[#6b5836]/40 pt-2 text-[9px] tracking-[0.18em] text-[#6b5836]">
                 MYSTERY NIGHTS · CASE FILE OPEN

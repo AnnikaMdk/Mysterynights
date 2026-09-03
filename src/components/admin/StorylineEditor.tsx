@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
+import { coerceTheme, THEMES, THEME_LABELS, type Theme } from "@/lib/theme";
 import ImageDrop from "@/components/ImageDrop";
 import type { Folder, Storyline, StorylineSolution } from "@/lib/types";
 
@@ -15,6 +16,13 @@ export default function StorylineEditor() {
   const [error, setError] = useState<string | null>(null);
   const [savingId, setSavingId] = useState<string | null>(null);
   const [counts, setCounts] = useState<Record<string, number>>({});
+
+  /**
+   * The entrance a visitor gets before they are on any case. One row in
+   * app_settings, admin-write only — deliberately not a player preference.
+   * See supabase/schema-v14.sql.
+   */
+  const [landingTheme, setLandingTheme] = useState<Theme | null>(null);
 
   /** The names a player can be accused of, per storyline. */
   const [suspects, setSuspects] = useState<
@@ -35,6 +43,14 @@ export default function StorylineEditor() {
           .order("sort_order"),
         supabase.from("storyline_solutions").select("*"),
       ]);
+
+      // Its own read: it isn't per-storyline, and a failure here should cost
+      // the front-door control, not the whole case list.
+      const { data: house } = await supabase
+        .from("app_settings")
+        .select("landing_theme")
+        .maybeSingle();
+      if (house) setLandingTheme(coerceTheme(house.landing_theme));
 
       if (storyRes.error) {
         setError(storyRes.error.message);
@@ -118,6 +134,7 @@ export default function StorylineEditor() {
         blurb: item.blurb,
         cover_image_url: item.cover_image_url,
         is_published: item.is_published,
+        theme: item.theme,
       })
       .eq("id", item.id);
 
@@ -148,6 +165,23 @@ export default function StorylineEditor() {
     setSavingId(null);
   }
 
+  async function saveLandingTheme(next: Theme) {
+    const previous = landingTheme;
+    setLandingTheme(next);
+
+    const { error } = await supabase
+      .from("app_settings")
+      .update({ landing_theme: next, updated_at: new Date().toISOString() })
+      .eq("id", true);
+
+    // Put it back if the write was refused, rather than showing a switch that
+    // says one thing while the database says another.
+    if (error) {
+      setLandingTheme(previous);
+      setError(error.message);
+    }
+  }
+
   async function remove(id: string) {
     if (
       !window.confirm(
@@ -175,6 +209,37 @@ export default function StorylineEditor() {
           {error}
         </p>
       )}
+
+      {/* The front door. Separate from the list because it is not a property
+          of any one case — it is what somebody sees before they have picked
+          one, and at an event it is what is on the projector. */}
+      <div className="mb-6 border border-dashed border-[#6b5836]/50 p-4">
+        <p className="typewriter text-[9px] tracking-[0.22em] text-[#6b5836]">
+          THE FRONT DOOR — WHAT VISITORS SEE BEFORE A CASE
+        </p>
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          {THEMES.map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => saveLandingTheme(t)}
+              disabled={landingTheme === null}
+              className={`typewriter border px-3 py-1.5 text-[10px] tracking-[0.16em] transition ${
+                landingTheme === t
+                  ? "border-[#7d1f16] bg-[#7d1f16]/15 text-[#7d1f16]"
+                  : "border-[#6b5836]/50 text-[#6b5836] hover:border-[#7d1f16]"
+              }`}
+            >
+              {THEME_LABELS[t]}
+            </button>
+          ))}
+        </div>
+        <p className="dossier-body mt-2 text-[11px]">
+          {landingTheme === null
+            ? "Not loaded — run supabase/schema-v14.sql if this stays blank."
+            : "Once a group is on a case, that case's own theme takes over. Players cannot change either."}
+        </p>
+      </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="typewriter text-[11px] leading-relaxed tracking-[0.14em] text-[#8a7b60]">
@@ -237,6 +302,28 @@ export default function StorylineEditor() {
                 prefix="storylines"
                 onChange={(url) => edit(item.id, { cover_image_url: url })}
               />
+
+              {/* The theme lives on the case, not in a player's browser, so
+                  that everyone at one table sees the same world. See
+                  supabase/schema-v13.sql. */}
+              <div className="mt-3">
+                <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                  THE WORLD IT IS PLAYED IN
+                </p>
+                <select
+                  value={item.theme}
+                  onChange={(e) =>
+                    edit(item.id, { theme: e.target.value as Theme })
+                  }
+                  className="dossier-body mt-1 w-full border border-[#6b5836]/50 bg-[#e8dcc4]/40 p-2 focus:border-[#7d1f16] focus:outline-none"
+                >
+                  {THEMES.map((t) => (
+                    <option key={t} value={t}>
+                      {THEME_LABELS[t]}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
               <label className="mt-3 flex cursor-pointer items-center gap-2 text-[12px] text-[#2c231a]">
                 <input

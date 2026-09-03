@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
 import { Special_Elite, Courier_Prime } from "next/font/google";
 import SessionProvider from "@/components/SessionProvider";
 import FogTransition from "@/components/FogTransition";
 import Ambience from "@/components/Ambience";
 import BadgeIntake from "@/components/BadgeIntake";
+import ThemeProvider from "@/components/ThemeProvider";
+import { coerceTheme, DEFAULT_THEME, THEME_COOKIE } from "@/lib/theme";
+import { createClient } from "@/lib/supabase/server";
 import "./globals.css";
 
 const specialElite = Special_Elite({
@@ -32,17 +36,42 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // The theme has to be on <html> in the very first byte the server sends.
+  // localStorage is not readable during SSR, so a client-only resolve would
+  // paint noir, hydrate, and visibly snap to the other theme on every load.
+  //
+  // The house setting is read here rather than in the browser so that even a
+  // visitor with no cookie — a first arrival, the projector at an event —
+  // gets the manager's entrance on the first frame instead of a flash of
+  // noir. It is a public row, so this works signed out.
+  const [cookieStore, supabase] = await Promise.all([cookies(), createClient()]);
+
+  const { data: house } = await supabase
+    .from("app_settings")
+    .select("landing_theme")
+    .maybeSingle();
+
+  // The cookie is the fallback, not the answer: it is a mirror of whatever
+  // was resolved last time, and only matters if app_settings is unreadable
+  // (the migration hasn't been run yet, say).
+  const cookieTheme = cookieStore.get(THEME_COOKIE)?.value;
+  const houseTheme = house?.landing_theme ?? cookieTheme ?? DEFAULT_THEME;
+  const theme = coerceTheme(houseTheme);
+
   return (
     <html
       lang="en"
+      data-theme={theme}
       className={`${specialElite.variable} ${courierPrime.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#0b0a09]">
+      <body className="flex min-h-full flex-col bg-[var(--th-night)]">
         <SessionProvider>
-          <Ambience />
-          <BadgeIntake />
-          <FogTransition>{children}</FogTransition>
+          <ThemeProvider initialTheme={theme} houseTheme={coerceTheme(house?.landing_theme ?? theme)}>
+            <Ambience />
+            <BadgeIntake />
+            <FogTransition>{children}</FogTransition>
+          </ThemeProvider>
         </SessionProvider>
       </body>
     </html>

@@ -11,12 +11,19 @@ import {
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase/client";
 import type { Player, Session } from "@/lib/types";
+import { coerceTheme, type Theme } from "@/lib/theme";
 
 type SessionValue = {
   user: User | null;
   player: Player | null;
   /** The case the player is currently in, if they've picked one. */
   session: Session | null;
+  /**
+   * The theme the current case asks for, or null when there is no case (or
+   * it hasn't loaded yet). This is only half the answer — a player's own
+   * field-kit override beats it. ThemeSync does the resolving.
+   */
+  storylineTheme: Theme | null;
   isAdmin: boolean;
   loading: boolean;
   refreshPlayer: () => Promise<void>;
@@ -27,6 +34,7 @@ const SessionContext = createContext<SessionValue>({
   user: null,
   player: null,
   session: null,
+  storylineTheme: null,
   isAdmin: false,
   loading: true,
   refreshPlayer: async () => {},
@@ -50,6 +58,7 @@ export default function SessionProvider({
   const [user, setUser] = useState<User | null>(null);
   const [player, setPlayer] = useState<Player | null>(null);
   const [session, setSession] = useState<Session | null>(null);
+  const [storylineTheme, setStorylineTheme] = useState<Theme | null>(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
 
@@ -57,6 +66,7 @@ export default function SessionProvider({
     if (!nextUser) {
       setPlayer(null);
       setSession(null);
+      setStorylineTheme(null);
       setIsAdmin(false);
       return;
     }
@@ -116,9 +126,27 @@ export default function SessionProvider({
         .select("*")
         .eq("id", nextPlayer.current_session_id)
         .maybeSingle();
-      setSession((data as Session | null) ?? null);
+      const nextSession = (data as Session | null) ?? null;
+      setSession(nextSession);
+
+      // A second read rather than a join: sessions is selected with "*"
+      // everywhere and embedding a related row would change its shape for
+      // every consumer of Session. One extra round trip, at sign-in only.
+      if (nextSession) {
+        const { data: story } = await supabase
+          .from("storylines")
+          .select("theme")
+          .eq("id", nextSession.storyline_id)
+          .maybeSingle();
+        // An unreadable storyline is not a reason to repaint the app — hold
+        // whatever we already had rather than snapping back to noir.
+        if (story) setStorylineTheme(coerceTheme(story.theme));
+      } else {
+        setStorylineTheme(null);
+      }
     } else {
       setSession(null);
+      setStorylineTheme(null);
     }
   }, []);
 
@@ -156,12 +184,31 @@ export default function SessionProvider({
     setUser(null);
     setPlayer(null);
     setSession(null);
+    setStorylineTheme(null);
     setIsAdmin(false);
   }, []);
 
   const value = useMemo(
-    () => ({ user, player, session, isAdmin, loading, refreshPlayer, signOut }),
-    [user, player, session, isAdmin, loading, refreshPlayer, signOut],
+    () => ({
+      user,
+      player,
+      session,
+      storylineTheme,
+      isAdmin,
+      loading,
+      refreshPlayer,
+      signOut,
+    }),
+    [
+      user,
+      player,
+      session,
+      storylineTheme,
+      isAdmin,
+      loading,
+      refreshPlayer,
+      signOut,
+    ],
   );
 
   return (

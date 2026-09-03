@@ -39,6 +39,98 @@
     --night: #0b0a09;
   }
 
+  /* ------------------------------------------------------------------------
+     Theme tokens.
+
+     Two visual worlds live in this app: the 1947 paper-and-fog case, and the
+     CIA terminal. Everything that differs between them is a --th-* custom
+     property, set on [data-theme] and nowhere else. Components read the
+     tokens; they never branch on the theme themselves, so adding a third
+     world is a block of CSS rather than an edit to every screen.
+
+     The attribute is written on <html> by the server from the mn_theme
+     cookie, then confirmed on the client by ThemeSync — see src/lib/theme.ts
+     for how the three inputs resolve.
+
+     The bare :root copy is the fallback for a document with no data-theme at
+     all, which shouldn't happen but shouldn't be an unstyled page if it does.
+     ---------------------------------------------------------------------- */
+  :root,
+  [data-theme="noir"] {
+    /* Ground */
+    --th-night: #0b0a09;
+    --th-night-soft: #16130f;
+    --th-surface: #d9cbb0;
+    --th-surface-edge: #b9a684;
+
+    /* Type */
+    --th-text: #d9cbb0;
+    --th-text-dim: #8d7f66;
+    --th-text-faint: #5c5344;
+    --th-text-on-surface: #171310;
+
+    /* Marks */
+    --th-accent: #b08d4f;
+    --th-accent-soft: #6b5836;
+    --th-danger: #7d1f16;
+    --th-thread: #b4231a;
+    --th-line: rgba(176, 141, 79, 0.28);
+
+    /* Light. Noir has none to speak of — the glow is a lamp, not a screen. */
+    --th-glow: rgba(176, 141, 79, 0.18);
+    --th-glow-strong: rgba(176, 141, 79, 0.32);
+    --th-glow-signal: rgba(180, 35, 26, 0.18);
+    --th-glow-danger: rgba(125, 31, 22, 0.35);
+
+    /* A brighter step above --th-text, for the one thing on screen that
+       should read as lit rather than printed. */
+    --th-text-bright: #e8dcc4;
+    /* The beam you carry. Warmer and much brighter than --th-glow: a torch
+       has to read as a light source, not as ambience. */
+    --th-torch: rgba(224, 190, 122, 0.5);
+    --th-torch-edge: rgba(176, 141, 79, 0.16);
+    /* Ruled lines, scanlines, and anything else that overlays the ground. */
+    --th-scan: rgba(0, 0, 0, 0.35);
+
+    --th-font-display: var(--font-typewriter);
+    --th-font-body: var(--font-dossier);
+  }
+
+  [data-theme="cyber_cia"] {
+    /* Ground — obsidian and navy, per the situation-room reference. */
+    --th-night: #04080e;
+    --th-night-soft: #0a121e;
+    --th-surface: #0d1826;
+    --th-surface-edge: #16283d;
+
+    /* Type */
+    --th-text: #cfe6e2;
+    --th-text-dim: #6f8f92;
+    --th-text-faint: #46606a;
+    --th-text-on-surface: #cfe6e2;
+
+    /* Marks — phosphor emerald reading as the primary, cyan as the signal. */
+    --th-accent: #00ff9d;
+    --th-accent-soft: #00b874;
+    --th-danger: #ff3b30;
+    --th-thread: #00e5ff;
+    --th-line: rgba(0, 229, 255, 0.22);
+
+    /* Light. A terminal glows, so these are used far more heavily. */
+    --th-glow: rgba(0, 255, 157, 0.22);
+    --th-glow-strong: rgba(0, 255, 157, 0.45);
+    --th-glow-signal: rgba(0, 229, 255, 0.22);
+    --th-glow-danger: rgba(255, 59, 48, 0.35);
+
+    --th-text-bright: #e3f4f2;
+    --th-torch: rgba(120, 255, 214, 0.34);
+    --th-torch-edge: rgba(0, 229, 255, 0.12);
+    --th-scan: rgba(0, 0, 0, 0.45);
+
+    --th-font-display: var(--font-dossier);
+    --th-font-body: var(--font-dossier);
+  }
+
   /* min-height, not height. A fixed height here pins the body to exactly the
      viewport, so anything taller spills out of it — and every screen's main
      carries overflow-hidden to clip its own lamp glow and grain, which then
@@ -56,9 +148,9 @@
   }
 
   body {
-    background: var(--night);
-    color: var(--paper);
-    font-family: var(--font-dossier);
+    background: var(--th-night);
+    color: var(--th-text);
+    font-family: var(--th-font-body);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -453,11 +545,287 @@
     user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
+
+  /* ------------------------------------------------------------------------
+     The CIA terminal.
+
+     The reference is a room, not a page: you are standing in the dark at the
+     back of a control room, looking at a lit wall of monitors that wraps
+     around you, with the table between you and it. Everything below exists to
+     build that depth — a floor that recedes, a wall that angles in at the
+     sides, light spilling off the screens onto the table in front.
+
+     All colour comes from --th-* tokens. Nothing here may hard-code a hex, or
+     the theme stops being a theme.
+     ---------------------------------------------------------------------- */
+
+  .crt-screen {
+    position: relative;
+    background: var(--th-night);
+    overflow: hidden;
+  }
+
+  /* The horizontal line structure of a CRT, over everything. */
+  .crt-scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(transparent 50%, var(--th-scan) 50%);
+    background-size: 100% 3px;
+    z-index: 40;
+    opacity: 0.5;
+  }
+
+  /* The room's floor: a grid running away to a horizon behind the wall. It is
+     what makes the monitors read as standing in space rather than floating. */
+  .room-floor {
+    background-image:
+      linear-gradient(var(--th-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--th-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    transform: perspective(420px) rotateX(64deg);
+    transform-origin: 50% 0%;
+    animation: floorDrift 14s linear infinite;
+  }
+
+  /* The wrap of the monitor wall. The side panels turn towards the viewer;
+     the centre stays flat, so the eye reads a curve. */
+  .wall-stage {
+    perspective: 1400px;
+    perspective-origin: 50% 45%;
+  }
+
+  .wall-left {
+    transform: rotateY(24deg) translateZ(-40px);
+    transform-origin: 100% 50%;
+  }
+
+  .wall-right {
+    transform: rotateY(-24deg) translateZ(-40px);
+    transform-origin: 0% 50%;
+  }
+
+  /* Below 900px the angles cost more than they give — a narrow screen makes
+     the turned panels unreadably foreshortened. Flatten the wall instead. */
+  @media (max-width: 900px) {
+    .wall-left,
+    .wall-right {
+      transform: none;
+    }
+  }
+
+  /* Light thrown by the screens onto the table in the foreground. */
+  .wall-spill {
+    background: radial-gradient(
+      ellipse 70% 100% at 50% 0%,
+      var(--th-glow) 0%,
+      var(--th-glow-signal) 35%,
+      transparent 72%
+    );
+  }
+
+  /* One monitor. The inset shadow is the curve of the glass. */
+  .cam-tile {
+    background: var(--th-surface);
+    border: 1px solid var(--th-line);
+    box-shadow:
+      inset 0 0 30px rgba(0, 0, 0, 0.75),
+      0 0 0 1px rgba(0, 0, 0, 0.6),
+      0 12px 30px rgba(0, 0, 0, 0.55);
+    transition:
+      border-color 0.3s,
+      box-shadow 0.3s,
+      transform 0.3s;
+  }
+
+  .cam-tile:hover,
+  .cam-tile[data-live="on"] {
+    border-color: var(--th-accent);
+    box-shadow:
+      inset 0 0 30px rgba(0, 0, 0, 0.6),
+      0 0 26px var(--th-glow-strong),
+      0 12px 30px rgba(0, 0, 0, 0.55);
+  }
+
+  /* Each feed drifts a little, so six still frames read as six live ones. */
+  .cam-drift {
+    animation: camDrift 9s ease-in-out infinite alternate;
+  }
+
+  .cctv-static {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.45 0'/></filter><rect width='160' height='160' filter='url(%23s)' fill='%23112222'/></svg>");
+    animation: staticNoise 0.2s steps(4) infinite;
+  }
+
+  .radar-sweep {
+    background: conic-gradient(
+      from 0deg,
+      var(--th-glow-strong) 0deg,
+      var(--th-glow) 40deg,
+      transparent 90deg,
+      transparent 360deg
+    );
+    animation: radarSweep 4s linear infinite;
+  }
+
+  /* The torch you carry through the room. Position comes from --torch-x /
+     --torch-y, written straight to the element by a rAF-throttled pointer
+     handler — never through React state, which at pointer rate would
+     re-render the whole wall per mouse move. It starts off-screen so the
+     first frame is dark rather than lit at the top-left corner. */
+  .torch {
+    /* The fallback goes in the var() call, NOT as a --torch-x declaration on
+       this rule. Declaring it here would set the property on this element,
+       and a value set on an element always beats one inherited from its
+       parent — so the position the pointer handler writes to the room would
+       never be read, and the beam would sit off-screen forever. */
+    /* Two stops close together make a hot centre with a soft falloff, which
+       is what a beam looks like. One long gradient just looks like haze. */
+    background: radial-gradient(
+      circle 420px at var(--torch-x, -40vw) var(--torch-y, -40vh),
+      var(--th-torch) 0%,
+      var(--th-torch-edge) 30%,
+      transparent 62%
+    );
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+  }
+
+  [data-torch="on"] .torch {
+    opacity: 1;
+  }
+
+  .rec-pulse {
+    animation: recBlink 1.4s ease-in-out infinite;
+  }
+
+  .crt-flicker {
+    animation: crtFlicker 6s infinite;
+  }
+
+  /* The seal's rings, counter-rotating so it reads as instrumentation. */
+  .ring-slow {
+    animation: radarSweep 22s linear infinite;
+    transform-origin: 50% 50%;
+  }
+
+  .ring-back {
+    animation: radarSweep 34s linear infinite reverse;
+    transform-origin: 50% 50%;
+  }
+
+  /* The wall builds itself on arrival, tile by tile. Pure CSS with a delay
+     per tile — no JS, so it cannot disagree with the server. */
+  .wall-rise {
+    animation: wallRise 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
+
+  .console-rise {
+    animation: consoleRise 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  }
+
+  /* The title arrives as if resolving out of noise. */
+  .decode-in {
+    animation: decodeIn 1.1s ease-out backwards;
+  }
+
+  /* A live audio scope, five bars out of phase with each other. */
+  .scope-bar {
+    animation: scopeBar 1.1s ease-in-out infinite alternate;
+    transform-origin: 50% 100%;
+  }
+
+  /* Motion here is atmosphere, never information. Somebody who has asked for
+     less of it should lose nothing but the movement. */
+  @media (prefers-reduced-motion: reduce) {
+    .room-floor,
+    .cam-drift,
+    .cctv-static,
+    .radar-sweep,
+    .rec-pulse,
+    .crt-flicker,
+    .ring-slow,
+    .ring-back,
+    .wall-rise,
+    .console-rise,
+    .decode-in,
+    .scope-bar {
+      animation: none;
+    }
+
+    /* The torch handler never attaches under reduced motion, so this is
+       belt and braces — but a beam frozen wherever the pointer first
+       happened to be is worse than no beam. */
+    .torch {
+      display: none;
+    }
+  }
 }
 
 /* ==========================================================================
    Keyframes
    ========================================================================== */
+
+@keyframes staticNoise {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-3px, 2px); }
+  50% { transform: translate(2px, -3px); }
+  75% { transform: translate(-2px, -2px); }
+  100% { transform: translate(1px, 2px); }
+}
+
+@keyframes radarSweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes recBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.2; transform: scale(0.92); }
+}
+
+@keyframes floorDrift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 0 64px, 64px 0; }
+}
+
+@keyframes camDrift {
+  from { transform: scale(1.04) translate(-1.5%, 0); }
+  to { transform: scale(1.04) translate(1.5%, -1%); }
+}
+
+@keyframes wallRise {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes consoleRise {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes decodeIn {
+  0% { opacity: 0; letter-spacing: 0.6em; filter: blur(6px); }
+  60% { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; letter-spacing: 0.25em; filter: blur(0); }
+}
+
+@keyframes scopeBar {
+  from { transform: scaleY(0.25); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes crtFlicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.98; }
+  50.5% { opacity: 0.88; }
+  51% { opacity: 0.98; }
+  88% { opacity: 1; }
+  88.5% { opacity: 0.92; }
+  89% { opacity: 1; }
+}
 
 @keyframes fogClear {
   from {

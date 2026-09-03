@@ -1,3 +1,5 @@
+import type { Theme } from "@/lib/theme";
+
 export type Player = {
   id: string;
   user_id: string | null;
@@ -20,6 +22,8 @@ export type Storyline = {
   cover_image_url: string | null;
   is_published: boolean;
   sort_order: number;
+  /** Which visual world the case is played in. See supabase/schema-v13.sql. */
+  theme: Theme;
   created_at: string;
 };
 
