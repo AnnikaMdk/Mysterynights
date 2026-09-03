@@ -246,7 +246,7 @@ export default function StorylineEditor() {
         <p className="dossier-body mt-2 text-[11px]">
           {landingTheme === null
             ? "Not loaded — run supabase/schema-v14.sql if this stays blank."
-            : "Once a group is on a case, that case's own theme takes over. Players cannot change either."}
+            : "This is only for visitors who are not on a case yet. The moment somebody joins one, that case's own theme takes over — including here. If the entrance looks wrong to you, check the case you are on below, not this. Players cannot change either."}
         </p>
       </div>
 
