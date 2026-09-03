@@ -105,7 +105,7 @@ export default function Notebook({
           type="button"
           onClick={openPad}
           aria-label="Your notepad"
-          className="fixed top-[4.25rem] right-4 z-[60] grid h-11 w-11 place-items-center rounded-full border border-[var(--th-brass)] bg-gradient-to-br from-[#4a3a1c] to-[#221909] text-[var(--th-brass-lit)] shadow-[0_2px_10px_rgba(0,0,0,.7)] transition hover:from-[#5d4823] hover:text-[#f0d59a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--th-brass-lit)] sm:top-[4.75rem] sm:right-5"
+          className="fixed top-[4.25rem] right-4 z-[60] grid h-11 w-11 place-items-center rounded-full border border-[var(--th-brass)] bg-gradient-to-br from-[var(--th-well)] to-[var(--th-well-deep)] text-[var(--th-brass-lit)] shadow-[0_2px_10px_rgba(0,0,0,.7)] transition hover:from-[var(--th-well-lit)] hover:text-[var(--th-brass-hi)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--th-brass-lit)] sm:top-[4.75rem] sm:right-5"
         >
           <svg
             viewBox="0 0 24 24"
@@ -134,7 +134,7 @@ export default function Notebook({
               an absolutely-positioned textarea inside it, so it has no
               intrinsic height of its own — give the pad only a max-height and
               the whole writing area collapses to nothing. */}
-          <div className="animate-[riseIn_.3s_ease-out] relative flex h-[min(88vh,44rem)] w-full max-w-2xl rotate-[-0.6deg] flex-col rounded-[3px] border border-[#b9a684]/40 shadow-[0_30px_70px_rgba(0,0,0,.9)] [perspective:2200px]">
+          <div className="animate-[riseIn_.3s_ease-out] relative flex h-[min(88vh,44rem)] w-full max-w-2xl rotate-[-0.6deg] flex-col rounded-[3px] border border-[var(--th-note-edge)]/40 shadow-[0_30px_70px_rgba(0,0,0,.9)] [perspective:2200px]">
             {/* The cover, coming up off the leaf. Unmounted the moment it has
                 finished so it can't sit invisibly over the writing area and
                 swallow clicks. */}
@@ -148,7 +148,7 @@ export default function Notebook({
                     "linear-gradient(158deg,#4a3a2a 0%,#33271c 55%,#221a12 100%)",
                 }}
               >
-                <div className="absolute inset-x-10 top-14 rotate-[-0.8deg] border border-[#b9a684]/50 bg-[#efe6cf] px-4 py-3 shadow-[0_2px_6px_rgba(0,0,0,.5)]">
+                <div className="absolute inset-x-10 top-14 rotate-[-0.8deg] border border-[var(--th-note-edge)]/50 bg-[var(--th-note)] px-4 py-3 shadow-[0_2px_6px_rgba(0,0,0,.5)]">
                   <p className="typewriter text-[9px] tracking-[0.24em] text-[var(--th-label)]">
                     YOURS ALONE
                   </p>
@@ -167,7 +167,7 @@ export default function Notebook({
               {RINGS.map((i) => (
                 <span
                   key={i}
-                  className="h-4 w-2 rounded-full bg-gradient-to-b from-[#d6c49a] to-[var(--th-label)] shadow-[0_1px_3px_rgba(0,0,0,.9)]"
+                  className="h-4 w-2 rounded-full bg-gradient-to-b from-[var(--th-note-rule)] to-[var(--th-label)] shadow-[0_1px_3px_rgba(0,0,0,.9)]"
                 />
               ))}
             </div>

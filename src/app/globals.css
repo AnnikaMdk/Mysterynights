@@ -108,6 +108,16 @@
     --th-err-lit: #f0a49c;
     --th-danger-lit: #d33227;   /* the loud red                              */
     --th-info: #9fc4dd;
+
+    /* The notepad. Its own paper stock, a shade lighter than a dossier, plus
+       the brass well its stud button sits in. */
+    --th-note: #efe6cf;
+    --th-note-edge: #b9a684;
+    --th-note-rule: #d6c49a;
+    --th-well: #4a3a1c;
+    --th-well-deep: #221909;
+    --th-well-lit: #5d4823;
+    --th-brass-hi: #f0d59a;
     /* The beam you carry. Warmer and much brighter than --th-glow: a torch
        has to read as a light source, not as ambience. */
     --th-torch: rgba(224, 190, 122, 0.5);
@@ -166,6 +176,14 @@
     --th-err-lit: #ffb3ae;
     --th-danger-lit: #ff5c52;
     --th-info: #00e5ff;
+
+    --th-note: #0b1a24;
+    --th-note-edge: #21414f;
+    --th-note-rule: #16283d;
+    --th-well: #0f2430;
+    --th-well-deep: #061019;
+    --th-well-lit: #16323f;
+    --th-brass-hi: #7dffd0;
     --th-torch: rgba(120, 255, 214, 0.34);
     --th-torch-edge: rgba(0, 229, 255, 0.12);
     --th-scan: rgba(0, 0, 0, 0.45);
@@ -375,7 +393,10 @@
     font-size: 0.8rem;
     line-height: 1.65;
     white-space: pre-wrap;
-    color: #2c231a;
+    /* Was hard-coded to the noir ink. Every card in the app uses this class,
+       so under the terminal theme the body of each one was dark text on a
+       dark panel — present, selectable, and unreadable. */
+    color: var(--th-ink);
   }
 
   .redacted {

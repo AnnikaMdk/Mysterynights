@@ -341,6 +341,57 @@ export default function SessionsPanel() {
     if (error) setError(error.message);
   }
 
+  /**
+   * Delete a case outright.
+   *
+   * Everything hanging off it goes with it — the board and its threads, what
+   * had been released, who was on it, the accusations — because every one of
+   * those tables cascades from sessions. players.current_session_id is the
+   * one exception: it is ON DELETE SET NULL, so anybody still sitting at the
+   * desk is released rather than left pointing at a case that is gone.
+   *
+   * There is no undo, so it asks twice: once for the consequence, and once
+   * for the name, because these are listed together and the wrong row is an
+   * easy click.
+   */
+  async function deleteSession(session: Session) {
+    if (
+      !window.confirm(
+        `Delete "${session.name}" completely?` +
+          "\n\n" +
+          "The board goes too — every pin, thread and note on it — along with " +
+          "what has been released, who was on it, and their accusations. " +
+          "Anyone still on the case is put back at the front door.\n\n" +
+          "This cannot be undone. Closing it instead keeps everything and " +
+          "just stops new players joining.",
+      )
+    )
+      return;
+
+    const typed = window.prompt(
+      `Type the case name to confirm:\n\n${session.name}`,
+    );
+    if (typed === null) return;
+    if (typed.trim().toLowerCase() !== session.name.trim().toLowerCase()) {
+      setError("That name did not match, so nothing was deleted.");
+      return;
+    }
+
+    setError(null);
+    const { error } = await supabase.from("sessions").delete().eq("id", session.id);
+
+    if (error) {
+      setError(error.message);
+      return;
+    }
+
+    // Drop it from the list rather than reloading everything: the rest of the
+    // panel's state is still valid, and a full reload here loses whichever
+    // case the manager had expanded.
+    setRows((prev) => prev.filter((r) => r.session.id !== session.id));
+    setOpenId((current) => (current === session.id ? null : current));
+  }
+
   /** Hand one player more tries at a lock, without touching anyone else. */
   async function grantAttempts(player: Player, lockId: string, lockTitle: string) {
     if (
@@ -678,6 +729,14 @@ export default function SessionsPanel() {
                     className="btn btn-ghost btn-sm"
                   >
                     {session.status === "open" ? "CLOSE" : "REOPEN"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => deleteSession(session)}
+                    title="Delete this case and its board for good. Closing it instead keeps everything."
+                    className="btn btn-ghost btn-sm text-[var(--th-danger)]"
+                  >
+                    DELETE
                   </button>
                   <button
                     type="button"
