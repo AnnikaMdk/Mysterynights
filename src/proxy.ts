@@ -73,8 +73,24 @@ export async function proxy(request: NextRequest) {
     user &&
     NEEDS_CASE.some((p) => pathname === p || pathname.startsWith(`${p}/`))
   ) {
-    const { data: sessionId } = await supabase.rpc("current_session_id");
-    if (!sessionId) {
+    const { data: sessionId, error: sessionError } =
+      await supabase.rpc("current_session_id");
+
+    // A failed lookup is not proof of having no case, and the two used to be
+    // indistinguishable here: any error left sessionId undefined and bounced
+    // the player back to the case list. From the player's side that looks
+    // like a dead button — they press OKAY on "you're on this case", land on
+    // /table, and are returned to the screen they just left, with nothing
+    // said. Let them through and let the page deal with it; the tables have
+    // their own RLS and nothing is exposed by rendering an empty desk.
+    if (sessionError) {
+      console.error(
+        "[mn] current_session_id() failed in the proxy, letting the request " +
+          "through rather than bouncing a player who may well be on a case. " +
+          "Postgres said: " +
+          sessionError.message,
+      );
+    } else if (!sessionId) {
       const url = request.nextUrl.clone();
       url.pathname = "/storylines";
       url.search = "";
