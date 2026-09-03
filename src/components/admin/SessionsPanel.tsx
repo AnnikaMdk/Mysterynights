@@ -541,10 +541,13 @@ export default function SessionsPanel() {
     )
       return;
 
-    const { error } = await supabase
-      .from("players")
-      .update({ current_session_id: null })
-      .eq("id", player.id);
+    // Through an RPC, not a direct update: players.current_session_id is no
+    // longer writable from a browser by anyone, admin included, because a
+    // player could otherwise write their own and walk onto any case they
+    // knew the id of. See supabase/schema-v15.sql.
+    const { error } = await supabase.rpc("remove_from_session", {
+      p_player_id: player.id,
+    });
 
     if (error) {
       setError(error.message);
