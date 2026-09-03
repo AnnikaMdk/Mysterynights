@@ -58,6 +58,51 @@ export default function StorylinesPage() {
     setBusy(false);
   }
 
+  /**
+   * OKAY, on the card that says which case you are on.
+   *
+   * This has been a dead button twice, and both times the failure was silent
+   * — the proxy sent the player back here and nothing said why. So it now
+   * asks the same question the proxy will ask, BEFORE navigating, and puts
+   * the answer on screen if it is not what we expect.
+   *
+   * The navigation itself goes through the browser rather than the router:
+   * the App Router caches route payloads, and /table is very likely in that
+   * cache as the redirect it served before this player had a case — every
+   * player hits /table first, is bounced here to pick one, and that bounce
+   * is what gets cached. router.push() would replay it and land them back on
+   * this screen.
+   */
+  async function goToTable() {
+    setBusy(true);
+    setError(null);
+
+    const { data: sessionId, error: rpcError } = await supabase.rpc(
+      "current_session_id",
+    );
+
+    if (rpcError) {
+      setError(
+        `The desk check failed, so the door would have sent you back here. ${rpcError.message}`,
+      );
+      setBusy(false);
+      return;
+    }
+
+    if (!sessionId) {
+      setError(
+        "The database says you are not on a case, though this card says you " +
+          "are. That mismatch is what sends you back here — reload, and if it " +
+          "persists, run supabase/diagnose-theme.sql.",
+      );
+      setBusy(false);
+      return;
+    }
+
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- bypassing the router cache is the point; see the note above.
+    window.location.assign("/table");
+  }
+
   async function joinCase(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
@@ -125,23 +170,23 @@ export default function StorylinesPage() {
                 </p>
               )}
 
+              {/* The card sits above the rest of the page, so the error block
+                  further down is off screen from here. A button that fails
+                  needs to say so where the finger is. */}
+              {error && (
+                <p className="mt-4 border border-[var(--th-danger)]/50 bg-[var(--th-danger)]/10 p-2 font-mono text-[11px] leading-relaxed text-[var(--th-danger)]">
+                  {error}
+                </p>
+              )}
+
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-                {/* A full navigation, not router.push().
-                    The App Router keeps a client-side cache of route
-                    payloads, and /table is very likely already in it as the
-                    redirect it served BEFORE this player joined a case —
-                    every one of them hits /table, gets bounced here to pick
-                    one, and that bounce is what got cached. Pressing OKAY
-                    then replays the cached redirect and lands them back on
-                    this screen, which looks precisely like a dead button.
-                    Going through the browser skips that cache and re-runs
-                    the proxy against the case they now have. */}
                 <button
                   type="button"
-                  onClick={() => window.location.assign("/table")}
+                  onClick={goToTable}
+                  disabled={busy}
                   className="btn btn-primary"
                 >
-                  OKAY
+                  {busy ? "OPENING…" : "OKAY"}
                 </button>
                 <button
                   type="button"

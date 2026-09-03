@@ -10,10 +10,11 @@ type VantaEffect = { destroy: () => void };
  * three.js is heavy and the effect is decorative. Falls back to an animated
  * CSS haze if WebGL is unavailable or the user prefers reduced motion.
  *
- * The palette follows the theme. The brown was written for oiled wood and
- * lamplight, and behind a CIA panel it read as somebody had left a sepia
- * filter on — so the terminal gets a cold white haze instead, closer to
- * smoke in a searchlight than to fog over a 1947 street.
+ * There is no fog in the terminal. The brown was written for oiled wood and
+ * lamplight and read as a sepia filter behind a CIA panel; a cold white one
+ * replaced it and read as weather indoors. Drifting cloud belongs to a 1947
+ * street, not to a room four floors underground — so that theme gets a still
+ * gradient and none of three.js at all, which it also does not pay for.
  */
 export default function FogBackground() {
   const { theme } = useTheme();
@@ -22,6 +23,10 @@ export default function FogBackground() {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
+    // Nothing to load for the terminal — see the note above. Bailing here
+    // rather than at the top of the component keeps the hook order stable.
+    if (theme === "cyber_cia") return;
+
     let cancelled = false;
 
     (async () => {
@@ -44,31 +49,6 @@ export default function FogBackground() {
 
         if (cancelled || !ref.current) return;
 
-        // Vanta reads these once, at construction. The effect is rebuilt when
-        // the theme changes because `theme` is in this effect's deps, so the
-        // colours cannot go stale.
-        const palette =
-          theme === "cyber_cia"
-            ? {
-                // Cold and bright. The vignette and grain over the top take
-                // most of it back, as with the noir values below.
-                highlightColor: 0xf2f6f8,
-                midtoneColor: 0x9fb3bd,
-                lowlightColor: 0x24323c,
-                baseColor: 0x04080e,
-              }
-            : {
-                // Bright for a night scene on purpose. Two layers sit on top
-                // of this — a vignette that reaches 90% black at the edge,
-                // and grain that multiplies — so anything mixed at
-                // "lamplight" level lands on screen as near-black. These are
-                // the values *before* that toll.
-                highlightColor: 0xc2a171,
-                midtoneColor: 0x745c38,
-                lowlightColor: 0x1a140e,
-                baseColor: 0x0b0908,
-              };
-
         effectRef.current = FOG({
           el: ref.current,
           THREE,
@@ -77,7 +57,14 @@ export default function FogBackground() {
           gyroControls: false,
           minHeight: 200,
           minWidth: 200,
-          ...palette,
+          // Bright for a night scene on purpose. Two layers sit on top of
+          // this — a vignette that reaches 90% black at the edge, and grain
+          // that multiplies — so anything mixed at "lamplight" level lands
+          // on screen as near-black. These are the values *before* that toll.
+          highlightColor: 0xc2a171,
+          midtoneColor: 0x745c38,
+          lowlightColor: 0x1a140e,
+          baseColor: 0x0b0908,
           // Low blur keeps the banks' edges. Blurred fog reads as a gradient
           // even while it's moving, which is what made it look switched off.
           blurFactor: 0.36,
@@ -100,17 +87,23 @@ export default function FogBackground() {
     };
   }, [theme]);
 
+  // The terminal's ground: a still, cold gradient, no cloud in it.
+  if (theme === "cyber_cia") {
+    return (
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,var(--th-night-soft)_0%,var(--th-night)_55%,var(--th-night)_100%)]"
+      />
+    );
+  }
+
   return (
     <>
       <div ref={ref} className="absolute inset-0" aria-hidden />
       {failed && (
         <div
           aria-hidden
-          className={
-            theme === "cyber_cia"
-              ? "absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,#22303a_0%,#0a121e_45%,#04080e_100%)]"
-              : "absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,#2a231b_0%,#120e0b_45%,#050404_100%)]"
-          }
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,#2a231b_0%,#120e0b_45%,#050404_100%)]"
         />
       )}
     </>
