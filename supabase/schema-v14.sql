@@ -79,3 +79,17 @@ create policy app_settings_write on public.app_settings
   for all
   using (public.is_admin())
   with check (public.is_admin());
+
+-- ---------------------------------------------------------------------------
+-- 3. Table privileges
+--
+-- RLS narrows what a role may see; it cannot grant a role access it never
+-- had. These are usually created for you by Supabase's default privileges,
+-- but stating them means this file works the same whether it is run from the
+-- dashboard, psql, or the CLI — and a front door nobody can read is a
+-- particularly confusing failure, because it silently falls back to the
+-- browser's cookie and looks like the control room being ignored.
+-- ---------------------------------------------------------------------------
+
+grant select on public.app_settings to anon, authenticated;
+grant update on public.app_settings to authenticated;

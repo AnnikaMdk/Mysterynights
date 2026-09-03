@@ -47,14 +47,30 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   // noir. It is a public row, so this works signed out.
   const [cookieStore, supabase] = await Promise.all([cookies(), createClient()]);
 
-  const { data: house } = await supabase
+  const { data: house, error: houseError } = await supabase
     .from("app_settings")
     .select("landing_theme")
     .maybeSingle();
 
+  // Say so, loudly. Swallowing this error is worse than it looks: the theme
+  // falls back to the cookie, and ThemeProvider then writes the resolved
+  // theme *back* to that cookie — so whatever it already said gets pinned,
+  // and the control room appears to have stopped working. The symptom is a
+  // front door that snaps back on every refresh with nothing in the console
+  // to explain it.
+  if (houseError) {
+    console.error(
+      "[mn] could not read app_settings.landing_theme — the front door is " +
+        "falling back to the mn_theme cookie and the control room's setting " +
+        "will look like it is being ignored. Run supabase/schema-v14.sql. " +
+        "Postgres said: " +
+        houseError.message,
+    );
+  }
+
   // The cookie is the fallback, not the answer: it is a mirror of whatever
-  // was resolved last time, and only matters if app_settings is unreadable
-  // (the migration hasn't been run yet, say).
+  // was resolved last time, and only matters while app_settings is
+  // unreadable.
   const cookieTheme = cookieStore.get(THEME_COOKIE)?.value;
   const houseTheme = house?.landing_theme ?? cookieTheme ?? DEFAULT_THEME;
   const theme = coerceTheme(houseTheme);
