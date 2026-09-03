@@ -104,8 +104,14 @@ export default function StartScreen() {
     );
   }
 
+  // No overflow-hidden on the <main> below. It made that element the scroll
+  // container for everything inside it, which silently kills `position:
+  // sticky` — the CIA entrance's camera move pins a stage, and with the clip
+  // in place the stage scrolled away with the page instead of staying put.
+  // The result was an entrance that moved down the screen rather than
+  // travelling into the room. Each entrance clips its own edges.
   return (
-    <main className="relative min-h-screen overflow-hidden">
+    <main className="relative min-h-screen">
       {/* Universal Settings Menu (field kit) */}
       <SettingsMenu />
 

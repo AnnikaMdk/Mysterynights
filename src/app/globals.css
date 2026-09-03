@@ -721,6 +721,134 @@
     animation: radarSweep 4s linear infinite;
   }
 
+  /* ------------------------------------------------------------------------
+     The approach.
+
+     Scrolling the entrance does not scroll a page — it advances a camera.
+     You start outside a sealed blast door, it draws apart, the corridor
+     rushes past, and the situation room settles into place around you.
+
+     All of it hangs off one number: --p, the scroll progress from 0 to 1,
+     written to the stage by a rAF-throttled scroll handler. Every layer below
+     is a pure function of it, so the whole move is one variable and the
+     browser does the interpolation. Nothing here reads scroll position in
+     JavaScript per frame, and nothing animates a property that would force
+     layout — transform and opacity only.
+
+     The three acts overlap deliberately. Cuts read as cuts; a dissolve reads
+     as a camera.
+     ---------------------------------------------------------------------- */
+
+  .approach {
+    --p: 0;
+  }
+
+  /* The tall element you actually scroll. Its height is the length of the
+     move; the stage inside it stays put. */
+  .approach-track {
+    height: 320vh;
+  }
+
+  .approach-stage {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    overflow: hidden;
+    /* Real depth, so the door recedes past the camera rather than merely
+       growing. Without this the leaves scale in the plane of the screen and
+       the whole move reads as a zoom, not as walking through a doorway. */
+    perspective: 900px;
+    perspective-origin: 50% 50%;
+  }
+
+  /* ---- Act one: the door ------------------------------------------------ */
+
+  /* The whole exterior pushes toward you and fades as you reach it. */
+  /* The door comes at you along Z and passes the camera. */
+  .act-door {
+    transform: translateZ(calc(var(--p) * 620px));
+    opacity: clamp(0, calc((0.5 - var(--p)) * 3.6), 1);
+    transform-style: preserve-3d;
+  }
+
+  .door-leaf {
+    transition: none;
+  }
+
+  .door-left {
+    transform: translateX(calc(var(--p) * -62vw));
+  }
+
+  .door-right {
+    transform: translateX(calc(var(--p) * 62vw));
+  }
+
+  /* ---- Act two: the corridor -------------------------------------------- */
+
+  /* Rings of a corridor, each pushed through the camera at its own rate so
+     the depth reads as travel rather than a zoom. */
+  /* A peak rather than a ramp: up as the door clears, down as the room
+     arrives. Built from two opposing ramps and min(), NOT from abs() — abs()
+     is recent enough that an unsupported build drops the whole declaration,
+     and a dropped opacity falls back to 1, leaving the corridor sitting on
+     top of the room forever. min() has been safe for years. */
+  .act-corridor {
+    opacity: min(
+      clamp(0, calc((var(--p) - 0.06) * 6), 1),
+      clamp(0, calc((0.78 - var(--p)) * 5), 1)
+    );
+  }
+
+  .corridor-ring {
+    transform: scale(calc(0.15 + var(--p) * var(--ring-rate, 3)));
+  }
+
+  /* ---- Act three: the room ---------------------------------------------- */
+
+  /* Arrives late, settling the last of the way rather than sliding in. */
+  /* Starts while the door is still clearing. An earlier version waited for
+     the corridor to finish and left a third of the scroll as plain black —
+     the move has to overlap or it reads as three separate screens. */
+  /* The room is behind the door the whole way, not summoned at the end. That
+     is what makes the gap between the parting leaves read as somewhere to go:
+     you can see into it before you get there. It starts dim and far, and
+     dollies in as you arrive. */
+  .act-room {
+    opacity: clamp(0.25, calc((var(--p) - 0.1) * 2), 1);
+    transform: translateZ(calc(-260px + var(--p) * 260px));
+  }
+
+  /* The prompt to keep going, gone the moment you do. */
+  .approach-cue {
+    opacity: clamp(0, calc(1 - var(--p) * 9), 1);
+  }
+
+  /* No move at all for anyone who asked for less motion, and none before the
+     handler attaches. The room is the resting state, so the entrance is
+     complete and usable with --p never leaving 0. */
+  @media (prefers-reduced-motion: reduce) {
+    .approach-track {
+      height: auto;
+    }
+
+    .approach-stage {
+      position: static;
+      height: auto;
+      overflow: visible;
+    }
+
+    .act-door,
+    .act-corridor,
+    .approach-cue {
+      display: none;
+    }
+
+    .act-room {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   /* The torch you carry through the room. Position comes from --torch-x /
      --torch-y, written straight to the element by a rAF-throttled pointer
      handler — never through React state, which at pointer rate would

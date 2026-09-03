@@ -226,6 +226,8 @@ export default function CyberCiaLanding({
   const [activeCam, setActiveCam] = useState<number | null>(null);
   const [hexStream, setHexStream] = useState("0x4A 0x8F 0x12 0xC9 0x7E 0x33 0xA1");
   const roomRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     function tick() {
@@ -311,6 +313,55 @@ export default function CyberCiaLanding({
     };
   }, []);
 
+  /**
+   * The approach.
+   *
+   * Scrolling advances a camera rather than a page, and the whole move hangs
+   * off one number: --p, from 0 at the door to 1 in the room. Written to the
+   * stage element, never to React state — this fires on every scroll event,
+   * and re-rendering six monitors per frame would make the move stutter on
+   * exactly the phones it is meant to impress.
+   *
+   * The resting state is the room, so if this effect never runs — reduced
+   * motion, an error, JavaScript still loading — the entrance is complete and
+   * both buttons are reachable. The move is decoration over a working page,
+   * not the thing that assembles it.
+   */
+  useEffect(() => {
+    const track = trackRef.current;
+    const stage = stageRef.current;
+    if (!track || !stage) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let frame = 0;
+
+    const paint = () => {
+      frame = 0;
+      const travel = track.offsetHeight - window.innerHeight;
+      if (travel <= 0) {
+        stage.style.setProperty("--p", "1");
+        return;
+      }
+      const top = track.getBoundingClientRect().top;
+      const p = Math.min(1, Math.max(0, -top / travel));
+      stage.style.setProperty("--p", p.toFixed(4));
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+
+    paint();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   const [leftTop, leftBottom, heroA, heroB, rightTop, rightBottom] = CAMS;
 
   function pick(id: number) {
@@ -318,10 +369,81 @@ export default function CyberCiaLanding({
   }
 
   return (
-    <div
-      ref={roomRef}
-      className="crt-screen crt-scanlines crt-flicker relative flex min-h-screen w-full flex-col text-[var(--th-text)]"
-    >
+    <div ref={trackRef} className="approach approach-track relative w-full">
+      <div
+        ref={stageRef}
+        className="approach-stage crt-screen crt-scanlines crt-flicker flex w-full flex-col text-[var(--th-text)]"
+      >
+        {/* ==== Act one: the door ==================================== */}
+        <div
+          aria-hidden
+          className="act-door pointer-events-none absolute inset-0 z-40 grid place-items-center"
+        >
+          {/* The two leaves, drawing apart as you approach. */}
+          <div className="absolute inset-0 flex">
+            <div className="door-leaf door-left relative h-full w-1/2 border-r border-[var(--th-line)] bg-[linear-gradient(90deg,var(--th-night)_0%,var(--th-night-soft)_70%,var(--th-panel)_100%)]">
+              <div className="absolute inset-y-0 right-0 w-px bg-[var(--th-accent)] opacity-40" />
+              <div className="absolute top-1/2 right-6 hidden -translate-y-1/2 text-right font-mono text-[10px] leading-relaxed tracking-[0.3em] text-[var(--th-text-faint)] sm:block">
+                SUB-LEVEL 4
+                <br />
+                RESTRICTED
+              </div>
+            </div>
+            <div className="door-leaf door-right relative h-full w-1/2 bg-[linear-gradient(270deg,var(--th-night)_0%,var(--th-night-soft)_70%,var(--th-panel)_100%)]">
+              <div className="absolute inset-y-0 left-0 w-px bg-[var(--th-accent)] opacity-40" />
+              <div className="absolute top-1/2 left-6 hidden -translate-y-1/2 font-mono text-[10px] leading-relaxed tracking-[0.3em] text-[var(--th-text-faint)] sm:block">
+                AUTHORISED
+                <br />
+                PERSONNEL
+              </div>
+            </div>
+          </div>
+
+          {/* What is written on the door, before it opens. */}
+          <div className="relative z-10 px-6 text-center">
+            <p className="font-mono text-[9px] tracking-[0.42em] text-[var(--th-danger)] sm:text-[10px]">
+              TOP SECRET // SCI // EYES ONLY
+            </p>
+            <h1 className="mt-4 font-mono text-[clamp(1.6rem,7vw,3rem)] font-extrabold tracking-[0.22em] text-[var(--th-text-bright)] drop-shadow-[0_0_26px_var(--th-glow-signal)]">
+              THE FALLING STAR
+            </h1>
+            <p className="mt-3 font-mono text-[10px] tracking-[0.3em] text-[var(--th-text-dim)]">
+              CENTRAL INTELLIGENCE AGENCY
+            </p>
+          </div>
+        </div>
+
+        {/* ==== Act two: the corridor ================================ */}
+        <div
+          aria-hidden
+          className="act-corridor pointer-events-none absolute inset-0 z-30 grid place-items-center"
+        >
+          {[1, 2, 3, 4, 5, 6].map((n) => (
+            <div
+              key={n}
+              className="corridor-ring absolute aspect-[16/10] w-[70vw] border border-[var(--th-thread)] opacity-30 shadow-[0_0_30px_var(--th-glow-signal)]"
+              style={
+                { "--ring-rate": 1.1 + n * 0.55 } as React.CSSProperties
+              }
+            />
+          ))}
+          <div className="absolute h-px w-[60vw] bg-[var(--th-accent)] opacity-20" />
+        </div>
+
+        {/* Keep going. */}
+        <div
+          aria-hidden
+          className="approach-cue pointer-events-none absolute inset-x-0 bottom-6 z-50 text-center font-mono text-[9px] tracking-[0.34em] text-[var(--th-text-dim)]"
+        >
+          SCROLL TO ENTER
+          <div className="mx-auto mt-2 h-6 w-px animate-pulse bg-[var(--th-accent)]" />
+        </div>
+
+        {/* ==== Act three: the room ================================== */}
+        <div
+          ref={roomRef}
+          className="act-room relative flex min-h-full w-full flex-col"
+        >
       {/* ---- The room, back to front ---------------------------------- */}
 
       {/* Floor, running away to a horizon behind the wall. */}
@@ -454,7 +576,7 @@ export default function CyberCiaLanding({
           </p>
 
           <h1 className="decode-in mt-3 font-mono text-[clamp(1.7rem,6vw,3rem)] font-extrabold tracking-[0.25em] text-[var(--th-text-bright)] drop-shadow-[0_0_26px_var(--th-glow-signal)]">
-            MYSTERY NIGHTS
+            THE FALLING STAR
           </h1>
 
           <div
@@ -532,6 +654,8 @@ export default function CyberCiaLanding({
             <span className="font-bold text-[var(--th-danger)]">4 · ACTIVE SURVEILLANCE</span>
           </span>
         </footer>
+        </div>
+        </div>
       </div>
     </div>
   );
