@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
-import type { Theme } from "@/lib/theme";
 
 export type Settings = {
   /** Vanta fog on the start screen. */
@@ -18,13 +17,6 @@ export type Settings = {
   sfx: boolean;
   /** Music volume, 0 to 1. */
   volume: number;
-  /**
-   * An explicit choice of visual world, which beats whatever the case asks
-   * for. null means "follow the case" — the normal state, and the reason this
-   * is nullable rather than defaulting to a theme: a default here would mean
-   * every browser silently overrides every storyline.
-   */
-  theme: Theme | null;
 };
 
 const KEY = "mn.settings";
@@ -42,8 +34,6 @@ export const DEFAULT_SETTINGS: Settings = {
   // something you just did.
   sfx: true,
   volume: 0.4,
-  // Follow the case. See supabase/schema-v13.sql for why that is the default.
-  theme: null,
 };
 
 // Cached so getSnapshot returns a stable reference between renders —

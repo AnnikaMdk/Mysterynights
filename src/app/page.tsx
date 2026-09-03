@@ -9,13 +9,13 @@ import { useSettings } from "@/lib/settings";
 import { useSession } from "@/components/SessionProvider";
 import { supabase } from "@/lib/supabase/client";
 import { useTheme } from "@/components/ThemeProvider";
-import { isTheme, type Theme } from "@/lib/theme";
+import { applyTheme, isTheme, type Theme } from "@/lib/theme";
 
 export default function StartScreen() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { settings } = useSettings();
-  const { theme: resolvedTheme, setOverride, canOverride } = useTheme();
+  const { theme: resolvedTheme, canPreview } = useTheme();
   const { user, player, session, loading, refreshPlayer } = useSession();
 
   const [quit, setQuit] = useState(false);
@@ -23,19 +23,29 @@ export default function StartScreen() {
   const [leaving, setLeaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // ?theme= is a look-at-it shortcut for sharing a link, so it wins for this
-  // render only and is never written anywhere. Everything else — the override,
-  // the case, the cookie — is already resolved by ThemeProvider, which is also
-  // what the server painted from. Resolving it a second time here is what
-  // caused the hydration mismatch this replaced.
-  const paramTheme = searchParams.get("theme");
-  const activeTheme: Theme = isTheme(paramTheme) ? paramTheme : resolvedTheme;
+  /**
+   * The manager's preview of the other entrance. Ephemeral on purpose: it is
+   * React state, it writes nothing, and it is gone on reload.
+   *
+   * It used to be stored in localStorage, which was a real bug — one click
+   * pinned a theme in that browser above everything, so the control room set
+   * the front door and the browser quietly ignored it. A preview that
+   * outlives the page is not a preview.
+   */
+  const [preview, setPreview] = useState<Theme | null>(null);
 
-  function toggleTheme() {
-    // Flipping it by hand is an explicit choice, so it is stored as the
-    // override and outranks whatever the case asks for until it's cleared
-    // from the field kit.
-    setOverride(activeTheme === "noir" ? "cyber_cia" : "noir");
+  // ?theme= is the same idea as a shareable link, and equally not persisted.
+  const paramTheme = searchParams.get("theme");
+  const activeTheme: Theme =
+    preview ?? (isTheme(paramTheme) ? paramTheme : resolvedTheme);
+
+  function togglePreview() {
+    const next: Theme = activeTheme === "noir" ? "cyber_cia" : "noir";
+    setPreview(next);
+    // The tokens have to move with it or the other entrance draws in this
+    // one's colours — but persist:false, so the cookie is left alone and the
+    // house setting still wins on the next load.
+    applyTheme(next, { persist: false });
   }
 
   function enterGame() {
@@ -102,12 +112,12 @@ export default function StartScreen() {
       {/* A preview switch, for the game manager only. What players get is
           the house setting in the Control Room — this is so you can look at
           the other entrance without changing what the door says. */}
-      {canOverride && (
+      {canPreview && (
         <div className="fixed top-4 left-4 z-[60] sm:top-5 sm:left-6">
           <button
             type="button"
-            onClick={toggleTheme}
-            title="Preview the other entrance — players see the house setting"
+            onClick={togglePreview}
+            title="Preview the other entrance. Players see the Control Room setting; this is forgotten on reload."
             className="flex items-center gap-2 border border-[var(--th-line)] bg-[var(--th-night-soft)]/85 px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-[var(--th-text-dim)] shadow-lg backdrop-blur-md transition duration-300 hover:border-[var(--th-accent)] hover:text-[var(--th-accent)]"
           >
             <span className="opacity-60">PREVIEW</span>

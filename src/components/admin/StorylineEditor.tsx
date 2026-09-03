@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
 import { coerceTheme, THEMES, THEME_LABELS, type Theme } from "@/lib/theme";
 import ImageDrop from "@/components/ImageDrop";
@@ -11,6 +12,7 @@ import type { Folder, Storyline, StorylineSolution } from "@/lib/types";
  * hold the pages people actually read.
  */
 export default function StorylineEditor() {
+  const router = useRouter();
   const [items, setItems] = useState<Storyline[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -179,7 +181,14 @@ export default function StorylineEditor() {
     if (error) {
       setLandingTheme(previous);
       setError(error.message);
+      return;
     }
+
+    // The front door is read on the server, in the root layout, so nothing on
+    // screen knows it changed. Refresh re-runs that read — without this the
+    // setting is saved but the app keeps showing the old entrance until a
+    // manual reload, which looks exactly like the save having failed.
+    router.refresh();
   }
 
   async function remove(id: string) {

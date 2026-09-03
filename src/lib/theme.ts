@@ -43,26 +43,34 @@ export function coerceTheme(value: unknown): Theme {
  * nobody is on a case. `last` is the cookie, i.e. whatever was painted
  * before, and only stands in while the other two are still loading.
  *
- * `override` is an admin's own look-at-the-other-one switch and outranks the
- * lot. It is deliberately not offered to players: the entrance is the
- * manager's to set, not something the last person to click decides. See
- * supabase/schema-v14.sql.
+ * There is deliberately no stored per-browser override. There was one, and it
+ * was a mistake: it outranked both of the above and never expired, so one
+ * click on the landing page's preview button pinned a theme in that browser
+ * and the control room appeared to stop working. The preview is now ephemeral
+ * state on the landing page, forgotten on reload. See resolveTheme's only
+ * callers — nothing else may add an input to this.
  */
 export function resolveTheme(
-  override: Theme | null,
   storyline: Theme | null,
   house: Theme | null,
   last: Theme | null,
 ): Theme {
-  return override ?? storyline ?? house ?? last ?? DEFAULT_THEME;
+  return storyline ?? house ?? last ?? DEFAULT_THEME;
 }
 
-/** Mirror the resolved theme onto <html> and into the cookie, in that order. */
-export function applyTheme(theme: Theme) {
+/**
+ * Mirror a theme onto <html>, and optionally into the cookie.
+ *
+ * `persist` is false for a preview: the tokens have to switch so the screen
+ * actually changes, but nothing about it may outlive the page. Writing the
+ * cookie there is what made a preview look permanent.
+ */
+export function applyTheme(theme: Theme, { persist = true } = {}) {
   if (typeof document === "undefined") return;
   if (document.documentElement.dataset.theme !== theme) {
     document.documentElement.dataset.theme = theme;
   }
+  if (!persist) return;
   // A year, path-wide, lax: it is a display preference, never read for auth.
   document.cookie = `${THEME_COOKIE}=${theme}; path=/; max-age=31536000; samesite=lax`;
 }

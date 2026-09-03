@@ -1,26 +1,22 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo } from "react";
-import { useSettings } from "@/lib/settings";
 import { useSession } from "@/components/SessionProvider";
 import { applyTheme, resolveTheme, type Theme } from "@/lib/theme";
 
 type ThemeValue = {
-  /** The theme actually in force right now. */
+  /** The theme in force: the case's, or the house setting at the front door. */
   theme: Theme;
   /**
-   * Set an admin's own override; null hands control back to the case and the
-   * house setting. A no-op for a player — see canOverride.
+   * Whether this account may preview the other world. Admins only, and a
+   * preview is ephemeral — there is no stored override any more.
    */
-  setOverride: (theme: Theme | null) => void;
-  /** Whether this account may switch worlds by hand. Admins only. */
-  canOverride: boolean;
+  canPreview: boolean;
 };
 
 const ThemeContext = createContext<ThemeValue>({
   theme: "noir",
-  setOverride: () => {},
-  canOverride: false,
+  canPreview: false,
 });
 
 export const useTheme = () => useContext(ThemeContext);
@@ -51,30 +47,17 @@ export default function ThemeProvider({
   houseTheme: Theme;
   children: React.ReactNode;
 }) {
-  const { settings, update } = useSettings();
   const { storylineTheme, isAdmin } = useSession();
 
-  // A stored override from an account that is no longer an admin is ignored
-  // rather than cleared — demoting someone should not silently rewrite what
-  // is in their browser, and it stops applying either way.
-  const override = isAdmin ? settings.theme : null;
-
-  const theme = resolveTheme(override, storylineTheme, houseTheme, initialTheme);
+  const theme = resolveTheme(storylineTheme, houseTheme, initialTheme);
 
   useEffect(() => {
     applyTheme(theme);
   }, [theme]);
 
   const value = useMemo(
-    () => ({
-      theme,
-      canOverride: isAdmin,
-      setOverride: (next: Theme | null) => {
-        if (!isAdmin) return;
-        update({ theme: next });
-      },
-    }),
-    [theme, isAdmin, update],
+    () => ({ theme, canPreview: isAdmin }),
+    [theme, isAdmin],
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
