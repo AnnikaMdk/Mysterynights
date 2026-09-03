@@ -44,7 +44,7 @@ export default function ClassicNoirLanding({
       )}
 
       <div className="relative z-20 flex min-h-screen flex-col items-center justify-center px-5 py-16 sm:px-6">
-        <p className="typewriter mb-6 text-center text-[9px] tracking-[0.4em] text-[#6b5836] sm:text-xs sm:tracking-[0.55em]">
+        <p className="typewriter mb-6 text-center text-[9px] tracking-[0.4em] text-[var(--th-label)] sm:text-xs sm:tracking-[0.55em]">
           CONFIDENTIAL · DO NOT REMOVE FROM PREMISES
         </p>
 
@@ -77,7 +77,7 @@ export default function ClassicNoirLanding({
           </button>
         </div>
 
-        <p className="typewriter mt-10 h-4 text-center text-[9px] tracking-[0.22em] text-[#5c5344] sm:text-[10px] sm:tracking-[0.25em]">
+        <p className="typewriter mt-10 h-4 text-center text-[9px] tracking-[0.22em] text-[var(--th-hairline)] sm:text-[10px] sm:tracking-[0.25em]">
           {loading
             ? ""
             : player

@@ -92,7 +92,7 @@ export default function EvidenceEditor() {
 
   if (loading) {
     return (
-      <p className="typewriter mt-16 text-center text-xs tracking-[0.3em] text-[#6b5f4a]">
+      <p className="typewriter mt-16 text-center text-xs tracking-[0.3em] text-[var(--th-mute)]">
         SORTING THE EVIDENCE…
       </p>
     );
@@ -101,13 +101,13 @@ export default function EvidenceEditor() {
   return (
     <div className="mt-6">
       {error && (
-        <p className="mb-4 border border-[#7d1f16]/60 bg-[#7d1f16]/10 p-3 font-mono text-[11px] text-[#e08b82]">
+        <p className="mb-4 border border-[var(--th-danger)]/60 bg-[var(--th-danger)]/10 p-3 font-mono text-[11px] text-[var(--th-err)]">
           {error}
         </p>
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="typewriter text-[11px] leading-relaxed tracking-[0.14em] text-[#8a7b60]">
+        <p className="typewriter text-[11px] leading-relaxed tracking-[0.14em] text-[var(--th-mute-warm)]">
           CLUES YOU WRITE HERE APPEAR IN A PLAYER&apos;S EVIDENCE DRAWER —
           <br className="hidden sm:block" /> BUT ONLY IF THEY HAVE THE CASE FILE
           IT&apos;S ATTACHED TO.
@@ -137,31 +137,31 @@ export default function EvidenceEditor() {
               </div>
 
               <div className="mt-3">
-                <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                   TITLE
                 </p>
                 <input
                   value={item.title}
                   onChange={(e) => edit(item.id, { title: e.target.value })}
-                  className="typewriter mt-1 w-full border-0 border-b border-[#6b5836]/70 bg-transparent pb-1 text-[14px] text-[#2c231a] focus:border-[#7d1f16] focus:outline-none"
+                  className="typewriter mt-1 w-full border-0 border-b border-[var(--th-label)]/70 bg-transparent pb-1 text-[14px] text-[var(--th-ink)] focus:border-[var(--th-danger)] focus:outline-none"
                 />
               </div>
 
               <div className="mt-3">
-                <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                   WHAT IT SAYS
                 </p>
                 <textarea
                   value={item.body ?? ""}
                   rows={4}
                   onChange={(e) => edit(item.id, { body: e.target.value })}
-                  className="dossier-body mt-1 w-full resize-y border border-[#6b5836]/50 bg-[#e8dcc4]/40 p-2 focus:border-[#7d1f16] focus:outline-none"
+                  className="dossier-body mt-1 w-full resize-y border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 focus:border-[var(--th-danger)] focus:outline-none"
                 />
               </div>
 
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 <div>
-                  <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                  <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                     ATTACHED TO
                   </p>
                   <select
@@ -169,7 +169,7 @@ export default function EvidenceEditor() {
                     onChange={(e) =>
                       edit(item.id, { folder_id: e.target.value || null })
                     }
-                    className="typewriter mt-1 w-full border-b border-[#6b5836]/70 bg-transparent pb-1 text-[12px] text-[#2c231a] focus:outline-none"
+                    className="typewriter mt-1 w-full border-b border-[var(--th-label)]/70 bg-transparent pb-1 text-[12px] text-[var(--th-ink)] focus:outline-none"
                   >
                     <option value="">Everyone (no file)</option>
                     {folders.map((f) => (
@@ -181,7 +181,7 @@ export default function EvidenceEditor() {
                 </div>
 
                 <div>
-                  <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                  <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                     LOOKS LIKE
                   </p>
                   <select
@@ -189,7 +189,7 @@ export default function EvidenceEditor() {
                     onChange={(e) =>
                       edit(item.id, { kind: e.target.value as PinKind })
                     }
-                    className="typewriter mt-1 w-full border-b border-[#6b5836]/70 bg-transparent pb-1 text-[12px] text-[#2c231a] focus:outline-none"
+                    className="typewriter mt-1 w-full border-b border-[var(--th-label)]/70 bg-transparent pb-1 text-[12px] text-[var(--th-ink)] focus:outline-none"
                   >
                     {KINDS.map((k) => (
                       <option key={k} value={k}>
@@ -222,7 +222,7 @@ export default function EvidenceEditor() {
       </div>
 
       {items.length === 0 && (
-        <p className="typewriter py-12 text-center text-[11px] tracking-[0.16em] text-[#6b5f4a]">
+        <p className="typewriter py-12 text-center text-[11px] tracking-[0.16em] text-[var(--th-mute)]">
           NO CLUES YET.
         </p>
       )}

@@ -52,21 +52,21 @@ export default function NoirDesk({
       <StoryBeats />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-12 pr-16 sm:px-6 sm:py-14 sm:pr-20">
-        <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[#8a6a2e]/30 pb-4">
+        <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--th-brass)]/30 pb-4">
           <div>
-            <p className="typewriter text-[10px] tracking-[0.32em] text-[#8a7b60]">
+            <p className="typewriter text-[10px] tracking-[0.32em] text-[var(--th-mute-warm)]">
               THE TABLE{session ? ` · ${session.name.toUpperCase()}` : ""}
             </p>
-            <h1 className="typewriter mt-1 text-xl leading-tight tracking-[0.14em] text-[#e8dcc4] sm:text-3xl sm:tracking-[0.16em]">
+            <h1 className="typewriter mt-1 text-xl leading-tight tracking-[0.14em] text-[var(--th-text-bright)] sm:text-3xl sm:tracking-[0.16em]">
               {player ? `EVENING, ${player.name.toUpperCase()}` : "…"}
             </h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <span className="flex items-center gap-2 font-mono text-[10px] text-[#8a7b60]">
+            <span className="flex items-center gap-2 font-mono text-[10px] text-[var(--th-mute-warm)]">
               <span
                 className={`inline-block h-2 w-2 rounded-full ${
-                  live ? "animate-pulse bg-[#5f8a3a]" : "bg-[#7d1f16]"
+                  live ? "animate-pulse bg-[var(--th-ok)]" : "bg-[var(--th-danger)]"
                 }`}
               />
               {live ? "LIVE" : "OFFLINE"}
@@ -83,7 +83,7 @@ export default function NoirDesk({
         </header>
 
         {error && (
-          <p className="mt-8 font-mono text-xs text-[#b4231a]">
+          <p className="mt-8 font-mono text-xs text-[var(--th-thread)]">
             {error} — have you run every file in supabase/, in order?
           </p>
         )}
@@ -93,14 +93,14 @@ export default function NoirDesk({
         )}
 
         {busy ? (
-          <p className="typewriter mt-24 text-center text-xs tracking-[0.3em] text-[#6b5f4a]">
+          <p className="typewriter mt-24 text-center text-xs tracking-[0.3em] text-[var(--th-mute)]">
             SEARCHING THE DRAWER…
           </p>
         ) : items.length === 0 ? (
           <div className="mt-20 flex flex-col items-center text-center">
             <div className="paper grain animate-[riseIn_.6s_ease-out] w-full max-w-md rotate-[-1deg] p-7 shadow-[0_20px_50px_rgba(0,0,0,.8)] sm:p-8">
               <div className="relative z-10">
-                <p className="typewriter text-[10px] tracking-[0.26em] text-[#6b5836]">
+                <p className="typewriter text-[10px] tracking-[0.26em] text-[var(--th-label)]">
                   NOTE, LEFT ON THE DESK
                 </p>
                 <p className="dossier-body mt-4">
@@ -108,7 +108,7 @@ export default function NoirDesk({
                     "Nothing has been released to you yet.\n\nThe table stays as it is until the manager opens a\ndrawer. When they do, it will appear here — you\nwon't need to do anything."
                   }
                 </p>
-                <p className="typewriter mt-6 text-[10px] tracking-[0.2em] text-[#7d1f16]">
+                <p className="typewriter mt-6 text-[10px] tracking-[0.2em] text-[var(--th-danger)]">
                   — THE HOUSE
                 </p>
               </div>

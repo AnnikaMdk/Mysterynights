@@ -89,7 +89,7 @@ export default function LockCase({
       {lock.prompt && (
         <div className="paper grain w-full rotate-[-0.5deg] p-5 shadow-[0_18px_44px_rgba(0,0,0,.8)] sm:p-6">
           <div className="relative z-10">
-            <p className="typewriter text-[9px] tracking-[0.24em] text-[#6b5836]">
+            <p className="typewriter text-[9px] tracking-[0.24em] text-[var(--th-label)]">
               INSCRIPTION
             </p>
             <p className="dossier-body mt-2">{lock.prompt}</p>
@@ -111,7 +111,7 @@ export default function LockCase({
         <div className="rounded-sm border border-[#6d5122] bg-[#0b0a09] px-4 py-3 text-center">
           <p
             className={`font-mono text-2xl tracking-[0.5em] ${
-              solved ? "text-[#9ecb6e]" : "text-[#d8b268]"
+              solved ? "text-[var(--th-ok-lit)]" : "text-[var(--th-brass-lit)]"
             }`}
           >
             {digits
@@ -122,7 +122,7 @@ export default function LockCase({
         </div>
 
         {/* Attempts */}
-        <p className="typewriter mt-3 text-center text-[10px] tracking-[0.18em] text-[#8a7b60]">
+        <p className="typewriter mt-3 text-center text-[10px] tracking-[0.18em] text-[var(--th-mute-warm)]">
           {solved
             ? "OPEN"
             : spent
@@ -175,7 +175,7 @@ export default function LockCase({
               maxLength={80}
               autoComplete="off"
               placeholder="Write the answer"
-              className="typewriter w-full rounded-sm border border-[#6d5122] bg-[#0b0a09] px-3 py-2 text-center text-lg text-[#e8dcc4] placeholder:text-[#4a3a2a] focus:border-[#d8b268] focus:outline-none"
+              className="typewriter w-full rounded-sm border border-[#6d5122] bg-[#0b0a09] px-3 py-2 text-center text-lg text-[var(--th-text-bright)] placeholder:text-[var(--th-panel)] focus:border-[var(--th-brass-lit)] focus:outline-none"
             />
             <button
               type="submit"
@@ -193,12 +193,12 @@ export default function LockCase({
         <div
           className={`mt-5 w-full border p-4 ${
             solved
-              ? "border-[#5f8a3a]/60 bg-[#5f8a3a]/10"
-              : "border-[#7d1f16]/60 bg-[#7d1f16]/10"
+              ? "border-[var(--th-ok)]/60 bg-[var(--th-ok)]/10"
+              : "border-[var(--th-danger)]/60 bg-[var(--th-danger)]/10"
           }`}
         >
           <p
-            className={`dossier-body ${solved ? "text-[#9ecb6e]" : "text-[#e08b82]"}`}
+            className={`dossier-body ${solved ? "text-[var(--th-ok-lit)]" : "text-[var(--th-err)]"}`}
           >
             {solved ? (reward ?? message) : message}
           </p>
@@ -206,7 +206,7 @@ export default function LockCase({
       )}
 
       {spent && !solved && (
-        <p className="typewriter mt-4 text-center text-[10px] leading-relaxed tracking-[0.14em] text-[#6b5f4a]">
+        <p className="typewriter mt-4 text-center text-[10px] leading-relaxed tracking-[0.14em] text-[var(--th-mute)]">
           THE GAME MANAGER CAN GIVE YOU ANOTHER GO.
         </p>
       )}

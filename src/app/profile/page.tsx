@@ -144,13 +144,13 @@ export default function ProfilePage() {
       <div className="relative z-10 mx-auto w-full max-w-2xl">
         <Link
           href="/table"
-          className="typewriter text-[11px] tracking-[0.22em] text-[#8a7b60] transition hover:text-[#d8b268]"
+          className="typewriter text-[11px] tracking-[0.22em] text-[var(--th-mute-warm)] transition hover:text-[var(--th-brass-lit)]"
         >
           ‹ BACK TO THE TABLE
         </Link>
 
         {loading ? (
-          <p className="typewriter mt-24 text-center text-xs tracking-[0.3em] text-[#6b5f4a]">
+          <p className="typewriter mt-24 text-center text-xs tracking-[0.3em] text-[var(--th-mute)]">
             PULLING YOUR RECORD…
           </p>
         ) : (
@@ -167,12 +167,12 @@ export default function ProfilePage() {
 
             <div className="paper grain animate-[riseIn_.6s_ease-out] rotate-[-0.4deg] p-6 shadow-[0_24px_60px_rgba(0,0,0,.85)] sm:p-9">
               <div className="relative z-10">
-                <header className="flex flex-wrap items-start justify-between gap-3 border-b-2 border-[#2c231a]/60 pb-3">
+                <header className="flex flex-wrap items-start justify-between gap-3 border-b-2 border-[var(--th-ink)]/60 pb-3">
                   <div>
-                    <p className="typewriter text-[9px] tracking-[0.3em] text-[#6b5836]">
+                    <p className="typewriter text-[9px] tracking-[0.3em] text-[var(--th-label)]">
                       PERSONNEL RECORD · FORM 12-B
                     </p>
-                    <h1 className="typewriter mt-1 text-xl tracking-[0.14em] text-[#2c231a] sm:text-2xl">
+                    <h1 className="typewriter mt-1 text-xl tracking-[0.14em] text-[var(--th-ink)] sm:text-2xl">
                       OPERATIVE FILE
                     </h1>
                   </div>
@@ -204,7 +204,7 @@ export default function ProfilePage() {
                           : "Add an ID photograph"
                       }
                       className={`group relative block w-full cursor-pointer border-[6px] shadow-[0_5px_14px_rgba(0,0,0,.5)] transition ${
-                        dragging ? "border-[#7d1f16]" : "border-[#efe6cf]"
+                        dragging ? "border-[var(--th-danger)]" : "border-[#efe6cf]"
                       }`}
                     >
                       {player?.avatar_url ? (
@@ -216,7 +216,7 @@ export default function ProfilePage() {
                         />
                       ) : (
                         <div className="grid h-36 w-full place-items-center bg-[#2f2a22]">
-                          <span className="typewriter text-6xl text-[#6b5836]">
+                          <span className="typewriter text-6xl text-[var(--th-label)]">
                             {(player?.name ?? "?").charAt(0).toUpperCase()}
                           </span>
                         </div>
@@ -230,7 +230,7 @@ export default function ProfilePage() {
                             : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
                         }`}
                       >
-                        <span className="typewriter px-2 text-center text-[9px] leading-tight tracking-[0.14em] text-[#e8dcc4]">
+                        <span className="typewriter px-2 text-center text-[9px] leading-tight tracking-[0.14em] text-[var(--th-text-bright)]">
                           {photoBusy
                             ? "DEVELOPING…"
                             : player?.avatar_url
@@ -251,7 +251,7 @@ export default function ProfilePage() {
                       }}
                     />
 
-                    <figcaption className="typewriter mt-1 text-center text-[8px] leading-tight tracking-[0.16em] text-[#6b5836]">
+                    <figcaption className="typewriter mt-1 text-center text-[8px] leading-tight tracking-[0.16em] text-[var(--th-label)]">
                       ID PHOTOGRAPH
                       {player?.avatar_url && (
                         <>
@@ -260,7 +260,7 @@ export default function ProfilePage() {
                             type="button"
                             onClick={clearPhoto}
                             disabled={photoBusy}
-                            className="underline underline-offset-2 hover:text-[#7d1f16]"
+                            className="underline underline-offset-2 hover:text-[var(--th-danger)]"
                           >
                             REMOVE
                           </button>
@@ -274,7 +274,7 @@ export default function ProfilePage() {
                     <form onSubmit={save}>
                       <label
                         htmlFor="name"
-                        className="typewriter block text-[10px] tracking-[0.2em] text-[#6b5836]"
+                        className="typewriter block text-[10px] tracking-[0.2em] text-[var(--th-label)]"
                       >
                         NAME OF OPERATIVE
                       </label>
@@ -285,7 +285,7 @@ export default function ProfilePage() {
                           onChange={(e) => setDraft(e.target.value)}
                           maxLength={40}
                           autoComplete="off"
-                          className="typewriter min-w-0 flex-1 border-0 border-b-2 border-dashed border-[#6b5836]/70 bg-transparent pb-1 text-lg text-[#2c231a] focus:border-[#7d1f16] focus:outline-none sm:text-xl"
+                          className="typewriter min-w-0 flex-1 border-0 border-b-2 border-dashed border-[var(--th-label)]/70 bg-transparent pb-1 text-lg text-[var(--th-ink)] focus:border-[var(--th-danger)] focus:outline-none sm:text-xl"
                         />
                         <button
                           type="submit"
@@ -299,24 +299,24 @@ export default function ProfilePage() {
 
                     <dl className="mt-6 grid gap-x-6 gap-y-3 text-[11px] sm:grid-cols-2">
                       <div>
-                        <dt className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                        <dt className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                           CONTACT
                         </dt>
-                        <dd className="font-mono break-all text-[#2c231a]">
+                        <dd className="font-mono break-all text-[var(--th-ink)]">
                           {user?.email ?? "—"}
                         </dd>
                       </div>
                       <div>
-                        <dt className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                        <dt className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                           ON FILE SINCE
                         </dt>
-                        <dd className="font-mono text-[#2c231a]">{joined}</dd>
+                        <dd className="font-mono text-[var(--th-ink)]">{joined}</dd>
                       </div>
                       <div className="sm:col-span-2">
-                        <dt className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                        <dt className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                           REFERENCE
                         </dt>
-                        <dd className="font-mono text-[10px] break-all text-[#2c231a]">
+                        <dd className="font-mono text-[10px] break-all text-[var(--th-ink)]">
                           {player?.id ?? "—"}
                         </dd>
                       </div>
@@ -325,8 +325,8 @@ export default function ProfilePage() {
                 </div>
 
                 {/* Case activity */}
-                <section className="mt-7 border-t border-[#6b5836]/40 pt-4">
-                  <p className="typewriter text-[10px] tracking-[0.2em] text-[#6b5836]">
+                <section className="mt-7 border-t border-[var(--th-label)]/40 pt-4">
+                  <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-label)]">
                     CASE ACTIVITY
                   </p>
                   <div className="mt-3 grid grid-cols-3 gap-3">
@@ -339,12 +339,12 @@ export default function ProfilePage() {
                     ).map(([label, value]) => (
                       <div
                         key={label}
-                        className="border border-[#6b5836]/40 bg-[#e8dcc4]/30 p-3 text-center"
+                        className="border border-[var(--th-label)]/40 bg-[var(--th-field)]/30 p-3 text-center"
                       >
-                        <p className="typewriter text-2xl leading-none text-[#2c231a]">
+                        <p className="typewriter text-2xl leading-none text-[var(--th-ink)]">
                           {value ?? "—"}
                         </p>
-                        <p className="typewriter mt-1 text-[8px] leading-tight tracking-[0.12em] text-[#6b5836]">
+                        <p className="typewriter mt-1 text-[8px] leading-tight tracking-[0.12em] text-[var(--th-label)]">
                           {label}
                         </p>
                       </div>
@@ -353,7 +353,7 @@ export default function ProfilePage() {
                 </section>
 
                 {error && (
-                  <p className="mt-4 font-mono text-[11px] text-[#7d1f16]">{error}</p>
+                  <p className="mt-4 font-mono text-[11px] text-[var(--th-danger)]">{error}</p>
                 )}
               </div>
             </div>

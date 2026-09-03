@@ -85,6 +85,29 @@
     /* A brighter step above --th-text, for the one thing on screen that
        should read as lit rather than printed. */
     --th-text-bright: #e8dcc4;
+
+    /* ---- Semantic aliases -------------------------------------------------
+       These carry the load across every screen: the small tracked labels, the
+       ink on paper, the muted asides, the brass of a button, the greens and
+       reds of a result. Their noir values are byte-identical to the hex they
+       replaced, so the 1947 case renders exactly as it always did — the point
+       of the exercise is that the OTHER theme now gets a say. */
+    --th-label: #6b5836;        /* small tracked caps, the most-used colour  */
+    --th-ink: #2c231a;          /* body text sitting on paper                */
+    --th-mute: #6b5f4a;         /* asides and placeholders on a dark ground  */
+    --th-mute-warm: #8a7b60;    /* the same, a step lighter                  */
+    --th-brass: #8a6a2e;        /* button edges, rules                       */
+    --th-brass-lit: #d8b268;    /* a lit button face, hover                  */
+    --th-hairline: #5c5344;     /* thin dividers                            */
+    --th-panel: #4a3a2a;        /* a raised block on the dark ground         */
+    --th-panel-dark: #3a2e22;   /* and its recess                            */
+    --th-field: #e8dcc4;        /* an input's face, on paper                 */
+    --th-ok: #5f8a3a;           /* it worked                                 */
+    --th-ok-lit: #9ecb6e;
+    --th-err: #e08b82;          /* it did not                                */
+    --th-err-lit: #f0a49c;
+    --th-danger-lit: #d33227;   /* the loud red                              */
+    --th-info: #9fc4dd;
     /* The beam you carry. Warmer and much brighter than --th-glow: a torch
        has to read as a light source, not as ambience. */
     --th-torch: rgba(224, 190, 122, 0.5);
@@ -123,6 +146,26 @@
     --th-glow-danger: rgba(255, 59, 48, 0.35);
 
     --th-text-bright: #e3f4f2;
+
+    /* The same roles, in phosphor. Note --th-field and --th-ink invert
+       relative to noir: paper is light with dark ink on it, a terminal panel
+       is dark with lit text on it, so the pair swap rather than shift. */
+    --th-label: #4f8a80;
+    --th-ink: #cfe6e2;
+    --th-mute: #46606a;
+    --th-mute-warm: #6f8f92;
+    --th-brass: #00b874;
+    --th-brass-lit: #7dffd0;
+    --th-hairline: #21414f;
+    --th-panel: #16283d;
+    --th-panel-dark: #0d1826;
+    --th-field: #08161f;
+    --th-ok: #00c98a;
+    --th-ok-lit: #7dffd0;
+    --th-err: #ff8a83;
+    --th-err-lit: #ffb3ae;
+    --th-danger-lit: #ff5c52;
+    --th-info: #00e5ff;
     --th-torch: rgba(120, 255, 214, 0.34);
     --th-torch-edge: rgba(0, 229, 255, 0.12);
     --th-scan: rgba(0, 0, 0, 0.45);
@@ -653,6 +696,15 @@
     animation: camDrift 9s ease-in-out infinite alternate;
   }
 
+  /* Not on a phone. The tiles there are short enough that a drifting,
+     slightly over-scaled wireframe wanders across the camera label. */
+  @media (max-width: 767px) {
+    .cam-drift {
+      animation: none;
+      transform: scale(0.9);
+    }
+  }
+
   .cctv-static {
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.45 0'/></filter><rect width='160' height='160' filter='url(%23s)' fill='%23112222'/></svg>");
     animation: staticNoise 0.2s steps(4) infinite;
@@ -790,6 +842,144 @@
       display: none;
     }
   }
+
+  /* ------------------------------------------------------------------------
+     The CIA terminal's furniture.
+
+     The classes above are the 1947 world's: aged paper with fibre in it, a
+     lamp pool on oiled wood, a rubber stamp that multiplies into the page.
+     Recolouring those stop by stop does not work — a cyber "paper" is not
+     beige paper in a different beige, it is a lit panel, and paper fibre
+     under a phosphor glow just looks like dirt.
+
+     So the textures are replaced wholesale here, and only for this theme.
+     The selector carries a [data-theme] so it outranks the plain class while
+     sitting in the same cascade layer; everything else on the screen is
+     already reading --th-* tokens and needs nothing.
+     ---------------------------------------------------------------------- */
+
+  [data-theme="cyber_cia"] .paper {
+    background-color: var(--th-surface);
+    background-image: linear-gradient(
+      180deg,
+      var(--th-panel) 0%,
+      var(--th-surface) 55%,
+      var(--th-night-soft) 100%
+    );
+    color: var(--th-ink);
+    border: 1px solid var(--th-line);
+    box-shadow:
+      inset 0 1px 0 var(--th-glow-signal),
+      inset 0 0 60px rgba(0, 0, 0, 0.55),
+      0 0 30px var(--th-glow-signal);
+  }
+
+  /* Paper fibre, and the ruled margin down the side of a dossier page. */
+  [data-theme="cyber_cia"] .paper::before,
+  [data-theme="cyber_cia"] .paper::after {
+    display: none;
+  }
+
+  [data-theme="cyber_cia"] .desk {
+    background-color: var(--th-night);
+    background-image:
+      repeating-linear-gradient(
+        0deg,
+        var(--th-scan) 0px,
+        transparent 1px,
+        transparent 3px
+      ),
+      linear-gradient(
+        180deg,
+        var(--th-night-soft) 0%,
+        var(--th-night) 70%
+      );
+    box-shadow: inset 0 0 260px rgba(0, 0, 0, 0.9);
+  }
+
+  /* Not a lamp. The wash off a wall of screens. */
+  [data-theme="cyber_cia"] .lamp-glow {
+    background: radial-gradient(
+      ellipse 65% 45% at 50% 18%,
+      var(--th-glow) 0%,
+      var(--th-glow-signal) 40%,
+      transparent 74%
+    );
+  }
+
+  /* A classification banner rather than an ink stamp, so no multiply. */
+  [data-theme="cyber_cia"] .stamp {
+    color: var(--th-danger);
+    border-color: var(--th-danger);
+    border-width: 1px;
+    mix-blend-mode: normal;
+    opacity: 0.9;
+    background: var(--th-glow-danger);
+    box-shadow: none;
+  }
+
+  [data-theme="cyber_cia"] .btn {
+    border-radius: 0;
+  }
+
+  [data-theme="cyber_cia"] .btn:focus-visible {
+    outline-color: var(--th-accent);
+  }
+
+  [data-theme="cyber_cia"] .btn-primary {
+    border-color: var(--th-accent);
+    background: var(--th-glow);
+    color: var(--th-accent);
+    box-shadow: 0 0 18px var(--th-glow);
+  }
+
+  [data-theme="cyber_cia"] .btn-primary:hover:not(:disabled) {
+    background: var(--th-accent);
+    color: var(--th-night);
+    box-shadow: 0 0 32px var(--th-glow-strong);
+  }
+
+  [data-theme="cyber_cia"] .btn-go {
+    border-color: var(--th-ok);
+    background: transparent;
+    color: var(--th-ok-lit);
+    box-shadow: none;
+  }
+
+  [data-theme="cyber_cia"] .btn-go:hover:not(:disabled) {
+    background: var(--th-glow);
+    color: var(--th-accent);
+  }
+
+  [data-theme="cyber_cia"] .btn-danger {
+    border-color: var(--th-danger);
+    background: transparent;
+    color: var(--th-danger-lit);
+    box-shadow: none;
+  }
+
+  [data-theme="cyber_cia"] .btn-danger:hover:not(:disabled) {
+    background: var(--th-glow-danger);
+    color: var(--th-danger-lit);
+  }
+
+  [data-theme="cyber_cia"] .btn-ghost {
+    border-color: var(--th-line);
+    color: var(--th-text-dim);
+    background: transparent;
+  }
+
+  [data-theme="cyber_cia"] .btn-ghost:hover:not(:disabled) {
+    border-color: var(--th-thread);
+    color: var(--th-thread);
+  }
+
+  /* Grain is film. A terminal has scanlines instead, and they are already
+     drawn by .crt-scanlines where they belong. */
+  [data-theme="cyber_cia"] .grain::after {
+    opacity: 0.16;
+  }
+
 }
 
 /* ==========================================================================

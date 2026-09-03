@@ -61,13 +61,13 @@ export default function EvidenceDrawer({
         className="fixed inset-0 z-[65] cursor-default bg-black/60"
       />
 
-      <aside className="fixed inset-y-0 right-0 z-[66] flex w-full max-w-md translate-x-0 flex-col border-l border-[#8a6a2e]/40 bg-[#12100d] shadow-[-20px_0_60px_rgba(0,0,0,.8)] duration-300 animate-[riseIn_.3s_ease-out]">
-        <header className="flex items-center justify-between gap-3 border-b border-[#8a6a2e]/30 px-5 py-4">
+      <aside className="fixed inset-y-0 right-0 z-[66] flex w-full max-w-md translate-x-0 flex-col border-l border-[var(--th-brass)]/40 bg-[#12100d] shadow-[-20px_0_60px_rgba(0,0,0,.8)] duration-300 animate-[riseIn_.3s_ease-out]">
+        <header className="flex items-center justify-between gap-3 border-b border-[var(--th-brass)]/30 px-5 py-4">
           <div>
-            <p className="typewriter text-[10px] tracking-[0.28em] text-[#8a7b60]">
+            <p className="typewriter text-[10px] tracking-[0.28em] text-[var(--th-mute-warm)]">
               EVIDENCE RELEASED TO YOU
             </p>
-            <h2 className="typewriter mt-0.5 text-lg tracking-[0.14em] text-[#e8dcc4]">
+            <h2 className="typewriter mt-0.5 text-lg tracking-[0.14em] text-[var(--th-text-bright)]">
               THE DRAWER
             </h2>
           </div>
@@ -75,7 +75,7 @@ export default function EvidenceDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="typewriter text-xl leading-none text-[#8a7b60] hover:text-[#d8b268]"
+            className="typewriter text-xl leading-none text-[var(--th-mute-warm)] hover:text-[var(--th-brass-lit)]"
           >
             ✕
           </button>
@@ -83,11 +83,11 @@ export default function EvidenceDrawer({
 
         <div className="min-h-0 flex-1 overflow-y-auto p-5">
           {loading ? (
-            <p className="typewriter mt-10 text-center text-xs tracking-[0.3em] text-[#6b5f4a]">
+            <p className="typewriter mt-10 text-center text-xs tracking-[0.3em] text-[var(--th-mute)]">
               CHECKING THE DRAWER…
             </p>
           ) : items.length === 0 ? (
-            <p className="typewriter mt-10 text-center text-[11px] leading-relaxed tracking-[0.16em] text-[#6b5f4a]">
+            <p className="typewriter mt-10 text-center text-[11px] leading-relaxed tracking-[0.16em] text-[var(--th-mute)]">
               NOTHING IN HERE YET.
               <br />
               <br />
@@ -112,10 +112,10 @@ export default function EvidenceDrawer({
                         />
                       )}
                       <div className="min-w-0 flex-1">
-                        <p className="typewriter text-[9px] tracking-[0.16em] text-[#6b5836]">
+                        <p className="typewriter text-[9px] tracking-[0.16em] text-[var(--th-label)]">
                           {folder ? folder.cover_label ?? folder.title : "GENERAL"}
                         </p>
-                        <p className="typewriter mt-0.5 text-[13px] leading-tight text-[#2c231a]">
+                        <p className="typewriter mt-0.5 text-[13px] leading-tight text-[var(--th-ink)]">
                           {item.title}
                         </p>
                         {item.body && (

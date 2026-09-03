@@ -185,7 +185,7 @@ export default function Ambience() {
   if (!missing || !settings.music || !unlocked) return null;
 
   return (
-    <p className="typewriter pointer-events-none fixed bottom-3 left-3 z-[70] text-[9px] tracking-[0.14em] text-[#4a3a2a]">
+    <p className="typewriter pointer-events-none fixed bottom-3 left-3 z-[70] text-[9px] tracking-[0.14em] text-[var(--th-panel)]">
       NO TRACK AT {wanted}
     </p>
   );

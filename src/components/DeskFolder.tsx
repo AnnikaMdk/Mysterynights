@@ -41,7 +41,7 @@ export default function DeskFolder({
 
       <div className="relative transition-transform duration-300 ease-out group-hover:-translate-y-2 group-focus-visible:-translate-y-2">
         {/* Tab */}
-        <div className="absolute -top-4 right-5 h-5 w-24 rounded-t-[6px] bg-gradient-to-b from-[#cbab6f] to-[#b08d4f] shadow-[0_-1px_2px_rgba(0,0,0,.4)]" />
+        <div className="absolute -top-4 right-5 h-5 w-24 rounded-t-[6px] bg-gradient-to-b from-[#cbab6f] to-[var(--th-accent)] shadow-[0_-1px_2px_rgba(0,0,0,.4)]" />
 
         {/* Paper peeking out */}
         <div className="absolute -top-1.5 left-4 right-6 h-[9.5rem] rounded-sm bg-[#e3d7bd] shadow-inner transition-transform duration-300 group-hover:-translate-y-1" />
@@ -51,16 +51,16 @@ export default function DeskFolder({
         <div className="paper relative h-[9.75rem] rounded-sm border-t border-[#e0c88f]/40 shadow-[0_10px_30px_rgba(0,0,0,.7)] transition-shadow duration-300 group-hover:shadow-[0_18px_44px_rgba(0,0,0,.8)]">
           <div className="relative z-10 flex h-full flex-col justify-between p-4">
             <div>
-              <p className="typewriter text-[9px] tracking-[0.22em] text-[#6b5836]">
+              <p className="typewriter text-[9px] tracking-[0.22em] text-[var(--th-label)]">
                 {folder.kind === "person" ? "SUBJECT FILE" : "CASE FILE"}
               </p>
-              <p className="typewriter mt-1 line-clamp-2 text-[15px] leading-tight tracking-[0.06em] text-[#2c231a]">
+              <p className="typewriter mt-1 line-clamp-2 text-[15px] leading-tight tracking-[0.06em] text-[var(--th-ink)]">
                 {folder.cover_label ?? folder.title}
               </p>
             </div>
 
             <div className="flex items-end justify-between gap-2">
-              <span className="font-mono text-[9px] text-[#6b5836]">
+              <span className="font-mono text-[9px] text-[var(--th-label)]">
                 REF/{folder.id.slice(0, 6).toUpperCase()}
               </span>
               <span className="stamp rotate-[-8deg] text-[8px]">

@@ -53,17 +53,17 @@ export default function ManagerShell({ email }: { email: string }) {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl">
-        <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[#8a6a2e]/30 pb-4">
+        <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--th-brass)]/30 pb-4">
           <div>
-            <p className="typewriter text-[10px] tracking-[0.32em] text-[#8a7b60]">
+            <p className="typewriter text-[10px] tracking-[0.32em] text-[var(--th-mute-warm)]">
               CONTROL ROOM
             </p>
-            <h1 className="typewriter mt-1 text-xl tracking-[0.14em] text-[#e8dcc4] sm:text-2xl">
+            <h1 className="typewriter mt-1 text-xl tracking-[0.14em] text-[var(--th-text-bright)] sm:text-2xl">
               GAME MANAGER
             </h1>
           </div>
           <div className="flex flex-wrap items-center gap-3">
-            <span className="hidden font-mono text-[10px] text-[#6b5f4a] sm:inline">
+            <span className="hidden font-mono text-[10px] text-[var(--th-mute)] sm:inline">
               {email}
             </span>
             <Link
@@ -100,7 +100,7 @@ export default function ManagerShell({ email }: { email: string }) {
           ))}
         </nav>
 
-        <p className="typewriter mt-3 text-[10px] tracking-[0.16em] text-[#6b5f4a]">
+        <p className="typewriter mt-3 text-[10px] tracking-[0.16em] text-[var(--th-mute)]">
           {active.hint.toUpperCase()}
         </p>
 

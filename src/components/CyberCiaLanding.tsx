@@ -171,7 +171,7 @@ function Monitor({
       className={`cam-tile wall-rise group relative block w-full overflow-hidden text-left ${className}`}
     >
       <div className="absolute inset-0 overflow-hidden">
-        <div className="cam-drift absolute inset-0 p-3 opacity-55 transition-opacity duration-300 group-hover:opacity-90">
+        <div className="cam-drift absolute inset-0 px-2 pt-7 pb-4 opacity-55 md:p-3 transition-opacity duration-300 group-hover:opacity-90">
           {cam.art === "scope" ? (
             <>
               <div className="cctv-static absolute inset-0 opacity-25" />
@@ -363,7 +363,9 @@ export default function CyberCiaLanding({
 
         <div className="flex items-center gap-4">
           {/* Reserves its width, so the first tick doesn't shift the bar. */}
-          <span className="min-w-[15ch] text-right text-[var(--th-thread)]">
+          {/* Hidden on the narrowest screens: it is atmosphere, and at 375px
+              it wrapped the header onto a second line and pushed REC off it. */}
+          <span className="hidden min-w-[15ch] text-right text-[var(--th-thread)] xs:inline sm:inline">
             {utcTime || "SYNCHRONISING…"}
           </span>
           <span className="flex items-center gap-1.5 text-[var(--th-danger)]">
@@ -373,7 +375,7 @@ export default function CyberCiaLanding({
         </div>
       </header>
 
-      <div className="relative z-20 mx-auto flex w-full max-w-[92rem] flex-1 flex-col px-4 pt-5 pb-4 sm:px-8">
+      <div className="relative z-20 mx-auto flex w-full max-w-[92rem] flex-1 flex-col px-3 pt-4 pb-4 sm:px-8 sm:pt-5">
         {/* ---- The monitor wall --------------------------------------- */}
         <section aria-label="Surveillance array">
           <div className="mb-2.5 flex items-center justify-between font-mono text-[9px] tracking-[0.24em] text-[var(--th-text-dim)]">
@@ -396,25 +398,25 @@ export default function CyberCiaLanding({
               screen the wall grew until it pushed the console below the fold
               — and the console is the point of the page. */}
           <div className="wall-stage grid grid-cols-2 gap-2.5 md:grid-cols-4 lg:gap-3">
-            <div className="wall-left flex flex-col gap-2.5 lg:gap-3">
-              <Monitor cam={leftTop} active={activeCam === leftTop.id} onSelect={() => pick(leftTop.id)} className="h-[clamp(76px,15vh,132px)]" delay={0} />
-              <Monitor cam={leftBottom} active={activeCam === leftBottom.id} onSelect={() => pick(leftBottom.id)} className="h-[clamp(76px,15vh,132px)]" delay={90} />
+            <div className="contents md:flex md:flex-col md:gap-2.5 lg:gap-3 wall-left">
+              <Monitor cam={leftTop} active={activeCam === leftTop.id} onSelect={() => pick(leftTop.id)} className="h-[clamp(58px,9vh,84px)] md:h-[clamp(76px,15vh,132px)]" delay={0} />
+              <Monitor cam={leftBottom} active={activeCam === leftBottom.id} onSelect={() => pick(leftBottom.id)} className="h-[clamp(58px,9vh,84px)] md:h-[clamp(76px,15vh,132px)]" delay={90} />
             </div>
 
-            <div className="col-span-2 flex flex-col gap-2.5 lg:gap-3">
-              <Monitor cam={heroA} active={activeCam === heroA.id} onSelect={() => pick(heroA.id)} className="h-[clamp(84px,17vh,150px)]" delay={180} />
-              <Monitor cam={heroB} active={activeCam === heroB.id} onSelect={() => pick(heroB.id)} className="h-[clamp(68px,13vh,114px)]" delay={260} />
+            <div className="contents md:col-span-2 md:flex md:flex-col md:gap-2.5 lg:gap-3">
+              <Monitor cam={heroA} active={activeCam === heroA.id} onSelect={() => pick(heroA.id)} className="h-[clamp(58px,9vh,84px)] md:h-[clamp(84px,17vh,150px)]" delay={180} />
+              <Monitor cam={heroB} active={activeCam === heroB.id} onSelect={() => pick(heroB.id)} className="h-[clamp(58px,9vh,84px)] md:h-[clamp(68px,13vh,114px)]" delay={260} />
             </div>
 
-            <div className="wall-right flex flex-col gap-2.5 lg:gap-3">
-              <Monitor cam={rightTop} active={activeCam === rightTop.id} onSelect={() => pick(rightTop.id)} className="h-[clamp(76px,15vh,132px)]" delay={340} />
-              <Monitor cam={rightBottom} active={activeCam === rightBottom.id} onSelect={() => pick(rightBottom.id)} className="h-[clamp(76px,15vh,132px)]" delay={420} />
+            <div className="contents md:flex md:flex-col md:gap-2.5 lg:gap-3 wall-right">
+              <Monitor cam={rightTop} active={activeCam === rightTop.id} onSelect={() => pick(rightTop.id)} className="h-[clamp(58px,9vh,84px)] md:h-[clamp(76px,15vh,132px)]" delay={340} />
+              <Monitor cam={rightBottom} active={activeCam === rightBottom.id} onSelect={() => pick(rightBottom.id)} className="h-[clamp(58px,9vh,84px)] md:h-[clamp(76px,15vh,132px)]" delay={420} />
             </div>
           </div>
         </section>
 
         {/* ---- The console, on the table in front of you --------------- */}
-        <section className="console-rise relative mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center py-7 text-center">
+        <section className="console-rise relative mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center py-6 text-center sm:py-7">
           <div className="relative mb-5 flex items-center justify-center">
             <div className="radar-sweep absolute h-28 w-28 rounded-full opacity-30 sm:h-36 sm:w-36" />
 

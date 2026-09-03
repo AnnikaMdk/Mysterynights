@@ -91,19 +91,19 @@ function LoginForm() {
 
       <div className="paper grain animate-[riseIn_.7s_ease-out] relative z-10 w-full max-w-sm rotate-[-0.5deg] p-7 shadow-[0_26px_70px_rgba(0,0,0,.9)] sm:p-9">
         <div className="relative z-10">
-          <p className="typewriter text-[10px] tracking-[0.3em] text-[#6b5836]">
+          <p className="typewriter text-[10px] tracking-[0.3em] text-[var(--th-label)]">
             PERSONNEL INTAKE
           </p>
-          <h1 className="typewriter mt-2 text-2xl leading-tight tracking-[0.14em] text-[#2c231a]">
+          <h1 className="typewriter mt-2 text-2xl leading-tight tracking-[0.14em] text-[var(--th-ink)]">
             {mode === "signin" ? "SIGN IN" : "REGISTER"}
           </h1>
-          <div className="mt-3 h-px w-full bg-[#6b5836]/45" />
+          <div className="mt-3 h-px w-full bg-[var(--th-label)]/45" />
 
           <form onSubmit={withEmail} className="mt-6 grid gap-4">
             <div>
               <label
                 htmlFor="email"
-                className="typewriter block text-[10px] tracking-[0.2em] text-[#6b5836]"
+                className="typewriter block text-[10px] tracking-[0.2em] text-[var(--th-label)]"
               >
                 EMAIL
               </label>
@@ -114,14 +114,14 @@ function LoginForm() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 w-full border-0 border-b border-[#6b5836]/70 bg-transparent pb-1 font-mono text-base text-[#2c231a] focus:border-[#7d1f16] focus:outline-none"
+                className="mt-1 w-full border-0 border-b border-[var(--th-label)]/70 bg-transparent pb-1 font-mono text-base text-[var(--th-ink)] focus:border-[var(--th-danger)] focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="password"
-                className="typewriter block text-[10px] tracking-[0.2em] text-[#6b5836]"
+                className="typewriter block text-[10px] tracking-[0.2em] text-[var(--th-label)]"
               >
                 PASSWORD
               </label>
@@ -133,7 +133,7 @@ function LoginForm() {
                 autoComplete={mode === "signup" ? "new-password" : "current-password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 w-full border-0 border-b border-[#6b5836]/70 bg-transparent pb-1 font-mono text-base text-[#2c231a] focus:border-[#7d1f16] focus:outline-none"
+                className="mt-1 w-full border-0 border-b border-[var(--th-label)]/70 bg-transparent pb-1 font-mono text-base text-[var(--th-ink)] focus:border-[var(--th-danger)] focus:outline-none"
               />
             </div>
 
@@ -147,7 +147,7 @@ function LoginForm() {
           </form>
 
           {error && (
-            <p className="mt-4 font-mono text-[11px] leading-relaxed text-[#7d1f16]">
+            <p className="mt-4 font-mono text-[11px] leading-relaxed text-[var(--th-danger)]">
               {error}
             </p>
           )}
@@ -164,7 +164,7 @@ function LoginForm() {
               setError(null);
               setNotice(null);
             }}
-            className="typewriter mt-6 text-[11px] tracking-[0.14em] text-[#6b5836] underline underline-offset-4 hover:text-[#7d1f16]"
+            className="typewriter mt-6 text-[11px] tracking-[0.14em] text-[var(--th-label)] underline underline-offset-4 hover:text-[var(--th-danger)]"
           >
             {mode === "signin"
               ? "NO FILE ON RECORD? REGISTER"
@@ -173,7 +173,7 @@ function LoginForm() {
 
           <Link
             href="/"
-            className="typewriter mt-5 block text-[10px] tracking-[0.2em] text-[#6b5836] hover:text-[#7d1f16]"
+            className="typewriter mt-5 block text-[10px] tracking-[0.2em] text-[var(--th-label)] hover:text-[var(--th-danger)]"
           >
             ‹ BACK TO THE DOOR
           </Link>
@@ -188,7 +188,7 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <main className="grid min-h-screen place-items-center bg-[#070605]">
-          <p className="typewriter text-xs tracking-[0.3em] text-[#6b5f4a]">
+          <p className="typewriter text-xs tracking-[0.3em] text-[var(--th-mute)]">
             OPENING THE DOOR…
           </p>
         </main>

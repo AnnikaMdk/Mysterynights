@@ -42,7 +42,7 @@ export default function ImageDrop({
 
   return (
     <div className={className}>
-      <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">{label}</p>
+      <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">{label}</p>
 
       <div
         onDragOver={(e) => {
@@ -57,17 +57,17 @@ export default function ImageDrop({
         }}
         className={`mt-1 flex items-center gap-3 border-2 border-dashed p-2 transition ${
           dragging
-            ? "border-[#7d1f16] bg-[#7d1f16]/10"
-            : "border-[#6b5836]/60 bg-[#e8dcc4]/25"
+            ? "border-[var(--th-danger)] bg-[var(--th-danger)]/10"
+            : "border-[var(--th-label)]/60 bg-[var(--th-field)]/25"
         }`}
       >
-        <div className="h-16 w-16 shrink-0 border border-[#6b5836]/50 bg-[#2f2a22]">
+        <div className="h-16 w-16 shrink-0 border border-[var(--th-label)]/50 bg-[#2f2a22]">
           {value ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={value} alt="" className="h-full w-full object-cover" />
           ) : (
             <div className="grid h-full w-full place-items-center">
-              <span className="typewriter text-[7px] tracking-[0.14em] text-[#6b5836]">
+              <span className="typewriter text-[7px] tracking-[0.14em] text-[var(--th-label)]">
                 NONE
               </span>
             </div>
@@ -79,7 +79,7 @@ export default function ImageDrop({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            className="typewriter border border-[#6b5836] px-2 py-1 text-[9px] tracking-[0.14em] text-[#2c231a] transition hover:bg-[#2c231a] hover:text-[#e8dcc4] disabled:opacity-40"
+            className="typewriter border border-[var(--th-label)] px-2 py-1 text-[9px] tracking-[0.14em] text-[var(--th-ink)] transition hover:bg-[var(--th-panel-dark)] hover:text-[var(--th-text-bright)] disabled:opacity-40"
           >
             {busy ? "UPLOADING…" : value ? "REPLACE" : "CHOOSE FILE"}
           </button>
@@ -87,12 +87,12 @@ export default function ImageDrop({
             <button
               type="button"
               onClick={() => onChange(null)}
-              className="typewriter ml-2 text-[9px] tracking-[0.14em] text-[#7d1f16] underline"
+              className="typewriter ml-2 text-[9px] tracking-[0.14em] text-[var(--th-danger)] underline"
             >
               REMOVE
             </button>
           )}
-          <p className="typewriter mt-1 text-[8px] leading-tight text-[#6b5836]">
+          <p className="typewriter mt-1 text-[8px] leading-tight text-[var(--th-label)]">
             OR DROP ONE HERE · MAX 8 MB
           </p>
         </div>
@@ -110,7 +110,7 @@ export default function ImageDrop({
       </div>
 
       {error && (
-        <p className="mt-1 font-mono text-[10px] text-[#7d1f16]">{error}</p>
+        <p className="mt-1 font-mono text-[10px] text-[var(--th-danger)]">{error}</p>
       )}
     </div>
   );

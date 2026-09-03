@@ -565,7 +565,7 @@ export default function PinBoard({
   return (
     <div className="flex h-full flex-col">
       {/* Toolbar */}
-      <div className="relative z-30 flex flex-wrap items-center gap-2 border-b border-[#8a6a2e]/30 bg-[#0d0b09]/90 px-3 py-2.5 backdrop-blur sm:gap-3 sm:px-5">
+      <div className="relative z-30 flex flex-wrap items-center gap-2 border-b border-[var(--th-brass)]/30 bg-[#0d0b09]/90 px-3 py-2.5 backdrop-blur sm:gap-3 sm:px-5">
         {!readOnly && (
           <>
             <button
@@ -591,8 +591,8 @@ export default function PinBoard({
               aria-pressed={connectMode}
               className={`typewriter border px-3 py-2 text-[10px] tracking-[0.16em] transition ${
                 connectMode
-                  ? "border-[#b4231a] bg-[#7d1f16]/35 text-[#f0a49c]"
-                  : "border-[#8a6a2e] text-[#d8b268] hover:bg-[#8a6a2e]/25"
+                  ? "border-[var(--th-thread)] bg-[var(--th-danger)]/35 text-[var(--th-err-lit)]"
+                  : "border-[var(--th-brass)] text-[var(--th-brass-lit)] hover:bg-[var(--th-brass)]/25"
               }`}
             >
               {connectMode ? "◉ TYING" : "○ THREAD"}
@@ -609,7 +609,7 @@ export default function PinBoard({
           >
             −
           </button>
-          <span className="typewriter w-10 text-center font-mono text-[10px] text-[#6b5f4a]">
+          <span className="typewriter w-10 text-center font-mono text-[10px] text-[var(--th-mute)]">
             {Math.round(view.scale * 100)}%
           </span>
           <button
@@ -629,10 +629,10 @@ export default function PinBoard({
           </button>
         </div>
 
-        <span className="typewriter ml-auto flex items-center gap-2 text-[10px] tracking-[0.14em] text-[#6b5f4a]">
+        <span className="typewriter ml-auto flex items-center gap-2 text-[10px] tracking-[0.14em] text-[var(--th-mute)]">
           <span
             className={`inline-block h-2 w-2 rounded-full ${
-              live ? "animate-pulse bg-[#5f8a3a]" : "bg-[#7d1f16]"
+              live ? "animate-pulse bg-[var(--th-ok)]" : "bg-[var(--th-danger)]"
             }`}
           />
           <span className="hidden sm:inline">
@@ -652,15 +652,15 @@ export default function PinBoard({
                 key={o.id}
                 className={`grid h-7 w-7 place-items-center rounded-full border text-[10px] transition ${
                   o.holding
-                    ? "border-[#d33227] bg-[#7d1f16]/40 text-[#f0a49c]"
-                    : "border-[#8a6a2e] bg-[#241c11] text-[#d8b268]"
+                    ? "border-[var(--th-danger-lit)] bg-[var(--th-danger)]/40 text-[var(--th-err-lit)]"
+                    : "border-[var(--th-brass)] bg-[#241c11] text-[var(--th-brass-lit)]"
                 }`}
               >
                 {o.name.charAt(0).toUpperCase()}
               </span>
             ))}
             {others.length > 4 && (
-              <span className="typewriter text-[10px] text-[#6b5f4a]">
+              <span className="typewriter text-[10px] text-[var(--th-mute)]">
                 +{others.length - 4}
               </span>
             )}
@@ -669,13 +669,13 @@ export default function PinBoard({
       </div>
 
       {connectMode && (
-        <p className="typewriter bg-[#7d1f16]/20 px-4 py-1.5 text-center text-[10px] tracking-[0.16em] text-[#f0a49c] sm:hidden">
+        <p className="typewriter bg-[var(--th-danger)]/20 px-4 py-1.5 text-center text-[10px] tracking-[0.16em] text-[var(--th-err-lit)] sm:hidden">
           {threadFrom ? "NOW THE SECOND PIN" : "TAP THE FIRST PIN"}
         </p>
       )}
 
       {error && (
-        <p className="relative z-30 bg-[#7d1f16]/20 px-4 py-2 font-mono text-[11px] text-[#e08b82]">
+        <p className="relative z-30 bg-[var(--th-danger)]/20 px-4 py-2 font-mono text-[11px] text-[var(--th-err)]">
           {error}
         </p>
       )}
@@ -896,17 +896,17 @@ function PinCard({
     <div
       style={{ transform: `rotate(${tilt}deg)` }}
       className={`relative transition-shadow duration-200 ${
-        selected ? "ring-2 ring-[#d33227] ring-offset-2 ring-offset-[#8b5f2c]" : ""
-      } ${heldBy ? "ring-2 ring-[#d33227]/80" : ""}`}
+        selected ? "ring-2 ring-[var(--th-danger-lit)] ring-offset-2 ring-offset-[#8b5f2c]" : ""
+      } ${heldBy ? "ring-2 ring-[var(--th-danger-lit)]/80" : ""}`}
     >
       {/* Somebody else has hold of this one */}
       {heldBy && (
-        <span className="typewriter absolute -top-6 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-sm border border-[#d33227] bg-[#1a1310] px-2 py-0.5 text-[8px] tracking-[0.14em] text-[#f0a49c]">
+        <span className="typewriter absolute -top-6 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-sm border border-[var(--th-danger-lit)] bg-[#1a1310] px-2 py-0.5 text-[8px] tracking-[0.14em] text-[var(--th-err-lit)]">
           {heldBy.toUpperCase()} IS MOVING THIS
         </span>
       )}
       <div className="absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-1/2">
-        <div className="h-4 w-4 rounded-full bg-gradient-to-br from-[#e35b4d] to-[#7d1f16] shadow-[0_2px_4px_rgba(0,0,0,.7)]" />
+        <div className="h-4 w-4 rounded-full bg-gradient-to-br from-[#e35b4d] to-[var(--th-danger)] shadow-[0_2px_4px_rgba(0,0,0,.7)]" />
         <div className="mx-auto h-1 w-1 -translate-y-0.5 rounded-full bg-white/50" />
       </div>
 
@@ -919,7 +919,7 @@ function PinCard({
             onDelete();
           }}
           aria-label={`Remove ${pin.label}`}
-          className="absolute -right-2 -top-2 z-30 hidden h-6 w-6 place-items-center rounded-full border border-[#7d1f16] bg-[#1a1310] text-[10px] text-[#e08b82] group-hover:grid hover:bg-[#7d1f16]"
+          className="absolute -right-2 -top-2 z-30 hidden h-6 w-6 place-items-center rounded-full border border-[var(--th-danger)] bg-[#1a1310] text-[10px] text-[var(--th-err)] group-hover:grid hover:bg-[var(--th-danger)]"
         >
           ✕
         </button>
@@ -943,7 +943,7 @@ function PinCard({
                 />
               ) : (
                 <div className="grid h-full w-full place-items-center">
-                  <span className="typewriter text-[8px] tracking-[0.18em] text-[#6b5836]">
+                  <span className="typewriter text-[8px] tracking-[0.18em] text-[var(--th-label)]">
                     TAP TO ADD A PHOTO
                   </span>
                 </div>
@@ -951,14 +951,14 @@ function PinCard({
             </div>
           )}
 
-          <p className="typewriter text-[12px] leading-tight tracking-[0.05em] text-[#2c231a]">
+          <p className="typewriter text-[12px] leading-tight tracking-[0.05em] text-[var(--th-ink)]">
             {pin.label}
           </p>
           {pin.body && (
             <p className="dossier-body mt-1 line-clamp-4 text-[10px]">{pin.body}</p>
           )}
           {author && (
-            <p className="typewriter mt-1.5 text-[8px] tracking-[0.14em] text-[#6b5836]">
+            <p className="typewriter mt-1.5 text-[8px] tracking-[0.14em] text-[var(--th-label)]">
               — {author.toUpperCase()}
             </p>
           )}

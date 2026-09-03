@@ -202,10 +202,10 @@ export default function StartScreen() {
           ) : (
             <div className="paper grain animate-[riseIn_.3s_ease-out] w-full max-w-sm rotate-[-0.5deg] p-6 shadow-[0_24px_60px_rgba(0,0,0,.9)] sm:p-7">
               <div className="relative z-10">
-                <p className="typewriter text-[9px] tracking-[0.24em] text-[#6b5836]">
+                <p className="typewriter text-[9px] tracking-[0.24em] text-[var(--th-label)]">
                   LEAVING THE CASE
                 </p>
-                <h2 className="typewriter mt-1 text-lg leading-tight text-[#2c231a]">
+                <h2 className="typewriter mt-1 text-lg leading-tight text-[var(--th-ink)]">
                   STEP OFF {session.name.toUpperCase()}?
                 </h2>
                 <p className="dossier-body mt-3">
@@ -213,12 +213,12 @@ export default function StartScreen() {
                     "The board stays exactly as you left it, and so does\neverything you pinned. You can walk back in with the\ncode whenever you want."
                   }
                 </p>
-                <p className="typewriter mt-3 text-[11px] tracking-[0.24em] text-[#7d1f16]">
+                <p className="typewriter mt-3 text-[11px] tracking-[0.24em] text-[var(--th-danger)]">
                   CODE {session.join_code}
                 </p>
 
                 {error && (
-                  <p className="mt-3 font-mono text-[11px] text-[#7d1f16]">{error}</p>
+                  <p className="mt-3 font-mono text-[11px] text-[var(--th-danger)]">{error}</p>
                 )}
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -237,7 +237,7 @@ export default function StartScreen() {
                       setError(null);
                     }}
                     disabled={leaving}
-                    className="typewriter text-[11px] tracking-[0.16em] text-[#6b5836] underline underline-offset-4"
+                    className="typewriter text-[11px] tracking-[0.16em] text-[var(--th-label)] underline underline-offset-4"
                   >
                     STAY ON IT
                   </button>

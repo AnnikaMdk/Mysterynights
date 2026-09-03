@@ -97,12 +97,12 @@ export default function FolderViewerPage() {
         <header className="flex flex-wrap items-center justify-between gap-3 pr-14 sm:pr-16">
           <Link
             href="/table"
-            className="typewriter text-[11px] tracking-[0.2em] text-[#8a7b60] transition hover:text-[#d8b268]"
+            className="typewriter text-[11px] tracking-[0.2em] text-[var(--th-mute-warm)] transition hover:text-[var(--th-brass-lit)]"
           >
             ‹ BACK TO THE TABLE
           </Link>
           {folder && (
-            <h1 className="typewriter text-[11px] tracking-[0.14em] text-[#e8dcc4] sm:text-base sm:tracking-[0.16em]">
+            <h1 className="typewriter text-[11px] tracking-[0.14em] text-[var(--th-text-bright)] sm:text-base sm:tracking-[0.16em]">
               {folder.title}
             </h1>
           )}
@@ -110,13 +110,13 @@ export default function FolderViewerPage() {
 
         <div className="flex flex-1 items-center justify-center py-8 sm:py-10">
           {(state === "loading" || sessionLoading) && (
-            <p className="typewriter text-xs tracking-[0.3em] text-[#6b5f4a]">
+            <p className="typewriter text-xs tracking-[0.3em] text-[var(--th-mute)]">
               OPENING THE FOLDER…
             </p>
           )}
 
           {state === "missing" && (
-            <p className="typewriter text-xs tracking-[0.24em] text-[#b4231a]">
+            <p className="typewriter text-xs tracking-[0.24em] text-[var(--th-thread)]">
               NO SUCH FILE.
             </p>
           )}

@@ -127,7 +127,7 @@ export default function LockEditor() {
 
   if (loading) {
     return (
-      <p className="typewriter mt-16 text-center text-xs tracking-[0.3em] text-[#6b5f4a]">
+      <p className="typewriter mt-16 text-center text-xs tracking-[0.3em] text-[var(--th-mute)]">
         CHECKING THE CASES…
       </p>
     );
@@ -136,13 +136,13 @@ export default function LockEditor() {
   return (
     <div className="mt-6">
       {error && (
-        <p className="mb-4 border border-[#7d1f16]/60 bg-[#7d1f16]/10 p-3 font-mono text-[11px] text-[#e08b82]">
+        <p className="mb-4 border border-[var(--th-danger)]/60 bg-[var(--th-danger)]/10 p-3 font-mono text-[11px] text-[var(--th-err)]">
           {error}
         </p>
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="typewriter text-[11px] leading-relaxed tracking-[0.14em] text-[#8a7b60]">
+        <p className="typewriter text-[11px] leading-relaxed tracking-[0.14em] text-[var(--th-mute-warm)]">
           THE ANSWER NEVER LEAVES THE DATABASE — PLAYERS SEND A GUESS AND ARE
           <br className="hidden sm:block" /> TOLD ONLY WHETHER IT OPENED.
         </p>
@@ -151,7 +151,7 @@ export default function LockEditor() {
             <select
               value={storyFilter}
               onChange={(e) => setStoryFilter(e.target.value)}
-              className="typewriter border border-[#4a3a2a] bg-[#0d0b09] px-2 py-1.5 text-[11px] text-[#d8b268] focus:outline-none"
+              className="typewriter border border-[var(--th-panel)] bg-[#0d0b09] px-2 py-1.5 text-[11px] text-[var(--th-brass-lit)] focus:outline-none"
             >
               <option value="all">All storylines</option>
               {storylines.map((s) => (
@@ -193,18 +193,18 @@ export default function LockEditor() {
                 </div>
 
                 <div className="mt-3">
-                  <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                  <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                     TITLE
                   </p>
                   <input
                     value={lock.title}
                     onChange={(e) => edit(lock.id, { title: e.target.value })}
-                    className="typewriter mt-1 w-full border-0 border-b border-[#6b5836]/70 bg-transparent pb-1 text-[15px] text-[#2c231a] focus:border-[#7d1f16] focus:outline-none"
+                    className="typewriter mt-1 w-full border-0 border-b border-[var(--th-label)]/70 bg-transparent pb-1 text-[15px] text-[var(--th-ink)] focus:border-[var(--th-danger)] focus:outline-none"
                   />
                 </div>
 
                 <div className="mt-3">
-                  <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                  <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                     THE PUZZLE THEY SEE
                   </p>
                   <textarea
@@ -212,14 +212,14 @@ export default function LockEditor() {
                     rows={4}
                     onChange={(e) => edit(lock.id, { prompt: e.target.value })}
                     placeholder={"The ciphertext, the riddle, the scratched note.\nLine breaks are kept."}
-                    className="dossier-body mt-1 w-full resize-y border border-[#6b5836]/50 bg-[#e8dcc4]/40 p-2 focus:border-[#7d1f16] focus:outline-none"
+                    className="dossier-body mt-1 w-full resize-y border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 focus:border-[var(--th-danger)] focus:outline-none"
                   />
                 </div>
 
                 {/* The answer */}
-                <div className="mt-4 border-2 border-dashed border-[#7d1f16]/50 p-3">
+                <div className="mt-4 border-2 border-dashed border-[var(--th-danger)]/50 p-3">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="typewriter text-[9px] tracking-[0.2em] text-[#7d1f16]">
+                    <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-danger)]">
                       WHAT OPENS IT
                     </p>
                     <button
@@ -232,7 +232,7 @@ export default function LockEditor() {
                           return next;
                         })
                       }
-                      className="typewriter text-[9px] tracking-[0.14em] text-[#6b5836] underline"
+                      className="typewriter text-[9px] tracking-[0.14em] text-[var(--th-label)] underline"
                     >
                       {showAnswer ? "HIDE" : "SHOW"}
                     </button>
@@ -243,18 +243,18 @@ export default function LockEditor() {
                     type={showAnswer ? "text" : "password"}
                     inputMode={digits ? "numeric" : "text"}
                     onChange={(e) => edit(lock.id, { solution: e.target.value })}
-                    className="typewriter mt-2 w-full border-0 border-b border-[#7d1f16]/60 bg-transparent pb-1 text-lg tracking-[0.3em] text-[#2c231a] focus:outline-none"
+                    className="typewriter mt-2 w-full border-0 border-b border-[var(--th-danger)]/60 bg-transparent pb-1 text-lg tracking-[0.3em] text-[var(--th-ink)] focus:outline-none"
                   />
 
                   {!digits && (
-                    <label className="mt-2 flex cursor-pointer items-center gap-2 text-[11px] text-[#2c231a]">
+                    <label className="mt-2 flex cursor-pointer items-center gap-2 text-[11px] text-[var(--th-ink)]">
                       <input
                         type="checkbox"
                         checked={lock.case_sensitive}
                         onChange={(e) =>
                           edit(lock.id, { case_sensitive: e.target.checked })
                         }
-                        className="h-3.5 w-3.5 accent-[#7d1f16]"
+                        className="h-3.5 w-3.5 accent-[var(--th-danger)]"
                       />
                       <span className="typewriter text-[9px] tracking-[0.12em]">
                         CASE SENSITIVE
@@ -266,7 +266,7 @@ export default function LockEditor() {
                 {/* Shape of the input */}
                 <div className="mt-3 grid gap-3 sm:grid-cols-3">
                   <div>
-                    <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                    <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                       INPUT
                     </p>
                     <select
@@ -274,7 +274,7 @@ export default function LockEditor() {
                       onChange={(e) =>
                         edit(lock.id, { kind: e.target.value as LockKind })
                       }
-                      className="typewriter mt-1 w-full border-b border-[#6b5836]/70 bg-transparent pb-1 text-[12px] text-[#2c231a] focus:outline-none"
+                      className="typewriter mt-1 w-full border-b border-[var(--th-label)]/70 bg-transparent pb-1 text-[12px] text-[var(--th-ink)] focus:outline-none"
                     >
                       {KINDS.map((k) => (
                         <option key={k.value} value={k.value}>
@@ -286,7 +286,7 @@ export default function LockEditor() {
 
                   {digits && (
                     <div>
-                      <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                      <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                         DIGITS
                       </p>
                       <input
@@ -297,13 +297,13 @@ export default function LockEditor() {
                         onChange={(e) =>
                           edit(lock.id, { code_length: Number(e.target.value) })
                         }
-                        className="typewriter mt-1 w-full border-b border-[#6b5836]/70 bg-transparent pb-1 text-[13px] text-[#2c231a] focus:outline-none"
+                        className="typewriter mt-1 w-full border-b border-[var(--th-label)]/70 bg-transparent pb-1 text-[13px] text-[var(--th-ink)] focus:outline-none"
                       />
                     </div>
                   )}
 
                   <div>
-                    <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                    <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                       ATTEMPTS EACH
                     </p>
                     <input
@@ -314,7 +314,7 @@ export default function LockEditor() {
                       onChange={(e) =>
                         edit(lock.id, { max_attempts: Number(e.target.value) })
                       }
-                      className="typewriter mt-1 w-full border-b border-[#6b5836]/70 bg-transparent pb-1 text-[13px] text-[#2c231a] focus:outline-none"
+                      className="typewriter mt-1 w-full border-b border-[var(--th-label)]/70 bg-transparent pb-1 text-[13px] text-[var(--th-ink)] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -322,7 +322,7 @@ export default function LockEditor() {
                 {/* What it says back */}
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
                   <div>
-                    <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                    <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                       WHEN IT OPENS
                     </p>
                     <textarea
@@ -331,11 +331,11 @@ export default function LockEditor() {
                       onChange={(e) =>
                         edit(lock.id, { success_text: e.target.value })
                       }
-                      className="dossier-body mt-1 w-full resize-y border border-[#6b5836]/50 bg-[#e8dcc4]/40 p-2 focus:outline-none"
+                      className="dossier-body mt-1 w-full resize-y border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 focus:outline-none"
                     />
                   </div>
                   <div>
-                    <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                    <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                       ON A WRONG GUESS
                     </p>
                     <textarea
@@ -344,25 +344,25 @@ export default function LockEditor() {
                       onChange={(e) =>
                         edit(lock.id, { failure_text: e.target.value })
                       }
-                      className="dossier-body mt-1 w-full resize-y border border-[#6b5836]/50 bg-[#e8dcc4]/40 p-2 focus:outline-none"
+                      className="dossier-body mt-1 w-full resize-y border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div className="mt-3">
-                  <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                  <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                     HINT — FOR YOU TO READ OUT, NOT SHOWN AUTOMATICALLY
                   </p>
                   <textarea
                     value={lock.hint_text ?? ""}
                     rows={2}
                     onChange={(e) => edit(lock.id, { hint_text: e.target.value })}
-                    className="dossier-body mt-1 w-full resize-y border border-[#6b5836]/50 bg-[#e8dcc4]/40 p-2 focus:outline-none"
+                    className="dossier-body mt-1 w-full resize-y border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 focus:outline-none"
                   />
                 </div>
 
                 <div className="mt-3">
-                  <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                  <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                     PART OF WHICH STORYLINE
                   </p>
                   <select
@@ -370,7 +370,7 @@ export default function LockEditor() {
                     onChange={(e) =>
                       edit(lock.id, { storyline_id: e.target.value || null })
                     }
-                    className="typewriter mt-1 w-full border-b border-[#6b5836]/70 bg-transparent pb-1 text-[13px] text-[#2c231a] focus:outline-none"
+                    className="typewriter mt-1 w-full border-b border-[var(--th-label)]/70 bg-transparent pb-1 text-[13px] text-[var(--th-ink)] focus:outline-none"
                   >
                     <option value="">Unassigned — hidden from players</option>
                     {storylines.map((s) => (
@@ -404,7 +404,7 @@ export default function LockEditor() {
       </div>
 
       {visible.length === 0 && (
-        <p className="typewriter py-12 text-center text-[11px] tracking-[0.16em] text-[#6b5f4a]">
+        <p className="typewriter py-12 text-center text-[11px] tracking-[0.16em] text-[var(--th-mute)]">
           NO LOCKS YET.
         </p>
       )}

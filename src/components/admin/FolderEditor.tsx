@@ -218,7 +218,7 @@ export default function FolderEditor() {
 
   if (loading) {
     return (
-      <p className="typewriter mt-16 text-center text-xs tracking-[0.3em] text-[#6b5f4a]">
+      <p className="typewriter mt-16 text-center text-xs tracking-[0.3em] text-[var(--th-mute)]">
         OPENING THE CABINET…
       </p>
     );
@@ -227,7 +227,7 @@ export default function FolderEditor() {
   return (
     <div className="mt-6">
       {error && (
-        <p className="mb-4 border border-[#7d1f16]/60 bg-[#7d1f16]/10 p-3 font-mono text-[11px] text-[#e08b82]">
+        <p className="mb-4 border border-[var(--th-danger)]/60 bg-[var(--th-danger)]/10 p-3 font-mono text-[11px] text-[var(--th-err)]">
           {error}
         </p>
       )}
@@ -236,7 +236,7 @@ export default function FolderEditor() {
         {/* Folder list */}
         <aside>
           <div className="flex items-center justify-between">
-            <p className="typewriter text-[10px] tracking-[0.2em] text-[#8a7b60]">
+            <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-mute-warm)]">
               FILES
             </p>
             <button
@@ -252,7 +252,7 @@ export default function FolderEditor() {
             <select
               value={storyFilter}
               onChange={(e) => setStoryFilter(e.target.value)}
-              className="typewriter mt-3 w-full border border-[#4a3a2a] bg-[#0d0b09] px-2 py-1.5 text-[11px] text-[#d8b268] focus:outline-none"
+              className="typewriter mt-3 w-full border border-[var(--th-panel)] bg-[#0d0b09] px-2 py-1.5 text-[11px] text-[var(--th-brass-lit)] focus:outline-none"
             >
               <option value="all">All storylines</option>
               {storylines.map((s) => (
@@ -275,21 +275,21 @@ export default function FolderEditor() {
                   onClick={() => setSelectedId(f.id)}
                   className={`w-full border px-3 py-2 text-left transition ${
                     f.id === selectedId
-                      ? "border-[#d8b268] bg-[#8a6a2e]/20"
-                      : "border-[#4a3a2a] hover:border-[#8a6a2e]"
+                      ? "border-[var(--th-brass-lit)] bg-[var(--th-brass)]/20"
+                      : "border-[var(--th-panel)] hover:border-[var(--th-brass)]"
                   }`}
                 >
-                  <span className="typewriter block text-[12px] leading-tight tracking-[0.08em] text-[#e8dcc4]">
+                  <span className="typewriter block text-[12px] leading-tight tracking-[0.08em] text-[var(--th-text-bright)]">
                     {f.cover_label || f.title}
                   </span>
-                  <span className="font-mono text-[9px] text-[#6b5f4a]">
+                  <span className="font-mono text-[9px] text-[var(--th-mute)]">
                     {f.subject || "—"}
                   </span>
                 </button>
               </li>
             ))}
             {folders.length === 0 && (
-              <li className="typewriter py-6 text-center text-[10px] tracking-[0.16em] text-[#6b5f4a]">
+              <li className="typewriter py-6 text-center text-[10px] tracking-[0.16em] text-[var(--th-mute)]">
                 NO FILES YET
               </li>
             )}
@@ -299,7 +299,7 @@ export default function FolderEditor() {
         {/* Editor */}
         <section>
           {!selected ? (
-            <p className="typewriter mt-10 text-center text-[11px] tracking-[0.18em] text-[#6b5f4a]">
+            <p className="typewriter mt-10 text-center text-[11px] tracking-[0.18em] text-[var(--th-mute)]">
               PICK A FILE, OR START A NEW ONE.
             </p>
           ) : (
@@ -307,7 +307,7 @@ export default function FolderEditor() {
               <div className="paper grain p-5 sm:p-6">
                 <div className="relative z-10">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <p className="typewriter text-[10px] tracking-[0.24em] text-[#6b5836]">
+                    <p className="typewriter text-[10px] tracking-[0.24em] text-[var(--th-label)]">
                       FILE DETAILS
                     </p>
                     <button
@@ -336,7 +336,7 @@ export default function FolderEditor() {
                       onChange={(v) => updateFolder({ subject: v })}
                     />
                     <div>
-                      <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                      <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                         PART OF WHICH STORYLINE
                       </p>
                       <select
@@ -344,7 +344,7 @@ export default function FolderEditor() {
                         onChange={(e) =>
                           updateFolder({ storyline_id: e.target.value || null })
                         }
-                        className="typewriter mt-1 w-full border-b border-[#6b5836]/70 bg-transparent pb-1 text-[13px] text-[#2c231a] focus:outline-none"
+                        className="typewriter mt-1 w-full border-b border-[var(--th-label)]/70 bg-transparent pb-1 text-[13px] text-[var(--th-ink)] focus:outline-none"
                       >
                         <option value="">Unassigned — hidden from players</option>
                         {storylines.map((s) => (
@@ -356,7 +356,7 @@ export default function FolderEditor() {
                     </div>
 
                     <div>
-                      <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                      <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                         KIND
                       </p>
                       <select
@@ -364,7 +364,7 @@ export default function FolderEditor() {
                         onChange={(e) =>
                           updateFolder({ kind: e.target.value as Folder["kind"] })
                         }
-                        className="typewriter mt-1 w-full border-b border-[#6b5836]/70 bg-transparent pb-1 text-[13px] text-[#2c231a] focus:outline-none"
+                        className="typewriter mt-1 w-full border-b border-[var(--th-label)]/70 bg-transparent pb-1 text-[13px] text-[var(--th-ink)] focus:outline-none"
                       >
                         <option value="person">Subject file (a person)</option>
                         <option value="topic">Case file (a topic)</option>
@@ -377,20 +377,20 @@ export default function FolderEditor() {
                       both halves of one suspect asks a question nobody meant
                       to ask. */}
                   {selected.kind === "person" && (
-                    <label className="mt-4 flex cursor-pointer items-start gap-2 text-[12px] text-[#2c231a]">
+                    <label className="mt-4 flex cursor-pointer items-start gap-2 text-[12px] text-[var(--th-ink)]">
                       <input
                         type="checkbox"
                         checked={selected.is_suspect}
                         onChange={(e) =>
                           updateFolder({ is_suspect: e.target.checked })
                         }
-                        className="mt-0.5 h-4 w-4 shrink-0 accent-[#7d1f16]"
+                        className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--th-danger)]"
                       />
                       <span>
                         <span className="typewriter block text-[10px] tracking-[0.14em]">
                           CAN BE ACCUSED
                         </span>
-                        <span className="typewriter block text-[9px] leading-relaxed tracking-[0.1em] text-[#6b5836]">
+                        <span className="typewriter block text-[9px] leading-relaxed tracking-[0.1em] text-[var(--th-label)]">
                           OFFERED AS A NAME ON THE ACCUSATION FORM
                         </span>
                       </span>
@@ -401,7 +401,7 @@ export default function FolderEditor() {
 
               {/* Pages */}
               <div className="mt-6 flex items-center justify-between">
-                <p className="typewriter text-[10px] tracking-[0.2em] text-[#8a7b60]">
+                <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-mute-warm)]">
                   PAGES · {visiblePages.length}
                 </p>
                 <button
@@ -418,7 +418,7 @@ export default function FolderEditor() {
                     <article key={page.id} className="paper grain p-5">
                       <div className="relative z-10">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="typewriter text-[10px] tracking-[0.2em] text-[#6b5836]">
+                          <span className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-label)]">
                             PAGE {i + 1}
                           </span>
                           <div className="flex items-center gap-1">
@@ -458,7 +458,7 @@ export default function FolderEditor() {
                         />
 
                         <div className="mt-3">
-                          <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                          <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                             INFORMATION ON THIS PAGE
                           </p>
                           <textarea
@@ -468,7 +468,7 @@ export default function FolderEditor() {
                               editPage(page.id, { content: e.target.value })
                             }
                             placeholder={"Line breaks are kept.\nUse █ for redactions."}
-                            className="dossier-body mt-1 w-full resize-y border border-[#6b5836]/50 bg-[#e8dcc4]/40 p-2 focus:border-[#7d1f16] focus:outline-none"
+                            className="dossier-body mt-1 w-full resize-y border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 focus:border-[var(--th-danger)] focus:outline-none"
                           />
                         </div>
 
@@ -493,7 +493,7 @@ export default function FolderEditor() {
                   ))}
 
                 {visiblePages.length === 0 && (
-                  <p className="typewriter py-8 text-center text-[11px] tracking-[0.16em] text-[#6b5f4a]">
+                  <p className="typewriter py-8 text-center text-[11px] tracking-[0.16em] text-[var(--th-mute)]">
                     NO PAGES YET. ADD ONE — THAT&apos;S WHAT PLAYERS WILL READ.
                   </p>
                 )}
@@ -534,7 +534,7 @@ function Field({
 
   return (
     <div className={className}>
-      <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">{label}</p>
+      <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">{label}</p>
       <input
         value={shown}
         onFocus={() => {
@@ -546,7 +546,7 @@ function Field({
         onKeyDown={(e) => {
           if (e.key === "Enter") e.currentTarget.blur();
         }}
-        className="typewriter mt-1 w-full border-0 border-b border-[#6b5836]/70 bg-transparent pb-1 text-[14px] text-[#2c231a] focus:border-[#7d1f16] focus:outline-none"
+        className="typewriter mt-1 w-full border-0 border-b border-[var(--th-label)]/70 bg-transparent pb-1 text-[14px] text-[var(--th-ink)] focus:border-[var(--th-danger)] focus:outline-none"
       />
     </div>
   );

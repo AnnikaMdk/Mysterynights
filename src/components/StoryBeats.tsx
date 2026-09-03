@@ -147,11 +147,11 @@ export default function StoryBeats() {
     <div className="fixed inset-0 z-[75] grid place-items-center bg-black/80 p-4 backdrop-blur-sm sm:p-6">
       <div className="paper grain animate-[riseIn_.45s_ease-out] w-full max-w-lg rotate-[-0.5deg] p-6 shadow-[0_28px_70px_rgba(0,0,0,.9)] sm:p-8">
         <div className="relative z-10">
-          <p className="typewriter text-[9px] tracking-[0.3em] text-[#6b5836]">
+          <p className="typewriter text-[9px] tracking-[0.3em] text-[var(--th-label)]">
             {current.opens_accusation ? "THE ROOM IS ASKED" : "THE CASE MOVES"}
           </p>
 
-          <h2 className="typewriter mt-2 text-xl leading-tight text-[#2c231a] sm:text-2xl">
+          <h2 className="typewriter mt-2 text-xl leading-tight text-[var(--th-ink)] sm:text-2xl">
             {current.title}
           </h2>
 
@@ -163,7 +163,7 @@ export default function StoryBeats() {
             <button type="button" onClick={dismiss} className="btn btn-primary">
               {queue.length > 1 ? `GO ON (${queue.length - 1} MORE)` : "GO ON"}
             </button>
-            <span className="typewriter text-[9px] tracking-[0.14em] text-[#6b5836]">
+            <span className="typewriter text-[9px] tracking-[0.14em] text-[var(--th-label)]">
               WHATEVER CAME WITH THIS IS ON YOUR DESK
             </span>
           </div>

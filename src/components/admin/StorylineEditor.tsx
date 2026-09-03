@@ -205,7 +205,7 @@ export default function StorylineEditor() {
 
   if (loading) {
     return (
-      <p className="typewriter mt-16 text-center text-xs tracking-[0.3em] text-[#6b5f4a]">
+      <p className="typewriter mt-16 text-center text-xs tracking-[0.3em] text-[var(--th-mute)]">
         OPENING THE CASE LIST…
       </p>
     );
@@ -214,7 +214,7 @@ export default function StorylineEditor() {
   return (
     <div className="mt-6">
       {error && (
-        <p className="mb-4 border border-[#7d1f16]/60 bg-[#7d1f16]/10 p-3 font-mono text-[11px] text-[#e08b82]">
+        <p className="mb-4 border border-[var(--th-danger)]/60 bg-[var(--th-danger)]/10 p-3 font-mono text-[11px] text-[var(--th-err)]">
           {error}
         </p>
       )}
@@ -222,8 +222,8 @@ export default function StorylineEditor() {
       {/* The front door. Separate from the list because it is not a property
           of any one case — it is what somebody sees before they have picked
           one, and at an event it is what is on the projector. */}
-      <div className="mb-6 border border-dashed border-[#6b5836]/50 p-4">
-        <p className="typewriter text-[9px] tracking-[0.22em] text-[#6b5836]">
+      <div className="mb-6 border border-dashed border-[var(--th-label)]/50 p-4">
+        <p className="typewriter text-[9px] tracking-[0.22em] text-[var(--th-label)]">
           THE FRONT DOOR — WHAT VISITORS SEE BEFORE A CASE
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -235,8 +235,8 @@ export default function StorylineEditor() {
               disabled={landingTheme === null}
               className={`typewriter border px-3 py-1.5 text-[10px] tracking-[0.16em] transition ${
                 landingTheme === t
-                  ? "border-[#7d1f16] bg-[#7d1f16]/15 text-[#7d1f16]"
-                  : "border-[#6b5836]/50 text-[#6b5836] hover:border-[#7d1f16]"
+                  ? "border-[var(--th-danger)] bg-[var(--th-danger)]/15 text-[var(--th-danger)]"
+                  : "border-[var(--th-label)]/50 text-[var(--th-label)] hover:border-[var(--th-danger)]"
               }`}
             >
               {THEME_LABELS[t]}
@@ -251,7 +251,7 @@ export default function StorylineEditor() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="typewriter text-[11px] leading-relaxed tracking-[0.14em] text-[#8a7b60]">
+        <p className="typewriter text-[11px] leading-relaxed tracking-[0.14em] text-[var(--th-mute-warm)]">
           PLAYERS PICK ONE OF THESE BEFORE THEY REACH THE TABLE.
           <br className="hidden sm:block" /> ONLY PUBLISHED CASES ARE OFFERED.
         </p>
@@ -269,7 +269,7 @@ export default function StorylineEditor() {
           <article key={item.id} className="paper grain p-5">
             <div className="relative z-10">
               <div className="flex items-center justify-between gap-2">
-                <span className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                <span className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                   {counts[item.id] ?? 0} FILE{(counts[item.id] ?? 0) === 1 ? "" : "S"}
                 </span>
                 <button
@@ -282,25 +282,25 @@ export default function StorylineEditor() {
               </div>
 
               <div className="mt-3">
-                <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                   TITLE
                 </p>
                 <input
                   value={item.title}
                   onChange={(e) => edit(item.id, { title: e.target.value })}
-                  className="typewriter mt-1 w-full border-0 border-b border-[#6b5836]/70 bg-transparent pb-1 text-[15px] text-[#2c231a] focus:border-[#7d1f16] focus:outline-none"
+                  className="typewriter mt-1 w-full border-0 border-b border-[var(--th-label)]/70 bg-transparent pb-1 text-[15px] text-[var(--th-ink)] focus:border-[var(--th-danger)] focus:outline-none"
                 />
               </div>
 
               <div className="mt-3">
-                <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                   THE HOOK PLAYERS SEE
                 </p>
                 <textarea
                   value={item.blurb ?? ""}
                   rows={3}
                   onChange={(e) => edit(item.id, { blurb: e.target.value })}
-                  className="dossier-body mt-1 w-full resize-y border border-[#6b5836]/50 bg-[#e8dcc4]/40 p-2 focus:border-[#7d1f16] focus:outline-none"
+                  className="dossier-body mt-1 w-full resize-y border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 focus:border-[var(--th-danger)] focus:outline-none"
                 />
               </div>
 
@@ -316,7 +316,7 @@ export default function StorylineEditor() {
                   that everyone at one table sees the same world. See
                   supabase/schema-v13.sql. */}
               <div className="mt-3">
-                <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                   THE WORLD IT IS PLAYED IN
                 </p>
                 <select
@@ -324,7 +324,7 @@ export default function StorylineEditor() {
                   onChange={(e) =>
                     edit(item.id, { theme: e.target.value as Theme })
                   }
-                  className="dossier-body mt-1 w-full border border-[#6b5836]/50 bg-[#e8dcc4]/40 p-2 focus:border-[#7d1f16] focus:outline-none"
+                  className="dossier-body mt-1 w-full border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 focus:border-[var(--th-danger)] focus:outline-none"
                 >
                   {THEMES.map((t) => (
                     <option key={t} value={t}>
@@ -334,12 +334,12 @@ export default function StorylineEditor() {
                 </select>
               </div>
 
-              <label className="mt-3 flex cursor-pointer items-center gap-2 text-[12px] text-[#2c231a]">
+              <label className="mt-3 flex cursor-pointer items-center gap-2 text-[12px] text-[var(--th-ink)]">
                 <input
                   type="checkbox"
                   checked={item.is_published}
                   onChange={(e) => edit(item.id, { is_published: e.target.checked })}
-                  className="h-4 w-4 accent-[#7d1f16]"
+                  className="h-4 w-4 accent-[var(--th-danger)]"
                 />
                 <span className="typewriter text-[10px] tracking-[0.14em]">
                   PUBLISHED — PLAYERS CAN PICK IT
@@ -349,8 +349,8 @@ export default function StorylineEditor() {
               {/* The answer. Lives in storyline_solutions, which has no
                   player SELECT policy at all — this never reaches a browser
                   until settle_case() puts it there. */}
-              <div className="mt-4 border-t-2 border-dashed border-[#7d1f16]/40 pt-3">
-                <p className="typewriter text-[9px] tracking-[0.2em] text-[#7d1f16]">
+              <div className="mt-4 border-t-2 border-dashed border-[var(--th-danger)]/40 pt-3">
+                <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-danger)]">
                   WHO DID IT — NEVER SENT TO A PLAYER
                 </p>
                 <select
@@ -360,7 +360,7 @@ export default function StorylineEditor() {
                       culprit_folder_id: e.target.value || null,
                     })
                   }
-                  className="typewriter mt-1 w-full border-b border-[#6b5836]/70 bg-transparent pb-1 text-[13px] text-[#2c231a] focus:outline-none"
+                  className="typewriter mt-1 w-full border-b border-[var(--th-label)]/70 bg-transparent pb-1 text-[13px] text-[var(--th-ink)] focus:outline-none"
                 >
                   <option value="">
                     Nobody on file — the app scores nothing
@@ -373,14 +373,14 @@ export default function StorylineEditor() {
                 </select>
 
                 {(suspects[item.id] ?? []).length === 0 && (
-                  <p className="typewriter mt-1.5 text-[9px] leading-relaxed tracking-[0.1em] text-[#6b5836]">
+                  <p className="typewriter mt-1.5 text-[9px] leading-relaxed tracking-[0.1em] text-[var(--th-label)]">
                     NO NAMES TO PICK FROM. TICK{" "}
-                    <span className="text-[#7d1f16]">CAN BE ACCUSED</span> ON
+                    <span className="text-[var(--th-danger)]">CAN BE ACCUSED</span> ON
                     THE SUSPECTS&apos; FILES FIRST.
                   </p>
                 )}
 
-                <p className="typewriter mt-3 text-[9px] tracking-[0.2em] text-[#6b5836]">
+                <p className="typewriter mt-3 text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                   READ OUT WHEN THE CASE IS SETTLED
                 </p>
                 <textarea
@@ -390,7 +390,7 @@ export default function StorylineEditor() {
                   onChange={(e) =>
                     editSolution(item.id, { closing_text: e.target.value })
                   }
-                  className="dossier-body mt-1 w-full resize-y border border-[#6b5836]/50 bg-[#e8dcc4]/40 p-2 placeholder:text-[#6b5836]/60 focus:border-[#7d1f16] focus:outline-none"
+                  className="dossier-body mt-1 w-full resize-y border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 placeholder:text-[var(--th-label)]/60 focus:border-[var(--th-danger)] focus:outline-none"
                 />
               </div>
 
@@ -408,7 +408,7 @@ export default function StorylineEditor() {
       </div>
 
       {items.length === 0 && (
-        <p className="typewriter py-12 text-center text-[11px] tracking-[0.16em] text-[#6b5f4a]">
+        <p className="typewriter py-12 text-center text-[11px] tracking-[0.16em] text-[var(--th-mute)]">
           NO STORYLINES YET.
         </p>
       )}

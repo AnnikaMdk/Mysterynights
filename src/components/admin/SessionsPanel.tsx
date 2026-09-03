@@ -558,7 +558,7 @@ export default function SessionsPanel() {
 
   if (loading) {
     return (
-      <p className="typewriter mt-16 text-center text-xs tracking-[0.3em] text-[#6b5f4a]">
+      <p className="typewriter mt-16 text-center text-xs tracking-[0.3em] text-[var(--th-mute)]">
         PULLING THE LEDGER…
       </p>
     );
@@ -566,7 +566,7 @@ export default function SessionsPanel() {
 
   if (rows.length === 0) {
     return (
-      <p className="typewriter mt-16 text-center text-xs leading-relaxed tracking-[0.18em] text-[#6b5f4a]">
+      <p className="typewriter mt-16 text-center text-xs leading-relaxed tracking-[0.18em] text-[var(--th-mute)]">
         NO CASES IN PROGRESS.
         <br />
         ONE APPEARS AS SOON AS A PLAYER STARTS A STORYLINE.
@@ -585,7 +585,7 @@ export default function SessionsPanel() {
   return (
     <div className="mt-6">
       {error && (
-        <p className="mb-4 border border-[#7d1f16]/60 bg-[#7d1f16]/10 p-3 font-mono text-[11px] text-[#e08b82]">
+        <p className="mb-4 border border-[var(--th-danger)]/60 bg-[var(--th-danger)]/10 p-3 font-mono text-[11px] text-[var(--th-err)]">
           {error}
         </p>
       )}
@@ -601,30 +601,30 @@ export default function SessionsPanel() {
           return (
             <article
               key={session.id}
-              className="border border-[#4a3a2a] bg-white/[0.02]"
+              className="border border-[var(--th-panel)] bg-white/[0.02]"
             >
               <div className="flex flex-wrap items-center justify-between gap-3 p-4">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="typewriter text-base tracking-[0.08em] text-[#e8dcc4]">
+                    <h3 className="typewriter text-base tracking-[0.08em] text-[var(--th-text-bright)]">
                       {session.name}
                     </h3>
                     <span
                       className={`typewriter border px-2 py-0.5 text-[9px] tracking-[0.14em] ${
                         session.status === "open"
-                          ? "border-[#5f8a3a]/60 text-[#9ecb6e]"
-                          : "border-[#7d1f16]/60 text-[#b4231a]"
+                          ? "border-[var(--th-ok)]/60 text-[var(--th-ok-lit)]"
+                          : "border-[var(--th-danger)]/60 text-[var(--th-thread)]"
                       }`}
                     >
                       {session.status.toUpperCase()}
                     </span>
                   </div>
-                  <p className="typewriter mt-0.5 text-[10px] tracking-[0.14em] text-[#8a7b60]">
+                  <p className="typewriter mt-0.5 text-[10px] tracking-[0.14em] text-[var(--th-mute-warm)]">
                     {storyline?.title ?? "—"}
                   </p>
-                  <p className="mt-1 font-mono text-[11px] text-[#d8b268]">
+                  <p className="mt-1 font-mono text-[11px] text-[var(--th-brass-lit)]">
                     CODE {session.join_code}
-                    <span className="text-[#6b5f4a]">
+                    <span className="text-[var(--th-mute)]">
                       {" · "}
                       {members.length} PLAYER{members.length === 1 ? "" : "S"}
                     </span>
@@ -633,8 +633,8 @@ export default function SessionsPanel() {
 
                 <div className="flex flex-wrap items-center gap-2">
                   {/* The case pacing itself, or you pacing it. */}
-                  <label className="flex items-center gap-2 border border-[#3a2e22] px-2.5 py-1.5">
-                    <span className="typewriter text-[9px] leading-tight tracking-[0.14em] text-[#8a7b60]">
+                  <label className="flex items-center gap-2 border border-[var(--th-panel-dark)] px-2.5 py-1.5">
+                    <span className="typewriter text-[9px] leading-tight tracking-[0.14em] text-[var(--th-mute-warm)]">
                       RUNS
                       <br />
                       ITSELF
@@ -647,15 +647,15 @@ export default function SessionsPanel() {
                       onClick={() => toggleAutoRun(session, !session.auto_run)}
                       className={`h-6 w-12 shrink-0 rounded-full border transition ${
                         session.auto_run
-                          ? "border-[#5f8a3a] bg-[#5f8a3a]/30"
-                          : "border-[#4a3a2a] bg-black/40"
+                          ? "border-[var(--th-ok)] bg-[var(--th-ok)]/30"
+                          : "border-[var(--th-panel)] bg-black/40"
                       }`}
                     >
                       <span
                         className={`block h-4 w-4 rounded-full transition-transform ${
                           session.auto_run
-                            ? "translate-x-[1.6rem] bg-[#9ecb6e]"
-                            : "translate-x-1 bg-[#6b5f4a]"
+                            ? "translate-x-[1.6rem] bg-[var(--th-ok-lit)]"
+                            : "translate-x-1 bg-[var(--th-mute)]"
                         }`}
                       />
                     </button>
@@ -690,32 +690,32 @@ export default function SessionsPanel() {
               </div>
 
               {open && (
-                <div className="border-t border-[#4a3a2a] p-4">
+                <div className="border-t border-[var(--th-panel)] p-4">
                   {/* Players */}
-                  <p className="typewriter text-[10px] tracking-[0.2em] text-[#8a7b60]">
+                  <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-mute-warm)]">
                     ON THIS CASE
                   </p>
                   <ul className="mt-2 flex flex-wrap gap-2">
                     {members.map((m) => (
                       <li
                         key={m.id}
-                        className="flex items-center gap-2 border border-[#3a2e22] px-2 py-1"
+                        className="flex items-center gap-2 border border-[var(--th-panel-dark)] px-2 py-1"
                       >
-                        <span className="typewriter text-[11px] text-[#e8dcc4]">
+                        <span className="typewriter text-[11px] text-[var(--th-text-bright)]">
                           {m.name}
                         </span>
                         <button
                           type="button"
                           onClick={() => releasePlayer(m)}
                           title="Take them off this case"
-                          className="typewriter text-[9px] text-[#7d1f16] underline hover:text-[#b4231a]"
+                          className="typewriter text-[9px] text-[var(--th-danger)] underline hover:text-[var(--th-thread)]"
                         >
                           TAKE OFF
                         </button>
                       </li>
                     ))}
                     {members.length === 0 && (
-                      <li className="typewriter text-[10px] text-[#6b5f4a]">
+                      <li className="typewriter text-[10px] text-[var(--th-mute)]">
                         NOBODY YET
                       </li>
                     )}
@@ -732,13 +732,13 @@ export default function SessionsPanel() {
                         folderAccess.has(key(session.id, f.id)),
                       );
                     return (
-                      <div className="mb-6 border-b border-[#3a2e22] pb-6">
+                      <div className="mb-6 border-b border-[var(--th-panel-dark)] pb-6">
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div>
-                            <p className="typewriter text-[10px] tracking-[0.2em] text-[#d8b268]">
+                            <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-brass-lit)]">
                               EVIDENCE
                             </p>
-                            <p className="typewriter mt-0.5 text-[9px] leading-relaxed tracking-[0.12em] text-[#5c5344]">
+                            <p className="typewriter mt-0.5 text-[9px] leading-relaxed tracking-[0.12em] text-[var(--th-hairline)]">
                               {evidenceItems.filter(
                                 (e) =>
                                   e.folder_id &&
@@ -787,10 +787,10 @@ export default function SessionsPanel() {
                               ).length;
                               return (
                                 <li key={f.id}>
-                                  <label className="flex items-center justify-between gap-3 border border-[#3a2e22] px-3 py-2">
-                                    <span className="typewriter min-w-0 flex-1 text-[12px] leading-tight tracking-[0.06em] text-[#d8b268]">
+                                  <label className="flex items-center justify-between gap-3 border border-[var(--th-panel-dark)] px-3 py-2">
+                                    <span className="typewriter min-w-0 flex-1 text-[12px] leading-tight tracking-[0.06em] text-[var(--th-brass-lit)]">
                                       {f.cover_label ?? f.title}
-                                      <span className="block text-[9px] tracking-[0.1em] text-[#5c5344]">
+                                      <span className="block text-[9px] tracking-[0.1em] text-[var(--th-hairline)]">
                                         {clueCount} CLUE{clueCount === 1 ? "" : "S"}
                                       </span>
                                     </span>
@@ -812,15 +812,15 @@ export default function SessionsPanel() {
                                       }
                                       className={`h-7 w-14 shrink-0 rounded-full border transition disabled:opacity-50 ${
                                         released
-                                          ? "border-[#5f8a3a] bg-[#5f8a3a]/30"
-                                          : "border-[#4a3a2a] bg-black/40"
+                                          ? "border-[var(--th-ok)] bg-[var(--th-ok)]/30"
+                                          : "border-[var(--th-panel)] bg-black/40"
                                       }`}
                                     >
                                       <span
                                         className={`block h-5 w-5 rounded-full transition-transform ${
                                           released
-                                            ? "translate-x-[1.9rem] bg-[#9ecb6e]"
-                                            : "translate-x-1 bg-[#6b5f4a]"
+                                            ? "translate-x-[1.9rem] bg-[var(--th-ok-lit)]"
+                                            : "translate-x-1 bg-[var(--th-mute)]"
                                         }`}
                                       />
                                     </button>
@@ -830,7 +830,7 @@ export default function SessionsPanel() {
                             })}
                           </ul>
                         ) : (
-                          <p className="typewriter mt-2 text-[10px] text-[#6b5f4a]">
+                          <p className="typewriter mt-2 text-[10px] text-[var(--th-mute)]">
                             THIS STORYLINE HAS NO EVIDENCE YET.
                           </p>
                         )}
@@ -909,14 +909,14 @@ export default function SessionsPanel() {
                   {/* How everyone is getting on with the locks. Attempts are
                       per player, so this is where you spot someone stuck. */}
                   {relevantLocks.length > 0 && members.length > 0 && (
-                    <div className="mt-6 border-t border-[#3a2e22] pt-4">
-                      <p className="typewriter text-[10px] tracking-[0.2em] text-[#8a7b60]">
+                    <div className="mt-6 border-t border-[var(--th-panel-dark)] pt-4">
+                      <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-mute-warm)]">
                         WHO IS STUCK ON WHAT
                       </p>
                       <ul className="mt-2 grid gap-2">
                         {relevantLocks.map((l) => (
-                          <li key={l.id} className="border border-[#3a2e22] p-3">
-                            <p className="typewriter text-[11px] tracking-[0.08em] text-[#d8b268]">
+                          <li key={l.id} className="border border-[var(--th-panel-dark)] p-3">
+                            <p className="typewriter text-[11px] tracking-[0.08em] text-[var(--th-brass-lit)]">
                               {l.title}
                             </p>
                             <ul className="mt-2 flex flex-wrap gap-2">
@@ -933,10 +933,10 @@ export default function SessionsPanel() {
                                     key={m.id}
                                     className={`flex items-center gap-2 border px-2 py-1 ${
                                       solved
-                                        ? "border-[#5f8a3a]/60 text-[#9ecb6e]"
+                                        ? "border-[var(--th-ok)]/60 text-[var(--th-ok-lit)]"
                                         : out
-                                          ? "border-[#7d1f16]/60 text-[#e08b82]"
-                                          : "border-[#3a2e22] text-[#8a7b60]"
+                                          ? "border-[var(--th-danger)]/60 text-[var(--th-err)]"
+                                          : "border-[var(--th-panel-dark)] text-[var(--th-mute-warm)]"
                                     }`}
                                   >
                                     <span className="typewriter text-[10px]">
@@ -956,7 +956,7 @@ export default function SessionsPanel() {
                                           grantAttempts(m, l.id, l.title)
                                         }
                                         title="Give this player more attempts"
-                                        className="typewriter text-[9px] text-[#d8b268] underline hover:text-[#ffe9bd]"
+                                        className="typewriter text-[9px] text-[var(--th-brass-lit)] underline hover:text-[#ffe9bd]"
                                       >
                                         +3
                                       </button>
@@ -973,8 +973,8 @@ export default function SessionsPanel() {
 
                   {/* Who has found what, per scene — pacing info only */}
                   {relevantPlans.length > 0 && (
-                    <div className="mt-6 border-t border-[#3a2e22] pt-4">
-                      <p className="typewriter text-[10px] tracking-[0.2em] text-[#8a7b60]">
+                    <div className="mt-6 border-t border-[var(--th-panel-dark)] pt-4">
+                      <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-mute-warm)]">
                         WHO HAS FOUND THE CORRECT SPOT
                       </p>
                       <ul className="mt-2 grid gap-2">
@@ -985,12 +985,12 @@ export default function SessionsPanel() {
                           return (
                             <li
                               key={p.id}
-                              className="flex flex-wrap items-center justify-between gap-2 border border-[#3a2e22] px-3 py-2"
+                              className="flex flex-wrap items-center justify-between gap-2 border border-[var(--th-panel-dark)] px-3 py-2"
                             >
-                              <span className="typewriter text-[12px] text-[#d8b268]">
+                              <span className="typewriter text-[12px] text-[var(--th-brass-lit)]">
                                 {p.title}
                               </span>
-                              <span className="typewriter text-[10px] tracking-[0.1em] text-[#9ecb6e]">
+                              <span className="typewriter text-[10px] tracking-[0.1em] text-[var(--th-ok-lit)]">
                                 {finders.length > 0
                                   ? finders.join(", ").toUpperCase()
                                   : "NOBODY YET"}
@@ -999,7 +999,7 @@ export default function SessionsPanel() {
                           );
                         })}
                       </ul>
-                      <p className="typewriter mt-2 text-[9px] leading-relaxed tracking-[0.12em] text-[#5c5344]">
+                      <p className="typewriter mt-2 text-[9px] leading-relaxed tracking-[0.12em] text-[var(--th-hairline)]">
                         THIS IS FOR YOU TO SEE — FINDING A SPOT DOESN&apos;T
                         UNLOCK ANYTHING. RELEASE WHATEVER IT LEADS TO
                         YOURSELF, WHEN YOU&apos;RE READY.
@@ -1010,11 +1010,11 @@ export default function SessionsPanel() {
                   {/* Per-player overrides */}
                   {members.length > 0 &&
                     (relevantFolders.length > 0 || relevantPlans.length > 0) && (
-                      <div className="mt-6 border-t border-[#3a2e22] pt-4">
-                        <p className="typewriter text-[10px] tracking-[0.2em] text-[#8a7b60]">
+                      <div className="mt-6 border-t border-[var(--th-panel-dark)] pt-4">
+                        <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-mute-warm)]">
                           JUST FOR ONE PERSON
                         </p>
-                        <p className="typewriter mt-1 text-[9px] leading-relaxed tracking-[0.12em] text-[#5c5344]">
+                        <p className="typewriter mt-1 text-[9px] leading-relaxed tracking-[0.12em] text-[var(--th-hairline)]">
                           ON TOP OF THE GROUP RELEASE ABOVE. NOBODY ELSE SEES
                           IT.
                         </p>
@@ -1027,7 +1027,7 @@ export default function SessionsPanel() {
                               [session.id]: e.target.value,
                             }))
                           }
-                          className="typewriter mt-2 w-full max-w-xs border border-[#4a3a2a] bg-[#0d0b09] px-2 py-1.5 text-[11px] text-[#d8b268] focus:outline-none"
+                          className="typewriter mt-2 w-full max-w-xs border border-[var(--th-panel)] bg-[#0d0b09] px-2 py-1.5 text-[11px] text-[var(--th-brass-lit)] focus:outline-none"
                         >
                           <option value="">Pick a player…</option>
                           {members.map((m) => (
@@ -1128,7 +1128,7 @@ export default function SessionsPanel() {
         })}
       </div>
 
-      <p className="typewriter mt-8 text-[10px] leading-relaxed tracking-[0.14em] text-[#5c5344]">
+      <p className="typewriter mt-8 text-[10px] leading-relaxed tracking-[0.14em] text-[var(--th-hairline)]">
         RELEASING SOMETHING WRITES TO THE ACCESS TABLE FOR IT. EVERY PLAYER IN
         THAT CASE SEES IT LAND ON THEIR DESK OVER REALTIME — NO REFRESH.
       </p>
@@ -1162,7 +1162,7 @@ function ReleaseGroupGrid({
   return (
     <div className={className}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="typewriter text-[10px] tracking-[0.2em] text-[#8a7b60]">
+        <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-mute-warm)]">
           {title}
         </p>
         {items.length > 0 && (
@@ -1191,8 +1191,8 @@ function ReleaseGroupGrid({
           const granted = access.has(k);
           return (
             <li key={item.id}>
-              <label className="flex items-center justify-between gap-3 border border-[#3a2e22] px-3 py-2">
-                <span className="typewriter min-w-0 flex-1 text-[12px] leading-tight tracking-[0.06em] text-[#d8b268]">
+              <label className="flex items-center justify-between gap-3 border border-[var(--th-panel-dark)] px-3 py-2">
+                <span className="typewriter min-w-0 flex-1 text-[12px] leading-tight tracking-[0.06em] text-[var(--th-brass-lit)]">
                   {item.label}
                 </span>
                 <button
@@ -1204,15 +1204,15 @@ function ReleaseGroupGrid({
                   onClick={() => onToggle(item.id)}
                   className={`h-7 w-14 shrink-0 rounded-full border transition disabled:opacity-50 ${
                     granted
-                      ? "border-[#5f8a3a] bg-[#5f8a3a]/30"
-                      : "border-[#4a3a2a] bg-black/40"
+                      ? "border-[var(--th-ok)] bg-[var(--th-ok)]/30"
+                      : "border-[var(--th-panel)] bg-black/40"
                   }`}
                 >
                   <span
                     className={`block h-5 w-5 rounded-full transition-transform ${
                       granted
-                        ? "translate-x-[1.9rem] bg-[#9ecb6e]"
-                        : "translate-x-1 bg-[#6b5f4a]"
+                        ? "translate-x-[1.9rem] bg-[var(--th-ok-lit)]"
+                        : "translate-x-1 bg-[var(--th-mute)]"
                     }`}
                   />
                 </button>
@@ -1221,7 +1221,7 @@ function ReleaseGroupGrid({
           );
         })}
         {items.length === 0 && (
-          <li className="typewriter text-[10px] text-[#6b5f4a]">{emptyText}</li>
+          <li className="typewriter text-[10px] text-[var(--th-mute)]">{emptyText}</li>
         )}
       </ul>
     </div>
@@ -1268,18 +1268,18 @@ function AccusationPanel({
   };
 
   return (
-    <div className="border-t border-[#4a3a2a] bg-black/20 p-4">
+    <div className="border-t border-[var(--th-panel)] bg-black/20 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="typewriter text-[10px] tracking-[0.2em] text-[#8a7b60]">
+        <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-mute-warm)]">
           THE ACCUSATION
         </p>
         <span
           className={`typewriter border px-2 py-0.5 text-[9px] tracking-[0.14em] ${
             stage === "settled"
-              ? "border-[#5f8a3a]/60 text-[#9ecb6e]"
+              ? "border-[var(--th-ok)]/60 text-[var(--th-ok-lit)]"
               : stage === "closed"
-                ? "border-[#4a3a2a] text-[#6b5f4a]"
-                : "border-[#b4231a]/60 text-[#e08b82]"
+                ? "border-[var(--th-panel)] text-[var(--th-mute)]"
+                : "border-[var(--th-thread)]/60 text-[var(--th-err)]"
           }`}
         >
           {STAGE_COPY[stage]}
@@ -1287,7 +1287,7 @@ function AccusationPanel({
       </div>
 
       {schemaError && (
-        <p className="mt-2 border border-[#7d1f16]/60 bg-[#7d1f16]/10 p-3 font-mono text-[11px] leading-relaxed text-[#e08b82]">
+        <p className="mt-2 border border-[var(--th-danger)]/60 bg-[var(--th-danger)]/10 p-3 font-mono text-[11px] leading-relaxed text-[var(--th-err)]">
           {schemaError}
           <br />
           <span className="typewriter tracking-[0.12em]">
@@ -1359,7 +1359,7 @@ function AccusationPanel({
       </div>
 
       {stage === "open" && (
-        <p className="typewriter mt-3 text-[9px] leading-relaxed tracking-[0.12em] text-[#5c5344]">
+        <p className="typewriter mt-3 text-[9px] leading-relaxed tracking-[0.12em] text-[var(--th-hairline)]">
           {waiting.length === 0
             ? members.length === 0
               ? "NOBODY IS ON THIS CASE YET."
@@ -1371,7 +1371,7 @@ function AccusationPanel({
       )}
 
       {stage === "revealed" && (
-        <p className="typewriter mt-3 text-[9px] leading-relaxed tracking-[0.12em] text-[#5c5344]">
+        <p className="typewriter mt-3 text-[9px] leading-relaxed tracking-[0.12em] text-[var(--th-hairline)]">
           NOTHING ON THEIR SCREENS SAYS WHO IS RIGHT. OPEN THE LAST LOCK
           FIRST, THEN SETTLE.
         </p>
@@ -1380,25 +1380,25 @@ function AccusationPanel({
       {accusations.length > 0 && (
         <ul className="mt-3 grid gap-2">
           {accusations.map((a) => (
-            <li key={a.id} className="border border-[#3a2e22] px-3 py-2">
+            <li key={a.id} className="border border-[var(--th-panel-dark)] px-3 py-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="typewriter text-[11px] tracking-[0.08em] text-[#e8dcc4]">
+                <span className="typewriter text-[11px] tracking-[0.08em] text-[var(--th-text-bright)]">
                   {nameOf(a.player_id)}
                 </span>
                 <span
                   className={`typewriter text-[11px] tracking-[0.06em] ${
                     a.was_correct === true
-                      ? "text-[#9ecb6e]"
+                      ? "text-[var(--th-ok-lit)]"
                       : a.was_correct === false
-                        ? "text-[#e08b82]"
-                        : "text-[#d8b268]"
+                        ? "text-[var(--th-err)]"
+                        : "text-[var(--th-brass-lit)]"
                   }`}
                 >
                   {a.suspect_name}
                   {a.was_correct === true ? " ✓" : ""}
                 </span>
               </div>
-              <p className="dossier-body mt-1 text-[10px] text-[#8a7b60]">
+              <p className="dossier-body mt-1 text-[10px] text-[var(--th-mute-warm)]">
                 {a.reason}
               </p>
             </li>
@@ -1432,7 +1432,7 @@ function ReleasePersonalGrid({
 
   return (
     <div className={className}>
-      <p className="typewriter text-[9px] tracking-[0.18em] text-[#6b5f4a]">
+      <p className="typewriter text-[9px] tracking-[0.18em] text-[var(--th-mute)]">
         {title}
       </p>
       <ul className="mt-1 grid gap-2 sm:grid-cols-2">
@@ -1443,13 +1443,13 @@ function ReleasePersonalGrid({
             <li key={item.id}>
               <label
                 className={`flex items-center justify-between gap-3 border px-3 py-2 ${
-                  group ? "border-[#2a2218] opacity-45" : "border-[#3a2e22]"
+                  group ? "border-[#2a2218] opacity-45" : "border-[var(--th-panel-dark)]"
                 }`}
               >
-                <span className="typewriter min-w-0 flex-1 text-[12px] leading-tight tracking-[0.06em] text-[#d8b268]">
+                <span className="typewriter min-w-0 flex-1 text-[12px] leading-tight tracking-[0.06em] text-[var(--th-brass-lit)]">
                   {item.label}
                   {group && (
-                    <span className="block text-[8px] tracking-[0.14em] text-[#5c5344]">
+                    <span className="block text-[8px] tracking-[0.14em] text-[var(--th-hairline)]">
                       ALREADY WITH THE GROUP
                     </span>
                   )}
@@ -1462,15 +1462,15 @@ function ReleasePersonalGrid({
                   onClick={() => onToggle(item.id)}
                   className={`h-7 w-14 shrink-0 rounded-full border transition ${
                     solo
-                      ? "border-[#d8b268] bg-[#8a6a2e]/40"
-                      : "border-[#4a3a2a] bg-black/40"
+                      ? "border-[var(--th-brass-lit)] bg-[var(--th-brass)]/40"
+                      : "border-[var(--th-panel)] bg-black/40"
                   }`}
                 >
                   <span
                     className={`block h-5 w-5 rounded-full transition-transform ${
                       solo
                         ? "translate-x-[1.9rem] bg-[#ffe9bd]"
-                        : "translate-x-1 bg-[#6b5f4a]"
+                        : "translate-x-1 bg-[var(--th-mute)]"
                     }`}
                   />
                 </button>

@@ -59,8 +59,8 @@ export default function DeskAccusation({
       href="/accusation"
       className={`group mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-2 px-4 py-3.5 transition sm:px-5 ${
         loud
-          ? "animate-[riseIn_.6s_ease-out] border-[#b4231a] bg-[#7d1f16]/20 hover:bg-[#7d1f16]/30"
-          : "border-[#8a6a2e]/70 bg-[#241c11]/50 hover:border-[#d8b268] hover:bg-[#241c11]/80"
+          ? "animate-[riseIn_.6s_ease-out] border-[var(--th-thread)] bg-[var(--th-danger)]/20 hover:bg-[var(--th-danger)]/30"
+          : "border-[var(--th-brass)]/70 bg-[#241c11]/50 hover:border-[var(--th-brass-lit)] hover:bg-[#241c11]/80"
       }`}
     >
       <div className="flex min-w-0 items-center gap-3.5">
@@ -68,8 +68,8 @@ export default function DeskAccusation({
           aria-hidden
           className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 text-base ${
             loud
-              ? "border-[#b4231a] bg-[#7d1f16]/40 text-[#f0a49c]"
-              : "border-[#8a6a2e] text-[#d8b268]"
+              ? "border-[var(--th-thread)] bg-[var(--th-danger)]/40 text-[var(--th-err-lit)]"
+              : "border-[var(--th-brass)] text-[var(--th-brass-lit)]"
           }`}
         >
           {stage === "settled" ? "✓" : "!"}
@@ -77,7 +77,7 @@ export default function DeskAccusation({
         <div className="min-w-0">
           <p
             className={`typewriter text-[10px] tracking-[0.26em] ${
-              loud ? "text-[#f0a49c]" : "text-[#d8b268]"
+              loud ? "text-[var(--th-err-lit)]" : "text-[var(--th-brass-lit)]"
             }`}
           >
             {copy.eyebrow}

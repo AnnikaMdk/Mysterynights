@@ -86,20 +86,20 @@ export default function BadgeCard({
       >
         <div className="id-card overflow-hidden rounded-md">
           {/* Header band */}
-          <header className="relative z-10 flex items-center justify-between gap-3 border-b-4 border-[#8a6a2e] bg-[#171310] px-4 py-3 sm:px-5">
+          <header className="relative z-10 flex items-center justify-between gap-3 border-b-4 border-[var(--th-brass)] bg-[#171310] px-4 py-3 sm:px-5">
             <div className="min-w-0">
-              <p className="typewriter text-[8px] leading-none tracking-[0.28em] text-[#8a7b60] sm:text-[9px]">
+              <p className="typewriter text-[8px] leading-none tracking-[0.28em] text-[var(--th-mute-warm)] sm:text-[9px]">
                 BUREAU OF RECORDS
               </p>
-              <h2 className="typewriter mt-1 text-sm leading-none tracking-[0.16em] text-[#e8dcc4] sm:text-base">
+              <h2 className="typewriter mt-1 text-sm leading-none tracking-[0.16em] text-[var(--th-text-bright)] sm:text-base">
                 MYSTERY NIGHTS
               </h2>
             </div>
             <span
               className={`typewriter shrink-0 border px-2 py-1 text-[8px] tracking-[0.18em] ${
                 signed
-                  ? "border-[#5f8a3a] text-[#9ecb6e]"
-                  : "border-[#7d1f16] text-[#b4231a]"
+                  ? "border-[var(--th-ok)] text-[var(--th-ok-lit)]"
+                  : "border-[var(--th-danger)] text-[var(--th-thread)]"
               }`}
             >
               {signed ? "ISSUED" : "UNSIGNED"}
@@ -125,7 +125,7 @@ export default function BadgeCard({
                 }}
                 aria-label={photo ? "Replace your photograph" : "Add your photograph"}
                 className={`group relative block w-full border-2 bg-[#2f2a22] shadow-inner transition disabled:cursor-default ${
-                  dragging ? "border-[#7d1f16]" : "border-[#8a8175]"
+                  dragging ? "border-[var(--th-danger)]" : "border-[#8a8175]"
                 }`}
               >
                 {photo ? (
@@ -137,7 +137,7 @@ export default function BadgeCard({
                   />
                 ) : (
                   <div className="grid h-24 w-full place-items-center sm:h-28">
-                    <span className="typewriter text-4xl text-[#6b5836]">
+                    <span className="typewriter text-4xl text-[var(--th-label)]">
                       {(name || "?").charAt(0).toUpperCase()}
                     </span>
                   </div>
@@ -152,7 +152,7 @@ export default function BadgeCard({
                         : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
                     }`}
                   >
-                    <span className="typewriter text-[8px] leading-tight tracking-[0.12em] text-[#e8dcc4]">
+                    <span className="typewriter text-[8px] leading-tight tracking-[0.12em] text-[var(--th-text-bright)]">
                       {uploading ? "DEVELOPING…" : photo ? "REPLACE" : "ADD PHOTO"}
                     </span>
                   </span>
@@ -233,11 +233,11 @@ export default function BadgeCard({
               autoComplete="off"
               disabled={signed}
               onChange={(e) => setDraft(e.target.value)}
-              className="typewriter mt-1 w-full border-0 border-b-2 border-dashed border-[#5c584f]/70 bg-transparent pb-1 text-xl text-[#1e1c18] focus:border-[#7d1f16] focus:outline-none disabled:opacity-70"
+              className="typewriter mt-1 w-full border-0 border-b-2 border-dashed border-[#5c584f]/70 bg-transparent pb-1 text-xl text-[#1e1c18] focus:border-[var(--th-danger)] focus:outline-none disabled:opacity-70"
             />
 
             {error && (
-              <p className="mt-3 font-mono text-[11px] text-[#7d1f16]">{error}</p>
+              <p className="mt-3 font-mono text-[11px] text-[var(--th-danger)]">{error}</p>
             )}
 
             <button

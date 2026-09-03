@@ -56,12 +56,12 @@ const FilePage = forwardRef<HTMLDivElement, Props>(function FilePage(
     <div ref={ref} className="paper grain h-full w-full overflow-hidden">
       <div className="relative z-10 flex h-full flex-col p-6 sm:p-8">
         {/* Header */}
-        <header className="flex items-start justify-between gap-3 border-b-2 border-[#2c231a]/60 pb-2">
+        <header className="flex items-start justify-between gap-3 border-b-2 border-[var(--th-ink)]/60 pb-2">
           <div className="min-w-0">
-            <p className="typewriter text-[9px] tracking-[0.28em] text-[#6b5836]">
+            <p className="typewriter text-[9px] tracking-[0.28em] text-[var(--th-label)]">
               {folder.kind === "person" ? "SUBJECT DOSSIER" : "CASE DOSSIER"}
             </p>
-            <h2 className="typewriter truncate text-sm tracking-[0.14em] text-[#2c231a] sm:text-base">
+            <h2 className="typewriter truncate text-sm tracking-[0.14em] text-[var(--th-ink)] sm:text-base">
               {page.heading ?? folder.title}
             </h2>
           </div>
@@ -90,7 +90,7 @@ const FilePage = forwardRef<HTMLDivElement, Props>(function FilePage(
                   <RedactedPhoto seed={pageNumber} />
                 )}
               </div>
-              <figcaption className="typewriter mt-1 text-center text-[8px] tracking-[0.14em] text-[#6b5836]">
+              <figcaption className="typewriter mt-1 text-center text-[8px] tracking-[0.14em] text-[var(--th-label)]">
                 {folder.subject ?? "UNKNOWN"}
               </figcaption>
             </figure>
@@ -102,11 +102,11 @@ const FilePage = forwardRef<HTMLDivElement, Props>(function FilePage(
         </div>
 
         {/* Footer */}
-        <footer className="mt-3 flex items-end justify-between border-t border-[#6b5836]/40 pt-2">
-          <span className="font-mono text-[8px] text-[#6b5836]">
+        <footer className="mt-3 flex items-end justify-between border-t border-[var(--th-label)]/40 pt-2">
+          <span className="font-mono text-[8px] text-[var(--th-label)]">
             REF/{folder.id.slice(0, 6).toUpperCase()}
           </span>
-          <span className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+          <span className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
             {pageNumber} / {totalPages}
           </span>
         </footer>

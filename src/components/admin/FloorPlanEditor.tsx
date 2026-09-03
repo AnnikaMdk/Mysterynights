@@ -289,7 +289,7 @@ export default function FloorPlanEditor() {
 
   if (loading) {
     return (
-      <p className="typewriter mt-16 text-center text-xs tracking-[0.3em] text-[#6b5f4a]">
+      <p className="typewriter mt-16 text-center text-xs tracking-[0.3em] text-[var(--th-mute)]">
         UNROLLING THE PLANS…
       </p>
     );
@@ -298,7 +298,7 @@ export default function FloorPlanEditor() {
   return (
     <div className="mt-6">
       {error && (
-        <p className="mb-4 border border-[#7d1f16]/60 bg-[#7d1f16]/10 p-3 font-mono text-[11px] text-[#e08b82]">
+        <p className="mb-4 border border-[var(--th-danger)]/60 bg-[var(--th-danger)]/10 p-3 font-mono text-[11px] text-[var(--th-err)]">
           {error}
         </p>
       )}
@@ -307,7 +307,7 @@ export default function FloorPlanEditor() {
         {/* Scene list */}
         <aside>
           <div className="flex items-center justify-between">
-            <p className="typewriter text-[10px] tracking-[0.2em] text-[#8a7b60]">
+            <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-mute-warm)]">
               SCENES
             </p>
             <button
@@ -327,21 +327,21 @@ export default function FloorPlanEditor() {
                   onClick={() => setSelectedId(p.id)}
                   className={`w-full border px-3 py-2 text-left transition ${
                     p.id === selectedId
-                      ? "border-[#d8b268] bg-[#8a6a2e]/20"
-                      : "border-[#4a3a2a] hover:border-[#8a6a2e]"
+                      ? "border-[var(--th-brass-lit)] bg-[var(--th-brass)]/20"
+                      : "border-[var(--th-panel)] hover:border-[var(--th-brass)]"
                   }`}
                 >
-                  <span className="typewriter block text-[12px] leading-tight tracking-[0.08em] text-[#e8dcc4]">
+                  <span className="typewriter block text-[12px] leading-tight tracking-[0.08em] text-[var(--th-text-bright)]">
                     {p.title}
                   </span>
-                  <span className="font-mono text-[9px] text-[#6b5f4a]">
+                  <span className="font-mono text-[9px] text-[var(--th-mute)]">
                     {p.image_url ? "art set" : "placeholder art"}
                   </span>
                 </button>
               </li>
             ))}
             {plans.length === 0 && (
-              <li className="typewriter py-6 text-center text-[10px] tracking-[0.16em] text-[#6b5f4a]">
+              <li className="typewriter py-6 text-center text-[10px] tracking-[0.16em] text-[var(--th-mute)]">
                 NO SCENES YET
               </li>
             )}
@@ -351,7 +351,7 @@ export default function FloorPlanEditor() {
         {/* Editor */}
         <section>
           {!selected ? (
-            <p className="typewriter mt-10 text-center text-[11px] tracking-[0.18em] text-[#6b5f4a]">
+            <p className="typewriter mt-10 text-center text-[11px] tracking-[0.18em] text-[var(--th-mute)]">
               PICK A SCENE, OR START A NEW ONE.
             </p>
           ) : (
@@ -359,7 +359,7 @@ export default function FloorPlanEditor() {
               <div className="paper grain p-5 sm:p-6">
                 <div className="relative z-10">
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <p className="typewriter text-[10px] tracking-[0.24em] text-[#6b5836]">
+                    <p className="typewriter text-[10px] tracking-[0.24em] text-[var(--th-label)]">
                       SCENE DETAILS
                     </p>
                     <button
@@ -378,7 +378,7 @@ export default function FloorPlanEditor() {
                       onChange={(v) => updatePlan({ title: v })}
                     />
                     <div>
-                      <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                      <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                         PART OF WHICH STORYLINE
                       </p>
                       <select
@@ -386,7 +386,7 @@ export default function FloorPlanEditor() {
                         onChange={(e) =>
                           updatePlan({ storyline_id: e.target.value || null })
                         }
-                        className="typewriter mt-1 w-full border-b border-[#6b5836]/70 bg-transparent pb-1 text-[13px] text-[#2c231a] focus:outline-none"
+                        className="typewriter mt-1 w-full border-b border-[var(--th-label)]/70 bg-transparent pb-1 text-[13px] text-[var(--th-ink)] focus:outline-none"
                       >
                         <option value="">Unassigned — hidden from players</option>
                         {storylines.map((s) => (
@@ -399,14 +399,14 @@ export default function FloorPlanEditor() {
                   </div>
 
                   <div className="mt-3">
-                    <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                    <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                       WHAT PLAYERS ARE LOOKING AT
                     </p>
                     <textarea
                       value={selected.description ?? ""}
                       rows={2}
                       onChange={(e) => updatePlan({ description: e.target.value })}
-                      className="dossier-body mt-1 w-full resize-y border border-[#6b5836]/50 bg-[#e8dcc4]/40 p-2 focus:border-[#7d1f16] focus:outline-none"
+                      className="dossier-body mt-1 w-full resize-y border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 focus:border-[var(--th-danger)] focus:outline-none"
                     />
                   </div>
 
@@ -422,7 +422,7 @@ export default function FloorPlanEditor() {
 
               {/* Live preview with the regions drawn on */}
               <div className="mt-6">
-                <p className="typewriter text-[10px] tracking-[0.2em] text-[#8a7b60]">
+                <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-mute-warm)]">
                   DRAG A REGION TO MOVE IT · DRAG ITS CORNER TO RESIZE
                 </p>
                 <div
@@ -465,8 +465,8 @@ export default function FloorPlanEditor() {
                       }}
                       className={`absolute -translate-x-1/2 -translate-y-1/2 cursor-grab touch-none rounded-sm border-2 active:cursor-grabbing ${
                         h.is_correct
-                          ? "border-[#9ecb6e] bg-[#5f8a3a]/25"
-                          : "border-[#9fc4dd]/70 bg-[#9fc4dd]/10"
+                          ? "border-[var(--th-ok-lit)] bg-[var(--th-ok)]/25"
+                          : "border-[var(--th-info)]/70 bg-[var(--th-info)]/10"
                       } ${draggingId === h.id ? "ring-2 ring-[#ffe9bd]" : ""}`}
                     >
                       <span className="typewriter pointer-events-none absolute left-1 top-1 text-[8px] tracking-[0.1em] text-[#eaf2f8]">
@@ -488,7 +488,7 @@ export default function FloorPlanEditor() {
 
               {/* Hotspots */}
               <div className="mt-6 flex items-center justify-between">
-                <p className="typewriter text-[10px] tracking-[0.2em] text-[#8a7b60]">
+                <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-mute-warm)]">
                   HOTSPOTS · {visibleHotspots.length}
                 </p>
                 <button
@@ -505,7 +505,7 @@ export default function FloorPlanEditor() {
                   <article key={spot.id} className="paper grain p-5">
                     <div className="relative z-10">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="typewriter text-[10px] tracking-[0.2em] text-[#6b5836]">
+                        <span className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-label)]">
                           {spot.is_correct ? "THE CORRECT SPOT" : "A WRONG SPOT"}
                         </span>
                         <button
@@ -525,7 +525,7 @@ export default function FloorPlanEditor() {
                       />
 
                       <div className="mt-3">
-                        <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                        <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                           WHAT SEARCHING IT SAYS
                         </p>
                         <textarea
@@ -534,7 +534,7 @@ export default function FloorPlanEditor() {
                           onChange={(e) =>
                             editHotspot(spot.id, { response_text: e.target.value })
                           }
-                          className="dossier-body mt-1 w-full resize-y border border-[#6b5836]/50 bg-[#e8dcc4]/40 p-2 focus:border-[#7d1f16] focus:outline-none"
+                          className="dossier-body mt-1 w-full resize-y border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 focus:border-[var(--th-danger)] focus:outline-none"
                         />
                       </div>
 
@@ -548,7 +548,7 @@ export default function FloorPlanEditor() {
                           ] as const
                         ).map(([field, label]) => (
                           <div key={field}>
-                            <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">
+                            <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
                               {label}
                             </p>
                             <input
@@ -562,7 +562,7 @@ export default function FloorPlanEditor() {
                                   [field]: Number(e.target.value),
                                 })
                               }
-                              className="typewriter mt-1 w-full border-b border-[#6b5836]/70 bg-transparent pb-1 text-[13px] text-[#2c231a] focus:border-[#7d1f16] focus:outline-none"
+                              className="typewriter mt-1 w-full border-b border-[var(--th-label)]/70 bg-transparent pb-1 text-[13px] text-[var(--th-ink)] focus:border-[var(--th-danger)] focus:outline-none"
                             />
                           </div>
                         ))}
@@ -575,9 +575,9 @@ export default function FloorPlanEditor() {
                           onChange={(e) =>
                             editHotspot(spot.id, { is_correct: e.target.checked })
                           }
-                          className="h-4 w-4 accent-[#7d1f16]"
+                          className="h-4 w-4 accent-[var(--th-danger)]"
                         />
-                        <span className="typewriter text-[10px] tracking-[0.14em] text-[#2c231a]">
+                        <span className="typewriter text-[10px] tracking-[0.14em] text-[var(--th-ink)]">
                           THIS IS THE ONE THEY&apos;RE LOOKING FOR
                         </span>
                       </label>
@@ -595,7 +595,7 @@ export default function FloorPlanEditor() {
                 ))}
 
                 {visibleHotspots.length === 0 && (
-                  <p className="typewriter py-8 text-center text-[11px] tracking-[0.16em] text-[#6b5f4a]">
+                  <p className="typewriter py-8 text-center text-[11px] tracking-[0.16em] text-[var(--th-mute)]">
                     NO HOTSPOTS YET. ADD A FEW WRONG ONES AND EXACTLY ONE RIGHT
                     ONE.
                   </p>
@@ -636,7 +636,7 @@ function Field({
 
   return (
     <div className={className}>
-      <p className="typewriter text-[9px] tracking-[0.2em] text-[#6b5836]">{label}</p>
+      <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">{label}</p>
       <input
         value={shown}
         onFocus={() => {
@@ -648,7 +648,7 @@ function Field({
         onKeyDown={(e) => {
           if (e.key === "Enter") e.currentTarget.blur();
         }}
-        className="typewriter mt-1 w-full border-0 border-b border-[#6b5836]/70 bg-transparent pb-1 text-[14px] text-[#2c231a] focus:border-[#7d1f16] focus:outline-none"
+        className="typewriter mt-1 w-full border-0 border-b border-[var(--th-label)]/70 bg-transparent pb-1 text-[14px] text-[var(--th-ink)] focus:border-[var(--th-danger)] focus:outline-none"
       />
     </div>
   );

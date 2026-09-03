@@ -87,12 +87,12 @@ export default function DeskReady() {
   }
 
   return (
-    <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-[#8a6a2e]/25 pt-5">
+    <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-[var(--th-brass)]/25 pt-5">
       <div className="min-w-0">
-        <p className="typewriter text-[10px] tracking-[0.24em] text-[#8a7b60]">
+        <p className="typewriter text-[10px] tracking-[0.24em] text-[var(--th-mute-warm)]">
           {mine ? "WAITING ON THE OTHERS" : "FINISHED WITH ALL THIS?"}
         </p>
-        <p className="typewriter mt-1 text-[11px] leading-snug tracking-[0.06em] text-[#6b5f4a]">
+        <p className="typewriter mt-1 text-[11px] leading-snug tracking-[0.06em] text-[var(--th-mute)]">
           {roster.length <= 1
             ? "Nothing arrives until you say you're done with what's here."
             : mine && waiting.length > 0

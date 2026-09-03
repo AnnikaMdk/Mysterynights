@@ -49,39 +49,39 @@ export default function DeskLock({
           }}
         >
           {/* Hinges */}
-          <div className="absolute left-0 top-6 h-4 w-1.5 rounded-r bg-[#8a6a2e]" />
-          <div className="absolute left-0 bottom-6 h-4 w-1.5 rounded-r bg-[#8a6a2e]" />
+          <div className="absolute left-0 top-6 h-4 w-1.5 rounded-r bg-[var(--th-brass)]" />
+          <div className="absolute left-0 bottom-6 h-4 w-1.5 rounded-r bg-[var(--th-brass)]" />
 
           {/* Clasp */}
           <div
             className={`absolute right-3 top-1/2 h-8 w-6 -translate-y-1/2 rounded-sm border-2 ${
               solved
-                ? "border-[#5f8a3a] bg-[#5f8a3a]/25"
-                : "border-[#b08d4f] bg-[#3b2f16]"
+                ? "border-[var(--th-ok)] bg-[var(--th-ok)]/25"
+                : "border-[var(--th-accent)] bg-[#3b2f16]"
             }`}
           >
             <div
               className={`mx-auto mt-1 h-2 w-2 rounded-full ${
-                solved ? "bg-[#9ecb6e]" : "bg-[#d8b268]"
+                solved ? "bg-[var(--th-ok-lit)]" : "bg-[var(--th-brass-lit)]"
               }`}
             />
           </div>
 
           <div className="relative z-10 flex h-full flex-col justify-between p-4 pr-12">
             <div>
-              <p className="typewriter text-[9px] tracking-[0.22em] text-[#b08d4f]">
+              <p className="typewriter text-[9px] tracking-[0.22em] text-[var(--th-accent)]">
                 {solved ? "OPENED" : "LOCKED"}
               </p>
-              <p className="typewriter mt-1 line-clamp-2 text-[15px] leading-tight tracking-[0.06em] text-[#e8dcc4]">
+              <p className="typewriter mt-1 line-clamp-2 text-[15px] leading-tight tracking-[0.06em] text-[var(--th-text-bright)]">
                 {lock.title}
               </p>
             </div>
 
             <div className="flex items-end justify-between gap-2">
-              <span className="font-mono text-[9px] text-[#8a7b60]">
+              <span className="font-mono text-[9px] text-[var(--th-mute-warm)]">
                 REF/{lock.id.slice(0, 6).toUpperCase()}
               </span>
-              <span className="border border-[#b08d4f]/60 px-1.5 py-0.5 font-mono text-[7px] tracking-[0.16em] text-[#b08d4f]">
+              <span className="border border-[var(--th-accent)]/60 px-1.5 py-0.5 font-mono text-[7px] tracking-[0.16em] text-[var(--th-accent)]">
                 {lock.kind === "text" ? "CIPHER" : `${lock.code_length} DIGITS`}
               </span>
             </div>

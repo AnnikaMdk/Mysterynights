@@ -105,7 +105,7 @@ export default function Notebook({
           type="button"
           onClick={openPad}
           aria-label="Your notepad"
-          className="fixed top-[4.25rem] right-4 z-[60] grid h-11 w-11 place-items-center rounded-full border border-[#8a6a2e] bg-gradient-to-br from-[#4a3a1c] to-[#221909] text-[#d8b268] shadow-[0_2px_10px_rgba(0,0,0,.7)] transition hover:from-[#5d4823] hover:text-[#f0d59a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d8b268] sm:top-[4.75rem] sm:right-5"
+          className="fixed top-[4.25rem] right-4 z-[60] grid h-11 w-11 place-items-center rounded-full border border-[var(--th-brass)] bg-gradient-to-br from-[#4a3a1c] to-[#221909] text-[var(--th-brass-lit)] shadow-[0_2px_10px_rgba(0,0,0,.7)] transition hover:from-[#5d4823] hover:text-[#f0d59a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--th-brass-lit)] sm:top-[4.75rem] sm:right-5"
         >
           <svg
             viewBox="0 0 24 24"
@@ -149,10 +149,10 @@ export default function Notebook({
                 }}
               >
                 <div className="absolute inset-x-10 top-14 rotate-[-0.8deg] border border-[#b9a684]/50 bg-[#efe6cf] px-4 py-3 shadow-[0_2px_6px_rgba(0,0,0,.5)]">
-                  <p className="typewriter text-[9px] tracking-[0.24em] text-[#6b5836]">
+                  <p className="typewriter text-[9px] tracking-[0.24em] text-[var(--th-label)]">
                     YOURS ALONE
                   </p>
-                  <p className="typewriter mt-0.5 text-xl leading-tight text-[#2c231a]">
+                  <p className="typewriter mt-0.5 text-xl leading-tight text-[var(--th-ink)]">
                     Notepad
                   </p>
                 </div>
@@ -167,7 +167,7 @@ export default function Notebook({
               {RINGS.map((i) => (
                 <span
                   key={i}
-                  className="h-4 w-2 rounded-full bg-gradient-to-b from-[#d6c49a] to-[#6b5836] shadow-[0_1px_3px_rgba(0,0,0,.9)]"
+                  className="h-4 w-2 rounded-full bg-gradient-to-b from-[#d6c49a] to-[var(--th-label)] shadow-[0_1px_3px_rgba(0,0,0,.9)]"
                 />
               ))}
             </div>
@@ -178,10 +178,10 @@ export default function Notebook({
             >
               <header className="flex items-start justify-between gap-3 px-5 pt-6 pb-2">
                 <div>
-                  <p className="typewriter text-[9px] tracking-[0.24em] text-[#6b5836]">
+                  <p className="typewriter text-[9px] tracking-[0.24em] text-[var(--th-label)]">
                     KEPT ON THIS DEVICE ONLY
                   </p>
-                  <h2 className="typewriter mt-0.5 text-lg tracking-[0.14em] text-[#2c231a]">
+                  <h2 className="typewriter mt-0.5 text-lg tracking-[0.14em] text-[var(--th-ink)]">
                     YOUR NOTEPAD
                   </h2>
                 </div>
@@ -189,14 +189,14 @@ export default function Notebook({
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Put it down"
-                  className="typewriter text-xl leading-none text-[#6b5836] hover:text-[#7d1f16]"
+                  className="typewriter text-xl leading-none text-[var(--th-label)] hover:text-[var(--th-danger)]"
                 >
                   ✕
                 </button>
               </header>
 
               {/* Leaves */}
-              <div className="flex flex-wrap items-center gap-1.5 border-b border-[#6b5836]/30 px-5 pb-2.5">
+              <div className="flex flex-wrap items-center gap-1.5 border-b border-[var(--th-label)]/30 px-5 pb-2.5">
                 {pages.map((p) => (
                   <button
                     key={p.id}
@@ -204,8 +204,8 @@ export default function Notebook({
                     onClick={() => setActiveId(p.id)}
                     className={`typewriter max-w-[9rem] truncate border px-2.5 py-1 text-[10px] tracking-[0.1em] transition ${
                       active?.id === p.id
-                        ? "border-[#7d1f16] bg-[#7d1f16]/10 text-[#2c231a]"
-                        : "border-[#6b5836]/40 text-[#6b5836] hover:border-[#6b5836]"
+                        ? "border-[var(--th-danger)] bg-[var(--th-danger)]/10 text-[var(--th-ink)]"
+                        : "border-[var(--th-label)]/40 text-[var(--th-label)] hover:border-[var(--th-label)]"
                     }`}
                   >
                     {p.title || "Untitled"}
@@ -214,7 +214,7 @@ export default function Notebook({
                 <button
                   type="button"
                   onClick={addPage}
-                  className="typewriter border border-dashed border-[#6b5836]/60 px-2.5 py-1 text-[10px] tracking-[0.1em] text-[#6b5836] transition hover:border-[#7d1f16] hover:text-[#7d1f16]"
+                  className="typewriter border border-dashed border-[var(--th-label)]/60 px-2.5 py-1 text-[10px] tracking-[0.1em] text-[var(--th-label)] transition hover:border-[var(--th-danger)] hover:text-[var(--th-danger)]"
                 >
                   + LEAF
                 </button>
@@ -228,12 +228,12 @@ export default function Notebook({
                       onChange={(e) => edit({ title: e.target.value })}
                       maxLength={40}
                       aria-label="What this leaf is about"
-                      className="typewriter min-w-0 flex-1 border-0 border-b border-dashed border-[#6b5836]/60 bg-transparent pb-1 text-[13px] tracking-[0.1em] text-[#2c231a] focus:border-[#7d1f16] focus:outline-none"
+                      className="typewriter min-w-0 flex-1 border-0 border-b border-dashed border-[var(--th-label)]/60 bg-transparent pb-1 text-[13px] tracking-[0.1em] text-[var(--th-ink)] focus:border-[var(--th-danger)] focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => removePage(active.id)}
-                      className="typewriter shrink-0 text-[9px] tracking-[0.14em] text-[#7d1f16] underline underline-offset-4 hover:text-[#b4231a]"
+                      className="typewriter shrink-0 text-[9px] tracking-[0.14em] text-[var(--th-danger)] underline underline-offset-4 hover:text-[var(--th-thread)]"
                     >
                       TEAR OUT
                     </button>
@@ -255,7 +255,7 @@ export default function Notebook({
                     />
                     <div
                       aria-hidden
-                      className="pointer-events-none absolute inset-y-0 left-[3.4rem] w-px bg-[#b4231a]/45"
+                      className="pointer-events-none absolute inset-y-0 left-[3.4rem] w-px bg-[var(--th-thread)]/45"
                     />
 
                     <textarea
@@ -268,7 +268,7 @@ export default function Notebook({
                       placeholder={
                         "NIYQQ LTUQJ FCUBH QUEC\nMERID IANME RIDIA NMER"
                       }
-                      className="absolute inset-0 h-full w-full resize-none overflow-auto border-0 bg-transparent pr-5 pb-5 text-[13px] text-[#2c231a] placeholder:text-[#2c231a]/25 focus:outline-none"
+                      className="absolute inset-0 h-full w-full resize-none overflow-auto border-0 bg-transparent pr-5 pb-5 text-[13px] text-[var(--th-ink)] placeholder:text-[var(--th-ink)]/25 focus:outline-none"
                       style={{
                         fontFamily:
                           "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
@@ -281,7 +281,7 @@ export default function Notebook({
                 </>
               ) : (
                 <div className="flex flex-1 flex-col items-center justify-center px-8 py-16 text-center">
-                  <p className="typewriter text-[11px] leading-relaxed tracking-[0.16em] text-[#6b5836]">
+                  <p className="typewriter text-[11px] leading-relaxed tracking-[0.16em] text-[var(--th-label)]">
                     NOTHING WRITTEN DOWN YET.
                   </p>
                   <button
@@ -291,7 +291,7 @@ export default function Notebook({
                   >
                     START A LEAF
                   </button>
-                  <p className="typewriter mt-6 max-w-xs text-[9px] leading-relaxed tracking-[0.12em] text-[#6b5836]">
+                  <p className="typewriter mt-6 max-w-xs text-[9px] leading-relaxed tracking-[0.12em] text-[var(--th-label)]">
                     THIS STAYS IN THIS BROWSER. THE OTHERS CAN&apos;T SEE IT,
                     AND IT WON&apos;T FOLLOW YOU TO ANOTHER DEVICE.
                   </p>

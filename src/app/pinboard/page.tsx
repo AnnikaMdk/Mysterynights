@@ -32,7 +32,7 @@ export default function PinboardPage() {
       <header className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 pr-16 sm:px-5 sm:pr-20">
         <Link
           href="/table"
-          className="typewriter text-[11px] tracking-[0.2em] text-[#8a7b60] transition hover:text-[#d8b268]"
+          className="typewriter text-[11px] tracking-[0.2em] text-[var(--th-mute-warm)] transition hover:text-[var(--th-brass-lit)]"
         >
           ‹ BACK TO THE TABLE
         </Link>
@@ -48,7 +48,7 @@ export default function PinboardPage() {
               {copied ? "COPIED" : `CODE ${session.join_code}`}
             </button>
           )}
-          <h1 className="typewriter text-[11px] tracking-[0.22em] text-[#e8dcc4] sm:text-sm">
+          <h1 className="typewriter text-[11px] tracking-[0.22em] text-[var(--th-text-bright)] sm:text-sm">
             THE PINBOARD
           </h1>
         </div>
@@ -56,14 +56,14 @@ export default function PinboardPage() {
 
       <div className="mt-3 min-h-0 flex-1">
         {loading ? (
-          <p className="typewriter mt-20 text-center text-xs tracking-[0.3em] text-[#6b5f4a]">
+          <p className="typewriter mt-20 text-center text-xs tracking-[0.3em] text-[var(--th-mute)]">
             CHECKING YOUR BADGE…
           </p>
         ) : player && session && user ? (
           <PinBoard player={player} session={session} userId={user.id} />
         ) : (
           <div className="mt-20 text-center">
-            <p className="typewriter text-xs tracking-[0.24em] text-[#6b5f4a]">
+            <p className="typewriter text-xs tracking-[0.24em] text-[var(--th-mute)]">
               YOU&apos;RE NOT ON A CASE YET.
             </p>
             <Link

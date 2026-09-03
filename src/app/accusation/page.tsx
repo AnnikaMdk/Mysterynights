@@ -229,28 +229,28 @@ export default function AccusationPage() {
         <header className="flex flex-wrap items-center justify-between gap-3 pr-14 sm:pr-16">
           <Link
             href="/table"
-            className="typewriter text-[11px] tracking-[0.2em] text-[#8a7b60] transition hover:text-[#d8b268]"
+            className="typewriter text-[11px] tracking-[0.2em] text-[var(--th-mute-warm)] transition hover:text-[var(--th-brass-lit)]"
           >
             ‹ BACK TO THE TABLE
           </Link>
-          <h1 className="typewriter text-[11px] tracking-[0.14em] text-[#e8dcc4] sm:text-base sm:tracking-[0.16em]">
+          <h1 className="typewriter text-[11px] tracking-[0.14em] text-[var(--th-text-bright)] sm:text-base sm:tracking-[0.16em]">
             THE ACCUSATION
           </h1>
         </header>
 
         {error && (
-          <p className="mt-6 border border-[#7d1f16]/60 bg-[#7d1f16]/10 p-3 font-mono text-[11px] text-[#e08b82]">
+          <p className="mt-6 border border-[var(--th-danger)]/60 bg-[var(--th-danger)]/10 p-3 font-mono text-[11px] text-[var(--th-err)]">
             {error}
           </p>
         )}
 
         {sessionLoading || loading ? (
-          <p className="typewriter mt-24 text-center text-xs tracking-[0.3em] text-[#6b5f4a]">
+          <p className="typewriter mt-24 text-center text-xs tracking-[0.3em] text-[var(--th-mute)]">
             CALLING THE ROOM TO ORDER…
           </p>
         ) : stage === "closed" ? (
           <Sheet className="mx-auto mt-16 max-w-md text-center">
-            <p className="typewriter text-[10px] tracking-[0.26em] text-[#6b5836]">
+            <p className="typewriter text-[10px] tracking-[0.26em] text-[var(--th-label)]">
               NOTHING TO ANSWER YET
             </p>
             <p className="dossier-body mt-4">
@@ -262,10 +262,10 @@ export default function AccusationPage() {
         ) : stage === "open" ? (
           <div className="mt-8">
             <div className="mx-auto max-w-xl text-center">
-              <p className="typewriter text-[10px] tracking-[0.3em] text-[#d8b268]">
+              <p className="typewriter text-[10px] tracking-[0.3em] text-[var(--th-brass-lit)]">
                 ONE NAME. ONE REASON.
               </p>
-              <p className="typewriter mt-3 text-[11px] leading-relaxed tracking-[0.1em] text-[#8a7b60]">
+              <p className="typewriter mt-3 text-[11px] leading-relaxed tracking-[0.1em] text-[var(--th-mute-warm)]">
                 NOBODY SEES YOURS UNTIL EVERY ANSWER IS IN AND THE MANAGER
                 CALLS IT. YOU CAN CHANGE IT UNTIL THEN.
               </p>
@@ -276,13 +276,13 @@ export default function AccusationPage() {
                 <span className="stamp inline-block rotate-[-5deg] text-[9px]">
                   Filed
                 </span>
-                <p className="typewriter mt-4 text-[9px] tracking-[0.24em] text-[#6b5836]">
+                <p className="typewriter mt-4 text-[9px] tracking-[0.24em] text-[var(--th-label)]">
                   YOU NAMED
                 </p>
-                <p className="typewriter mt-1 text-xl leading-tight text-[#2c231a]">
+                <p className="typewriter mt-1 text-xl leading-tight text-[var(--th-ink)]">
                   {mine.suspect_name}
                 </p>
-                <p className="typewriter mt-4 text-[9px] tracking-[0.24em] text-[#6b5836]">
+                <p className="typewriter mt-4 text-[9px] tracking-[0.24em] text-[var(--th-label)]">
                   BECAUSE
                 </p>
                 <p className="dossier-body mt-1">{mine.reason}</p>
@@ -296,7 +296,7 @@ export default function AccusationPage() {
                 </button>
 
                 {waitingOn.length > 0 && (
-                  <p className="typewriter mt-5 border-t border-[#6b5836]/40 pt-3 text-[9px] leading-relaxed tracking-[0.14em] text-[#6b5836]">
+                  <p className="typewriter mt-5 border-t border-[var(--th-label)]/40 pt-3 text-[9px] leading-relaxed tracking-[0.14em] text-[var(--th-label)]">
                     STILL WRITING —{" "}
                     {waitingOn.map((m) => m.name.toUpperCase()).join(", ")}
                   </p>
@@ -305,7 +305,7 @@ export default function AccusationPage() {
             ) : (
               <form onSubmit={submit}>
                 <Sheet className="mx-auto mt-8 max-w-md">
-                  <p className="typewriter text-[9px] tracking-[0.24em] text-[#6b5836]">
+                  <p className="typewriter text-[9px] tracking-[0.24em] text-[var(--th-label)]">
                     I SAY IT WAS
                   </p>
 
@@ -316,8 +316,8 @@ export default function AccusationPage() {
                           <label
                             className={`flex cursor-pointer items-start gap-2.5 border px-3 py-2 transition ${
                               currentPick === s.id
-                                ? "border-[#7d1f16] bg-[#7d1f16]/10"
-                                : "border-[#6b5836]/40 hover:border-[#6b5836]"
+                                ? "border-[var(--th-danger)] bg-[var(--th-danger)]/10"
+                                : "border-[var(--th-label)]/40 hover:border-[var(--th-label)]"
                             }`}
                           >
                             <input
@@ -326,14 +326,14 @@ export default function AccusationPage() {
                               value={s.id}
                               checked={currentPick === s.id}
                               onChange={() => setPick(s.id)}
-                              className="mt-0.5 h-4 w-4 shrink-0 accent-[#7d1f16]"
+                              className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--th-danger)]"
                             />
                             <span className="min-w-0">
-                              <span className="typewriter block text-[13px] leading-tight text-[#2c231a]">
+                              <span className="typewriter block text-[13px] leading-tight text-[var(--th-ink)]">
                                 {s.title}
                               </span>
                               {s.subject && (
-                                <span className="typewriter block text-[9px] leading-tight tracking-[0.1em] text-[#6b5836]">
+                                <span className="typewriter block text-[9px] leading-tight tracking-[0.1em] text-[var(--th-label)]">
                                   {s.subject}
                                 </span>
                               )}
@@ -346,8 +346,8 @@ export default function AccusationPage() {
                         <label
                           className={`flex cursor-pointer items-start gap-2.5 border px-3 py-2 transition ${
                             currentPick === SOMEONE_ELSE
-                              ? "border-[#7d1f16] bg-[#7d1f16]/10"
-                              : "border-[#6b5836]/40 hover:border-[#6b5836]"
+                              ? "border-[var(--th-danger)] bg-[var(--th-danger)]/10"
+                              : "border-[var(--th-label)]/40 hover:border-[var(--th-label)]"
                           }`}
                         >
                           <input
@@ -356,9 +356,9 @@ export default function AccusationPage() {
                             value={SOMEONE_ELSE}
                             checked={currentPick === SOMEONE_ELSE}
                             onChange={() => setPick(SOMEONE_ELSE)}
-                            className="mt-0.5 h-4 w-4 shrink-0 accent-[#7d1f16]"
+                            className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--th-danger)]"
                           />
-                          <span className="typewriter text-[13px] leading-tight text-[#2c231a]">
+                          <span className="typewriter text-[13px] leading-tight text-[var(--th-ink)]">
                             Somebody else
                           </span>
                         </label>
@@ -373,11 +373,11 @@ export default function AccusationPage() {
                       placeholder="Write the name"
                       maxLength={80}
                       autoComplete="off"
-                      className="typewriter mt-2 w-full border-0 border-b-2 border-dashed border-[#6b5836]/70 bg-transparent pb-1 text-[15px] text-[#2c231a] placeholder:text-[#6b5836]/60 focus:border-[#7d1f16] focus:outline-none"
+                      className="typewriter mt-2 w-full border-0 border-b-2 border-dashed border-[var(--th-label)]/70 bg-transparent pb-1 text-[15px] text-[var(--th-ink)] placeholder:text-[var(--th-label)]/60 focus:border-[var(--th-danger)] focus:outline-none"
                     />
                   )}
 
-                  <p className="typewriter mt-5 text-[9px] tracking-[0.24em] text-[#6b5836]">
+                  <p className="typewriter mt-5 text-[9px] tracking-[0.24em] text-[var(--th-label)]">
                     BECAUSE
                   </p>
                   <textarea
@@ -386,7 +386,7 @@ export default function AccusationPage() {
                     rows={4}
                     maxLength={600}
                     placeholder="One reason. The one you would say out loud."
-                    className="dossier-body mt-1 w-full resize-y border border-[#6b5836]/50 bg-[#e8dcc4]/40 p-2 placeholder:text-[#6b5836]/60 focus:border-[#7d1f16] focus:outline-none"
+                    className="dossier-body mt-1 w-full resize-y border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 placeholder:text-[var(--th-label)]/60 focus:border-[var(--th-danger)] focus:outline-none"
                   />
 
                   <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -406,7 +406,7 @@ export default function AccusationPage() {
                           setReason(null);
                           setAmending(false);
                         }}
-                        className="typewriter text-[11px] tracking-[0.16em] text-[#6b5836] underline underline-offset-4"
+                        className="typewriter text-[11px] tracking-[0.16em] text-[var(--th-label)] underline underline-offset-4"
                       >
                         LEAVE IT AS IT WAS
                       </button>
@@ -425,14 +425,14 @@ export default function AccusationPage() {
                 <span className="stamp inline-block rotate-[-5deg] text-[10px]">
                   Case closed
                 </span>
-                <p className="typewriter mt-5 text-[9px] tracking-[0.3em] text-[#6b5836]">
+                <p className="typewriter mt-5 text-[9px] tracking-[0.3em] text-[var(--th-label)]">
                   IT WAS
                 </p>
-                <p className="typewriter mt-1 text-2xl leading-tight text-[#2c231a]">
+                <p className="typewriter mt-1 text-2xl leading-tight text-[var(--th-ink)]">
                   {verdict.culprit_name ?? "—"}
                 </p>
                 {verdict.culprit_subject && (
-                  <p className="typewriter mt-1 text-[10px] tracking-[0.14em] text-[#6b5836]">
+                  <p className="typewriter mt-1 text-[10px] tracking-[0.14em] text-[var(--th-label)]">
                     {verdict.culprit_subject.toUpperCase()}
                   </p>
                 )}
@@ -445,18 +445,18 @@ export default function AccusationPage() {
             )}
 
             <div className="mx-auto mt-8 max-w-xl text-center">
-              <p className="typewriter text-[10px] tracking-[0.3em] text-[#d8b268]">
+              <p className="typewriter text-[10px] tracking-[0.3em] text-[var(--th-brass-lit)]">
                 {stage === "settled" ? "WHAT THE ROOM SAID" : "ON THE TABLE"}
               </p>
               {stage === "revealed" && (
-                <p className="typewriter mt-3 text-[11px] leading-relaxed tracking-[0.1em] text-[#8a7b60]">
+                <p className="typewriter mt-3 text-[11px] leading-relaxed tracking-[0.1em] text-[var(--th-mute-warm)]">
                   EVERY ANSWER, AT ONCE. NOBODY CAN CHANGE THEIRS NOW.
                 </p>
               )}
             </div>
 
             {accusations.length === 0 ? (
-              <p className="typewriter mt-12 text-center text-[11px] tracking-[0.16em] text-[#6b5f4a]">
+              <p className="typewriter mt-12 text-center text-[11px] tracking-[0.16em] text-[var(--th-mute)]">
                 NOBODY WROTE ANYTHING DOWN.
               </p>
             ) : (
@@ -469,7 +469,7 @@ export default function AccusationPage() {
                       delay={i * 0.09}
                     >
                       <div className="flex items-start justify-between gap-3">
-                        <p className="typewriter text-[9px] tracking-[0.24em] text-[#6b5836]">
+                        <p className="typewriter text-[9px] tracking-[0.24em] text-[var(--th-label)]">
                           {nameOf(a.player_id).toUpperCase()}
                           {a.player_id === player?.id ? " · YOU" : ""}
                         </p>
@@ -482,7 +482,7 @@ export default function AccusationPage() {
                         )}
                       </div>
 
-                      <p className="typewriter mt-3 text-lg leading-tight text-[#2c231a]">
+                      <p className="typewriter mt-3 text-lg leading-tight text-[var(--th-ink)]">
                         {a.suspect_name}
                       </p>
                       <p className="dossier-body mt-3">{a.reason}</p>

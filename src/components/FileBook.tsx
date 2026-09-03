@@ -194,7 +194,7 @@ export default function FileBook({
         >
           ‹ BACK
         </button>
-        <span className="typewriter min-w-[5rem] text-center text-[11px] tracking-[0.2em] text-[#8a7b60]">
+        <span className="typewriter min-w-[5rem] text-center text-[11px] tracking-[0.2em] text-[var(--th-mute-warm)]">
           {current + 1} / {total}
         </span>
         <button
@@ -207,7 +207,7 @@ export default function FileBook({
         </button>
       </div>
 
-      <p className="typewriter mt-3 text-[9px] tracking-[0.2em] text-[#6b5f4a]">
+      <p className="typewriter mt-3 text-[9px] tracking-[0.2em] text-[var(--th-mute)]">
         CLICK THE EDGE OF THE PAGE, OR USE ← →
       </p>
     </div>

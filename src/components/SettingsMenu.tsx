@@ -42,7 +42,7 @@ export default function SettingsMenu() {
         onClick={() => setOpen((o) => !o)}
         aria-label="Menu and settings"
         aria-expanded={open}
-        className="fixed top-4 right-4 z-[60] grid h-11 w-11 place-items-center rounded-full border border-[#8a6a2e] bg-gradient-to-br from-[#4a3a1c] to-[#221909] text-[#d8b268] shadow-[0_2px_10px_rgba(0,0,0,.7)] transition hover:from-[#5d4823] hover:text-[#f0d59a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d8b268] sm:top-5 sm:right-5"
+        className="fixed top-4 right-4 z-[60] grid h-11 w-11 place-items-center rounded-full border border-[var(--th-brass)] bg-gradient-to-br from-[#4a3a1c] to-[#221909] text-[var(--th-brass-lit)] shadow-[0_2px_10px_rgba(0,0,0,.7)] transition hover:from-[#5d4823] hover:text-[#f0d59a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--th-brass-lit)] sm:top-5 sm:right-5"
       >
         <svg
           viewBox="0 0 24 24"
@@ -70,21 +70,21 @@ export default function SettingsMenu() {
 
           <div className="paper grain animate-[riseIn_.35s_ease-out] fixed top-[4.5rem] right-4 z-[60] max-h-[calc(100vh-6rem)] w-[19rem] max-w-[calc(100vw-2rem)] rotate-[-0.4deg] overflow-y-auto p-5 shadow-[0_18px_50px_rgba(0,0,0,.8)] sm:right-5">
             <div className="relative z-10">
-              <h2 className="typewriter border-b border-[#6b5836]/50 pb-2 text-sm tracking-[0.28em] text-[#2c231a]">
+              <h2 className="typewriter border-b border-[var(--th-label)]/50 pb-2 text-sm tracking-[0.28em] text-[var(--th-ink)]">
                 FIELD KIT
               </h2>
 
               {/* Profile */}
               <section className="mt-4">
-                <p className="typewriter text-[10px] tracking-[0.2em] text-[#6b5836]">
+                <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-label)]">
                   OPERATIVE
                 </p>
                 {player ? (
                   <>
-                    <p className="typewriter mt-1 text-lg leading-tight text-[#2c231a]">
+                    <p className="typewriter mt-1 text-lg leading-tight text-[var(--th-ink)]">
                       {player.name}
                     </p>
-                    <p className="font-mono text-[10px] break-all text-[#6b5836]">
+                    <p className="font-mono text-[10px] break-all text-[var(--th-label)]">
                       {user?.email}
                     </p>
                     {isAdmin && (
@@ -100,7 +100,7 @@ export default function SettingsMenu() {
                         router.push("/");
                         router.refresh();
                       }}
-                      className="typewriter mt-3 block text-[11px] tracking-widest text-[#7d1f16] underline underline-offset-4 hover:text-[#b4231a]"
+                      className="typewriter mt-3 block text-[11px] tracking-widest text-[var(--th-danger)] underline underline-offset-4 hover:text-[var(--th-thread)]"
                     >
                       SIGN OUT
                     </button>
@@ -108,7 +108,7 @@ export default function SettingsMenu() {
                 ) : (
                   <Link
                     href="/login"
-                    className="typewriter mt-1 block text-sm text-[#7d1f16] underline underline-offset-4"
+                    className="typewriter mt-1 block text-sm text-[var(--th-danger)] underline underline-offset-4"
                   >
                     NOT SIGNED IN — SIGN IN
                   </Link>
@@ -118,10 +118,10 @@ export default function SettingsMenu() {
               {/* The case, and the code that gets other people onto it */}
               {session && (
                 <section className="mt-5">
-                  <p className="typewriter text-[10px] tracking-[0.2em] text-[#6b5836]">
+                  <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-label)]">
                     YOUR CASE
                   </p>
-                  <p className="typewriter mt-1 text-[13px] leading-tight text-[#2c231a]">
+                  <p className="typewriter mt-1 text-[13px] leading-tight text-[var(--th-ink)]">
                     {session.name}
                   </p>
                   <button
@@ -135,16 +135,16 @@ export default function SettingsMenu() {
                         // clipboard blocked — the code is written out below anyway
                       }
                     }}
-                    className="typewriter mt-2 flex w-full items-center justify-between border border-dashed border-[#6b5836]/70 px-3 py-2 text-left transition hover:border-[#7d1f16]"
+                    className="typewriter mt-2 flex w-full items-center justify-between border border-dashed border-[var(--th-label)]/70 px-3 py-2 text-left transition hover:border-[var(--th-danger)]"
                   >
-                    <span className="text-lg tracking-[0.3em] text-[#2c231a]">
+                    <span className="text-lg tracking-[0.3em] text-[var(--th-ink)]">
                       {session.join_code}
                     </span>
-                    <span className="text-[9px] tracking-[0.14em] text-[#7d1f16]">
+                    <span className="text-[9px] tracking-[0.14em] text-[var(--th-danger)]">
                       {copied ? "COPIED" : "COPY"}
                     </span>
                   </button>
-                  <p className="typewriter mt-1 text-[9px] leading-relaxed tracking-[0.1em] text-[#6b5836]">
+                  <p className="typewriter mt-1 text-[9px] leading-relaxed tracking-[0.1em] text-[var(--th-label)]">
                     SEND THIS TO THE OTHERS. THEY SIGN UP, THEN ENTER IT TO JOIN
                     YOUR BOARD.
                   </p>
@@ -154,7 +154,7 @@ export default function SettingsMenu() {
               {/* Navigation */}
               {player && (
                 <section className="mt-5">
-                  <p className="typewriter text-[10px] tracking-[0.2em] text-[#6b5836]">
+                  <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-label)]">
                     GO TO
                   </p>
                   <nav className="mt-2 grid gap-1.5">
@@ -163,7 +163,7 @@ export default function SettingsMenu() {
                         key={l.href}
                         href={l.href}
                         onClick={() => setOpen(false)}
-                        className="typewriter py-0.5 text-[12px] tracking-[0.16em] text-[#2c231a] transition hover:translate-x-1 hover:text-[#7d1f16]"
+                        className="typewriter py-0.5 text-[12px] tracking-[0.16em] text-[var(--th-ink)] transition hover:translate-x-1 hover:text-[var(--th-danger)]"
                       >
                         › {l.label}
                       </Link>
@@ -174,7 +174,7 @@ export default function SettingsMenu() {
 
               {/* Settings */}
               <section className="mt-5">
-                <p className="typewriter text-[10px] tracking-[0.2em] text-[#6b5836]">
+                <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-label)]">
                   SETTINGS
                 </p>
                 <div className="mt-2 grid gap-2.5">
@@ -190,21 +190,21 @@ export default function SettingsMenu() {
                   ).map(([key, label]) => (
                     <label
                       key={key}
-                      className="flex cursor-pointer items-center justify-between gap-3 text-[12px] text-[#2c231a]"
+                      className="flex cursor-pointer items-center justify-between gap-3 text-[12px] text-[var(--th-ink)]"
                     >
                       <span>{label}</span>
                       <input
                         type="checkbox"
                         checked={settings[key]}
                         onChange={(e) => update({ [key]: e.target.checked })}
-                        className="h-4 w-4 accent-[#7d1f16]"
+                        className="h-4 w-4 accent-[var(--th-danger)]"
                       />
                     </label>
                   ))}
 
                   {(settings.music || settings.sfx) && (
-                    <label className="mt-1 block cursor-pointer text-[12px] text-[#2c231a]">
-                      <span className="typewriter flex items-center justify-between text-[10px] tracking-[0.14em] text-[#6b5836]">
+                    <label className="mt-1 block cursor-pointer text-[12px] text-[var(--th-ink)]">
+                      <span className="typewriter flex items-center justify-between text-[10px] tracking-[0.14em] text-[var(--th-label)]">
                         VOLUME
                         <span>{Math.round(settings.volume * 100)}%</span>
                       </span>
@@ -217,7 +217,7 @@ export default function SettingsMenu() {
                         onChange={(e) =>
                           update({ volume: Number(e.target.value) })
                         }
-                        className="mt-1 w-full accent-[#7d1f16]"
+                        className="mt-1 w-full accent-[var(--th-danger)]"
                       />
                     </label>
                   )}
@@ -225,7 +225,7 @@ export default function SettingsMenu() {
               </section>
 
 
-              <p className="typewriter mt-5 border-t border-[#6b5836]/40 pt-2 text-[9px] tracking-[0.18em] text-[#6b5836]">
+              <p className="typewriter mt-5 border-t border-[var(--th-label)]/40 pt-2 text-[9px] tracking-[0.18em] text-[var(--th-label)]">
                 MYSTERY NIGHTS · CASE FILE OPEN
               </p>
             </div>
