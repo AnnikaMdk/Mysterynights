@@ -737,6 +737,30 @@
     transform-origin: 50% 100%;
   }
 
+  /* ------------------------------------------------------------------------
+     Cyber Desk Terminal System
+     ------------------------------------------------------------------------ */
+
+  .cyber-card {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .cyber-arrive {
+    animation: cyberArrive 2.4s ease-out;
+  }
+
+  .cyber-alert-pulse {
+    animation: cyberAlertPulse 2s ease-in-out infinite;
+  }
+
+  .cyber-cursor-blink {
+    animation: cyberCursorBlink 1s steps(2, start) infinite;
+  }
+
+  .cyber-signal-pulse {
+    animation: cyberSignalPulse 1.8s ease-in-out infinite;
+  }
+
   /* Motion here is atmosphere, never information. Somebody who has asked for
      less of it should lose nothing but the movement. */
   @media (prefers-reduced-motion: reduce) {
@@ -751,8 +775,12 @@
     .wall-rise,
     .console-rise,
     .decode-in,
-    .scope-bar {
-      animation: none;
+    .scope-bar,
+    .cyber-arrive,
+    .cyber-alert-pulse,
+    .cyber-cursor-blink,
+    .cyber-signal-pulse {
+      animation: none !important;
     }
 
     /* The torch handler never attaches under reduced motion, so this is
@@ -767,6 +795,46 @@
 /* ==========================================================================
    Keyframes
    ========================================================================== */
+
+/* Realtime arrival cue for terminal records */
+@keyframes cyberArrive {
+  0% {
+    box-shadow: 0 0 0 0 var(--th-glow-strong), inset 0 0 16px var(--th-glow);
+    border-color: var(--th-accent);
+  }
+  30% {
+    box-shadow: 0 0 24px 2px var(--th-glow-strong), inset 0 0 24px var(--th-glow-strong);
+    border-color: var(--th-accent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent, inset 0 0 0 transparent;
+    border-color: var(--th-line);
+  }
+}
+
+/* Priority 1 accusation directive alert pulse */
+@keyframes cyberAlertPulse {
+  0%, 100% {
+    border-color: var(--th-danger);
+    box-shadow: 0 0 16px var(--th-glow-danger);
+  }
+  50% {
+    border-color: var(--th-accent-soft);
+    box-shadow: 0 0 4px transparent;
+  }
+}
+
+/* Terminal cursor blink */
+@keyframes cyberCursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Live connection heartbeat pulse */
+@keyframes cyberSignalPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.85); }
+}
 
 @keyframes staticNoise {
   0% { transform: translate(0, 0); }

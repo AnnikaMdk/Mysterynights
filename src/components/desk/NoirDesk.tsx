@@ -1,0 +1,161 @@
+"use client";
+
+import Link from "next/link";
+import SettingsMenu from "@/components/SettingsMenu";
+import Notebook from "@/components/Notebook";
+import StoryBeats from "@/components/StoryBeats";
+import DeskFolder from "@/components/DeskFolder";
+import DeskFloorPlan from "@/components/DeskFloorPlan";
+import DeskLock from "@/components/DeskLock";
+import DeskAccusation from "@/components/DeskAccusation";
+import DeskNotepad from "@/components/DeskNotepad";
+import DeskReady from "@/components/DeskReady";
+import type { DeskItem } from "@/lib/types";
+import type { DeskProps } from "@/components/desk/types";
+
+/**
+ * The 1947 desk: manila folders on dark wood under a lamp, at slight
+ * rotations, drifting.
+ *
+ * This is the screen /table has always been — lifted out of the page
+ * unchanged so that the CIA terminal can stand beside it rather than
+ * replace it. It renders and nothing else: every query, subscription and
+ * piece of state stays in src/app/table/page.tsx, which hands both desks
+ * the same props.
+ */
+export default function NoirDesk({
+  player,
+  session,
+  items,
+  solvedLocks,
+  justArrived,
+  stage,
+  filed,
+  waitingOn,
+  live,
+  busy,
+  error,
+  isAdmin,
+  grain,
+}: DeskProps) {
+  return (
+    <main className="desk relative min-h-screen overflow-hidden">
+      <div aria-hidden className="lamp-glow pointer-events-none absolute inset-0" />
+      <div aria-hidden className="vignette pointer-events-none absolute inset-0" />
+      {grain && (
+        <div aria-hidden className="grain pointer-events-none absolute inset-0" />
+      )}
+
+      <SettingsMenu />
+
+      <Notebook showStud={false} />
+      <StoryBeats />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 py-12 pr-16 sm:px-6 sm:py-14 sm:pr-20">
+        <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[#8a6a2e]/30 pb-4">
+          <div>
+            <p className="typewriter text-[10px] tracking-[0.32em] text-[#8a7b60]">
+              THE TABLE{session ? ` · ${session.name.toUpperCase()}` : ""}
+            </p>
+            <h1 className="typewriter mt-1 text-xl leading-tight tracking-[0.14em] text-[#e8dcc4] sm:text-3xl sm:tracking-[0.16em]">
+              {player ? `EVENING, ${player.name.toUpperCase()}` : "…"}
+            </h1>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            <span className="flex items-center gap-2 font-mono text-[10px] text-[#8a7b60]">
+              <span
+                className={`inline-block h-2 w-2 rounded-full ${
+                  live ? "animate-pulse bg-[#5f8a3a]" : "bg-[#7d1f16]"
+                }`}
+              />
+              {live ? "LIVE" : "OFFLINE"}
+            </span>
+            {isAdmin && (
+              <Link href="/manager" className="btn btn-danger btn-sm">
+                CONTROL ROOM
+              </Link>
+            )}
+            <Link href="/pinboard" className="btn btn-primary">
+              PINBOARD ›
+            </Link>
+          </div>
+        </header>
+
+        {error && (
+          <p className="mt-8 font-mono text-xs text-[#b4231a]">
+            {error} — have you run every file in supabase/, in order?
+          </p>
+        )}
+
+        {!busy && (
+          <DeskAccusation stage={stage} filed={filed} waitingOn={waitingOn} />
+        )}
+
+        {busy ? (
+          <p className="typewriter mt-24 text-center text-xs tracking-[0.3em] text-[#6b5f4a]">
+            SEARCHING THE DRAWER…
+          </p>
+        ) : items.length === 0 ? (
+          <div className="mt-20 flex flex-col items-center text-center">
+            <div className="paper grain animate-[riseIn_.6s_ease-out] w-full max-w-md rotate-[-1deg] p-7 shadow-[0_20px_50px_rgba(0,0,0,.8)] sm:p-8">
+              <div className="relative z-10">
+                <p className="typewriter text-[10px] tracking-[0.26em] text-[#6b5836]">
+                  NOTE, LEFT ON THE DESK
+                </p>
+                <p className="dossier-body mt-4">
+                  {
+                    "Nothing has been released to you yet.\n\nThe table stays as it is until the manager opens a\ndrawer. When they do, it will appear here — you\nwon't need to do anything."
+                  }
+                </p>
+                <p className="typewriter mt-6 text-[10px] tracking-[0.2em] text-[#7d1f16]">
+                  — THE HOUSE
+                </p>
+              </div>
+            </div>
+
+            {/* The one thing on this desk that doesn't wait on the manager. */}
+            <div className="mt-16">
+              <DeskNotepad index={0} />
+            </div>
+          </div>
+        ) : (
+          <div className="mt-12 flex flex-wrap items-start justify-center gap-x-8 gap-y-14 sm:mt-14 sm:justify-start sm:gap-x-10 sm:gap-y-16">
+            {items.map((item: DeskItem, i: number) =>
+              item.kind === "folder" ? (
+                <DeskFolder
+                  key={item.data.id}
+                  folder={item.data}
+                  index={i}
+                  isNew={justArrived.has(item.data.id)}
+                />
+              ) : item.kind === "floorplan" ? (
+                <DeskFloorPlan
+                  key={item.data.id}
+                  plan={item.data}
+                  index={i}
+                  isNew={justArrived.has(item.data.id)}
+                />
+              ) : (
+                <DeskLock
+                  key={item.data.id}
+                  lock={item.data}
+                  index={i}
+                  isNew={justArrived.has(item.data.id)}
+                  solved={solvedLocks.has(item.data.id)}
+                />
+              ),
+            )}
+
+            {/* Always on the desk, released or not — it's yours, not theirs. */}
+            <DeskNotepad index={items.length} />
+          </div>
+        )}
+
+        {/* Only ever shown on a case that runs itself. This is the thing that
+            moves it along, in place of a manager reaching for a switch. */}
+        {!busy && <DeskReady />}
+      </div>
+    </main>
+  );
+}

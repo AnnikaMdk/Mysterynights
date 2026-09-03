@@ -275,3 +275,18 @@ export type PlayerHotspotAttempt = {
   was_correct: boolean;
   created_at: string;
 };
+
+/**
+ * One thing lying on the desk. Folders, scenes and locks reach a player
+ * through separate tables and separate grants, but they land on the same
+ * surface and sort into one order — so the desk carries them as a union
+ * rather than as three lists.
+ *
+ * It lives here rather than beside the table screen because both desks (the
+ * 1947 one and the CIA terminal) are handed the same array, and two copies of
+ * this type would be free to drift apart.
+ */
+export type DeskItem =
+  | { kind: "folder"; sortOrder: number; data: Folder }
+  | { kind: "floorplan"; sortOrder: number; data: FloorPlan }
+  | { kind: "lock"; sortOrder: number; data: LockPublic };

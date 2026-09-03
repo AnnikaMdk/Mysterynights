@@ -1,0 +1,366 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import SettingsMenu from "@/components/SettingsMenu";
+import Notebook from "@/components/Notebook";
+import StoryBeats from "@/components/StoryBeats";
+import DeskReady from "@/components/DeskReady";
+import CyberRecord from "./CyberRecord";
+import CyberScene from "./CyberScene";
+import CyberCipher from "./CyberCipher";
+import CyberNotepad from "./CyberNotepad";
+import type { DeskProps } from "@/components/desk/types";
+
+
+/**
+ * The CIA analyst terminal workstation.
+ * Replaces the wooden desk with a classified intelligence console.
+ */
+export default function CyberDesk({
+  player,
+  session,
+  items,
+  solvedLocks,
+  justArrived,
+  stage,
+  filed,
+  waitingOn,
+  live,
+  busy,
+  error,
+  isAdmin,
+  grain,
+}: DeskProps) {
+  // Safe hydration: start empty and hydrate UTC timestamp on client mount
+  const [utcTime, setUtcTime] = useState("");
+
+  useEffect(() => {
+    const update = () => {
+      const now = new Date();
+      setUtcTime(
+        now.toISOString().replace("T", " ").substring(0, 19) + " UTC",
+      );
+    };
+    update();
+    const interval = setInterval(update, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const folderCount = items.filter((i) => i.kind === "folder").length;
+  const planCount = items.filter((i) => i.kind === "floorplan").length;
+  const lockCount = items.filter((i) => i.kind === "lock").length;
+
+  const loudAccusation = stage === "open" && !filed;
+
+  return (
+    <main className="crt-screen crt-scanlines relative min-h-screen overflow-x-hidden bg-[var(--th-night)] text-[var(--th-text)]">
+      {/* Background ambient radar glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(ellipse_at_50%_25%,var(--th-torch-edge)_0%,transparent_65%)]"
+      />
+
+      {/* Film grain overlay if enabled in field-kit settings */}
+      {grain && (
+        <div
+          aria-hidden
+          className="grain pointer-events-none absolute inset-0 z-20"
+        />
+      )}
+
+      {/* Field-kit settings menu stud */}
+      <SettingsMenu />
+
+      {/* Modal overlays */}
+      <Notebook showStud={false} />
+      <StoryBeats />
+
+      <div className="relative z-30 mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+        {/* Terminal Top Rail & Telemetry Bar */}
+        <header className="border-b border-[var(--th-line)] pb-5 font-mono">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-[9px] tracking-[0.22em] text-[var(--th-text-dim)]">
+            <div className="flex items-center gap-2.5">
+              <span
+                aria-hidden
+                className={`inline-block h-2 w-2 rounded-full ${
+                  live
+                    ? "cyber-signal-pulse bg-[var(--th-accent)] shadow-[0_0_8px_var(--th-glow)]"
+                    : "bg-[var(--th-danger)] shadow-[0_0_8px_var(--th-glow-danger)]"
+                }`}
+              />
+              <span
+                className={
+                  live
+                    ? "font-bold text-[var(--th-accent)]"
+                    : "font-bold text-[var(--th-danger)]"
+                }
+              >
+                {live ? "UPLINK: SYNCHRONIZED" : "UPLINK: DISCONNECTED"}
+              </span>
+              <span className="text-[var(--th-text-faint)]">|</span>
+              <span>NODE // LANGLEY-STATION-4</span>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <span className="text-[var(--th-thread)]">
+                {utcTime || "SYNCHRONIZING CLOCK..."}
+              </span>
+              <span className="rounded border border-[var(--th-line)] bg-[var(--th-night-soft)] px-1.5 py-0.5 text-[8px] tracking-widest text-[var(--th-accent-soft)]">
+                DEFCON 4
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-[10px] tracking-[0.3em] text-[var(--th-thread)]">
+                {session
+                  ? `OPERATION // ${session.name.toUpperCase()} [CODE: ${session.join_code}]`
+                  : "DIRECTIVE TERMINAL // STANDBY"}
+              </p>
+              <h1 className="mt-1 text-xl font-extrabold tracking-[0.16em] text-[var(--th-text-bright)] sm:text-3xl">
+                {player
+                  ? `ANALYST: ${player.name.toUpperCase()}`
+                  : "ANALYST CONSOLE"}
+              </h1>
+              <p className="mt-1 text-[11px] text-[var(--th-text-dim)]">
+                {player?.badge_no
+                  ? `CLEARANCE: ${player.badge_no} · STATION: ${player.station ?? "LANGLEY"}`
+                  : "TERMINAL OPERATIVE · CLASSIFIED DESK"}
+              </p>
+            </div>
+
+            {/* Quick action rails */}
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+              {isAdmin && (
+                <Link
+                  href="/manager"
+                  className="rounded border border-[var(--th-danger)] bg-[var(--th-glow-danger)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-danger)] transition-all hover:bg-[var(--th-danger)] hover:text-[var(--th-night)]"
+                >
+                  CONTROL ROOM ›
+                </Link>
+              )}
+              <Link
+                href="/pinboard"
+                className="rounded border border-[var(--th-accent)] bg-[var(--th-glow)] px-4 py-1.5 text-xs font-bold tracking-wider text-[var(--th-accent)] shadow-[0_0_12px_var(--th-glow)] transition-all hover:bg-[var(--th-accent)] hover:text-[var(--th-night)]"
+              >
+                PINBOARD RECON ›
+              </Link>
+            </div>
+          </div>
+        </header>
+
+        {/* Error Alert Diagnostic */}
+        {error && (
+          <div
+            role="alert"
+            className="mt-6 rounded border border-[var(--th-danger)] bg-[var(--th-glow-danger)] p-4 font-mono text-xs text-[var(--th-danger)]"
+          >
+            <p className="font-bold tracking-wider">
+              TRANSMISSION ERROR: {error}
+            </p>
+            <p className="mt-1 text-[11px] text-[var(--th-text-dim)]">
+              Diagnostic instruction: verify all migrations in supabase/ have
+              been executed in order.
+            </p>
+          </div>
+        )}
+
+        {/* Priority 1 Accusation Flash Directive */}
+        {!busy && stage !== "closed" && (
+          <div className="mt-6 font-mono">
+            <Link
+              href="/accusation"
+              aria-label="Open operative accusation terminal"
+              className={`group relative flex flex-wrap items-center justify-between gap-4 rounded border p-4 transition-all duration-200 ${
+                loudAccusation
+                  ? "cyber-alert-pulse border-[var(--th-danger)] bg-[var(--th-glow-danger)] shadow-[0_0_20px_var(--th-glow-danger)]"
+                  : "border-[var(--th-thread)] bg-[var(--th-surface)] hover:border-[var(--th-accent)] hover:shadow-[0_0_16px_var(--th-glow-signal)]"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <span
+                  aria-hidden
+                  className={`grid h-8 w-8 shrink-0 place-items-center rounded border font-bold text-sm ${
+                    loudAccusation
+                      ? "border-[var(--th-danger)] bg-[var(--th-danger)] text-[var(--th-night)]"
+                      : "border-[var(--th-thread)] text-[var(--th-thread)]"
+                  }`}
+                >
+                  {stage === "settled" ? "✓" : "!"}
+                </span>
+
+                <div>
+                  <p
+                    className={`text-[10px] font-bold tracking-[0.25em] ${
+                      loudAccusation
+                        ? "text-[var(--th-danger)]"
+                        : "text-[var(--th-thread)]"
+                    }`}
+                  >
+                    {stage === "settled"
+                      ? "OPERATION SETTLED // FINAL VERDICT UNSEALED"
+                      : stage === "revealed"
+                        ? "ALL INTERCEPTS CALLED IN // DECLASSIFIED REVEAL"
+                        : filed
+                          ? "ACCUSATION TRANSMISSION LOGGED"
+                          : "PRIORITY 1 DIRECTIVE // PRIMARY SUSPECT ACCUSATION"}
+                  </p>
+                  <p className="mt-0.5 text-xs text-[var(--th-text-bright)]">
+                    {stage === "settled"
+                      ? "The primary culprit is named. Full room testimony and deductions open."
+                      : stage === "revealed"
+                        ? "Every operative statement has landed. Review room submissions."
+                        : filed
+                          ? waitingOn.length
+                            ? `Standby on transmissions from: ${waitingOn.join(", ")}`
+                            : "All room statements secured. Awaiting Directorate adjudication."
+                          : "One name and one tactical motive required. Transmit before lock expiration."}
+                  </p>
+                </div>
+              </div>
+
+              <span
+                className={`rounded border px-3 py-1.5 text-xs font-bold tracking-wider transition-colors ${
+                  loudAccusation
+                    ? "border-[var(--th-danger)] bg-[var(--th-danger)] text-[var(--th-night)] group-hover:bg-[var(--th-night)] group-hover:text-[var(--th-danger)]"
+                    : "border-[var(--th-thread)] text-[var(--th-thread)] group-hover:border-[var(--th-accent)] group-hover:text-[var(--th-accent)]"
+                }`}
+              >
+                {stage === "settled"
+                  ? "REVIEW VERDICT ›"
+                  : stage === "revealed"
+                    ? "INSPECT STATEMENTS ›"
+                    : filed
+                      ? "AMEND RECORD ›"
+                      : "TRANSMIT ACCUSATION ›"}
+              </span>
+            </Link>
+          </div>
+        )}
+
+        {/* Main Terminal Content Area */}
+        <section aria-label="Terminal Records" className="mt-8 font-mono">
+          {busy ? (
+            /* Busy / Loading State */
+            <div className="flex flex-col items-center justify-center py-24 text-center">
+              <div
+                aria-hidden
+                className="h-10 w-10 rounded border-2 border-[var(--th-thread)] border-t-transparent animate-spin"
+              />
+              <p className="mt-5 text-xs tracking-[0.3em] text-[var(--th-accent)]">
+                INITIALIZING TERMINAL MANIFEST…
+              </p>
+              <p className="mt-1 text-[10px] tracking-widest text-[var(--th-text-dim)]">
+                QUERYING ARCHIVE DIRECTORIES OVER SECURE WIRE
+              </p>
+            </div>
+          ) : items.length === 0 ? (
+            /* Empty Manifest State — Notepad is always shown! */
+            <div className="flex flex-col items-center justify-center py-12">
+              <div className="w-full max-w-xl rounded border border-[var(--th-line)] bg-[var(--th-surface)] p-6 text-left shadow-[0_0_24px_var(--th-scan)] sm:p-8">
+                <div className="flex items-center justify-between border-b border-[var(--th-line)] pb-2 text-[9px] tracking-widest text-[var(--th-text-dim)]">
+                  <span className="text-[var(--th-thread)]">
+                    CHANNEL MONITOR // 0x77
+                  </span>
+                  <span>STATUS: NO ACTIVE PACKETS</span>
+                </div>
+
+                <div className="mt-4">
+                  <h2 className="text-sm font-bold tracking-wider text-[var(--th-text-bright)]">
+                    NO DOSSIERS RELEASED ON THIS CHANNEL YET
+                  </h2>
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--th-text-dim)]">
+                    The Game Manager has not declassified any case dossiers,
+                    recon schematics, or crypto-ciphers to this terminal yet.
+                    Incoming intercepts will populate this manifest automatically
+                    via live uplink without requiring a page refresh.
+                  </p>
+                  <p className="mt-4 text-[11px] text-[var(--th-accent-soft)]">
+                    LISTENING ON SECURE WIRE…{" "}
+                    <span className="cyber-cursor-blink">█</span>
+                  </p>
+                </div>
+              </div>
+
+              {/* Private Analyst Scratchpad is always available */}
+              <div className="mt-10 w-full max-w-sm">
+                <p className="mb-2 text-center text-[10px] tracking-widest text-[var(--th-text-dim)]">
+                  ANALYST HARDWARE BUFFER
+                </p>
+                <CyberNotepad index={0} />
+              </div>
+            </div>
+          ) : (
+            /* Active Manifest Grid */
+            <div>
+              {/* Manifest Telemetry Header */}
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--th-line)] pb-2 text-[10px] tracking-wider text-[var(--th-text-dim)]">
+                <div className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 bg-[var(--th-accent)]" />
+                  <span className="font-bold text-[var(--th-text-bright)]">
+                    ACTIVE DIRECTORY MANIFEST: {items.length} RECORD
+                    {items.length === 1 ? "" : "S"}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-3 text-[9px]">
+                  <span>DOSSIERS: {folderCount}</span>
+                  <span className="text-[var(--th-text-faint)]">/</span>
+                  <span>SCHEMATICS: {planCount}</span>
+                  <span className="text-[var(--th-text-faint)]">/</span>
+                  <span>CIPHERS: {lockCount}</span>
+                </div>
+              </div>
+
+              {/* Responsive Record Grid */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-6">
+                {items.map((item, i) =>
+                  item.kind === "folder" ? (
+                    <CyberRecord
+                      key={item.data.id}
+                      folder={item.data}
+                      isNew={justArrived.has(item.data.id)}
+                      index={i}
+                    />
+                  ) : item.kind === "floorplan" ? (
+                    <CyberScene
+                      key={item.data.id}
+                      plan={item.data}
+                      isNew={justArrived.has(item.data.id)}
+                      index={i}
+                    />
+                  ) : (
+                    <CyberCipher
+                      key={item.data.id}
+                      lock={item.data}
+                      isNew={justArrived.has(item.data.id)}
+                      solved={solvedLocks.has(item.data.id)}
+                      index={i}
+                    />
+                  ),
+                )}
+
+                {/* The analyst's own scratchpad, integral to the terminal */}
+                <CyberNotepad index={items.length} />
+              </div>
+            </div>
+          )}
+
+          {/* Self-running case progression button */}
+          {!busy && <DeskReady />}
+        </section>
+
+        {/* Terminal Bottom Rail */}
+        <footer className="mt-12 border-t border-[var(--th-line)] pt-4 font-mono text-[9px] tracking-widest text-[var(--th-text-faint)]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span>CIA SPECIAL OPERATIONS · CYBER DETECTIVE DESK</span>
+            <span>SECURE ENCLAVE · SHA-512 ENCRYPTED</span>
+            <span>RESTRICTED ACCESS</span>
+          </div>
+        </footer>
+      </div>
+    </main>
+  );
+}
