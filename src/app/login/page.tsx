@@ -78,7 +78,7 @@ function LoginForm() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#070605] px-5 py-12">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--th-night)] px-5 py-12">
       {settings.fog ? (
         <FogBackground />
       ) : (
@@ -187,7 +187,7 @@ export default function LoginPage() {
   return (
     <Suspense
       fallback={
-        <main className="grid min-h-screen place-items-center bg-[#070605]">
+        <main className="grid min-h-screen place-items-center bg-[var(--th-night)]">
           <p className="typewriter text-xs tracking-[0.3em] text-[var(--th-mute)]">
             OPENING THE DOOR…
           </p>

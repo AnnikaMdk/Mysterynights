@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTheme } from "@/components/ThemeProvider";
 
 type VantaEffect = { destroy: () => void };
 
@@ -8,8 +9,14 @@ type VantaEffect = { destroy: () => void };
  * Vanta.js FOG behind the start screen. Loaded lazily on the client only —
  * three.js is heavy and the effect is decorative. Falls back to an animated
  * CSS haze if WebGL is unavailable or the user prefers reduced motion.
+ *
+ * The palette follows the theme. The brown was written for oiled wood and
+ * lamplight, and behind a CIA panel it read as somebody had left a sepia
+ * filter on — so the terminal gets a cold white haze instead, closer to
+ * smoke in a searchlight than to fog over a 1947 street.
  */
 export default function FogBackground() {
+  const { theme } = useTheme();
   const ref = useRef<HTMLDivElement>(null);
   const effectRef = useRef<VantaEffect | null>(null);
   const [failed, setFailed] = useState(false);
@@ -37,6 +44,31 @@ export default function FogBackground() {
 
         if (cancelled || !ref.current) return;
 
+        // Vanta reads these once, at construction. The effect is rebuilt when
+        // the theme changes because `theme` is in this effect's deps, so the
+        // colours cannot go stale.
+        const palette =
+          theme === "cyber_cia"
+            ? {
+                // Cold and bright. The vignette and grain over the top take
+                // most of it back, as with the noir values below.
+                highlightColor: 0xf2f6f8,
+                midtoneColor: 0x9fb3bd,
+                lowlightColor: 0x24323c,
+                baseColor: 0x04080e,
+              }
+            : {
+                // Bright for a night scene on purpose. Two layers sit on top
+                // of this — a vignette that reaches 90% black at the edge,
+                // and grain that multiplies — so anything mixed at
+                // "lamplight" level lands on screen as near-black. These are
+                // the values *before* that toll.
+                highlightColor: 0xc2a171,
+                midtoneColor: 0x745c38,
+                lowlightColor: 0x1a140e,
+                baseColor: 0x0b0908,
+              };
+
         effectRef.current = FOG({
           el: ref.current,
           THREE,
@@ -45,14 +77,7 @@ export default function FogBackground() {
           gyroControls: false,
           minHeight: 200,
           minWidth: 200,
-          // Bright for a night scene on purpose. Two layers sit on top of
-          // this — a vignette that reaches 90% black at the edge, and grain
-          // that multiplies — so anything mixed at "lamplight" level lands on
-          // screen as near-black. These are the values *before* that toll.
-          highlightColor: 0xc2a171,
-          midtoneColor: 0x745c38,
-          lowlightColor: 0x1a140e,
-          baseColor: 0x0b0908,
+          ...palette,
           // Low blur keeps the banks' edges. Blurred fog reads as a gradient
           // even while it's moving, which is what made it look switched off.
           blurFactor: 0.36,
@@ -73,7 +98,7 @@ export default function FogBackground() {
       effectRef.current?.destroy();
       effectRef.current = null;
     };
-  }, []);
+  }, [theme]);
 
   return (
     <>
@@ -81,7 +106,11 @@ export default function FogBackground() {
       {failed && (
         <div
           aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,#2a231b_0%,#120e0b_45%,#050404_100%)]"
+          className={
+            theme === "cyber_cia"
+              ? "absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,#22303a_0%,#0a121e_45%,#04080e_100%)]"
+              : "absolute inset-0 bg-[radial-gradient(ellipse_at_50%_60%,#2a231b_0%,#120e0b_45%,#050404_100%)]"
+          }
         />
       )}
     </>

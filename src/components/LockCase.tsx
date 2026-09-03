@@ -108,7 +108,7 @@ export default function LockCase({
         }}
       >
         {/* Readout */}
-        <div className="rounded-sm border border-[#6d5122] bg-[#0b0a09] px-4 py-3 text-center">
+        <div className="rounded-sm border border-[#6d5122] bg-[var(--th-night)] px-4 py-3 text-center">
           <p
             className={`font-mono text-2xl tracking-[0.5em] ${
               solved ? "text-[var(--th-ok-lit)]" : "text-[var(--th-brass-lit)]"
@@ -175,7 +175,7 @@ export default function LockCase({
               maxLength={80}
               autoComplete="off"
               placeholder="Write the answer"
-              className="typewriter w-full rounded-sm border border-[#6d5122] bg-[#0b0a09] px-3 py-2 text-center text-lg text-[var(--th-text-bright)] placeholder:text-[var(--th-panel)] focus:border-[var(--th-brass-lit)] focus:outline-none"
+              className="typewriter w-full rounded-sm border border-[#6d5122] bg-[var(--th-night)] px-3 py-2 text-center text-lg text-[var(--th-text-bright)] placeholder:text-[var(--th-panel)] focus:border-[var(--th-brass-lit)] focus:outline-none"
             />
             <button
               type="submit"

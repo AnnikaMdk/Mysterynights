@@ -79,13 +79,13 @@ export default function StorylinesPage() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#070605] px-4 py-14 sm:px-6">
+    <main className="relative min-h-screen overflow-hidden bg-[var(--th-night)] px-4 py-14 sm:px-6">
       {settings.fog ? (
         <FogBackground />
       ) : (
         <div
           aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,#241b14_0%,#0d0b09_55%,#040303_100%)]"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,var(--th-night-soft)_0%,var(--th-night)_55%,var(--th-night)_100%)]"
         />
       )}
       <div
@@ -126,9 +126,19 @@ export default function StorylinesPage() {
               )}
 
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                {/* A full navigation, not router.push().
+                    The App Router keeps a client-side cache of route
+                    payloads, and /table is very likely already in it as the
+                    redirect it served BEFORE this player joined a case —
+                    every one of them hits /table, gets bounced here to pick
+                    one, and that bounce is what got cached. Pressing OKAY
+                    then replays the cached redirect and lands them back on
+                    this screen, which looks precisely like a dead button.
+                    Going through the browser skips that cache and re-runs
+                    the proxy against the case they now have. */}
                 <button
                   type="button"
-                  onClick={() => router.push("/table")}
+                  onClick={() => window.location.assign("/table")}
                   className="btn btn-primary"
                 >
                   OKAY
