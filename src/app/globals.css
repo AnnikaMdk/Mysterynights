@@ -1717,3 +1717,91 @@
   }
 }
 
+/* ==========================================================================
+   Story Beat Briefing Slides (Noir & Cyber)
+   ========================================================================== */
+
+@layer components {
+  /* Briefing slide container: projected classified situation report */
+  .beat-slide-panel {
+    background-color: var(--th-surface);
+    border: 1px solid var(--th-line);
+    box-shadow:
+      0 0 50px var(--th-scan),
+      0 0 25px var(--th-glow),
+      inset 0 0 30px var(--th-scan);
+    animation: beatSlideIn 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Accusation directive alert modifier: the night turns */
+  .beat-slide-accusation {
+    border-color: var(--th-danger);
+    box-shadow:
+      0 0 60px var(--th-scan),
+      0 0 35px var(--th-glow-danger),
+      inset 0 0 40px var(--th-glow-danger);
+    animation:
+      beatSlideIn 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards,
+      beatAlertPulse 3s ease-in-out infinite alternate;
+  }
+
+  /* Overhead projector beam spill falling onto the slide */
+  .beat-slide-spill {
+    background: radial-gradient(
+      ellipse 80% 50% at 50% 0%,
+      var(--th-glow) 0%,
+      transparent 70%
+    );
+  }
+
+  /* Scanline sweep texture across briefing slide */
+  .beat-scanlines::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(transparent 50%, var(--th-scan) 50%);
+    background-size: 100% 3px;
+    opacity: 0.35;
+    z-index: 10;
+  }
+}
+
+/* Keyframes for story beats */
+@keyframes beatSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes beatAlertPulse {
+  0% {
+    border-color: var(--th-danger);
+    box-shadow:
+      0 0 40px var(--th-scan),
+      0 0 20px var(--th-glow-danger),
+      inset 0 0 20px var(--th-glow-danger);
+  }
+  100% {
+    border-color: var(--th-accent-soft);
+    box-shadow:
+      0 0 65px var(--th-scan),
+      0 0 40px var(--th-glow-danger),
+      inset 0 0 45px var(--th-glow-danger);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beat-slide-panel,
+  .beat-slide-accusation {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+

@@ -55,7 +55,11 @@ export type BeatTrigger =
   | "start"
   | "elapsed"
   | "lock_solved"
-  | "accusation_revealed";
+  | "accusation_revealed"
+  // Added to the database by schema-v10 and never added here, so any code
+  // reading a 'ready' beat's trigger_kind was being told a value it had been
+  // promised could not exist.
+  | "ready";
 
 /**
  * One moment in a self-running night: some words to read, and the things that

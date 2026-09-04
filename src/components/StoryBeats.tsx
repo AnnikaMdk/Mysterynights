@@ -4,6 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import { useSession } from "@/components/SessionProvider";
 import { useSettings } from "@/lib/settings";
+import { useTheme } from "@/components/ThemeProvider";
+import NoirBeatCard from "@/components/beats/NoirBeatCard";
+import CyberBeatCard from "@/components/beats/CyberBeatCard";
 import { playSfx, SFX } from "@/lib/sfx";
 import type { StorylineBeat } from "@/lib/types";
 
@@ -38,6 +41,7 @@ function readSeen(playerId: string): Set<string> {
 export default function StoryBeats() {
   const { player, session } = useSession();
   const { settings } = useSettings();
+  const { theme } = useTheme();
 
   const [queue, setQueue] = useState<StorylineBeat[]>([]);
   const [ready, setReady] = useState(false);
@@ -143,32 +147,23 @@ export default function StoryBeats() {
 
   if (!ready || !current) return null;
 
-  return (
-    <div className="fixed inset-0 z-[75] grid place-items-center bg-black/80 p-4 backdrop-blur-sm sm:p-6">
-      <div className="paper grain animate-[riseIn_.45s_ease-out] w-full max-w-lg rotate-[-0.5deg] p-6 shadow-[0_28px_70px_rgba(0,0,0,.9)] sm:p-8">
-        <div className="relative z-10">
-          <p className="typewriter text-[9px] tracking-[0.3em] text-[var(--th-label)]">
-            {current.opens_accusation ? "THE ROOM IS ASKED" : "THE CASE MOVES"}
-          </p>
-
-          <h2 className="typewriter mt-2 text-xl leading-tight text-[var(--th-ink)] sm:text-2xl">
-            {current.title}
-          </h2>
-
-          <div className="dossier-body mt-4 whitespace-pre-line">
-            {current.narration}
-          </div>
-
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <button type="button" onClick={dismiss} className="btn btn-primary">
-              {queue.length > 1 ? `GO ON (${queue.length - 1} MORE)` : "GO ON"}
-            </button>
-            <span className="typewriter text-[9px] tracking-[0.14em] text-[var(--th-label)]">
-              WHATEVER CAME WITH THIS IS ON YOUR DESK
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
+  /**
+   * Which card, not whether. Everything above this line — the polling, the
+   * queue, the record of what this player has already read, the sound — is
+   * the same in both worlds, and a beat that behaved differently depending on
+   * the theme would be a second copy of the rules about what the night does.
+   */
+  return theme === "cyber_cia" ? (
+    <CyberBeatCard
+      beat={current}
+      remaining={queue.length - 1}
+      onDismiss={dismiss}
+    />
+  ) : (
+    <NoirBeatCard
+      beat={current}
+      remaining={queue.length - 1}
+      onDismiss={dismiss}
+    />
   );
 }
