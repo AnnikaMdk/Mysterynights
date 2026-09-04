@@ -548,7 +548,7 @@ export default function InterviewRoom({
             className="relative flex w-full max-w-3xl flex-col items-center gap-6 sm:flex-row sm:items-end"
           >
             {/* Cutout figure standing beside the answer card */}
-            <div className="interview-cutout-enter hidden shrink-0 items-end justify-center sm:flex sm:w-60 md:w-80 lg:w-[26rem]">
+            <div className="interview-cutout-enter hidden shrink-0 items-end justify-center sm:flex sm:w-48 md:w-60 lg:w-72">
               {person.interview_figure_url ? (
                 <img
                   src={person.interview_figure_url}
