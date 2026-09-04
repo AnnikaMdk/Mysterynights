@@ -66,9 +66,19 @@ export default function InterviewsPage() {
       return;
     }
 
-    setPeople((folders ?? []) as Folder[]);
+    // interview_questions_select begins with is_admin(), so a game manager
+    // sitting at a desk is handed every interview in the database — other
+    // storylines included. Correct for authoring, wrong for playing. Narrow
+    // to the case in hand. Presentation only: a player is already limited to
+    // what has been released to them and this changes nothing for them.
+    const storylineId = session?.storyline_id ?? null;
+    setPeople(
+      ((folders ?? []) as Folder[]).filter(
+        (f) => !storylineId || f.storyline_id === storylineId,
+      ),
+    );
     setLoaded(true);
-  }, []);
+  }, [session?.storyline_id]);
 
   useEffect(() => {
     if (sessionLoading || !player) return;

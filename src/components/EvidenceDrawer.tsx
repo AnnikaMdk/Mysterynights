@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import ImageLightbox from "@/components/ImageLightbox";
+import { useSession } from "@/components/SessionProvider";
 import { supabase } from "@/lib/supabase/client";
 import type { Evidence, Folder } from "@/lib/types";
 
@@ -31,6 +32,7 @@ export default function EvidenceDrawer({
   onClose: () => void;
 }) {
   const [enlarged, setEnlarged] = useState<Evidence | null>(null);
+  const { session } = useSession();
   const [items, setItems] = useState<Evidence[]>([]);
   const [folders, setFolders] = useState<Record<string, Folder>>({});
   const [loading, setLoading] = useState(true);
@@ -45,15 +47,31 @@ export default function EvidenceDrawer({
         supabase.from("folders").select("*"),
       ]);
 
-      setItems((evidenceRes.data ?? []) as Evidence[]);
-      setFolders(
-        Object.fromEntries(
-          ((foldersRes.data ?? []) as Folder[]).map((f) => [f.id, f]),
-        ),
+      const allFolders = (foldersRes.data ?? []) as Folder[];
+      const byId = Object.fromEntries(allFolders.map((f) => [f.id, f]));
+
+      // Which folders belong to the case being played. An admin can read them
+      // all, so without this the manager's drawer fills with another
+      // storyline's clues.
+      const storylineId = session?.storyline_id ?? null;
+      const mine = new Set(
+        allFolders
+          .filter((f) => !storylineId || f.storyline_id === storylineId)
+          .map((f) => f.id),
       );
+
+      const evidence = ((evidenceRes.data ?? []) as Evidence[]).filter((e) => {
+        // Evidence with no folder is admin-only by policy and belongs to no
+        // case, so it has no place on a desk mid-game.
+        if (!e.folder_id) return !storylineId;
+        return mine.has(e.folder_id);
+      });
+
+      setItems(evidence);
+      setFolders(byId);
       setLoading(false);
     })();
-  }, [open]);
+  }, [open, session?.storyline_id]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
