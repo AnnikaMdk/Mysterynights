@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import SettingsMenu from "@/components/SettingsMenu";
 import Notebook from "@/components/Notebook";
@@ -10,6 +11,7 @@ import DeskLock from "@/components/DeskLock";
 import DeskAccusation from "@/components/DeskAccusation";
 import DeskNotepad from "@/components/DeskNotepad";
 import DeskReady from "@/components/DeskReady";
+import EvidenceDrawer from "@/components/EvidenceDrawer";
 import type { DeskItem } from "@/lib/types";
 import type { DeskProps } from "@/components/desk/types";
 
@@ -38,6 +40,22 @@ export default function NoirDesk({
   isAdmin,
   grain,
 }: DeskProps) {
+  const [drawer, setDrawer] = useState(false);
+
+  // Grouped rather than in one run. Files, scenes and locks are three
+  // different things to do, and laid out one after another they read as a
+  // single undifferentiated pile — a player looking for the lock they were
+  // just told about had to scan the whole desk for it.
+  const folders = items.filter((i) => i.kind === "folder");
+  const plans = items.filter((i) => i.kind === "floorplan");
+  const locks = items.filter((i) => i.kind === "lock");
+
+  const groups: { key: string; heading: string; note: string; of: DeskItem[] }[] = [
+    { key: "folders", heading: "THE FILES", note: "READ THEM", of: folders },
+    { key: "plans", heading: "THE SCENES", note: "SEARCH THEM", of: plans },
+    { key: "locks", heading: "WHAT IS LOCKED", note: "OPEN THEM", of: locks },
+  ];
+
   return (
     <main className="desk relative min-h-screen overflow-hidden">
       <div aria-hidden className="lamp-glow pointer-events-none absolute inset-0" />
@@ -76,6 +94,13 @@ export default function NoirDesk({
                 CONTROL ROOM
               </Link>
             )}
+            <button
+              type="button"
+              onClick={() => setDrawer(true)}
+              className="btn btn-ghost btn-sm"
+            >
+              EVIDENCE
+            </button>
             <Link href="/interviews" className="btn btn-ghost btn-sm">
               INTERVIEW ROOM
             </Link>
@@ -126,35 +151,57 @@ export default function NoirDesk({
             </div>
           </div>
         ) : (
-          <div className="mt-12 flex flex-wrap items-start justify-center gap-x-8 gap-y-14 sm:mt-14 sm:justify-start sm:gap-x-10 sm:gap-y-16">
-            {items.map((item: DeskItem, i: number) =>
-              item.kind === "folder" ? (
-                <DeskFolder
-                  key={item.data.id}
-                  folder={item.data}
-                  index={i}
-                  isNew={justArrived.has(item.data.id)}
-                />
-              ) : item.kind === "floorplan" ? (
-                <DeskFloorPlan
-                  key={item.data.id}
-                  plan={item.data}
-                  index={i}
-                  isNew={justArrived.has(item.data.id)}
-                />
-              ) : (
-                <DeskLock
-                  key={item.data.id}
-                  lock={item.data}
-                  index={i}
-                  isNew={justArrived.has(item.data.id)}
-                  solved={solvedLocks.has(item.data.id)}
-                />
-              ),
-            )}
+          <div className="mt-10 flex flex-col gap-12 sm:mt-12 sm:gap-14">
+            {groups
+              .filter((g) => g.of.length > 0)
+              .map((group) => (
+                <section key={group.key}>
+                  <p className="typewriter flex items-baseline gap-3 border-b border-[var(--th-brass)]/20 pb-2 text-[10px] tracking-[0.28em] text-[var(--th-label)]">
+                    {group.heading}
+                    <span className="text-[9px] tracking-[0.18em] text-[var(--th-mute)]">
+                      {group.note} · {group.of.length}
+                    </span>
+                  </p>
 
-            {/* Always on the desk, released or not — it's yours, not theirs. */}
-            <DeskNotepad index={items.length} />
+                  <div className="mt-8 flex flex-wrap items-start justify-center gap-x-8 gap-y-14 sm:justify-start sm:gap-x-10 sm:gap-y-16">
+                    {group.of.map((item: DeskItem, i: number) =>
+                      item.kind === "folder" ? (
+                        <DeskFolder
+                          key={item.data.id}
+                          folder={item.data}
+                          index={i}
+                          isNew={justArrived.has(item.data.id)}
+                        />
+                      ) : item.kind === "floorplan" ? (
+                        <DeskFloorPlan
+                          key={item.data.id}
+                          plan={item.data}
+                          index={i}
+                          isNew={justArrived.has(item.data.id)}
+                        />
+                      ) : (
+                        <DeskLock
+                          key={item.data.id}
+                          lock={item.data}
+                          index={i}
+                          isNew={justArrived.has(item.data.id)}
+                          solved={solvedLocks.has(item.data.id)}
+                        />
+                      ),
+                    )}
+                  </div>
+                </section>
+              ))}
+
+            {/* Yours, not theirs, and so not in any of the groups above. */}
+            <section>
+              <p className="typewriter border-b border-[var(--th-brass)]/20 pb-2 text-[10px] tracking-[0.28em] text-[var(--th-label)]">
+                YOUR OWN
+              </p>
+              <div className="mt-8 flex flex-wrap items-start justify-center gap-x-10 sm:justify-start">
+                <DeskNotepad index={0} />
+              </div>
+            </section>
           </div>
         )}
 
@@ -162,6 +209,10 @@ export default function NoirDesk({
             moves it along, in place of a manager reaching for a switch. */}
         {!busy && <DeskReady />}
       </div>
+
+      {/* No onPin: on the desk the drawer is for reading what you have been
+          given. Pinning belongs to the board. */}
+      <EvidenceDrawer open={drawer} onClose={() => setDrawer(false)} />
     </main>
   );
 }

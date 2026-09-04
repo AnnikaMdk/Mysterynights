@@ -10,6 +10,7 @@ import CyberRecord from "./CyberRecord";
 import CyberScene from "./CyberScene";
 import CyberCipher from "./CyberCipher";
 import CyberNotepad from "./CyberNotepad";
+import EvidenceDrawer from "@/components/EvidenceDrawer";
 import type { DeskProps } from "@/components/desk/types";
 
 
@@ -34,6 +35,7 @@ export default function CyberDesk({
 }: DeskProps) {
   // Safe hydration: start empty and hydrate UTC timestamp on client mount
   const [utcTime, setUtcTime] = useState("");
+  const [drawer, setDrawer] = useState(false);
 
   useEffect(() => {
     const update = () => {
@@ -141,6 +143,13 @@ export default function CyberDesk({
                   CONTROL ROOM ›
                 </Link>
               )}
+              <button
+                type="button"
+                onClick={() => setDrawer(true)}
+                className="rounded border border-[var(--th-line)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-text-dim)] transition-all hover:border-[var(--th-thread)] hover:text-[var(--th-thread)]"
+              >
+                EVIDENCE ›
+              </button>
               <Link
                 href="/scoreboard"
                 className="rounded border border-[var(--th-line)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-text-dim)] transition-all hover:border-[var(--th-brass-lit)] hover:text-[var(--th-brass-lit)]"
@@ -326,36 +335,86 @@ export default function CyberDesk({
                 </div>
               </div>
 
-              {/* Responsive Record Grid */}
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-6">
-                {items.map((item, i) =>
-                  item.kind === "folder" ? (
-                    <CyberRecord
-                      key={item.data.id}
-                      folder={item.data}
-                      isNew={justArrived.has(item.data.id)}
-                      index={i}
-                    />
-                  ) : item.kind === "floorplan" ? (
-                    <CyberScene
-                      key={item.data.id}
-                      plan={item.data}
-                      isNew={justArrived.has(item.data.id)}
-                      index={i}
-                    />
-                  ) : (
-                    <CyberCipher
-                      key={item.data.id}
-                      lock={item.data}
-                      isNew={justArrived.has(item.data.id)}
-                      solved={solvedLocks.has(item.data.id)}
-                      index={i}
-                    />
-                  ),
-                )}
+              {/* Segregated manifest. One run of mixed records read as a
+                  single undifferentiated pile — three different things to do,
+                  laid out identically, so a player told about a cipher had to
+                  scan the whole terminal for it. */}
+              <div className="flex flex-col gap-8">
+                {[
+                  {
+                    key: "dossiers",
+                    heading: "DOSSIERS",
+                    note: "SUBJECT AND SUBJECT-ADJACENT FILES",
+                    of: items.filter((i) => i.kind === "folder"),
+                  },
+                  {
+                    key: "schematics",
+                    heading: "SCHEMATICS",
+                    note: "SCENES TO SWEEP",
+                    of: items.filter((i) => i.kind === "floorplan"),
+                  },
+                  {
+                    key: "ciphers",
+                    heading: "CIPHERS",
+                    note: "ENCRYPTED — REQUIRES A KEY",
+                    of: items.filter((i) => i.kind === "lock"),
+                  },
+                ]
+                  .filter((group) => group.of.length > 0)
+                  .map((group) => (
+                    <section key={group.key}>
+                      <div className="mb-3 flex flex-wrap items-baseline gap-x-3 border-b border-[var(--th-line)] pb-2">
+                        <h3 className="font-mono text-[11px] font-bold tracking-[0.24em] text-[var(--th-accent)]">
+                          {group.heading}
+                        </h3>
+                        <span className="font-mono text-[9px] tracking-[0.16em] text-[var(--th-text-faint)]">
+                          {group.note} · {group.of.length}
+                        </span>
+                      </div>
 
-                {/* The analyst's own scratchpad, integral to the terminal */}
-                <CyberNotepad index={items.length} />
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+                        {group.of.map((item, i) =>
+                          item.kind === "folder" ? (
+                            <CyberRecord
+                              key={item.data.id}
+                              folder={item.data}
+                              isNew={justArrived.has(item.data.id)}
+                              index={i}
+                            />
+                          ) : item.kind === "floorplan" ? (
+                            <CyberScene
+                              key={item.data.id}
+                              plan={item.data}
+                              isNew={justArrived.has(item.data.id)}
+                              index={i}
+                            />
+                          ) : (
+                            <CyberCipher
+                              key={item.data.id}
+                              lock={item.data}
+                              isNew={justArrived.has(item.data.id)}
+                              solved={solvedLocks.has(item.data.id)}
+                              index={i}
+                            />
+                          ),
+                        )}
+                      </div>
+                    </section>
+                  ))}
+
+                <section>
+                  <div className="mb-3 flex flex-wrap items-baseline gap-x-3 border-b border-[var(--th-line)] pb-2">
+                    <h3 className="font-mono text-[11px] font-bold tracking-[0.24em] text-[var(--th-accent)]">
+                      LOCAL
+                    </h3>
+                    <span className="font-mono text-[9px] tracking-[0.16em] text-[var(--th-text-faint)]">
+                      THIS MACHINE ONLY
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+                    <CyberNotepad index={0} />
+                  </div>
+                </section>
               </div>
             </div>
           )}
@@ -363,6 +422,10 @@ export default function CyberDesk({
           {/* Self-running case progression button */}
           {!busy && <DeskReady />}
         </section>
+
+        {/* No onPin: here the drawer is for reading what you have been given.
+            Pinning belongs to the board. */}
+        <EvidenceDrawer open={drawer} onClose={() => setDrawer(false)} />
 
         {/* Terminal Bottom Rail */}
         <footer className="mt-12 border-t border-[var(--th-line)] pt-4 font-mono text-[9px] tracking-widest text-[var(--th-text-faint)]">

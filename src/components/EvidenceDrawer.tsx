@@ -1,13 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import ImageLightbox from "@/components/ImageLightbox";
 import { supabase } from "@/lib/supabase/client";
 import type { Evidence, Folder } from "@/lib/types";
 
 /**
- * The evidence the manager has released to this player, ready to be pinned.
- * RLS does the filtering — anything not attached to a granted case file simply
- * doesn't come back.
+ * The evidence the manager has released to this player.
+ *
+ * RLS does the filtering — anything not attached to a granted case file
+ * simply doesn't come back.
+ *
+ * `onPin` is optional, and that is what lets this open on the desk as well as
+ * on the board. Reading what you have been given is not the same act as
+ * putting it on the wall, and evidence being visible only from the pinboard
+ * meant a player who wanted to re-read a clue had to go somewhere they might
+ * not want to be. Without a handler, the drawer is for looking at.
  */
 export default function EvidenceDrawer({
   open,
@@ -16,10 +24,13 @@ export default function EvidenceDrawer({
   onClose,
 }: {
   open: boolean;
-  pinnedIds: Set<string>;
-  onPin: (item: Evidence) => void;
+  /** Which are already on the board. Only meaningful alongside onPin. */
+  pinnedIds?: Set<string>;
+  /** Omit to open read-only, which is how the desk uses it. */
+  onPin?: (item: Evidence) => void;
   onClose: () => void;
 }) {
+  const [enlarged, setEnlarged] = useState<Evidence | null>(null);
   const [items, setItems] = useState<Evidence[]>([]);
   const [folders, setFolders] = useState<Record<string, Folder>>({});
   const [loading, setLoading] = useState(true);
@@ -100,19 +111,33 @@ export default function EvidenceDrawer({
           ) : (
             <ul className="grid gap-3">
               {items.map((item) => {
-                const already = pinnedIds.has(item.id);
+                const already = pinnedIds?.has(item.id) ?? false;
                 const folder = item.folder_id ? folders[item.folder_id] : null;
 
                 return (
                   <li key={item.id} className="paper grain p-4">
                     <div className="relative z-10 flex gap-3">
                       {item.image_url && (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={item.image_url}
-                          alt=""
-                          className="h-20 w-20 shrink-0 border-[3px] border-[#efe6cf] object-cover grayscale"
-                        />
+                        // A photograph of a thing is unreadable at eighty
+                        // pixels. A button rather than an image with a click
+                        // handler, so it is reachable by keyboard and says
+                        // what it does.
+                        <button
+                          type="button"
+                          onClick={() => setEnlarged(item)}
+                          aria-label={`Enlarge the photograph of ${item.title}`}
+                          className="group relative h-20 w-20 shrink-0 overflow-hidden border-[3px] border-[var(--th-note)]"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={item.image_url}
+                            alt=""
+                            className="h-full w-full object-cover grayscale transition duration-300 group-hover:grayscale-0"
+                          />
+                          <span className="typewriter absolute inset-x-0 bottom-0 bg-[var(--th-night)]/75 py-0.5 text-center text-[7px] tracking-[0.14em] text-[var(--th-text)] opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
+                            ENLARGE
+                          </span>
+                        </button>
                       )}
                       <div className="min-w-0 flex-1">
                         <p className="typewriter text-[9px] tracking-[0.16em] text-[var(--th-label)]">
@@ -126,14 +151,16 @@ export default function EvidenceDrawer({
                             {item.body}
                           </p>
                         )}
-                        <button
-                          type="button"
-                          onClick={() => onPin(item)}
-                          disabled={already}
-                          className="btn btn-primary btn-sm mt-2"
-                        >
-                          {already ? "ON THE BOARD" : "PIN IT"}
-                        </button>
+                        {onPin && (
+                          <button
+                            type="button"
+                            onClick={() => onPin(item)}
+                            disabled={already}
+                            className="btn btn-primary btn-sm mt-2"
+                          >
+                            {already ? "ON THE BOARD" : "PIN IT"}
+                          </button>
+                        )}
                       </div>
                     </div>
                   </li>
@@ -143,6 +170,21 @@ export default function EvidenceDrawer({
           )}
         </div>
       </aside>
+
+      {enlarged?.image_url && (
+        <ImageLightbox
+          src={enlarged.image_url}
+          caption={enlarged.title}
+          label={
+            enlarged.folder_id
+              ? (folders[enlarged.folder_id]?.cover_label ??
+                folders[enlarged.folder_id]?.title ??
+                null)
+              : null
+          }
+          onClose={() => setEnlarged(null)}
+        />
+      )}
     </>
   );
 }
