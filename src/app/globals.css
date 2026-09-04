@@ -1557,3 +1557,140 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ==========================================================================
+   Interview Room & Interrogation Chamber
+   ========================================================================== */
+
+@layer components {
+  /* The interrogation chamber container */
+  .interview-chamber {
+    background-color: var(--th-night);
+    color: var(--th-text);
+  }
+
+  /* Overhead harsh single light source cone */
+  .interview-lamp-cone {
+    background: radial-gradient(
+      ellipse 60% 55% at 50% 12%,
+      var(--th-glow-strong) 0%,
+      var(--th-glow) 36%,
+      transparent 72%
+    );
+    animation: interviewLampFlicker 14s ease-in-out infinite;
+  }
+
+  /* Beam shaft projection */
+  .interview-beam-shaft {
+    background: linear-gradient(
+      180deg,
+      var(--th-glow-strong) 0%,
+      var(--th-glow) 35%,
+      transparent 90%
+    );
+    clip-path: polygon(38% 0%, 62% 0%, 88% 100%, 12% 100%);
+    animation: interviewBeamPulse 9s ease-in-out infinite alternate;
+  }
+
+  /* The interrogation table */
+  .interview-table {
+    background: linear-gradient(
+      180deg,
+      var(--th-surface-edge) 0%,
+      var(--th-night-soft) 35%,
+      var(--th-night) 100%
+    );
+    border-top: 1px solid var(--th-line);
+    box-shadow: inset 0 2px 20px var(--th-glow), 0 -12px 30px var(--th-scan);
+  }
+
+  /* Two-way mirror wall behind the subject */
+  .interview-mirror {
+    background: linear-gradient(
+      135deg,
+      var(--th-night-soft) 0%,
+      var(--th-surface) 48%,
+      var(--th-night) 100%
+    );
+    border: 1px solid var(--th-line);
+    box-shadow: inset 0 0 50px var(--th-scan), 0 0 24px var(--th-scan);
+  }
+
+  /* Vignette pooling darkness around the edges of the room */
+  .interview-vignette {
+    background: radial-gradient(
+      ellipse 70% 60% at 50% 45%,
+      transparent 30%,
+      var(--th-night) 85%
+    );
+  }
+
+  /* Answer card modal surface */
+  .interview-card {
+    background-color: var(--th-surface);
+    border: 1px solid var(--th-line);
+    box-shadow: 0 0 40px var(--th-scan), 0 0 30px var(--th-glow);
+    animation: interviewCardIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Cutout figure entering beside the card */
+  .interview-cutout-enter {
+    animation: interviewFigureIn 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Missing figure silhouette */
+  .interview-silhouette {
+    background-color: var(--th-night-soft);
+    border: 1px dashed var(--th-line);
+  }
+}
+
+/* Keyframes for interview chamber */
+@keyframes interviewLampFlicker {
+  0%, 100% { opacity: 0.95; }
+  24% { opacity: 0.95; }
+  25% { opacity: 0.82; }
+  26% { opacity: 0.96; }
+  63% { opacity: 0.95; }
+  64% { opacity: 0.78; }
+  65% { opacity: 0.95; }
+}
+
+@keyframes interviewBeamPulse {
+  0% { opacity: 0.45; transform: scaleX(0.98); }
+  50% { opacity: 0.68; transform: scaleX(1.02); }
+  100% { opacity: 0.45; transform: scaleX(0.98); }
+}
+
+@keyframes interviewCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes interviewFigureIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interview-lamp-cone,
+  .interview-beam-shaft,
+  .interview-card,
+  .interview-cutout-enter {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+

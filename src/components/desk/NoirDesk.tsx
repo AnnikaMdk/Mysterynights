@@ -76,6 +76,9 @@ export default function NoirDesk({
                 CONTROL ROOM
               </Link>
             )}
+            <Link href="/interviews" className="btn btn-ghost btn-sm">
+              INTERVIEW ROOM
+            </Link>
             <Link href="/pinboard" className="btn btn-primary">
               PINBOARD ›
             </Link>

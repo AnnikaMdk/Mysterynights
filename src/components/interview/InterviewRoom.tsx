@@ -1,0 +1,544 @@
+"use client";
+
+/* eslint-disable @next/next/no-img-element -- these are remote Supabase
+   Storage URLs and the project configures no remotePatterns, so
+   next/image would refuse them at runtime. Plain <img> is deliberate. */
+
+import { useEffect, useRef } from "react";
+import type { Folder, InterviewQuestion } from "@/lib/types";
+
+export type InterviewRoomProps = {
+  person: Folder;
+  questions: InterviewQuestion[];
+  asked: Set<string>;
+  open: InterviewQuestion | null;
+  onAsk: (question: InterviewQuestion) => void;
+  onClose: () => void;
+  onBack: () => void;
+  busy: boolean;
+  error: string | null;
+};
+
+/**
+ * Seated silhouette when no photograph figure is available.
+ * Keeps the room cinematic and lit rather than broken.
+ */
+function SeatedPlaceholder({ name }: { name: string }) {
+  return (
+    <div
+      aria-label={`Interrogation silhouette for ${name}`}
+      className="relative z-20 flex h-64 w-64 items-end justify-center sm:h-80 sm:w-80"
+    >
+      <svg
+        viewBox="0 0 120 120"
+        className="h-full w-full"
+        aria-hidden="true"
+      >
+        {/* Chair frame */}
+        <rect
+          x="36"
+          y="42"
+          width="48"
+          height="54"
+          rx="3"
+          className="fill-[var(--th-night)] stroke-[var(--th-line)]"
+          strokeWidth="1.2"
+        />
+        <line x1="42" y1="96" x2="42" y2="116" strokeWidth="2" className="stroke-[var(--th-line)]" />
+        <line x1="78" y1="96" x2="78" y2="116" strokeWidth="2" className="stroke-[var(--th-line)]" />
+
+        {/* Head outline under overhead light */}
+        <ellipse
+          cx="60"
+          cy="36"
+          rx="14"
+          ry="17"
+          className="fill-[var(--th-surface-edge)] stroke-[var(--th-thread)]"
+          strokeWidth="1.2"
+        />
+
+        {/* Shoulders and torso */}
+        <path
+          d="M30 92 C30 64 42 58 60 58 C78 58 90 64 90 92 Z"
+          className="fill-[var(--th-night-soft)] stroke-[var(--th-line)]"
+          strokeWidth="1.4"
+        />
+
+        {/* Rested forearms */}
+        <line x1="38" y1="84" x2="52" y2="94" strokeWidth="2.4" className="stroke-[var(--th-line)]" />
+        <line x1="82" y1="84" x2="68" y2="94" strokeWidth="2.4" className="stroke-[var(--th-line)]" />
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * Standing cutout placeholder beside answer card.
+ */
+function CutoutPlaceholder({ name }: { name: string }) {
+  return (
+    <div
+      aria-label={`Subject profile silhouette for ${name}`}
+      className="interview-silhouette flex h-80 w-52 flex-col items-center justify-center rounded border border-[var(--th-line)] p-4 text-center"
+    >
+      <svg viewBox="0 0 100 120" className="h-44 w-32 stroke-[var(--th-thread)] fill-none" aria-hidden="true">
+        <circle cx="50" cy="32" r="16" strokeWidth="1.4" />
+        <path d="M22 96 C22 66 38 60 50 60 C62 60 78 66 78 96" strokeWidth="1.4" />
+      </svg>
+      <span className="mt-3 font-mono text-[8px] tracking-[0.24em] text-[var(--th-text-faint)]">
+        DOSSIER SILHOUETTE
+      </span>
+    </div>
+  );
+}
+
+export default function InterviewRoom({
+  person,
+  questions,
+  asked,
+  open,
+  onAsk,
+  onClose,
+  onBack,
+  busy,
+  error,
+}: InterviewRoomProps) {
+  // Modal accessibility refs: track last focused element to restore focus on close
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const prevOpenIdRef = useRef<string | null>(null);
+
+  // Focus management on open/close
+  useEffect(() => {
+    const currentOpenId = open ? open.id : null;
+    if (currentOpenId && !prevOpenIdRef.current) {
+      // Modal just opened: save activeElement and move focus inside modal
+      lastTriggerRef.current = document.activeElement as HTMLElement | null;
+      requestAnimationFrame(() => {
+        closeBtnRef.current?.focus();
+      });
+    } else if (!currentOpenId && prevOpenIdRef.current) {
+      // Modal just closed: restore focus to previous trigger
+      requestAnimationFrame(() => {
+        lastTriggerRef.current?.focus();
+      });
+    }
+    prevOpenIdRef.current = currentOpenId;
+  }, [open]);
+
+  // Modal key handling: Escape to dismiss, Tab trapped within dialog
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+
+      if (e.key === "Tab") {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+
+        const focusable = dialog.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else {
+          if (document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
+
+  const askedCount = questions.filter((q) => asked.has(q.id)).length;
+  const allAsked = questions.length > 0 && askedCount === questions.length;
+
+  return (
+    <main className="interview-chamber relative min-h-screen w-full overflow-x-hidden font-mono text-[var(--th-text)]">
+      {/* Top telemetry and clearance bar */}
+      <header className="relative z-30 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--th-line)] bg-[var(--th-night-soft)]/90 px-4 py-3 backdrop-blur-sm sm:px-6">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={onBack}
+            aria-label="Back to interview subject roster"
+            className="inline-flex items-center gap-1.5 rounded border border-[var(--th-brass)] bg-[var(--th-night)] px-2.5 py-1 text-[10px] font-bold tracking-[0.18em] text-[var(--th-brass-lit)] transition hover:border-[var(--th-brass-lit)] hover:bg-[var(--th-surface)] hover:text-[var(--th-text-bright)] focus:outline-none focus:ring-1 focus:ring-[var(--th-brass-lit)]"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="h-3 w-3 stroke-current fill-none"
+              strokeWidth="2"
+              aria-hidden="true"
+            >
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            ‹ ROSTER
+          </button>
+
+          <span className="hidden text-[var(--th-text-faint)] sm:inline">|</span>
+
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-extrabold tracking-wider text-[var(--th-text-bright)]">
+                {person.title}
+              </span>
+              <span
+                className={`rounded border px-1 py-0.2 text-[8px] font-bold tracking-widest ${
+                  person.is_suspect
+                    ? "border-[var(--th-danger)] text-[var(--th-danger)]"
+                    : "border-[var(--th-accent-soft)] text-[var(--th-accent)]"
+                }`}
+              >
+                {person.is_suspect ? "SUSPECT" : "PERSON OF INTEREST"}
+              </span>
+            </div>
+            {person.subject && (
+              <p className="text-[10px] text-[var(--th-text-dim)]">
+                {person.subject}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-4 text-[9px] tracking-[0.2em]">
+          {busy && (
+            <span className="flex items-center gap-1.5 text-[var(--th-accent)]">
+              <span
+                aria-hidden="true"
+                className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--th-accent)]"
+              />
+              TRANSCRIPTION ACTIVE…
+            </span>
+          )}
+
+          <div className="flex items-center gap-1.5 text-[var(--th-danger)]">
+            <span
+              aria-hidden="true"
+              className="inline-block h-2 w-2 animate-pulse rounded-full bg-[var(--th-danger)] shadow-[0_0_8px_var(--th-glow-danger)]"
+            />
+            <span className="font-bold">REC · LIVE CHAMBER</span>
+          </div>
+        </div>
+      </header>
+
+      {/* Intro narration strip if present */}
+      {person.interview_intro && (
+        <div className="relative z-20 border-b border-[var(--th-line)] bg-[var(--th-surface)]/60 px-4 py-2 text-xs text-[var(--th-text-dim)] sm:px-6">
+          <span className="mr-2 font-bold tracking-widest text-[var(--th-thread)]">
+            RECORDING PREAMBLE:
+          </span>
+          <span className="italic text-[var(--th-text-bright)]">
+            &ldquo;{person.interview_intro}&rdquo;
+          </span>
+        </div>
+      )}
+
+      {/* Error notification banner */}
+      {error && (
+        <div
+          role="alert"
+          className="relative z-30 mx-4 mt-3 rounded border border-[var(--th-danger)] bg-[var(--th-night-soft)] p-3 text-xs text-[var(--th-danger)] shadow-[0_0_20px_var(--th-glow-danger)] sm:mx-6"
+        >
+          <strong className="tracking-wider">AUDIO WIRE INTERCEPTION FAULT:</strong> {error}
+        </div>
+      )}
+
+      {/* Main room layout: Left is Cinematic Chamber, Right is Questions Rail */}
+      <div className="relative z-10 flex flex-col lg:h-[calc(100vh-68px)] lg:flex-row">
+        {/* ===================================================================
+            Left: The Interrogation Chamber Scene
+            =================================================================== */}
+        <div className="relative flex min-h-[420px] flex-1 flex-col items-center justify-end overflow-hidden lg:min-h-0">
+          {/* Wide backdrop photograph if supplied */}
+          {person.interview_room_url && (
+            <img
+              src={person.interview_room_url}
+              alt="Interrogation room backdrop"
+              className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-35"
+            />
+          )}
+
+          {/* Two-way mirror wall behind the subject */}
+          <div
+            aria-hidden="true"
+            className="interview-mirror pointer-events-none absolute inset-x-8 top-12 z-0 h-[52%] max-w-4xl mx-auto rounded opacity-45"
+          >
+            <div className="absolute inset-2 border border-[var(--th-line)] opacity-35" />
+            <div className="absolute top-3 left-4 font-mono text-[8px] tracking-[0.3em] text-[var(--th-text-faint)]">
+              OBSERVATION PANE // POLARIZED 2-WAY MIRROR
+            </div>
+          </div>
+
+          {/* Overhead industrial lamp fixture */}
+          <div aria-hidden="true" className="pointer-events-none absolute top-0 z-20 flex flex-col items-center">
+            {/* Lamp cord */}
+            <div className="h-10 w-0.5 bg-[var(--th-line)] sm:h-14" />
+            {/* Metal lampshade fixture */}
+            <div className="h-6 w-16 rounded-t-sm border border-[var(--th-line)] bg-[var(--th-night-soft)] shadow-[0_4px_12px_var(--th-scan)] sm:w-20" />
+            <div className="h-1.5 w-12 rounded-b-sm bg-[var(--th-accent)]/80 shadow-[0_0_12px_var(--th-glow-strong)]" />
+          </div>
+
+          {/* Overhead hard cone light beam */}
+          <div aria-hidden="true" className="interview-lamp-cone pointer-events-none absolute inset-0 z-10" />
+          <div aria-hidden="true" className="interview-beam-shaft pointer-events-none absolute inset-x-0 top-12 z-10 h-[80%]" />
+
+          {/* Heavy darkness vignette around edges */}
+          <div aria-hidden="true" className="interview-vignette pointer-events-none absolute inset-0 z-10" />
+
+          {/* The seated person in the center */}
+          <div className="relative z-20 flex w-full justify-center pb-2">
+            {person.interview_figure_url ? (
+              <img
+                src={person.interview_figure_url}
+                alt={`Subject ${person.title} seated at the interview table`}
+                className="relative z-20 max-h-[50vh] w-auto object-contain object-bottom drop-shadow-[0_0_24px_var(--th-scan)] sm:max-h-[58vh] lg:max-h-[64vh]"
+              />
+            ) : (
+              <SeatedPlaceholder name={person.title} />
+            )}
+          </div>
+
+          {/* Plain interrogation table in the foreground */}
+          <div aria-hidden="true" className="interview-table relative z-20 h-16 w-full sm:h-20" />
+        </div>
+
+        {/* ===================================================================
+            Right: Prepared Questions Rail
+            =================================================================== */}
+        <aside
+          aria-label="Prepared lines of questioning"
+          className="relative z-20 flex flex-col border-t border-[var(--th-line)] bg-[var(--th-night-soft)]/95 lg:w-[400px] lg:border-t-0 lg:border-l xl:w-[440px]"
+        >
+          {/* Rail header telemetry */}
+          <div className="border-b border-[var(--th-line)] p-4 sm:p-5">
+            <div className="flex items-center justify-between text-[9px] tracking-[0.24em] text-[var(--th-text-dim)]">
+              <span className="font-bold text-[var(--th-thread)]">
+                INTERROGATION LINES
+              </span>
+              <span>
+                {askedCount} OF {questions.length} PUT
+              </span>
+            </div>
+
+            <h2 className="mt-1 text-sm font-bold tracking-wider text-[var(--th-text-bright)]">
+              PREPARED QUESTIONS
+            </h2>
+
+            {/* Overall status badge */}
+            <div className="mt-2.5 flex items-center justify-between rounded border border-[var(--th-line)] bg-[var(--th-night)] px-3 py-1.5 text-[9px] tracking-wider">
+              <span className="text-[var(--th-text-dim)]">TESTIMONY RECORD</span>
+              {allAsked ? (
+                <span className="font-bold text-[var(--th-accent)]">
+                  ✓ ALL LINES EXHAUSTED
+                </span>
+              ) : (
+                <span className="text-[var(--th-text-bright)]">
+                  {questions.length - askedCount} REMAINING
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* Questions list */}
+          <div className="flex-1 overflow-y-auto p-4 sm:p-5">
+            {questions.length === 0 ? (
+              <div className="rounded border border-[var(--th-line)] bg-[var(--th-surface)] p-5 text-left text-xs">
+                <p className="font-bold text-[var(--th-text-bright)]">
+                  NO LINES OF QUESTIONING AUTHORISED
+                </p>
+                <p className="mt-2 leading-relaxed text-[var(--th-text-dim)]">
+                  No interrogation questions have been released for {person.title} yet. Additional lines
+                  unlock as evidence and locks are cracked at the desk.
+                </p>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-3.5">
+                {questions.map((q, index) => {
+                  const isAsked = asked.has(q.id);
+                  return (
+                    <button
+                      key={q.id}
+                      type="button"
+                      onClick={() => onAsk(q)}
+                      aria-label={`Ask line ${index + 1}: ${q.question}${isAsked ? " (Previously asked - view recorded statement)" : ""}`}
+                      className={`group relative flex flex-col justify-between rounded border p-3.5 text-left transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-[var(--th-accent)] ${
+                        isAsked
+                          ? "border-[var(--th-line)] border-l-4 border-l-[var(--th-accent-soft)] bg-[var(--th-night)] text-[var(--th-text-dim)] hover:border-[var(--th-accent)]"
+                          : "border-[var(--th-line)] bg-[var(--th-surface)] text-[var(--th-text-bright)] shadow-[0_0_12px_var(--th-scan)] hover:border-[var(--th-accent)] hover:shadow-[0_0_16px_var(--th-glow)]"
+                      }`}
+                    >
+                      {/* Top meta tags */}
+                      <div className="flex items-center justify-between text-[9px] tracking-wider">
+                        <span className="font-bold text-[var(--th-thread)]">
+                          LINE 0{index + 1}
+                        </span>
+
+                        <span
+                          className={`rounded px-1.5 py-0.5 text-[8px] font-bold tracking-widest ${
+                            isAsked
+                              ? "bg-[var(--th-night-soft)] text-[var(--th-accent)]"
+                              : "bg-[var(--th-night-soft)] text-[var(--th-text-faint)] group-hover:text-[var(--th-accent)]"
+                          }`}
+                        >
+                          {isAsked ? "✓ RECORDED" : "[PUT QUESTION]"}
+                        </span>
+                      </div>
+
+                      {/* Question text */}
+                      <p
+                        className={`mt-2 text-xs leading-relaxed transition-colors ${
+                          isAsked
+                            ? "text-[var(--th-text-dim)] group-hover:text-[var(--th-text-bright)]"
+                            : "font-semibold text-[var(--th-text-bright)] group-hover:text-[var(--th-accent)]"
+                        }`}
+                      >
+                        &ldquo;{q.question}&rdquo;
+                      </p>
+
+                      {/* Bottom action prompt */}
+                      <div className="mt-3 flex items-center justify-between border-t border-[var(--th-line)] pt-2 text-[9px]">
+                        <span className="text-[var(--th-text-faint)]">
+                          {isAsked ? "STATEMENT ON FILE" : "SUBJECT UNDER OATH"}
+                        </span>
+                        <span
+                          className={`font-bold transition-transform duration-150 group-hover:translate-x-1 ${
+                            isAsked ? "text-[var(--th-accent-soft)]" : "text-[var(--th-accent)]"
+                          }`}
+                        >
+                          {isAsked ? "REVIEW STATEMENT ›" : "ASK QUESTION ›"}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </aside>
+      </div>
+
+      {/* =====================================================================
+          The Answer Card Modal (Controlled by `open` prop)
+          ===================================================================== */}
+      {open && (
+        <div
+          role="presentation"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              onClose();
+            }
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[var(--th-night)]/85 p-4 backdrop-blur-md sm:p-6"
+        >
+          <div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="interview-answer-heading"
+            onClick={(e) => e.stopPropagation()}
+            className="relative flex w-full max-w-3xl flex-col items-center gap-6 sm:flex-row sm:items-end"
+          >
+            {/* Cutout figure standing beside the answer card */}
+            <div className="interview-cutout-enter hidden shrink-0 items-end justify-center sm:flex sm:w-48 md:w-60 lg:w-72">
+              {person.interview_figure_url ? (
+                <img
+                  src={person.interview_figure_url}
+                  alt={`Standing cut-out of ${person.title}`}
+                  className="max-h-[75vh] w-full object-contain object-bottom drop-shadow-[0_0_24px_var(--th-scan)]"
+                />
+              ) : (
+                <CutoutPlaceholder name={person.title} />
+              )}
+            </div>
+
+            {/* Answer Card */}
+            <div className="interview-card flex max-h-[85vh] w-full flex-1 flex-col overflow-hidden rounded p-5 sm:p-7">
+              {/* Card header */}
+              <div className="flex items-start justify-between border-b border-[var(--th-line)] pb-3">
+                <div>
+                  <p className="text-[9px] font-bold tracking-[0.26em] text-[var(--th-thread)]">
+                    RECORDED TESTIMONY // {person.title.toUpperCase()}
+                  </p>
+                  <h3
+                    id="interview-answer-heading"
+                    className="mt-1 text-xs font-bold tracking-wider text-[var(--th-text-bright)]"
+                  >
+                    Q: &ldquo;{open.question}&rdquo;
+                  </h3>
+                </div>
+
+                <button
+                  ref={closeBtnRef}
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close answer card"
+                  className="ml-2 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded border border-[var(--th-line)] text-sm font-bold text-[var(--th-text-dim)] transition hover:border-[var(--th-accent)] hover:text-[var(--th-accent)] focus:outline-none focus:ring-1 focus:ring-[var(--th-accent)]"
+                >
+                  ✕
+                </button>
+              </div>
+
+              {/* Card body: handles very long answers cleanly with internal scroll */}
+              <div className="mt-4 max-h-[50vh] overflow-y-auto pr-1">
+                {/* Subject statement */}
+                <div className="dossier-body whitespace-pre-wrap text-sm leading-relaxed text-[var(--th-ink)] sm:text-base">
+                  &ldquo;{open.answer}&rdquo;
+                </div>
+
+                {/* Behavioral Tell: subtle, quiet observation */}
+                {open.tell && (
+                  <div className="mt-5 rounded border-l-2 border-[var(--th-thread)] bg-[var(--th-night-soft)]/70 p-3.5 text-xs">
+                    <div className="flex items-center gap-2 text-[9px] font-bold tracking-[0.2em] text-[var(--th-label)]">
+                      <span
+                        aria-hidden="true"
+                        className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--th-thread)]"
+                      />
+                      PHYSICAL OBSERVATION // BEHAVIOURAL TELL
+                    </div>
+                    <p className="mt-1.5 italic text-[var(--th-mute-warm)]">
+                      &ldquo;{open.tell}&rdquo;
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* Card footer */}
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--th-line)] pt-4">
+                <span className="text-[9px] tracking-wider text-[var(--th-text-faint)]">
+                  TESTIMONY ENTERED INTO CASE REGISTER
+                </span>
+
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="btn btn-primary text-xs"
+                >
+                  DISMISS STATEMENT ›
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
+  );
+}

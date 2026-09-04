@@ -1,0 +1,302 @@
+"use client";
+
+/* eslint-disable @next/next/no-img-element -- these are remote Supabase
+   Storage URLs and the project configures no remotePatterns, so
+   next/image would refuse them at runtime. Plain <img> is deliberate. */
+
+import type { Folder } from "@/lib/types";
+
+export type InterviewGridProps = {
+  people: Folder[];
+  busy: boolean;
+  error: string | null;
+  onOpen: (personId: string) => void;
+  onBack: () => void;
+};
+
+/**
+ * Atmospheric placeholder when a subject has no figure portrait attached yet.
+ * Avoids looking broken by rendering as an encrypted biometric scan wireframe.
+ */
+function FigurePlaceholder({ name }: { name: string }) {
+  return (
+    <div
+      aria-label={`Biometric silhouette placeholder for ${name}`}
+      className="interview-silhouette relative flex h-48 w-full items-center justify-center overflow-hidden rounded bg-[var(--th-night-soft)] sm:h-56"
+    >
+      {/* Reticle grid */}
+      <svg
+        viewBox="0 0 100 100"
+        className="h-full w-full opacity-35 stroke-[var(--th-line)] fill-none"
+        aria-hidden="true"
+      >
+        <circle cx="50" cy="40" r="32" strokeDasharray="3 3" strokeWidth="0.75" />
+        <circle cx="50" cy="40" r="20" strokeWidth="0.5" />
+        <line x1="15" y1="40" x2="85" y2="40" strokeWidth="0.5" />
+        <line x1="50" y1="10" x2="50" y2="70" strokeWidth="0.5" />
+
+        {/* Head and shoulders biometric wireframe */}
+        <circle cx="50" cy="34" r="14" className="stroke-[var(--th-thread)]" strokeWidth="1.2" />
+        <path
+          d="M26 78 C26 58 40 54 50 54 C60 54 74 58 74 78"
+          className="stroke-[var(--th-thread)]"
+          strokeWidth="1.2"
+        />
+      </svg>
+
+      {/* Surveillance stamp */}
+      <div className="absolute inset-x-0 bottom-2 text-center font-mono text-[8px] tracking-[0.24em] text-[var(--th-text-faint)]">
+        BIOMETRIC SCAN // ARCHIVE PENDING
+      </div>
+    </div>
+  );
+}
+
+export default function InterviewGrid({
+  people,
+  busy,
+  error,
+  onOpen,
+  onBack,
+}: InterviewGridProps) {
+  const suspectCount = people.filter((p) => p.is_suspect).length;
+
+  return (
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-[var(--th-night)] px-4 py-6 text-[var(--th-text)] sm:px-6 sm:py-8 lg:px-10 font-mono">
+      {/* Corner vignette for ambient darkness */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_50%_15%,var(--th-glow)_0%,transparent_65%)]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl">
+        {/* Header telemetry and back navigation */}
+        <header className="border-b border-[var(--th-line)] pb-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-[9px] tracking-[0.24em] text-[var(--th-text-dim)]">
+            <div className="flex items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="inline-block h-2 w-2 rounded-full bg-[var(--th-accent)] shadow-[0_0_8px_var(--th-glow)]"
+              />
+              <span className="font-bold text-[var(--th-accent)]">
+                INTERROGATION WING // DETENTION FACILITY
+              </span>
+              <span className="text-[var(--th-text-faint)]">|</span>
+              <span>RESTRICTED ACCESS</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={onBack}
+              aria-label="Return to case desk"
+              className="inline-flex items-center gap-2 rounded border border-[var(--th-brass)] bg-[var(--th-night-soft)] px-3 py-1.5 text-[10px] font-bold tracking-[0.2em] text-[var(--th-brass-lit)] transition duration-200 hover:border-[var(--th-brass-lit)] hover:bg-[var(--th-surface)] hover:text-[var(--th-text-bright)] focus:outline-none focus:ring-1 focus:ring-[var(--th-brass-lit)]"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-3 w-3 stroke-current fill-none"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
+                <line x1="19" y1="12" x2="5" y2="12" />
+                <polyline points="12 19 5 12 12 5" />
+              </svg>
+              RETURN TO DESK
+            </button>
+          </div>
+
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-[10px] tracking-[0.3em] text-[var(--th-thread)]">
+                AVAILABLE SUBJECTS // DIRECT TESTIMONY
+              </p>
+              <h1 className="mt-1 text-2xl font-extrabold tracking-[0.18em] text-[var(--th-text-bright)] sm:text-3xl">
+                INTERVIEW DIRECTORY
+              </h1>
+              <p className="mt-1 text-xs text-[var(--th-text-dim)]">
+                Select an operative or person of interest to proceed to their interrogation room.
+              </p>
+            </div>
+
+            {/* Counts readout */}
+            <div className="flex items-center gap-4 rounded border border-[var(--th-line)] bg-[var(--th-surface)] px-3.5 py-2 text-[10px] tracking-widest text-[var(--th-text-dim)]">
+              <span>CLEARED: <strong className="text-[var(--th-text-bright)]">{people.length}</strong></span>
+              <span className="text-[var(--th-text-faint)]">/</span>
+              <span>SUSPECTS: <strong className="text-[var(--th-danger)]">{suspectCount}</strong></span>
+            </div>
+          </div>
+        </header>
+
+        {/* Error alert */}
+        {error && (
+          <div
+            role="alert"
+            className="mt-6 rounded border border-[var(--th-danger)] bg-[var(--th-night-soft)] p-4 text-xs text-[var(--th-danger)] shadow-[0_0_20px_var(--th-glow-danger)]"
+          >
+            <p className="font-bold tracking-wider">
+              COMMUNICATION FAULT // INTERROGATION LOG ENTRY FAILED
+            </p>
+            <p className="mt-1 text-[11px] text-[var(--th-text-dim)]">{error}</p>
+          </div>
+        )}
+
+        {/* Main section */}
+        <section aria-label="Released interview subjects" className="mt-8">
+          {busy ? (
+            /* Busy state */
+            <div className="flex flex-col items-center justify-center py-24 text-center">
+              <div
+                aria-hidden="true"
+                className="h-10 w-10 animate-spin rounded border-2 border-[var(--th-thread)] border-t-transparent shadow-[0_0_16px_var(--th-glow-signal)]"
+              />
+              <p className="mt-5 text-xs tracking-[0.3em] text-[var(--th-accent)]">
+                RETRIEVING DETENTION DOSSIERS…
+              </p>
+              <p className="mt-1 text-[10px] tracking-widest text-[var(--th-text-dim)]">
+                QUERYING DETENTION CHAMBER AVAILABILITY OVER SECURE BUS
+              </p>
+            </div>
+          ) : people.length === 0 ? (
+            /* Empty state */
+            <div className="flex flex-col items-center justify-center py-16 text-center">
+              <div className="w-full max-w-lg rounded border border-[var(--th-line)] bg-[var(--th-surface)] p-8 text-left shadow-[0_0_24px_var(--th-scan)] sm:p-10">
+                <div className="flex items-center justify-between border-b border-[var(--th-line)] pb-2 text-[9px] tracking-widest text-[var(--th-text-dim)]">
+                  <span className="text-[var(--th-thread)]">DETENTION LOG // 0x00</span>
+                  <span>STATUS: EMPTY</span>
+                </div>
+                <h2 className="mt-4 text-sm font-bold tracking-wider text-[var(--th-text-bright)]">
+                  NO SUBJECTS CURRENTLY RELEASED FOR INTERVIEW
+                </h2>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--th-text-dim)]">
+                  The lead investigator or story directives have not cleared any persons of interest
+                  for questioning yet. As suspects and witnesses are identified, their rooms will appear
+                  in this roster.
+                </p>
+                <div className="mt-6 flex justify-start">
+                  <button
+                    type="button"
+                    onClick={onBack}
+                    className="inline-flex items-center gap-2 rounded border border-[var(--th-accent)] bg-[var(--th-night-soft)] px-4 py-2 text-xs font-bold tracking-widest text-[var(--th-accent)] transition hover:bg-[var(--th-accent)] hover:text-[var(--th-night)]"
+                  >
+                    RETURN TO INVESTIGATION DESK ›
+                  </button>
+                </div>
+              </div>
+            </div>
+          ) : (
+            /* Grid of available people */
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-6">
+              {people.map((person) => {
+                const isSuspect = person.is_suspect;
+                return (
+                  <button
+                    key={person.id}
+                    type="button"
+                    onClick={() => onOpen(person.id)}
+                    aria-label={`Enter interview room for ${person.title}${person.subject ? `, ${person.subject}` : ""}`}
+                    className="group relative flex flex-col justify-between overflow-hidden rounded border border-[var(--th-line)] bg-[var(--th-surface)] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--th-accent)] hover:shadow-[0_0_20px_var(--th-glow)] focus:border-[var(--th-accent)] focus:outline-none focus:ring-1 focus:ring-[var(--th-accent)]"
+                  >
+                    {/* Corner targeting brackets */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-px -left-px h-2.5 w-2.5 border-t-2 border-l-2 border-[var(--th-thread)] opacity-50 transition-opacity group-hover:opacity-100"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -top-px -right-px h-2.5 w-2.5 border-t-2 border-r-2 border-[var(--th-thread)] opacity-50 transition-opacity group-hover:opacity-100"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -bottom-px -left-px h-2.5 w-2.5 border-b-2 border-l-2 border-[var(--th-thread)] opacity-50 transition-opacity group-hover:opacity-100"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -bottom-px -right-px h-2.5 w-2.5 border-b-2 border-r-2 border-[var(--th-thread)] opacity-50 transition-opacity group-hover:opacity-100"
+                    />
+
+                    <div>
+                      {/* Card meta header */}
+                      <div className="flex items-center justify-between border-b border-[var(--th-line)] pb-2 text-[9px] tracking-wider text-[var(--th-text-dim)]">
+                        <span className="flex items-center gap-1.5 font-bold text-[var(--th-thread)]">
+                          <span
+                            aria-hidden="true"
+                            className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--th-thread)]"
+                          />
+                          INTERVIEW CLEARED
+                        </span>
+                        <span>{person.cover_label ?? "DOSSIER"}</span>
+                      </div>
+
+                      {/* Portrait figure or atmospheric placeholder */}
+                      <div className="mt-3">
+                        {person.interview_figure_url ? (
+                          <div className="relative flex h-48 w-full items-center justify-center overflow-hidden rounded bg-[var(--th-night-soft)] sm:h-56">
+                            <img
+                              src={person.interview_figure_url}
+                              alt={`Figure of ${person.title}`}
+                              loading="lazy"
+                              className="h-full w-full object-contain object-bottom transition-transform duration-300 group-hover:scale-105"
+                            />
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,var(--th-night)_100%)] opacity-40"
+                            />
+                          </div>
+                        ) : (
+                          <FigurePlaceholder name={person.title} />
+                        )}
+                      </div>
+
+                      {/* Name, category, and classification */}
+                      <div className="mt-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`rounded border px-1.5 py-0.5 text-[8px] font-bold tracking-widest ${
+                              isSuspect
+                                ? "border-[var(--th-danger)] bg-[var(--th-night-soft)] text-[var(--th-danger)]"
+                                : "border-[var(--th-accent-soft)] bg-[var(--th-night-soft)] text-[var(--th-accent)]"
+                            }`}
+                          >
+                            {isSuspect ? "PRIORITY SUSPECT" : "PERSON OF INTEREST"}
+                          </span>
+                          <span className="text-[8px] text-[var(--th-text-faint)]">
+                            ROOM WAITING
+                          </span>
+                        </div>
+
+                        <h2 className="mt-2 text-base font-bold tracking-wider text-[var(--th-text-bright)] transition-colors group-hover:text-[var(--th-accent)]">
+                          {person.title}
+                        </h2>
+
+                        {person.subject && (
+                          <p className="mt-0.5 line-clamp-1 text-xs text-[var(--th-text-dim)]">
+                            {person.subject}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Card CTA footer */}
+                    <div className="mt-4 flex items-center justify-between border-t border-[var(--th-line)] pt-2 text-[10px] text-[var(--th-text-dim)]">
+                      <span className="text-[var(--th-text-faint)]">STAGE: ADMISSIBLE</span>
+                      <span className="font-bold text-[var(--th-accent)] transition-transform duration-150 group-hover:translate-x-1">
+                        ENTER ROOM ›
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        {/* Footer telemetry */}
+        <footer className="mt-12 border-t border-[var(--th-line)] pt-4 text-[9px] tracking-widest text-[var(--th-text-faint)]">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span>MYSTERY NIGHTS DETENTION FACILITY // RECORDING SYSTEM ACTIVE</span>
+            <span>EVIDENCE ADMISSIBLE UNDER MARTIAL JURISDICTION</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+  );
+}

@@ -4,6 +4,7 @@ import { createServerClient } from "@supabase/ssr";
 /** Everything behind the front door. */
 const PROTECTED = [
   "/table",
+  "/interviews",
   "/folder",
   "/floorplan",
   "/lock",
@@ -17,6 +18,7 @@ const PROTECTED = [
 /** Screens that make no sense until you're on a case. */
 const NEEDS_CASE = [
   "/table",
+  "/interviews",
   "/folder",
   "/floorplan",
   "/lock",
@@ -123,6 +125,7 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     "/table/:path*",
+    "/interviews/:path*",
     "/folder/:path*",
     "/floorplan/:path*",
     "/lock/:path*",
