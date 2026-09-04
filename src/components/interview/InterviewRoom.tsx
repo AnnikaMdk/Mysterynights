@@ -4,7 +4,7 @@
    Storage URLs and the project configures no remotePatterns, so
    next/image would refuse them at runtime. Plain <img> is deliberate. */
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { Folder, InterviewQuestion } from "@/lib/types";
 
 export type InterviewRoomProps = {
@@ -23,6 +23,79 @@ export type InterviewRoomProps = {
  * Seated silhouette when no photograph figure is available.
  * Keeps the room cinematic and lit rather than broken.
  */
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(onChange: () => void) {
+  const query = window.matchMedia(REDUCED_MOTION);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+function getReducedMotion() {
+  return window.matchMedia(REDUCED_MOTION).matches;
+}
+
+/**
+ * Reveals a string a character at a time, the way it would be said.
+ *
+ * Returns the whole thing at once for anyone who has asked for reduced
+ * motion, and `skip()` finishes it immediately — nobody should have to sit
+ * through an animation to re-read an answer they have already heard.
+ *
+ * The duration is capped rather than fixed per character: a two-line answer
+ * and a two-hundred-word one both need to land in about the same time, or
+ * the long ones become a chore.
+ */
+function useTyped(text: string, key: string) {
+  const reduced = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotion,
+    // The server has no media query to ask, and answering "reduced" there
+    // means the first paint carries the whole answer either way — which is
+    // the safe direction to be wrong in.
+    () => true,
+  );
+
+  /**
+   * The key travels with the count so that a new question starts from zero
+   * without anything having to reset it. Clearing a separate counter would
+   * mean a setState in the effect body, which React now warns about, and the
+   * warning is right — it is a second render before the first has painted.
+   */
+  const [progress, setProgress] = useState({ key: "", count: 0 });
+  const count = progress.key === key ? progress.count : 0;
+
+  useEffect(() => {
+    if (reduced || !text) return;
+
+    // ~55 characters a second, but never longer than about three seconds:
+    // a two-line answer and a two-hundred-word one should land in roughly
+    // the same time, or the long ones become a chore to sit through.
+    const step = Math.max(1, Math.ceil(text.length / 165));
+
+    const id = setInterval(() => {
+      setProgress((p) => {
+        const at = p.key === key ? p.count : 0;
+        if (at >= text.length) {
+          clearInterval(id);
+          return p;
+        }
+        return { key, count: Math.min(text.length, at + step) };
+      });
+    }, 18);
+
+    return () => clearInterval(id);
+  }, [text, key, reduced]);
+
+  const done = reduced || count >= text.length;
+
+  return {
+    shown: done ? text : text.slice(0, count),
+    done,
+    skip: () => setProgress({ key, count: text.length }),
+  };
+}
+
 function SeatedPlaceholder({ name }: { name: string }) {
   return (
     <div
@@ -108,6 +181,10 @@ export default function InterviewRoom({
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const prevOpenIdRef = useRef<string | null>(null);
+
+  // Called unconditionally, with empty strings when no card is open — the
+  // card itself is rendered conditionally and a hook cannot live in there.
+  const typed = useTyped(open?.answer ?? "", open?.id ?? "");
 
   // Focus management on open/close
   useEffect(() => {
@@ -278,7 +355,7 @@ export default function InterviewRoom({
             <img
               src={person.interview_room_url}
               alt="Interrogation room backdrop"
-              className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-35"
+              className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-60"
             />
           )}
 
@@ -315,7 +392,7 @@ export default function InterviewRoom({
               <img
                 src={person.interview_figure_url}
                 alt={`Subject ${person.title} seated at the interview table`}
-                className="relative z-20 max-h-[50vh] w-auto object-contain object-bottom drop-shadow-[0_0_24px_var(--th-scan)] sm:max-h-[58vh] lg:max-h-[64vh]"
+                className="relative z-20 max-h-[62vh] w-auto object-contain object-bottom drop-shadow-[0_0_24px_var(--th-scan)] sm:max-h-[70vh] lg:max-h-[78vh]"
               />
             ) : (
               <SeatedPlaceholder name={person.title} />
@@ -460,7 +537,7 @@ export default function InterviewRoom({
               onClose();
             }
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[var(--th-night)]/85 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[var(--th-night)]/60 p-4 backdrop-blur-sm sm:p-6"
         >
           <div
             ref={dialogRef}
@@ -471,12 +548,12 @@ export default function InterviewRoom({
             className="relative flex w-full max-w-3xl flex-col items-center gap-6 sm:flex-row sm:items-end"
           >
             {/* Cutout figure standing beside the answer card */}
-            <div className="interview-cutout-enter hidden shrink-0 items-end justify-center sm:flex sm:w-48 md:w-60 lg:w-72">
+            <div className="interview-cutout-enter hidden shrink-0 items-end justify-center sm:flex sm:w-60 md:w-80 lg:w-[26rem]">
               {person.interview_figure_url ? (
                 <img
                   src={person.interview_figure_url}
                   alt={`Standing cut-out of ${person.title}`}
-                  className="max-h-[75vh] w-full object-contain object-bottom drop-shadow-[0_0_24px_var(--th-scan)]"
+                  className="max-h-[86vh] w-full object-contain object-bottom drop-shadow-[0_0_30px_var(--th-scan)]"
                 />
               ) : (
                 <CutoutPlaceholder name={person.title} />
@@ -510,16 +587,45 @@ export default function InterviewRoom({
                 </button>
               </div>
 
-              {/* Card body: handles very long answers cleanly with internal scroll */}
-              <div className="mt-4 max-h-[50vh] overflow-y-auto pr-1">
-                {/* Subject statement */}
-                <div className="dossier-body whitespace-pre-wrap text-sm leading-relaxed text-[var(--th-ink)] sm:text-base">
-                  &ldquo;{open.answer}&rdquo;
+              {/* Card body: handles very long answers cleanly with internal scroll.
+                  Clicking it finishes the typing rather than waiting it out. */}
+              <div
+                className="mt-4 max-h-[50vh] overflow-y-auto pr-1"
+                onClick={typed.done ? undefined : typed.skip}
+              >
+                {/* Subject statement.
+                    Three layers, because typing a string into an element
+                    reflows the card on every character and the answer would
+                    jitter as it wrapped:
+                      - the full text, invisible, holds the final height
+                      - the typed text sits over it
+                      - the full text again, for a screen reader, which should
+                        get the answer at once rather than a letter at a time
+                    Only the third is exposed to assistive tech. */}
+                <div className="dossier-body relative text-sm leading-relaxed text-[var(--th-ink)] sm:text-base">
+                  <span aria-hidden="true" className="invisible whitespace-pre-wrap">
+                    &ldquo;{open.answer}&rdquo;
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 whitespace-pre-wrap"
+                  >
+                    &ldquo;{typed.shown}
+                    {!typed.done && (
+                      <span className="interview-caret" aria-hidden="true">
+                        ▍
+                      </span>
+                    )}
+                    {typed.done && <>&rdquo;</>}
+                  </span>
+                  <span className="sr-only">&ldquo;{open.answer}&rdquo;</span>
                 </div>
 
-                {/* Behavioral Tell: subtle, quiet observation */}
-                {open.tell && (
-                  <div className="mt-5 rounded border-l-2 border-[var(--th-thread)] bg-[var(--th-night-soft)]/70 p-3.5 text-xs">
+                {/* Behavioral Tell: subtle, quiet observation. Held back until
+                    they have finished speaking — it is something you notice
+                    while listening, not before. */}
+                {open.tell && typed.done && (
+                  <div className="interview-tell-in mt-5 rounded border-l-2 border-[var(--th-thread)] bg-[var(--th-night-soft)]/70 p-3.5 text-xs">
                     <div className="flex items-center gap-2 text-[9px] font-bold tracking-[0.2em] text-[var(--th-label)]">
                       <span
                         aria-hidden="true"

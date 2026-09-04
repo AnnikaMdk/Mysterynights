@@ -1626,6 +1626,17 @@
   }
 
   /* Answer card modal surface */
+  /* The cursor that sits at the end of what has been said so far. */
+  .interview-caret {
+    color: var(--th-accent);
+    animation: interviewCaret 900ms steps(2, start) infinite;
+  }
+
+  /* The tell, arriving once they have stopped talking. */
+  .interview-tell-in {
+    animation: interviewTellIn 320ms ease-out backwards;
+  }
+
   .interview-card {
     background-color: var(--th-surface);
     border: 1px solid var(--th-line);
@@ -1684,10 +1695,22 @@
   }
 }
 
+@keyframes interviewCaret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes interviewTellIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .interview-lamp-cone,
   .interview-beam-shaft,
   .interview-card,
+  .interview-caret,
+  .interview-tell-in,
   .interview-cutout-enter {
     animation: none !important;
     transform: none !important;
