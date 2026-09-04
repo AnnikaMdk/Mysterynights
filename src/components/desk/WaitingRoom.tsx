@@ -16,6 +16,12 @@ type Seat = { player: Player; seated: boolean };
  * case now lands here, and the game manager opens it for the whole table at
  * once.
  *
+ * The button says READY, and the column behind it is seated_at rather than
+ * anything named ready — mark_ready() and session_ready already mean
+ * something else: "I am done with what I have, move the story on". They
+ * cannot be the same flag. This one is only ever true before the case opens,
+ * and the other is wiped every time a beat fires.
+ *
  * It also does double duty as the pause screen. The two states are the same
  * screen with different words: nothing has begun, or nothing is moving. In
  * both, the case is somewhere else and the only thing to do is wait, so a
@@ -124,7 +130,7 @@ export default function WaitingRoom({ session }: { session: Session }) {
         <p className="dossier-body mt-4 max-w-md text-[var(--th-text-dim)]">
           {paused
             ? "Everything is exactly where you left it. The board, the files, what you had already worked out — none of it has gone anywhere. Back shortly."
-            : "Nobody starts until everybody starts. Sit down below when you are ready, and the case opens for the whole table at once."}
+            : "Nobody starts until everybody starts. Mark yourself ready below, and the case opens for the whole table at once."}
         </p>
 
         {!paused && (
@@ -164,7 +170,7 @@ export default function WaitingRoom({ session }: { session: Session }) {
                   seated ? "text-[var(--th-ok)]" : "text-[var(--th-mute)]"
                 }`}
               >
-                {seated ? "SEATED" : "ARRIVING"}
+                {seated ? "READY" : "WAITING"}
               </span>
             </li>
           ))}
@@ -182,15 +188,11 @@ export default function WaitingRoom({ session }: { session: Session }) {
               disabled={busy}
               className={`mt-8 ${me?.seated ? "btn btn-ghost" : "btn btn-primary"}`}
             >
-              {busy
-                ? "…"
-                : me?.seated
-                  ? "ACTUALLY, NOT YET"
-                  : "I AM SEATED"}
+              {busy ? "…" : me?.seated ? "NOT YET" : "READY"}
             </button>
 
             <p className="typewriter mt-6 text-[9px] tracking-[0.2em] text-[var(--th-mute)]">
-              {seatedCount} OF {seats.length} SEATED · WAITING ON THE GAME
+              {seatedCount} OF {seats.length} READY · WAITING ON THE GAME
               MANAGER TO OPEN THE CASE
             </p>
           </>
