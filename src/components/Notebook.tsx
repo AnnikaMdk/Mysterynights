@@ -134,7 +134,10 @@ export default function Notebook({
               an absolutely-positioned textarea inside it, so it has no
               intrinsic height of its own — give the pad only a max-height and
               the whole writing area collapses to nothing. */}
-          <div className="animate-[riseIn_.3s_ease-out] relative flex h-[min(88vh,44rem)] w-full max-w-2xl rotate-[-0.6deg] flex-col rounded-[3px] border border-[var(--th-note-edge)]/40 shadow-[0_30px_70px_rgba(0,0,0,.9)] [perspective:2200px]">
+          {/* paper-noir: a note is a thing somebody wrote by hand and put in
+              the file. The terminal theme does not reach inside it — see the
+              block of that name in globals.css. */}
+          <div className="paper-noir animate-[riseIn_.3s_ease-out] relative flex h-[min(88vh,44rem)] w-full max-w-2xl rotate-[-0.6deg] flex-col rounded-[3px] border border-[var(--th-note-edge)]/40 shadow-[0_30px_70px_rgba(0,0,0,.9)] [perspective:2200px]">
             {/* The cover, coming up off the leaf. Unmounted the moment it has
                 finished so it can't sit invisibly over the writing area and
                 swallow clicks. */}

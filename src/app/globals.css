@@ -993,6 +993,70 @@
   }
 
   /* ------------------------------------------------------------------------
+     Paper stays paper.
+
+     Notes and evidence are physical objects in the fiction — somebody wrote
+     them by hand and put them in the file. A terminal does not change that,
+     and rendering a handwritten note as a lit panel loses the one thing that
+     made it feel handled rather than displayed. So these two keep the 1947
+     stock under every theme.
+
+     It works by re-declaring the tokens on a container: custom properties
+     inherit, so everything inside reads noir values without knowing a theme
+     exists. That is the whole reason the palette is tokens rather than
+     classes — a subtree can opt out with no component changing at all.
+
+     The [data-theme] texture overrides further down are selector-based rather
+     than token-based, so those are undone explicitly at the end of this
+     block. Equal specificity, later in the file, so this wins.
+     ---------------------------------------------------------------------- */
+
+  .paper-noir {
+    --th-night: #0b0a09;
+    --th-night-soft: #16130f;
+    --th-surface: #d9cbb0;
+    --th-surface-edge: #b9a684;
+    --th-text: #d9cbb0;
+    --th-text-dim: #8d7f66;
+    --th-text-faint: #5c5344;
+    --th-text-on-surface: #171310;
+    --th-text-bright: #e8dcc4;
+    --th-accent: #b08d4f;
+    --th-accent-soft: #6b5836;
+    --th-danger: #7d1f16;
+    --th-thread: #b4231a;
+    --th-line: rgba(176, 141, 79, 0.28);
+    --th-glow: rgba(176, 141, 79, 0.18);
+    --th-glow-strong: rgba(176, 141, 79, 0.32);
+    --th-glow-signal: rgba(180, 35, 26, 0.18);
+    --th-glow-danger: rgba(125, 31, 22, 0.35);
+    --th-scan: rgba(0, 0, 0, 0.35);
+    --th-label: #6b5836;
+    --th-ink: #2c231a;
+    --th-mute: #6b5f4a;
+    --th-mute-warm: #8a7b60;
+    --th-brass: #8a6a2e;
+    --th-brass-lit: #d8b268;
+    --th-brass-hi: #f0d59a;
+    --th-hairline: #5c5344;
+    --th-panel: #4a3a2a;
+    --th-panel-dark: #3a2e22;
+    --th-field: #e8dcc4;
+    --th-ok: #5f8a3a;
+    --th-ok-lit: #9ecb6e;
+    --th-err: #e08b82;
+    --th-err-lit: #f0a49c;
+    --th-danger-lit: #d33227;
+    --th-info: #9fc4dd;
+    --th-note: #efe6cf;
+    --th-note-edge: #b9a684;
+    --th-note-rule: #d6c49a;
+    --th-well: #4a3a1c;
+    --th-well-deep: #221909;
+    --th-well-lit: #5d4823;
+  }
+
+  /* ------------------------------------------------------------------------
      The CIA terminal's furniture.
 
      The classes above are the 1947 world's: aged paper with fibre in it, a
@@ -1127,6 +1191,56 @@
      drawn by .crt-scanlines where they belong. */
   [data-theme="cyber_cia"] .grain::after {
     opacity: 0.16;
+  }
+
+  /* ---- and the same textures, put back for paper --------------------- */
+
+  .paper-noir .paper {
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(ellipse at 18% 12%, rgba(140, 104, 58, 0.28), transparent 45%),
+      radial-gradient(ellipse at 84% 78%, rgba(122, 88, 46, 0.3), transparent 50%),
+      radial-gradient(ellipse at 60% 40%, rgba(255, 246, 224, 0.5), transparent 60%),
+      linear-gradient(180deg, #e2d5bb 0%, #d3c3a4 55%, #c2ae8b 100%);
+    color: var(--ink);
+    border: 0;
+    box-shadow:
+      inset 0 0 60px rgba(90, 62, 30, 0.35),
+      inset 0 0 10px rgba(60, 40, 18, 0.4);
+  }
+
+  .paper-noir .paper::before,
+  .paper-noir .paper::after {
+    display: revert;
+  }
+
+  .paper-noir .stamp {
+    color: var(--thread);
+    border-color: var(--thread);
+    border-width: 3px;
+    mix-blend-mode: multiply;
+    opacity: 0.62;
+    background: transparent;
+    box-shadow: inset 0 0 0 1px rgba(180, 35, 26, 0.4);
+  }
+
+  .paper-noir .btn {
+    border-radius: 2px;
+  }
+
+  .paper-noir .btn-primary {
+    border-color: #d8b268;
+    background: linear-gradient(180deg, #8a6a2e 0%, #5d4823 100%);
+    color: #ffe9bd;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 233, 189, 0.28),
+      0 2px 0 rgba(0, 0, 0, 0.5);
+  }
+
+  .paper-noir .btn-ghost {
+    border-color: rgba(107, 88, 54, 0.6);
+    color: #6b5836;
+    background: transparent;
   }
 
 }

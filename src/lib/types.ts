@@ -98,6 +98,12 @@ export type Folder = {
   cover_label: string | null;
   /** Offered as a name on the accusation form. Not every person folder is. */
   is_suspect: boolean;
+  /** The room this person is interviewed in. Null means no interview. */
+  interview_room_url: string | null;
+  /** Them, cut out, to stand beside their answer. */
+  interview_figure_url: string | null;
+  /** What the room says before the first question. */
+  interview_intro: string | null;
   sort_order: number;
   created_at: string;
 };
@@ -290,3 +296,23 @@ export type DeskItem =
   | { kind: "folder"; sortOrder: number; data: Folder }
   | { kind: "floorplan"; sortOrder: number; data: FloorPlan }
   | { kind: "lock"; sortOrder: number; data: LockPublic };
+
+/**
+ * One prepared question, and what they say back.
+ *
+ * The answer travels to the browser with the question, unlike a lock's
+ * solution or the culprit. That is on purpose: the player is going to read
+ * every answer eventually, so there is nothing here to keep from them. What
+ * the policy does enforce is release — you only see the questions for a
+ * folder your case has been given. See supabase/schema-v16.sql.
+ */
+export type InterviewQuestion = {
+  id: string;
+  folder_id: string;
+  sort_order: number;
+  question: string;
+  answer: string;
+  /** What their face or hands do while they say it. */
+  tell: string | null;
+  created_at: string;
+};
