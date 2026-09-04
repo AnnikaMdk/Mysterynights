@@ -70,6 +70,12 @@ export default function SessionsPanel() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  /**
+   * What this panel has nudged a score by since it loaded. Only so the
+   * buttons can show that a press landed — the real total is computed by
+   * leaderboard() and is not this panel's to hold.
+   */
+  const [nudged, setNudged] = useState<Record<string, number>>({});
 
   const load = useCallback(async () => {
     const [
@@ -355,6 +361,37 @@ export default function SessionsPanel() {
       setError(error.message);
       load();
     }
+  }
+
+  /**
+   * Move a room's score by hand.
+   *
+   * Everything the app counts on its own — locks, scenes, the accusation —
+   * is computed and cannot be edited. This is the other kind of point: a
+   * team that worked something out on paper, a group that helped another, a
+   * penalty for looking over a shoulder. The reason lives with the number so
+   * that a total nobody can explain afterwards is at least attributable.
+   */
+  async function adjustScore(session: Session, delta: number) {
+    const note = window.prompt(
+      `${delta > 0 ? "Add" : "Take away"} ${Math.abs(delta)} ${
+        Math.abs(delta) === 1 ? "point" : "points"
+      } — what for?
+
+(Optional, but it is the only record of why.)`,
+    );
+    // Cancel means cancel. An empty string is a deliberate "no reason".
+    if (note === null) return;
+
+    setError(null);
+    const { error } = await supabase.rpc("adjust_score", {
+      p_session_id: session.id,
+      p_delta: delta,
+      p_note: note || null,
+    });
+
+    if (error) setError(error.message);
+    else setNudged((prev) => ({ ...prev, [session.id]: (prev[session.id] ?? 0) + delta }));
   }
 
   /**
@@ -785,6 +822,33 @@ export default function SessionsPanel() {
                   >
                     {session.status === "closed" ? "REOPEN" : "CLOSE"}
                   </button>
+                  {/* Points by hand. The earned score is computed and cannot
+                      be edited; this is for what the app cannot see. */}
+                  <span className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => adjustScore(session, -5)}
+                      title="Take five points off this room"
+                      className="btn btn-ghost btn-sm"
+                    >
+                      −5
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => adjustScore(session, 5)}
+                      title="Give this room five points"
+                      className="btn btn-ghost btn-sm"
+                    >
+                      +5
+                    </button>
+                    {nudged[session.id] !== undefined && nudged[session.id] !== 0 && (
+                      <span className="typewriter text-[9px] tracking-[0.14em] text-[var(--th-ok)]">
+                        {nudged[session.id] > 0 ? "+" : ""}
+                        {nudged[session.id]}
+                      </span>
+                    )}
+                  </span>
+
                   <button
                     type="button"
                     onClick={() => deleteSession(session)}

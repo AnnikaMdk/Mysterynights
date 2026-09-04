@@ -142,6 +142,12 @@ export default function CyberDesk({
                 </Link>
               )}
               <Link
+                href="/scoreboard"
+                className="rounded border border-[var(--th-line)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-text-dim)] transition-all hover:border-[var(--th-brass-lit)] hover:text-[var(--th-brass-lit)]"
+              >
+                STANDINGS ›
+              </Link>
+              <Link
                 href="/interviews"
                 className="rounded border border-[var(--th-line)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-text-dim)] transition-all hover:border-[var(--th-thread)] hover:text-[var(--th-thread)]"
               >

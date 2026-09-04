@@ -321,3 +321,23 @@ export type InterviewQuestion = {
   tell: string | null;
   created_at: string;
 };
+
+/**
+ * One room's standing, as returned by the leaderboard() function.
+ *
+ * Everything here is a count or a name. There is deliberately no player, no
+ * lock, no hotspot and no suspect in this shape — the function is a hole cut
+ * in the isolation between rooms, and it is cut exactly this big. See
+ * supabase/schema-v18.sql.
+ */
+export type LeaderboardRow = {
+  session_id: string;
+  room: string;
+  locks_opened: number;
+  scenes_found: number;
+  /** Only ever above zero once the manager has settled the case. */
+  named_right: number;
+  adjustment: number;
+  score: number;
+  is_mine: boolean;
+};

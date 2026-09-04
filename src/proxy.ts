@@ -5,6 +5,7 @@ import { createServerClient } from "@supabase/ssr";
 const PROTECTED = [
   "/table",
   "/interviews",
+  "/scoreboard",
   "/folder",
   "/floorplan",
   "/lock",
@@ -142,6 +143,7 @@ export const config = {
   matcher: [
     "/table/:path*",
     "/interviews/:path*",
+    "/scoreboard/:path*",
     "/folder/:path*",
     "/floorplan/:path*",
     "/lock/:path*",
