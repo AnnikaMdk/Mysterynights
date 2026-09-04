@@ -42,7 +42,8 @@ export type Session = {
   storyline_id: string;
   name: string;
   join_code: string;
-  status: "open" | "closed";
+  /** See supabase/schema-v17.sql. waiting and paused both hold the room. */
+  status: "waiting" | "open" | "paused" | "closed";
   accusation_stage: AccusationStage;
   /** The case releases its own beats and needs no game manager. */
   auto_run: boolean;

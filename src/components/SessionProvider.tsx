@@ -175,6 +175,41 @@ export default function SessionProvider({
     };
   }, [loadProfile]);
 
+  /**
+   * Watch the case itself, not just who is on it.
+   *
+   * The session row was read once at sign-in, which was fine while its only
+   * interesting column was the name. It now carries status, and the manager
+   * flips that from another machine — pressing START has to reach every desk
+   * in the room within a second or "everybody begins together" is a promise
+   * the app cannot keep. Same for pausing at the break.
+   */
+  useEffect(() => {
+    const id = session?.id;
+    if (!id) return;
+
+    const channel = supabase
+      .channel(`session:${id}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "UPDATE",
+          schema: "public",
+          table: "sessions",
+          filter: `id=eq.${id}`,
+        },
+        (payload) => {
+          const next = payload.new as Session | null;
+          if (next) setSession(next);
+        },
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [session?.id]);
+
   const refreshPlayer = useCallback(async () => {
     await loadProfile(user);
   }, [loadProfile, user]);

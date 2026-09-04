@@ -6,6 +6,7 @@ import { useSettings } from "@/lib/settings";
 import { useSession } from "@/components/SessionProvider";
 import { useTheme } from "@/components/ThemeProvider";
 import NoirDesk from "@/components/desk/NoirDesk";
+import WaitingRoom from "@/components/desk/WaitingRoom";
 import CyberDesk from "@/components/desk/CyberDesk";
 import type {
   Accusation,
@@ -324,6 +325,13 @@ export default function TablePage() {
     isAdmin,
     grain: settings.grain,
   };
+
+  // Before it begins, and while it is held, the desk is the wrong screen —
+  // there is nothing on it to do and the story is somewhere else. Both states
+  // land on the same waiting room, which knows the difference.
+  if (session && (session.status === "waiting" || session.status === "paused")) {
+    return <WaitingRoom session={session} />;
+  }
 
   return theme === "cyber_cia" ? (
     <CyberDesk {...deskProps} />

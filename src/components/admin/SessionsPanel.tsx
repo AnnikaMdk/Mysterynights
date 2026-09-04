@@ -326,7 +326,18 @@ export default function SessionsPanel() {
     }
   }
 
-  async function setStatus(session: Session, status: "open" | "closed") {
+  /**
+   * Start the case, hold it, or let it go again.
+   *
+   * Through an RPC rather than an update, because SECURITY DEFINER is where
+   * the is_admin() check is stated — and because every desk in the room finds
+   * out over Realtime, so this one press is what makes "everybody begins
+   * together" true.
+   */
+  async function setCaseStatus(
+    session: Session,
+    status: "waiting" | "open" | "paused" | "closed",
+  ) {
     setRows((prev) =>
       prev.map((r) =>
         r.session.id === session.id
@@ -334,11 +345,16 @@ export default function SessionsPanel() {
           : r,
       ),
     );
-    const { error } = await supabase
-      .from("sessions")
-      .update({ status })
-      .eq("id", session.id);
-    if (error) setError(error.message);
+
+    const { error } = await supabase.rpc("set_case_status", {
+      p_session_id: session.id,
+      p_status: status,
+    });
+
+    if (error) {
+      setError(error.message);
+      load();
+    }
   }
 
   /**
@@ -721,14 +737,53 @@ export default function SessionsPanel() {
                     RESTART
                   </button>
 
+                  {/* The run of the night, in the order it happens: the room
+                      fills, you start it, you hold it at the break, you let
+                      it go again. */}
+                  {session.status === "waiting" && (
+                    <button
+                      type="button"
+                      onClick={() => setCaseStatus(session, "open")}
+                      title="Open the case on every desk at this table at once."
+                      className="btn btn-go btn-sm"
+                    >
+                      START THE CASE
+                    </button>
+                  )}
+
+                  {session.status === "open" && (
+                    <button
+                      type="button"
+                      onClick={() => setCaseStatus(session, "paused")}
+                      title="Hold it. Nothing advances and no beat fires until you let it go."
+                      className="btn btn-ghost btn-sm"
+                    >
+                      HOLD
+                    </button>
+                  )}
+
+                  {session.status === "paused" && (
+                    <button
+                      type="button"
+                      onClick={() => setCaseStatus(session, "open")}
+                      title="Back from the break."
+                      className="btn btn-go btn-sm"
+                    >
+                      CARRY ON
+                    </button>
+                  )}
+
                   <button
                     type="button"
                     onClick={() =>
-                      setStatus(session, session.status === "open" ? "closed" : "open")
+                      setCaseStatus(
+                        session,
+                        session.status === "closed" ? "waiting" : "closed",
+                      )
                     }
                     className="btn btn-ghost btn-sm"
                   >
-                    {session.status === "open" ? "CLOSE" : "REOPEN"}
+                    {session.status === "closed" ? "REOPEN" : "CLOSE"}
                   </button>
                   <button
                     type="button"
