@@ -13,6 +13,7 @@ const PROTECTED = [
   "/profile",
   "/manager",
   "/storylines",
+  "/preview",
 ];
 
 /** Screens that make no sense until you're on a case. */
@@ -100,6 +101,21 @@ export async function proxy(request: NextRequest) {
     }
   }
 
+  // The preview screens are admin-only for a different reason to /manager:
+  // there is nothing to write there and nothing they could break. They carry
+  // real case dialogue hard-coded into them — a suspect's answers, and the
+  // tells that are supposed to be earned by asking — so a player who found
+  // the URL would be handed the middle of the night for free.
+  if (user && (pathname === "/preview" || pathname.startsWith("/preview/"))) {
+    const { data: isAdmin } = await supabase.rpc("is_admin");
+    if (isAdmin !== true) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/table";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+  }
+
   // The authoring area is admin-only. RLS blocks the writes regardless, but
   // there's no reason to show someone a door they can't open.
   if (user && (pathname === "/manager" || pathname.startsWith("/manager/"))) {
@@ -133,6 +149,7 @@ export const config = {
     "/accusation/:path*",
     "/profile/:path*",
     "/manager/:path*",
+    "/preview/:path*",
     "/storylines/:path*",
     "/login",
   ],
