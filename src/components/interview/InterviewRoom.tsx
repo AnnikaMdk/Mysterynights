@@ -114,7 +114,11 @@ export default function InterviewRoom({
     const currentOpenId = open ? open.id : null;
     if (currentOpenId && !prevOpenIdRef.current) {
       // Modal just opened: save activeElement and move focus inside modal
-      lastTriggerRef.current = document.activeElement as HTMLElement | null;
+      // Only fall back to the active element if the click handler did not
+      // already name the trigger — a card opened some other way still has
+      // somewhere sensible to put focus back.
+      lastTriggerRef.current =
+        lastTriggerRef.current ?? (document.activeElement as HTMLElement | null);
       requestAnimationFrame(() => {
         closeBtnRef.current?.focus();
       });
@@ -122,6 +126,7 @@ export default function InterviewRoom({
       // Modal just closed: restore focus to previous trigger
       requestAnimationFrame(() => {
         lastTriggerRef.current?.focus();
+        lastTriggerRef.current = null;
       });
     }
     prevOpenIdRef.current = currentOpenId;
@@ -378,7 +383,15 @@ export default function InterviewRoom({
                     <button
                       key={q.id}
                       type="button"
-                      onClick={() => onAsk(q)}
+                      onClick={(e) => {
+                        // Remember the button itself rather than trusting
+                        // document.activeElement when the card opens. Safari
+                        // does not focus a button on click, so there the
+                        // active element is <body> and focus is dropped on
+                        // the floor when the card closes.
+                        lastTriggerRef.current = e.currentTarget;
+                        onAsk(q);
+                      }}
                       aria-label={`Ask line ${index + 1}: ${q.question}${isAsked ? " (Previously asked - view recorded statement)" : ""}`}
                       className={`group relative flex flex-col justify-between rounded border p-3.5 text-left transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-[var(--th-accent)] ${
                         isAsked
