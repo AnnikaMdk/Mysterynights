@@ -64,7 +64,7 @@ export default function EvidencePreviewPage() {
 
         <ul className="mt-8 grid gap-3">
           {ITEMS.map((item) => (
-            <li key={item.id} className="paper grain p-4">
+            <li key={item.id} className="paper-noir paper grain p-4">
               <div className="relative z-10 flex gap-3">
                 <button
                   type="button"

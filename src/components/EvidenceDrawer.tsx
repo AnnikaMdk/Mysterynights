@@ -90,10 +90,13 @@ export default function EvidenceDrawer({
         className="fixed inset-0 z-[65] cursor-default bg-black/60"
       />
 
-      {/* paper-noir: evidence is paper somebody put in the file, the same as
-          a note. The drawer it lives in keeps the 1947 stock under every
-          theme — see the block of that name in globals.css. */}
-      <aside className="paper-noir fixed inset-y-0 right-0 z-[66] flex w-full max-w-md translate-x-0 flex-col border-l border-[var(--th-brass)]/40 bg-[#12100d] shadow-[-20px_0_60px_rgba(0,0,0,.8)] duration-300 animate-[riseIn_.3s_ease-out]">
+      {/* The drawer itself follows the theme; the paper inside it does not.
+          paper-noir used to sit here, on the whole panel, which dragged the
+          chrome back to 1947 along with the cards — a filing drawer in a CIA
+          terminal should be part of the terminal. It has moved down to each
+          card, where the argument for it actually holds: a clue is a thing
+          somebody wrote and put in the file, and that is true in any century. */}
+      <aside className="fixed inset-y-0 right-0 z-[66] flex w-full max-w-md translate-x-0 flex-col border-l border-[var(--th-line)] bg-[var(--th-night-soft)] shadow-[-20px_0_60px_rgba(0,0,0,.8)] duration-300 animate-[riseIn_.3s_ease-out]">
         <header className="flex items-center justify-between gap-3 border-b border-[var(--th-brass)]/30 px-5 py-4">
           <div>
             <p className="typewriter text-[10px] tracking-[0.28em] text-[var(--th-mute-warm)]">
@@ -133,7 +136,7 @@ export default function EvidenceDrawer({
                 const folder = item.folder_id ? folders[item.folder_id] : null;
 
                 return (
-                  <li key={item.id} className="paper grain p-4">
+                  <li key={item.id} className="paper-noir paper grain p-4">
                     <div className="relative z-10 flex gap-3">
                       {item.image_url && (
                         // A photograph of a thing is unreadable at eighty
