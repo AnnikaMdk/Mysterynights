@@ -672,6 +672,54 @@ export default function SessionsPanel() {
     setBusyAll(false);
   }
 
+  /**
+   * Open every waiting room at once.
+   *
+   * Its own call rather than a wider set_all_case_status, because that one is
+   * behind CARRY ON at the end of the break and must never be able to start a
+   * room that has not begun. Starting the hall happens once, at the front of
+   * the morning, with the manager looking at the room; resuming happens under
+   * time pressure with sixty people coming back through a door. They should
+   * not be the same button reaching the same code.
+   *
+   * A room with nobody marked ready is not blocked — a table that forgot to
+   * press it should not hold up the hall — but it is counted in the
+   * confirmation, so starting anyway is a decision rather than a surprise.
+   */
+  async function startEverything() {
+    const { data: readiness } = await supabase.rpc("waiting_room_readiness");
+    const stat = Array.isArray(readiness) ? readiness[0] : readiness;
+
+    const total = stat?.rooms_waiting ?? waiting;
+    const allReady = stat?.rooms_all_ready ?? 0;
+    const noneReady = stat?.rooms_none_ready ?? 0;
+
+    if (total === 0) return;
+
+    if (
+      !window.confirm(
+        `Open ${total} ${total === 1 ? "room" : "rooms"} now?` +
+          "\n\n" +
+          `${allReady} fully ready · ${noneReady} with nobody ready yet.` +
+          "\n\n" +
+          "Every desk in those rooms gets the first slide at the same moment.",
+      )
+    )
+      return;
+
+    setBusyAll(true);
+    setError(null);
+
+    const { data, error } = await supabase.rpc("start_all_cases");
+
+    if (error) setError(error.message);
+    else
+      setNote(`${data ?? 0} ${data === 1 ? "room is" : "rooms are"} under way.`);
+
+    await load();
+    setBusyAll(false);
+  }
+
   async function releasePlayer(player: Player) {
     if (
       !window.confirm(
@@ -745,6 +793,16 @@ export default function SessionsPanel() {
             {playing} in play · {held} held · {waiting} still in the waiting room
           </p>
         </div>
+
+        <button
+          type="button"
+          onClick={startEverything}
+          disabled={busyAll || waiting === 0}
+          title="Open every room that is still waiting. Rooms already in play, held or closed are left alone."
+          className="btn btn-go btn-sm"
+        >
+          {busyAll ? "…" : "START EVERY ROOM"}
+        </button>
 
         <button
           type="button"
