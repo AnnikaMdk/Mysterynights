@@ -2,6 +2,38 @@
 
 import { useRef, useState } from "react";
 import type { Player } from "@/lib/types";
+import { useTheme } from "@/components/ThemeProvider";
+
+/**
+ * The badge speaks in the voice of whoever issued it.
+ *
+ * A card headed BUREAU OF RECORDS, telling you what "we left blank", is a
+ * 1947 clerk talking. In the terminal the same card is a credential the
+ * agency has cut for you, and the difference is entirely in the words — the
+ * layout and the colours are already tokens.
+ */
+const COPY = {
+  noir: {
+    issuer: "BUREAU OF RECORDS",
+    org: "MYSTERY NIGHTS",
+    signLabel: "SIGN HERE — NAME OF OPERATIVE",
+    submit: "REPORT FOR DUTY",
+    saving: "FILING…",
+    done: "WELCOME ABOARD",
+    footnoteA: "STATION AND NUMBER: ASSIGNED.",
+    footnoteB: "The name is the only thing we left blank.",
+  },
+  cyber_cia: {
+    issuer: "PERSONNEL DIVISION",
+    org: "CENTRAL INTELLIGENCE AGENCY",
+    signLabel: "OPERATIVE NAME — REQUIRED",
+    submit: "ACTIVATE CREDENTIAL",
+    saving: "WRITING…",
+    done: "CREDENTIAL ACTIVE",
+    footnoteA: "STATION AND NUMBER: ISSUED.",
+    footnoteB: "Sign, and the credential is cut.",
+  },
+} as const;
 
 /**
  * The ID card itself, with no idea where its data came from.
@@ -21,6 +53,9 @@ export default function BadgeCard({
   /** Returns the new public URL, or an error to show on the card. */
   onPhoto?: (file: File) => Promise<{ url: string } | { error: string }>;
 }) {
+  const { theme } = useTheme();
+  const copy = COPY[theme === "cyber_cia" ? "cyber_cia" : "noir"];
+
   const [draft, setDraft] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [signed, setSigned] = useState(false);
@@ -89,10 +124,10 @@ export default function BadgeCard({
           <header className="relative z-10 flex items-center justify-between gap-3 border-b-4 border-[var(--th-brass)] bg-[var(--th-card-ink)] px-4 py-3 sm:px-5">
             <div className="min-w-0">
               <p className="typewriter text-[8px] leading-none tracking-[0.28em] text-[var(--th-mute-warm)] sm:text-[9px]">
-                BUREAU OF RECORDS
+                {copy.issuer}
               </p>
               <h2 className="typewriter mt-1 text-sm leading-none tracking-[0.16em] text-[var(--th-text-bright)] sm:text-base">
-                MYSTERY NIGHTS
+                {copy.org}
               </h2>
             </div>
             <span
@@ -223,7 +258,7 @@ export default function BadgeCard({
               htmlFor="badge-name"
               className="typewriter block text-[9px] tracking-[0.22em] text-[var(--th-card-edge)]"
             >
-              SIGN HERE — NAME OF OPERATIVE
+              {copy.signLabel}
             </label>
             <input
               id="badge-name"
@@ -245,13 +280,22 @@ export default function BadgeCard({
               disabled={saving || signed || !name.trim()}
               className="btn btn-primary mt-4 w-full"
             >
-              {signed ? "WELCOME ABOARD" : saving ? "FILING…" : "REPORT FOR DUTY"}
+              {signed ? copy.done : saving ? copy.saving : copy.submit}
             </button>
 
-            <p className="typewriter mt-3 text-[8px] leading-relaxed tracking-[0.12em] text-[var(--th-card-edge)]">
-              YOUR STATION AND NUMBER WERE ASSIGNED FOR YOU. THE NAME IS THE
-              ONLY THING WE LEFT BLANK.
-            </p>
+            {/* Two lines rather than one, and only the first in caps.
+                A whole sentence in letter-spaced 8px capitals is a wall —
+                the tracking that makes a short label look stamped makes a
+                sentence unreadable, and it sprawled the full width of the
+                card to say very little. */}
+            <div className="mt-3 max-w-[30ch]">
+              <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-card-edge)]">
+                {copy.footnoteA}
+              </p>
+              <p className="dossier-body mt-1 text-[11px] leading-snug text-[var(--th-card-edge)]">
+                {copy.footnoteB}
+              </p>
+            </div>
           </form>
 
           {signed && (
