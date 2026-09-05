@@ -186,12 +186,17 @@
     --th-danger-lit: #ff5c52;
     --th-info: #00e5ff;
 
-    --th-card: #0a1620;
-    --th-card-edge: #21414f;
-    --th-card-dim: #16283d;
-    --th-card-text: #6f8f92;
-    --th-card-ink: #cfe6e2;
-    --th-card-mount: #0d1826;
+    /* A credential, not a screen. The card face stays LIGHT in both worlds
+       and the ink stays dark — the first version of these inverted the roles
+       to match the terminal, which put pale text on a pale laminate and made
+       the whole card unreadable. Only the hue changes: steel and cyan rather
+       than warm grey and brass. */
+    --th-card: #0a1620;        /* what is written on the face  */
+    --th-card-edge: #2c4a52;   /* rules, labels, the dashed line */
+    --th-card-dim: #3a5560;
+    --th-card-text: #5d7d84;
+    --th-card-ink: #061019;    /* the dark band along the top   */
+    --th-card-mount: #0d1826;  /* the photograph's mount        */
 
     --th-note: #0b1a24;
     --th-note-edge: #21414f;
@@ -466,6 +471,39 @@
   }
 
   /* Sheen across the laminate. */
+  /* The terminal's credential: a cooler laminate, a hard bezel, and a cyan
+     hairline where the warm one had a brass edge. The face stays light so the
+     ink on it stays legible. Reference is a real agency ID — dark frame,
+     light card, black text — not a screen. */
+  [data-theme="cyber_cia"] .id-card {
+    background:
+      linear-gradient(158deg, #d5dee2 0%, #bcc9cf 48%, #a3b3ba 100%);
+    color: var(--th-card);
+    border: 1px solid var(--th-thread);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+      0 0 0 3px var(--th-night-soft),
+      0 0 26px var(--th-glow-signal),
+      0 28px 70px rgba(0, 0, 0, 0.9);
+  }
+
+  /* btn-primary under this theme is a translucent glow meant for a dark
+     ground. On a light laminate it was mint on mint. Inside the card it
+     becomes what a button on a printed credential looks like: solid and
+     dark, with the accent as the lettering. */
+  [data-theme="cyber_cia"] .id-card .btn-primary {
+    background: var(--th-night);
+    border-color: var(--th-night);
+    color: var(--th-accent);
+    box-shadow: none;
+  }
+
+  [data-theme="cyber_cia"] .id-card .btn-primary:hover:not(:disabled) {
+    background: var(--th-night-soft);
+    color: var(--th-brass-lit);
+  }
+
   .id-card::after {
     content: "";
     position: absolute;
