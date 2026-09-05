@@ -111,6 +111,15 @@
 
     /* The notepad. Its own paper stock, a shade lighter than a dossier, plus
        the brass well its stud button sits in. */
+    /* The operative's badge: a laminated card, not paper. Its own greys so
+       it does not read as another dossier page. */
+    --th-card: #1e1c18;
+    --th-card-edge: #5c584f;
+    --th-card-dim: #4a473f;
+    --th-card-text: #8a8175;
+    --th-card-ink: #171310;
+    --th-card-mount: #2f2a22;
+
     --th-note: #efe6cf;
     --th-note-edge: #b9a684;
     --th-note-rule: #d6c49a;
@@ -176,6 +185,13 @@
     --th-err-lit: #ffb3ae;
     --th-danger-lit: #ff5c52;
     --th-info: #00e5ff;
+
+    --th-card: #0a1620;
+    --th-card-edge: #21414f;
+    --th-card-dim: #16283d;
+    --th-card-text: #6f8f92;
+    --th-card-ink: #cfe6e2;
+    --th-card-mount: #0d1826;
 
     --th-note: #0b1a24;
     --th-note-edge: #21414f;

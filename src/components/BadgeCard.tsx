@@ -86,7 +86,7 @@ export default function BadgeCard({
       >
         <div className="id-card overflow-hidden rounded-md">
           {/* Header band */}
-          <header className="relative z-10 flex items-center justify-between gap-3 border-b-4 border-[var(--th-brass)] bg-[#171310] px-4 py-3 sm:px-5">
+          <header className="relative z-10 flex items-center justify-between gap-3 border-b-4 border-[var(--th-brass)] bg-[var(--th-card-ink)] px-4 py-3 sm:px-5">
             <div className="min-w-0">
               <p className="typewriter text-[8px] leading-none tracking-[0.28em] text-[var(--th-mute-warm)] sm:text-[9px]">
                 BUREAU OF RECORDS
@@ -124,8 +124,8 @@ export default function BadgeCard({
                   takePhoto(e.dataTransfer.files?.[0]);
                 }}
                 aria-label={photo ? "Replace your photograph" : "Add your photograph"}
-                className={`group relative block w-full border-2 bg-[#2f2a22] shadow-inner transition disabled:cursor-default ${
-                  dragging ? "border-[var(--th-danger)]" : "border-[#8a8175]"
+                className={`group relative block w-full border-2 bg-[var(--th-card-mount)] shadow-inner transition disabled:cursor-default ${
+                  dragging ? "border-[var(--th-danger)]" : "border-[var(--th-card-text)]"
                 }`}
               >
                 {photo ? (
@@ -170,7 +170,7 @@ export default function BadgeCard({
                 }}
               />
 
-              <figcaption className="typewriter mt-1 text-center text-[8px] tracking-[0.16em] text-[#4a473f]">
+              <figcaption className="typewriter mt-1 text-center text-[8px] tracking-[0.16em] text-[var(--th-card-dim)]">
                 {player.badge_no ?? "—"}
               </figcaption>
             </figure>
@@ -178,35 +178,35 @@ export default function BadgeCard({
             {/* Already filled in before they ever saw it */}
             <dl className="grid min-w-0 flex-1 grid-cols-2 gap-x-3 gap-y-2.5 self-start">
               <div className="col-span-2">
-                <dt className="typewriter text-[8px] tracking-[0.2em] text-[#5c584f]">
+                <dt className="typewriter text-[8px] tracking-[0.2em] text-[var(--th-card-edge)]">
                   POSITION
                 </dt>
-                <dd className="typewriter text-[13px] leading-tight text-[#1e1c18]">
+                <dd className="typewriter text-[13px] leading-tight text-[var(--th-card)]">
                   {player.rank}
                 </dd>
               </div>
               <div>
-                <dt className="typewriter text-[8px] tracking-[0.2em] text-[#5c584f]">
+                <dt className="typewriter text-[8px] tracking-[0.2em] text-[var(--th-card-edge)]">
                   STATION
                 </dt>
-                <dd className="typewriter text-[12px] leading-tight text-[#1e1c18]">
+                <dd className="typewriter text-[12px] leading-tight text-[var(--th-card)]">
                   {player.station ?? "—"}
                 </dd>
               </div>
               <div>
-                <dt className="typewriter text-[8px] tracking-[0.2em] text-[#5c584f]">
+                <dt className="typewriter text-[8px] tracking-[0.2em] text-[var(--th-card-edge)]">
                   ISSUED
                 </dt>
-                <dd className="font-mono text-[11px] leading-tight text-[#1e1c18]">
+                <dd className="font-mono text-[11px] leading-tight text-[var(--th-card)]">
                   {issued}
                 </dd>
               </div>
               {email && (
                 <div className="col-span-2">
-                  <dt className="typewriter text-[8px] tracking-[0.2em] text-[#5c584f]">
+                  <dt className="typewriter text-[8px] tracking-[0.2em] text-[var(--th-card-edge)]">
                     ON RECORD
                   </dt>
-                  <dd className="font-mono text-[10px] leading-tight break-all text-[#1e1c18]">
+                  <dd className="font-mono text-[10px] leading-tight break-all text-[var(--th-card)]">
                     {email}
                   </dd>
                 </div>
@@ -221,7 +221,7 @@ export default function BadgeCard({
           >
             <label
               htmlFor="badge-name"
-              className="typewriter block text-[9px] tracking-[0.22em] text-[#5c584f]"
+              className="typewriter block text-[9px] tracking-[0.22em] text-[var(--th-card-edge)]"
             >
               SIGN HERE — NAME OF OPERATIVE
             </label>
@@ -233,7 +233,7 @@ export default function BadgeCard({
               autoComplete="off"
               disabled={signed}
               onChange={(e) => setDraft(e.target.value)}
-              className="typewriter mt-1 w-full border-0 border-b-2 border-dashed border-[#5c584f]/70 bg-transparent pb-1 text-xl text-[#1e1c18] focus:border-[var(--th-danger)] focus:outline-none disabled:opacity-70"
+              className="typewriter mt-1 w-full border-0 border-b-2 border-dashed border-[var(--th-card-edge)]/70 bg-transparent pb-1 text-xl text-[var(--th-card)] focus:border-[var(--th-danger)] focus:outline-none disabled:opacity-70"
             />
 
             {error && (
@@ -248,7 +248,7 @@ export default function BadgeCard({
               {signed ? "WELCOME ABOARD" : saving ? "FILING…" : "REPORT FOR DUTY"}
             </button>
 
-            <p className="typewriter mt-3 text-[8px] leading-relaxed tracking-[0.12em] text-[#5c584f]">
+            <p className="typewriter mt-3 text-[8px] leading-relaxed tracking-[0.12em] text-[var(--th-card-edge)]">
               YOUR STATION AND NUMBER WERE ASSIGNED FOR YOU. THE NAME IS THE
               ONLY THING WE LEFT BLANK.
             </p>

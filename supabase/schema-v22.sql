@@ -1,0 +1,80 @@
+-- ============================================================================
+-- Mystery Nights — phase 22
+--
+-- Let people sign their badge again.
+--
+-- schema-v15 took table-wide UPDATE off players and handed back a named list
+-- of columns, to stop a player writing their own current_session_id and
+-- walking onto any case they knew the id of. That fix was right and stays.
+--
+-- The list was wrong. It was built by reading the migrations, and it missed
+-- `onboarded` — added back in schema-v4, and set by the badge intake at the
+-- moment somebody signs their name for the first time. So since v15 every
+-- new player has hit "permission denied for table players" on the one screen
+-- they cannot get past, and the app has been unable to onboard anybody.
+--
+-- The lesson is in the shape of the mistake rather than the missing word: an
+-- allowlist assembled by hand from a search is only as complete as the
+-- search was. So this file states the full set, says why each excluded
+-- column is excluded, and ends with a query that compares the grant against
+-- the table so the next person can see at a glance whether they match.
+--
+-- Run AFTER schema-v21.sql. Idempotent.
+-- ============================================================================
+
+revoke update on public.players from authenticated;
+revoke update on public.players from anon;
+
+-- Everything a player may change about themselves.
+--
+--   name        what they sign on the badge
+--   onboarded   that they have signed it            <- the one v15 missed
+--   badge_no    minted by a trigger, theirs to keep
+--   station     the same
+--   rank        the same
+--   avatar_url  the photograph they upload
+--
+-- Deliberately absent, and each for its own reason:
+--
+--   id                  identity, not a preference
+--   user_id             the link to the auth account; writable means
+--                       impersonation
+--   created_at          a fact about the past
+--   current_session_id  which case they are on. This is the whole point of
+--                       v15: it is written only by join_session(),
+--                       leave_session() and remove_from_session(), each of
+--                       which checks something first.
+grant update (name, onboarded, badge_no, station, rank, avatar_url)
+  on public.players to authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Check it worked, and keep checking it
+--
+-- The first query lists what a player may write. The second lists what they
+-- may not. Read them together: every column on the table should appear in
+-- exactly one of the two, and the second should contain only the four named
+-- above. If a later migration adds a column to players, it lands in the
+-- second list by default — which is the safe direction, but it will also
+-- silently break whatever feature meant to write it. That is precisely what
+-- happened here, so check this after adding one.
+--
+--   select column_name
+--     from information_schema.column_privileges
+--    where table_name = 'players'
+--      and privilege_type = 'UPDATE'
+--      and grantee = 'authenticated'
+--    order by column_name;
+--
+--   select c.column_name
+--     from information_schema.columns c
+--    where c.table_schema = 'public'
+--      and c.table_name = 'players'
+--      and not exists (
+--          select 1 from information_schema.column_privileges p
+--           where p.table_name = 'players'
+--             and p.privilege_type = 'UPDATE'
+--             and p.grantee = 'authenticated'
+--             and p.column_name = c.column_name
+--      )
+--    order by c.column_name;
+-- ---------------------------------------------------------------------------
