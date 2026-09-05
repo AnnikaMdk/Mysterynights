@@ -70,6 +70,8 @@ export default function SessionsPanel() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  const [busyAll, setBusyAll] = useState(false);
   /**
    * What this panel has nudged a score by since it loaded. Only so the
    * buttons can show that a press landed — the real total is computed by
@@ -637,6 +639,39 @@ export default function SessionsPanel() {
   }
 
   /** Frees a player to pick again — the only way past the one-way choice. */
+  /**
+   * Hold every room, or let every room go.
+   *
+   * One statement in the database rather than a press per case. Thirty
+   * presses take as long as they take, and the rooms at the bottom of the
+   * list carry on playing while the ones at the top have already stopped —
+   * which is precisely the thing a break is meant not to do.
+   *
+   * The two directions are not symmetrical, and the function enforces that:
+   * holding only touches rooms that are open, carrying on only touches rooms
+   * that are paused. So this cannot fling a table still reading the code off
+   * the projector straight into slide one.
+   */
+  async function holdEverything(to: "paused" | "open") {
+    setBusyAll(true);
+    setError(null);
+
+    const { data, error } = await supabase.rpc("set_all_case_status", {
+      p_to: to,
+    });
+
+    if (error) setError(error.message);
+    else
+      setNote(
+        `${data ?? 0} ${data === 1 ? "room" : "rooms"} ${
+          to === "paused" ? "held" : "carried on"
+        }.`,
+      );
+
+    await load();
+    setBusyAll(false);
+  }
+
   async function releasePlayer(player: Player) {
     if (
       !window.confirm(
@@ -686,12 +721,54 @@ export default function SessionsPanel() {
   const storyLocks = (storylineId: string | undefined) =>
     locks.filter((l) => !storylineId || l.storyline_id === storylineId);
 
+  const playing = rows.filter((r) => r.session.status === "open").length;
+  const held = rows.filter((r) => r.session.status === "paused").length;
+  const waiting = rows.filter((r) => r.session.status === "waiting").length;
+
   return (
     <div className="mt-6">
       {error && (
         <p className="mb-4 border border-[var(--th-danger)]/60 bg-[var(--th-danger)]/10 p-3 font-mono text-[11px] text-[var(--th-err)]">
           {error}
         </p>
+      )}
+
+      {/* The whole hall. Above the list on purpose: at 10:50 with sixty
+          students waiting, this is the only control that matters, and it
+          should not have to be found among thirty rows of buttons. */}
+      <div className="mb-5 flex flex-wrap items-center gap-3 border border-dashed border-[var(--th-label)]/50 p-4">
+        <div className="mr-auto">
+          <p className="typewriter text-[9px] tracking-[0.22em] text-[var(--th-label)]">
+            EVERY ROOM AT ONCE
+          </p>
+          <p className="dossier-body mt-0.5 text-[11px]">
+            {playing} in play · {held} held · {waiting} still in the waiting room
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => holdEverything("paused")}
+          disabled={busyAll || playing === 0}
+          title="Freeze every room that is in play. Rooms still waiting are left alone."
+          className="btn btn-danger btn-sm"
+        >
+          {busyAll ? "…" : "HOLD EVERY ROOM"}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => holdEverything("open")}
+          disabled={busyAll || held === 0}
+          title="Let every held room carry on. Rooms that never started are left alone."
+          className="btn btn-go btn-sm"
+        >
+          {busyAll ? "…" : "CARRY ON, ALL"}
+        </button>
+      </div>
+
+      {note && !error && (
+        <p className="mb-4 font-mono text-[11px] text-[var(--th-ok)]">{note}</p>
       )}
 
       <div className="grid gap-4">
