@@ -164,6 +164,13 @@
     --th-glow-signal: rgba(0, 229, 255, 0.22);
     --th-glow-danger: rgba(255, 59, 48, 0.35);
 
+    /* The sodium lamps set into the corridor walls. The one warm colour in a
+       cold theme, and the reason it is here rather than invented at the point
+       of use: the entrance footage is lit by them, so anything that wants to
+       look like it is standing in that corridor needs the same amber. */
+    --th-lamp: #ffab4d;
+    --th-lamp-glow: rgba(255, 171, 77, 0.2);
+
     --th-text-bright: #e3f4f2;
 
     /* The same roles, in phosphor. Note --th-field and --th-ink invert
@@ -695,94 +702,134 @@
     opacity: 0.5;
   }
 
-  /* The room's floor: a grid running away to a horizon behind the wall. It is
-     what makes the monitors read as standing in space rather than floating. */
-  .room-floor {
-    background-image:
-      linear-gradient(var(--th-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--th-line) 1px, transparent 1px);
-    background-size: 64px 64px;
-    transform: perspective(420px) rotateX(64deg);
-    transform-origin: 50% 0%;
-    animation: floorDrift 14s linear infinite;
+  /* ------------------------------------------------------------------------
+     The corridor.
+
+     public/landing.mp4, at quarter speed on a loop, sitting behind all three
+     acts. It replaced a room drawn entirely in CSS — a curved wall of six
+     wireframe monitors, a perspective floor grid, and light spilling off the
+     screens — because the footage has the depth that whole apparatus existed
+     to fake. Nothing here should ever grow back into a second drawn room.
+     ---------------------------------------------------------------------- */
+
+  .corridor-plate {
+    overflow: hidden;
+    background: var(--th-night);
   }
 
-  /* The wrap of the monitor wall. The side panels turn towards the viewer;
-     the centre stays flat, so the eye reads a curve. */
-  .wall-stage {
-    perspective: 1400px;
-    perspective-origin: 50% 45%;
+  /* Pushed in on --p, so scrolling walks the corridor rather than merely
+     playing it. Slightly over-scaled at rest: the plate has to stay filled
+     while it moves, and an unscaled frame would show its own edge. */
+  .corridor-film {
+    transform: scale(calc(1.06 + var(--p, 0) * 0.22));
+    transform-origin: 50% 46%;
+    /* Nudged toward the theme's green and lifted, not dimmed. The first
+       pass sat at brightness(0.62) with a heavy grade over it, which put
+       the corridor so far under the chrome that the entrance read as a
+       dark page with a texture. The footage is the set — it carries the
+       screen, and the type earns its contrast from its own scrim and
+       plate rather than from crushing everything behind it. */
+    filter: saturate(0.96) contrast(1.04) brightness(1.12) hue-rotate(-6deg);
+    will-change: transform;
   }
 
-  .wall-left {
-    transform: rotateY(24deg) translateZ(-40px);
-    transform-origin: 100% 50%;
+  /* The grade. Corners down to the room's black, and deeper as you arrive:
+     the corridor is the subject at the door and the backdrop once you are
+     standing in it. */
+  .corridor-grade {
+    background:
+      radial-gradient(
+        ellipse 68% 62% at 50% 44%,
+        transparent 0%,
+        color-mix(in srgb, var(--th-night) 82%, transparent) 62%,
+        var(--th-night) 100%
+      ),
+      linear-gradient(
+        180deg,
+        var(--th-night) 0%,
+        transparent 26%,
+        transparent 62%,
+        var(--th-night) 100%
+      );
+    opacity: calc(0.14 + var(--p, 0) * 0.2);
   }
 
-  .wall-right {
-    transform: rotateY(-24deg) translateZ(-40px);
-    transform-origin: 0% 50%;
-  }
-
-  /* Below 900px the angles cost more than they give — a narrow screen makes
-     the turned panels unreadably foreshortened. Flatten the wall instead. */
-  @media (max-width: 900px) {
-    .wall-left,
-    .wall-right {
-      transform: none;
-    }
-  }
-
-  /* Light thrown by the screens onto the table in the foreground. */
-  .wall-spill {
-    background: radial-gradient(
-      ellipse 70% 100% at 50% 0%,
-      var(--th-glow) 0%,
-      var(--th-glow-signal) 35%,
-      transparent 72%
+  /* The wall lamps, throwing forward past you as you walk between them. The
+     footage lights the corridor in amber at the edges and cold green down the
+     middle; these carry that amber onto the page furniture so the chrome
+     belongs to the same room. */
+  .lamp-rail {
+    opacity: min(
+      clamp(0, calc((var(--p, 0) - 0.05) * 5), 1),
+      clamp(0, calc((1.05 - var(--p, 0)) * 2.4), 1)
     );
+    mix-blend-mode: screen;
   }
 
-  /* One monitor. The inset shadow is the curve of the glass. */
-  .cam-tile {
-    background: var(--th-surface);
+  .lamp-rail-left {
+    background: linear-gradient(90deg, var(--th-lamp-glow) 0%, transparent 78%);
+  }
+
+  .lamp-rail-right {
+    background: linear-gradient(270deg, var(--th-lamp-glow) 0%, transparent 78%);
+  }
+
+  /* ------------------------------------------------------------------------
+     Chrome over footage.
+
+     Everything the page puts on top of the plate is glass: dark enough to
+     read against a moving image, translucent enough that the corridor keeps
+     moving behind it. Solid panels here read as a website pasted over a
+     video, which is the one thing this entrance must not look like.
+     ---------------------------------------------------------------------- */
+
+  .hud-rail {
+    border-color: var(--th-line);
+    background: color-mix(in srgb, var(--th-night) 72%, transparent);
+    backdrop-filter: blur(10px) saturate(1.1);
+    -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  }
+
+  .console-plate {
     border: 1px solid var(--th-line);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--th-night-soft) 78%, transparent) 0%,
+      color-mix(in srgb, var(--th-night) 86%, transparent) 100%
+    );
+    backdrop-filter: blur(14px) saturate(1.15);
+    -webkit-backdrop-filter: blur(14px) saturate(1.15);
     box-shadow:
-      inset 0 0 30px rgba(0, 0, 0, 0.75),
-      0 0 0 1px rgba(0, 0, 0, 0.6),
-      0 12px 30px rgba(0, 0, 0, 0.55);
-    transition:
-      border-color 0.3s,
-      box-shadow 0.3s,
-      transform 0.3s;
+      0 0 0 1px color-mix(in srgb, var(--th-night) 60%, transparent),
+      0 30px 90px rgba(0, 0, 0, 0.7),
+      inset 0 1px 0 color-mix(in srgb, var(--th-accent) 14%, transparent);
   }
 
-  .cam-tile:hover,
-  .cam-tile[data-live="on"] {
-    border-color: var(--th-accent);
-    box-shadow:
-      inset 0 0 30px rgba(0, 0, 0, 0.6),
-      0 0 26px var(--th-glow-strong),
-      0 12px 30px rgba(0, 0, 0, 0.55);
+  /* The corner ticks of a targeting frame, so the panel reads as an overlay
+     the terminal drew rather than as a card. */
+  .console-plate::before,
+  .console-plate::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border: 1px solid var(--th-accent);
+    opacity: 0.55;
+    pointer-events: none;
   }
 
-  /* Each feed drifts a little, so six still frames read as six live ones. */
-  .cam-drift {
-    animation: camDrift 9s ease-in-out infinite alternate;
+  .console-plate::before {
+    top: -1px;
+    left: -1px;
+    border-right: 0;
+    border-bottom: 0;
   }
 
-  /* Not on a phone. The tiles there are short enough that a drifting,
-     slightly over-scaled wireframe wanders across the camera label. */
-  @media (max-width: 767px) {
-    .cam-drift {
-      animation: none;
-      transform: scale(0.9);
-    }
-  }
-
-  .cctv-static {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.45 0'/></filter><rect width='160' height='160' filter='url(%23s)' fill='%23112222'/></svg>");
-    animation: staticNoise 0.2s steps(4) infinite;
+  .console-plate::after {
+    right: -1px;
+    bottom: -1px;
+    border-left: 0;
+    border-top: 0;
   }
 
   .radar-sweep {
@@ -816,6 +863,27 @@
 
   .approach {
     --p: 0;
+
+    /* The entrance grades itself to the footage.
+     *
+     * The corridor is sea-green and sodium-lit; the terminal inside is
+     * obsidian, emerald and cyan. Left alone, the two fight — cyan hairlines
+     * over green steel read as a UI pasted onto a still. So the ground and
+     * the hairlines shift green here, and here only.
+     *
+     * Scoped to the entrance on purpose. These are the same token names the
+     * rest of the app uses, so overriding them globally would drag every
+     * cyber page toward the colour of one video. If this ends up looking
+     * right, it belongs in [data-theme="cyber_cia"] — not copied around. */
+    --th-night: #050c0a;
+    --th-night-soft: #0b1714;
+    --th-surface: #0f1f1b;
+    --th-surface-edge: #1c3630;
+    --th-thread: #33e0c4;
+    --th-line: rgba(90, 220, 190, 0.22);
+    --th-glow-signal: rgba(51, 224, 196, 0.22);
+    --th-torch-edge: rgba(51, 224, 196, 0.12);
+    --th-panel: #1c3630;
   }
 
   /* The tall element you actually scroll. Its height is the length of the
@@ -846,36 +914,62 @@
     transform-style: preserve-3d;
   }
 
+  /* Dark glass over a lit corridor, not a steel plate.
+   *
+   * The leaves were opaque gradients, so at rest the entrance showed a
+   * shutter over its own footage and the video only appeared once the doors
+   * were most of the way open. Now the corridor glows through them —
+   * blurred and pushed down while they are shut, resolving as they part. The
+   * blur is what keeps the title legible without an opaque panel behind it. */
   .door-leaf {
     transition: none;
+    background: linear-gradient(
+      var(--leaf-angle, 90deg),
+      color-mix(in srgb, var(--th-night) 88%, transparent) 0%,
+      color-mix(in srgb, var(--th-night-soft) 72%, transparent) 62%,
+      color-mix(in srgb, var(--th-panel) 46%, transparent) 100%
+    );
+    backdrop-filter: blur(7px) saturate(0.85) brightness(0.7);
+    -webkit-backdrop-filter: blur(7px) saturate(0.85) brightness(0.7);
   }
 
   .door-left {
+    --leaf-angle: 90deg;
     transform: translateX(calc(var(--p) * -62vw));
   }
 
   .door-right {
+    --leaf-angle: 270deg;
     transform: translateX(calc(var(--p) * 62vw));
   }
 
-  /* ---- Act two: the corridor -------------------------------------------- */
-
-  /* Rings of a corridor, each pushed through the camera at its own rate so
-     the depth reads as travel rather than a zoom. */
-  /* A peak rather than a ramp: up as the door clears, down as the room
-     arrives. Built from two opposing ramps and min(), NOT from abs() — abs()
-     is recent enough that an unsupported build drops the whole declaration,
-     and a dropped opacity falls back to 1, leaving the corridor sitting on
-     top of the room forever. min() has been safe for years. */
-  .act-corridor {
-    opacity: min(
-      clamp(0, calc((var(--p) - 0.06) * 6), 1),
-      clamp(0, calc((0.78 - var(--p)) * 5), 1)
+  /* Just enough shade under the title to hold it against moving footage.
+     Falls off well before the edges: the corridor stays the picture. */
+  .title-scrim {
+    background: radial-gradient(
+      ellipse 46% 34% at 50% 50%,
+      color-mix(in srgb, var(--th-night) 78%, transparent) 0%,
+      color-mix(in srgb, var(--th-night) 42%, transparent) 55%,
+      transparent 100%
     );
   }
 
-  .corridor-ring {
-    transform: scale(calc(0.15 + var(--p) * var(--ring-rate, 3)));
+  /* ---- Act two: the walk ------------------------------------------------ */
+
+  /* There is nothing to draw here any more. The corridor is footage and it
+     dollies in on its own (.corridor-film), so act two is only the lamp
+     light thrown forward off the walls as you pass between them.
+
+     A peak rather than a ramp: up as the door clears, down as the room
+     arrives. Built from two opposing ramps and min(), NOT from abs() — abs()
+     is recent enough that an unsupported build drops the whole declaration,
+     and a dropped opacity falls back to 1, leaving the lamps burning over
+     the console forever. min() has been safe for years. */
+  .act-walk {
+    opacity: min(
+      clamp(0, calc((var(--p) - 0.06) * 6), 1),
+      clamp(0, calc((0.82 - var(--p)) * 4), 1)
+    );
   }
 
   /* ---- Act three: the room ---------------------------------------------- */
@@ -884,12 +978,18 @@
   /* Starts while the door is still clearing. An earlier version waited for
      the corridor to finish and left a third of the scroll as plain black —
      the move has to overlap or it reads as three separate screens. */
-  /* The room is behind the door the whole way, not summoned at the end. That
-     is what makes the gap between the parting leaves read as somewhere to go:
-     you can see into it before you get there. It starts dim and far, and
-     dollies in as you arrive. */
+  /* The room dollies in from behind the door rather than being summoned at
+     the end.
+
+     It used to rest at 0.25 rather than 0, so you could see into it before
+     you got there. That was the right call when the door was opaque and the
+     gap between the leaves was the only depth on offer. It is the wrong one
+     now: the corridor is real footage and shows through smoked leaves, so
+     the only thing the ghost added was the console's title faintly stacked
+     under act one's — the same four words, twice, slightly out of register.
+     The room now stays dark until the door is genuinely clearing. */
   .act-room {
-    opacity: clamp(0.25, calc((var(--p) - 0.1) * 2), 1);
+    opacity: clamp(0, calc((var(--p) - 0.3) * 2.6), 1);
     transform: translateZ(calc(-260px + var(--p) * 260px));
   }
 
@@ -913,7 +1013,7 @@
     }
 
     .act-door,
-    .act-corridor,
+    .act-walk,
     .approach-cue {
       display: none;
     }
@@ -971,12 +1071,6 @@
     transform-origin: 50% 50%;
   }
 
-  /* The wall builds itself on arrival, tile by tile. Pure CSS with a delay
-     per tile — no JS, so it cannot disagree with the server. */
-  .wall-rise {
-    animation: wallRise 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
-  }
-
   .console-rise {
     animation: consoleRise 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
   }
@@ -984,12 +1078,6 @@
   /* The title arrives as if resolving out of noise. */
   .decode-in {
     animation: decodeIn 1.1s ease-out backwards;
-  }
-
-  /* A live audio scope, five bars out of phase with each other. */
-  .scope-bar {
-    animation: scopeBar 1.1s ease-in-out infinite alternate;
-    transform-origin: 50% 100%;
   }
 
   /* ------------------------------------------------------------------------
@@ -1019,18 +1107,14 @@
   /* Motion here is atmosphere, never information. Somebody who has asked for
      less of it should lose nothing but the movement. */
   @media (prefers-reduced-motion: reduce) {
-    .room-floor,
-    .cam-drift,
-    .cctv-static,
+    .corridor-film,
     .radar-sweep,
     .rec-pulse,
     .crt-flicker,
     .ring-slow,
     .ring-back,
-    .wall-rise,
     .console-rise,
     .decode-in,
-    .scope-bar,
     .cyber-arrive,
     .cyber-alert-pulse,
     .cyber-cursor-blink,
@@ -1409,14 +1493,6 @@
   50% { opacity: 0.35; transform: scale(0.85); }
 }
 
-@keyframes staticNoise {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-3px, 2px); }
-  50% { transform: translate(2px, -3px); }
-  75% { transform: translate(-2px, -2px); }
-  100% { transform: translate(1px, 2px); }
-}
-
 @keyframes radarSweep {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -1425,21 +1501,6 @@
 @keyframes recBlink {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.2; transform: scale(0.92); }
-}
-
-@keyframes floorDrift {
-  from { background-position: 0 0, 0 0; }
-  to { background-position: 0 64px, 64px 0; }
-}
-
-@keyframes camDrift {
-  from { transform: scale(1.04) translate(-1.5%, 0); }
-  to { transform: scale(1.04) translate(1.5%, -1%); }
-}
-
-@keyframes wallRise {
-  from { opacity: 0; transform: translateY(18px) scale(0.96); }
-  to { opacity: 1; transform: none; }
 }
 
 @keyframes consoleRise {
@@ -1451,11 +1512,6 @@
   0% { opacity: 0; letter-spacing: 0.6em; filter: blur(6px); }
   60% { opacity: 1; filter: blur(0); }
   100% { opacity: 1; letter-spacing: 0.25em; filter: blur(0); }
-}
-
-@keyframes scopeBar {
-  from { transform: scaleY(0.25); }
-  to { transform: scaleY(1); }
 }
 
 @keyframes crtFlicker {
