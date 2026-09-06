@@ -2,9 +2,25 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
 /**
- * Where Google (and the email confirmation link) lands. Exchanges the code
- * for a session cookie, then sends the player on into the game.
+ * Where the email confirmation link lands. Exchanges the code for a session
+ * cookie, then sends the player on into the game.
+ *
+ * The exchange needs the PKCE verifier that was written when Sign Up was
+ * pressed. @supabase/ssr keeps it in a cookie, so it is there for the browser
+ * that started the flow and nowhere else — open the link on a phone, or in a
+ * webmail app's built-in viewer, and it cannot be found. Supabase's message
+ * for that case is four lines about SSR frameworks and is no use to somebody
+ * who just wants to get into the game, so it is translated below.
  */
+
+/** Short slugs the sign-in page knows how to explain. */
+function classify(message: string): string {
+  const m = message.toLowerCase();
+  if (m.includes("code verifier") || m.includes("pkce")) return "wrong_browser";
+  if (m.includes("expired")) return "link_expired";
+  if (m.includes("already") || m.includes("used")) return "link_used";
+  return message;
+}
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
   const code = searchParams.get("code");
@@ -45,7 +61,7 @@ export async function GET(request: NextRequest) {
 
   if (error) {
     return NextResponse.redirect(
-      `${origin}/login?error=${encodeURIComponent(error.message)}`,
+      `${origin}/login?error=${encodeURIComponent(classify(error.message))}`,
     );
   }
 

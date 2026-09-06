@@ -65,8 +65,8 @@
 
     /* Type */
     --th-text: #d9cbb0;
-    --th-text-dim: #8d7f66;
-    --th-text-faint: #5c5344;
+    --th-text-dim: #a0937b;     /* 6.55:1 on the dark ground */
+    --th-text-faint: #5c5344;   /* left alone: this one sits on paper */
     --th-text-on-surface: #171310;
 
     /* Marks */
@@ -92,10 +92,14 @@
        reds of a result. Their noir values are byte-identical to the hex they
        replaced, so the 1947 case renders exactly as it always did — the point
        of the exercise is that the OTHER theme now gets a say. */
+    /* Only the dark-ground tokens are lifted here. Noir's surfaces are
+       paper — light — so --th-label and --th-ink are DARK ink on a LIGHT
+       field, and brightening those would cut their contrast, not raise it.
+       They are left where they are. See the note above --th-card. */
     --th-label: #6b5836;        /* small tracked caps, the most-used colour  */
     --th-ink: #2c231a;          /* body text sitting on paper                */
-    --th-mute: #6b5f4a;         /* asides and placeholders on a dark ground  */
-    --th-mute-warm: #8a7b60;    /* the same, a step lighter                  */
+    --th-mute: #8e7e62;         /* asides on the dark ground — 5.00:1        */
+    --th-mute-warm: #9b8c6f;    /* the same, a step lighter — 6.00:1         */
     --th-brass: #8a6a2e;        /* button edges, rules                       */
     --th-brass-lit: #d8b268;    /* a lit button face, hover                  */
     --th-hairline: #5c5344;     /* thin dividers                            */
@@ -145,10 +149,16 @@
     --th-surface: #0d1826;
     --th-surface-edge: #16283d;
 
-    /* Type */
+    /* Type.
+       Measured against the darkest ground these land on (--th-note, #0b1a24)
+       rather than guessed. The dim pair used to sit at 5.07:1 and 2.65:1 —
+       the faint one was under 3:1 on every surface in the theme, which is
+       below the floor for text at any size, let alone the 9px tracked-out
+       mono this interface is mostly built from. Small type with wide letter
+       spacing needs MORE contrast than a body paragraph, not less. */
     --th-text: #cfe6e2;
-    --th-text-dim: #6f8f92;
-    --th-text-faint: #46606a;
+    --th-text-dim: #96aeb0;    /* 7.56:1 */
+    --th-text-faint: #658b99;  /* 4.81:1 — the dimmest text may ever go */
     --th-text-on-surface: #cfe6e2;
 
     /* Marks — phosphor emerald reading as the primary, cyan as the signal. */
@@ -176,10 +186,10 @@
     /* The same roles, in phosphor. Note --th-field and --th-ink invert
        relative to noir: paper is light with dark ink on it, a terminal panel
        is dark with lit text on it, so the pair swap rather than shift. */
-    --th-label: #4f8a80;
+    --th-label: #68a99e;       /* 6.53:1 — small tracked caps, everywhere */
     --th-ink: #cfe6e2;
-    --th-mute: #46606a;
-    --th-mute-warm: #6f8f92;
+    --th-mute: #658b99;        /* 4.81:1 */
+    --th-mute-warm: #96aeb0;   /* 7.56:1 */
     --th-brass: #00b874;
     --th-brass-lit: #7dffd0;
     --th-hairline: #21414f;
@@ -200,8 +210,8 @@
        than warm grey and brass. */
     --th-card: #0a1620;        /* what is written on the face  */
     --th-card-edge: #2c4a52;   /* rules, labels, the dashed line */
-    --th-card-dim: #3a5560;
-    --th-card-text: #5d7d84;
+    --th-card-dim: #5c8798;    /* 4.53:1 on the card face */
+    --th-card-text: #74969d;   /* 5.55:1 */
     --th-card-ink: #061019;    /* the dark band along the top   */
     --th-card-mount: #0d1826;  /* the photograph's mount        */
 
@@ -1221,8 +1231,8 @@
     --th-surface: #d9cbb0;
     --th-surface-edge: #b9a684;
     --th-text: #d9cbb0;
-    --th-text-dim: #8d7f66;
-    --th-text-faint: #5c5344;
+    --th-text-dim: #a0937b;     /* 6.55:1 on the dark ground */
+    --th-text-faint: #5c5344;   /* left alone: this one sits on paper */
     --th-text-on-surface: #171310;
     --th-text-bright: #e8dcc4;
     --th-accent: #b08d4f;
@@ -1237,8 +1247,8 @@
     --th-scan: rgba(0, 0, 0, 0.35);
     --th-label: #6b5836;
     --th-ink: #2c231a;
-    --th-mute: #6b5f4a;
-    --th-mute-warm: #8a7b60;
+    --th-mute: #8e7e62;
+    --th-mute-warm: #9b8c6f;
     --th-brass: #8a6a2e;
     --th-brass-lit: #d8b268;
     --th-brass-hi: #f0d59a;

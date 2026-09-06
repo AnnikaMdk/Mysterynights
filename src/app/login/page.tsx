@@ -26,6 +26,25 @@ function siteOrigin() {
   return configured || window.location.origin;
 }
 
+/**
+ * What the sign-in page says when it has been sent here by a failed
+ * confirmation link. The slugs are set by src/app/auth/callback/route.ts.
+ *
+ * Every one of these ends by telling somebody what to do next, because all of
+ * them happen to a person standing in a room waiting to play, and "PKCE code
+ * verifier not found in storage" tells them nothing they can act on.
+ */
+const LINK_ERRORS: Record<string, string> = {
+  wrong_browser:
+    "That link was opened somewhere other than the browser you signed up in — a phone, or your mail app's own viewer. Your account was still created, so just sign in below with the same email and password.",
+  link_expired:
+    "That confirmation link has expired. Sign in below; if it still refuses, sign up again to get a fresh one.",
+  link_used:
+    "That confirmation link has already been used. Sign in below with the email and password you chose.",
+  missing_code:
+    "That link arrived without its confirmation code. Sign in below, or sign up again for a new one.",
+};
+
 function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
@@ -37,7 +56,11 @@ function LoginForm() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(params.get("error"));
+  const [error, setError] = useState<string | null>(() => {
+    const raw = params.get("error");
+    if (!raw) return null;
+    return LINK_ERRORS[raw] ?? raw;
+  });
 
   async function withEmail(e: React.FormEvent) {
     e.preventDefault();
