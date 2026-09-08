@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
 import { useSession } from "@/components/SessionProvider";
 import InterviewRoom from "@/components/interview/InterviewRoom";
-import type { Folder, InterviewQuestion } from "@/lib/types";
+import type { Folder, InterviewQuestion, InterviewReply } from "@/lib/types";
 
 /**
  * One person, in the chair.
@@ -24,6 +24,9 @@ export default function InterviewPage() {
   const [questions, setQuestions] = useState<InterviewQuestion[]>([]);
   const [asked, setAsked] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState<InterviewQuestion | null>(null);
+  const [replies, setReplies] = useState<InterviewReply[]>([]);
+  const [chosen, setChosen] = useState<InterviewReply | null>(null);
+  const [heard, setHeard] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -57,14 +60,38 @@ export default function InterviewPage() {
         return;
       }
 
-      const { data: askedRows } = await supabase
-        .from("interview_asked")
-        .select("question_id")
+      const ids = rows.map((r) => r.id);
+
+      // All the replies for this person in one read rather than one per
+      // question opened. It is a handful of rows and it means choosing a line
+      // never waits on the network.
+      const [askedRes, replyRes] = await Promise.all([
+        supabase
+          .from("interview_asked")
+          .select("question_id")
+          .eq("player_id", playerId)
+          .in("question_id", ids),
+        supabase
+          .from("interview_replies")
+          .select("*")
+          .in("question_id", ids)
+          .order("sort_order"),
+      ]);
+
+      const askedRows = askedRes.data;
+      const allReplies = (replyRes.data ?? []) as InterviewReply[];
+
+      const { data: heardRows } = await supabase
+        .from("interview_replies_seen")
+        .select("reply_id")
         .eq("player_id", playerId)
         .in(
-          "question_id",
-          rows.map((r) => r.id),
+          "reply_id",
+          allReplies.map((r) => r.id),
         );
+
+      setReplies(allReplies);
+      setHeard(new Set((heardRows ?? []).map((r) => r.reply_id)));
 
       setPerson((folderRes.data as Folder | null) ?? null);
       setQuestions(rows);
@@ -102,6 +129,9 @@ export default function InterviewPage() {
    */
   async function ask(question: InterviewQuestion) {
     setOpen(question);
+    // A new question starts the exchange over; the last answer's chosen line
+    // has nothing to do with this one.
+    setChosen(null);
 
     if (!player || asked.has(question.id)) return;
 
@@ -116,6 +146,33 @@ export default function InterviewPage() {
 
     if (askError) {
       console.error("[mn] could not record the question as asked:", askError.message);
+    }
+  }
+
+  /**
+   * Say one of the three things back.
+   *
+   * Shown first and recorded after, like asking a question: none of the three
+   * is right, all of them stay available, and the record only exists so the
+   * room can grey out what has already been heard. Nobody should wait on a
+   * round trip to hear a line of dialogue.
+   */
+  async function reply(r: InterviewReply) {
+    setChosen(r);
+
+    if (!player || heard.has(r.id)) return;
+
+    setHeard((prev) => new Set(prev).add(r.id));
+
+    const { error: seenError } = await supabase
+      .from("interview_replies_seen")
+      .upsert(
+        { player_id: player.id, reply_id: r.id },
+        { onConflict: "player_id,reply_id", ignoreDuplicates: true },
+      );
+
+    if (seenError) {
+      console.error("[mn] could not record the reply as heard:", seenError.message);
     }
   }
 
@@ -140,8 +197,15 @@ export default function InterviewPage() {
       questions={questions}
       asked={asked}
       open={open}
+      replies={open ? replies.filter((r) => r.question_id === open.id) : []}
+      chosen={chosen}
+      heard={heard}
+      onReply={reply}
       onAsk={ask}
-      onClose={() => setOpen(null)}
+      onClose={() => {
+        setOpen(null);
+        setChosen(null);
+      }}
       onBack={() => router.push("/interviews")}
       busy={sessionLoading || loading}
       error={error}

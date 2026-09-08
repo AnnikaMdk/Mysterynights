@@ -5,13 +5,20 @@
    next/image would refuse them at runtime. Plain <img> is deliberate. */
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import type { Folder, InterviewQuestion } from "@/lib/types";
+import type { Folder, InterviewQuestion, InterviewReply } from "@/lib/types";
 
 export type InterviewRoomProps = {
   person: Folder;
   questions: InterviewQuestion[];
   asked: Set<string>;
   open: InterviewQuestion | null;
+  /** The three things you can say back to the open question. */
+  replies: InterviewReply[];
+  /** The one being shown, if the player has said something. */
+  chosen: InterviewReply | null;
+  /** Reply ids this player has already heard, across the whole case. */
+  heard: Set<string>;
+  onReply: (reply: InterviewReply) => void;
   onAsk: (question: InterviewQuestion) => void;
   onClose: () => void;
   onBack: () => void;
@@ -165,11 +172,36 @@ function CutoutPlaceholder({ name }: { name: string }) {
   );
 }
 
+/**
+ * Which picture of them to show.
+ *
+ * The reply is most specific — it is how they are AFTER that line was put to
+ * them — then the question, then whatever the folder carries as their default.
+ * Falling through like this means a suspect drawn once still works, and a
+ * case can give postures only to the questions that earn one.
+ */
+function figureFor(
+  person: Folder,
+  question: InterviewQuestion | null,
+  chosen: InterviewReply | null,
+): string | null {
+  return (
+    chosen?.figure_url ??
+    question?.figure_url ??
+    person.interview_figure_url ??
+    null
+  );
+}
+
 export default function InterviewRoom({
   person,
   questions,
   asked,
   open,
+  replies,
+  chosen,
+  heard,
+  onReply,
   onAsk,
   onClose,
   onBack,
@@ -185,6 +217,11 @@ export default function InterviewRoom({
   // Called unconditionally, with empty strings when no card is open — the
   // card itself is rendered conditionally and a hook cannot live in there.
   const typed = useTyped(open?.answer ?? "", open?.id ?? "");
+
+  // The comeback types itself the same way the answer does. Keyed on the
+  // reply id so choosing a different line restarts it rather than continuing
+  // from wherever the last one had got to.
+  const said = useTyped(chosen?.response ?? "", chosen?.id ?? "");
 
   // Focus management on open/close
   useEffect(() => {
@@ -548,10 +585,17 @@ export default function InterviewRoom({
             className="relative flex w-full max-w-3xl flex-col items-center gap-6 sm:flex-row sm:items-end"
           >
             {/* Cutout figure standing beside the answer card */}
-            <div className="interview-cutout-enter hidden shrink-0 items-end justify-center sm:flex sm:w-48 md:w-60 lg:w-72">
-              {person.interview_figure_url ? (
+            {/* The posture changes with the answer, which is the whole of the
+                body-language mechanic: the player is shown how they are
+                sitting rather than told what it means. Keyed on the picture
+                so a change re-runs the entrance. */}
+            <div
+              key={figureFor(person, open, chosen) ?? "default"}
+              className="interview-cutout-enter hidden shrink-0 items-end justify-center sm:flex sm:w-48 md:w-60 lg:w-72"
+            >
+              {figureFor(person, open, chosen) ? (
                 <img
-                  src={person.interview_figure_url}
+                  src={figureFor(person, open, chosen)!}
                   alt={`Standing cut-out of ${person.title}`}
                   className="max-h-[86vh] w-full object-contain object-bottom drop-shadow-[0_0_30px_var(--th-scan)]"
                 />
@@ -621,23 +665,88 @@ export default function InterviewRoom({
                   <span className="sr-only">&ldquo;{open.answer}&rdquo;</span>
                 </div>
 
-                {/* Behavioral Tell: subtle, quiet observation. Held back until
-                    they have finished speaking — it is something you notice
-                    while listening, not before. */}
-                {open.tell && typed.done && (
-                  <div className="interview-tell-in mt-5 rounded border-l-2 border-[var(--th-thread)] bg-[var(--th-night-soft)]/70 p-3.5 text-xs">
-                    <div className="flex items-center gap-2 text-[9px] font-bold tracking-[0.2em] text-[var(--th-label)]">
-                      <span
-                        aria-hidden="true"
-                        className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--th-thread)]"
-                      />
-                      PHYSICAL OBSERVATION // BEHAVIOURAL TELL
-                    </div>
-                    <p className="mt-1.5 italic text-[var(--th-mute-warm)]">
-                      &ldquo;{open.tell}&rdquo;
+                {/* What you say back.
+                    Only once they have stopped talking: the choice is a
+                    reaction to what was said, and offering it early invites
+                    a player to click through the answer without reading it. */}
+                {typed.done && replies.length > 0 && (
+                  <div className="mt-5 border-t border-[var(--th-line)] pt-4">
+                    <p className="font-mono text-[9px] font-bold tracking-[0.22em] text-[var(--th-accent)]">
+                      {chosen ? "YOU SAID" : "WHAT DO YOU SAY?"}
                     </p>
+
+                    {chosen ? (
+                      <>
+                        <p className="dossier-body mt-2 text-sm italic text-[var(--th-ink)]">
+                          &ldquo;{chosen.reply}&rdquo;
+                        </p>
+
+                        {/* Their comeback, typed out like the answer above. */}
+                        <div className="dossier-body relative mt-3 text-sm leading-relaxed text-[var(--th-ink)] sm:text-base">
+                          <span aria-hidden="true" className="invisible whitespace-pre-wrap">
+                            &ldquo;{chosen.response}&rdquo;
+                          </span>
+                          <span aria-hidden="true" className="absolute inset-0 whitespace-pre-wrap">
+                            &ldquo;{said.shown}
+                            {!said.done && (
+                              <span className="interview-caret" aria-hidden="true">
+                                ▍
+                              </span>
+                            )}
+                            {said.done && <>&rdquo;</>}
+                          </span>
+                          <span className="sr-only">&ldquo;{chosen.response}&rdquo;</span>
+                        </div>
+
+                        {/* Nothing is spent by choosing. The other lines stay
+                            open, so a team cannot lose a piece of the case at
+                            10:15 by picking the wrong one. */}
+                        {replies.length > 1 && (
+                          <div className="mt-4 flex flex-wrap gap-2">
+                            {replies
+                              .filter((r) => r.id !== chosen.id)
+                              .map((r) => (
+                                <button
+                                  key={r.id}
+                                  type="button"
+                                  onClick={() => onReply(r)}
+                                  className="border border-[var(--th-line)] px-3 py-1.5 text-left font-mono text-[10px] tracking-[0.1em] text-[var(--th-text-dim)] transition hover:border-[var(--th-accent)] hover:text-[var(--th-accent)]"
+                                >
+                                  {heard.has(r.id) ? "◦ " : "› "}
+                                  {r.reply}
+                                </button>
+                              ))}
+                          </div>
+                        )}
+                      </>
+                    ) : (
+                      <ul className="mt-3 flex flex-col gap-2">
+                        {replies.map((r, i) => (
+                          <li key={r.id}>
+                            <button
+                              type="button"
+                              onClick={() => onReply(r)}
+                              className="flex w-full items-baseline gap-2.5 border border-[var(--th-line)] px-3 py-2.5 text-left transition hover:border-[var(--th-accent)] hover:bg-[var(--th-glow)]"
+                            >
+                              <span className="font-mono text-[10px] text-[var(--th-accent)]">
+                                {i + 1}
+                              </span>
+                              <span className="dossier-body text-[13px] text-[var(--th-ink)]">
+                                {r.reply}
+                              </span>
+                              {heard.has(r.id) && (
+                                <span className="ml-auto shrink-0 font-mono text-[8px] tracking-[0.16em] text-[var(--th-text-faint)]">
+                                  HEARD
+                                </span>
+                              )}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                 )}
+
               </div>
 
               {/* Card footer */}

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import InterviewGrid from "@/components/interview/InterviewGrid";
 import InterviewRoom from "@/components/interview/InterviewRoom";
-import type { Folder, InterviewQuestion } from "@/lib/types";
+import type { Folder, InterviewQuestion, InterviewReply } from "@/lib/types";
 
 /**
  * A working interview room, on made-up people.
@@ -93,6 +93,7 @@ const QUESTIONS: Record<string, InterviewQuestion[]> = {
       answer:
         "I compiled what came in. Signals from the Lalaland desk, two human sources, the Union's own bulletins. It went up the chain the same afternoon. I did not draw the conclusion — I assembled the material that the conclusion was drawn from. There is a difference and I would like it on the record.",
       tell: "She answers the question you asked, then answers one you did not.",
+      figure_url: null,
       created_at: "",
     },
     {
@@ -103,6 +104,7 @@ const QUESTIONS: Record<string, InterviewQuestion[]> = {
       answer:
         "The Workers' Union authored it. That is what it says on it. I received it as an attachment from the field and I logged it as received. If you are asking whether I read the metadata, no — nobody reads the metadata.",
       tell: "First time she has looked at the mirror rather than at you.",
+      figure_url: null,
       created_at: "",
     },
     {
@@ -113,6 +115,7 @@ const QUESTIONS: Record<string, InterviewQuestion[]> = {
       answer:
         "Then it was written at 09:07. I do not have the file in front of me. Reports get amended — a draft goes in, the picture firms up, the language firms up with it. The timestamp you are reading is the last save, not the first keystroke.",
       tell: "She has stopped using your rank.",
+      figure_url: null,
       created_at: "",
     },
     {
@@ -123,6 +126,7 @@ const QUESTIONS: Record<string, InterviewQuestion[]> = {
       answer:
         "Anyone on the desk. It is not a sealed system, it is a shared drive with a login. You are asking me to name someone and I am telling you the honest answer is eleven people, and I do not know which of them was at a terminal that night.",
       tell: "Answers quickly. Has not asked why you want to know.",
+      figure_url: null,
       created_at: "",
     },
     {
@@ -132,6 +136,7 @@ const QUESTIONS: Record<string, InterviewQuestion[]> = {
       question: "Do you know Daniel Reed?",
       answer: "Everyone on the Lalaland desk knows Daniel Reed.",
       tell: "The shortest answer she has given. Both hands now under the table.",
+      figure_url: null,
       created_at: "",
     },
   ],
@@ -144,6 +149,7 @@ const QUESTIONS: Record<string, InterviewQuestion[]> = {
       answer:
         "Monitoring political instability. That is the whole of it. I watched, I wrote it down, I sent it home. If you want somebody who made decisions you want somebody four pay grades above me.",
       tell: "Rehearsed. The phrasing does not change when the question does.",
+      figure_url: null,
       created_at: "",
     },
     {
@@ -154,6 +160,7 @@ const QUESTIONS: Record<string, InterviewQuestion[]> = {
       answer:
         "Then I deleted something at two in the morning. I delete things most nights — drafts, duplicates, cables that came in twice. You are holding a log, not a confession.",
       tell: "Twenty-four seconds between logging in and deleting. He does not say what it was.",
+      figure_url: null,
       created_at: "",
     },
     {
@@ -163,6 +170,7 @@ const QUESTIONS: Record<string, InterviewQuestion[]> = {
       question: "The President's security file was altered before he died.",
       answer: "Was it.",
       tell: "Not a question. He did not ask by whom.",
+      figure_url: null,
       created_at: "",
     },
   ],
@@ -175,6 +183,7 @@ const QUESTIONS: Record<string, InterviewQuestion[]> = {
       answer:
         "We were planning a demonstration. Two hundred thousand people in the square, and not one of them armed. I have said this eleven times and I will say it again — we wanted him gone at an election. Killing him made him a martyr and made us the story. It was the worst thing that could have happened to us.",
       tell: "Angry, and the anger has not changed shape in four hours.",
+      figure_url: null,
       created_at: "",
     },
     {
@@ -185,6 +194,7 @@ const QUESTIONS: Record<string, InterviewQuestion[]> = {
       answer:
         "Someone funds everything. Money arrived, we did not ask, and I will not pretend that was principled — it was a Tuesday and we needed buses. If you can tell me whose it was, I would genuinely like to know. I have been wondering since you sat down.",
       tell: "Leans in on the question rather than away from it.",
+      figure_url: null,
       created_at: "",
     },
   ],
@@ -197,6 +207,7 @@ const QUESTIONS: Record<string, InterviewQuestion[]> = {
       answer:
         "I was his colleague. People keep upgrading that to friendship because it makes a better sentence. We agreed about the country and disagreed about the speed, and in the last month we disagreed about the speed rather a lot.",
       tell: "Corrects the premise before answering. Every time.",
+      figure_url: null,
       created_at: "",
     },
     {
@@ -207,6 +218,68 @@ const QUESTIONS: Record<string, InterviewQuestion[]> = {
       answer:
         "He had begun moving away from Washington. Not dramatically — a vote here, a contract that went to the wrong bidder. I told him it would be noticed. He said being noticed was the point.",
       tell: "Says Washington rather than the Americans. Watches you when she says it.",
+      figure_url: null,
+      created_at: "",
+    },
+  ],
+};
+
+const REPLIES: Record<string, InterviewReply[]> = {
+  q1: [
+    {
+      id: "r1a", question_id: "q1", sort_order: 0,
+      reply: "Nobody is accusing you of anything.",
+      response:
+        "No. Not yet. But you have pulled the analyst rather than the desk chief, and I have been doing this long enough to know what that means. I would rather we both stopped pretending this is routine.",
+      tell: "Relaxes very slightly, then catches herself doing it.",
+      figure_url: null,
+      created_at: "",
+    },
+    {
+      id: "r1b", question_id: "q1", sort_order: 1,
+      reply: "Then who did draw the conclusion?",
+      response:
+        "It came back down to me already drawn. That is not unusual — assessment sits above collection and I am collection. What was unusual is that it came back within the hour, and it was longer than what I sent up.",
+      tell: "Answers immediately. She has been waiting for this question.",
+      figure_url: null,
+      created_at: "",
+    },
+    {
+      id: "r1c", question_id: "q1", sort_order: 2,
+      reply: "You are being very careful with your words.",
+      response:
+        "I am being accurate. There is a difference, and in my job the difference is the entire job. If I had been less careful eleven days ago you would not be sitting here.",
+      tell: "First flash of temper. It goes as quickly as it came.",
+      figure_url: null,
+      created_at: "",
+    },
+  ],
+  q5: [
+    {
+      id: "r5a", question_id: "q5", sort_order: 0,
+      reply: "That is not what I asked.",
+      response:
+        "It is what I am answering. I know him the way you know the person three desks over. We have never worked a file together, we have never been in a room alone, and I could not tell you where he lives.",
+      tell: "The denial is longer than the question needed.",
+      figure_url: null,
+      created_at: "",
+    },
+    {
+      id: "r5b", question_id: "q5", sort_order: 1,
+      reply: "When did you last speak to him?",
+      response:
+        "I would have to check. Some time that week. It will be in the building log — everything is in the building log, which I assume is why you already have it.",
+      tell: "Looks at the mirror rather than at you as she says it.",
+      figure_url: null,
+      created_at: "",
+    },
+    {
+      id: "r5c", question_id: "q5", sort_order: 2,
+      reply: "I have all night, Sarah.",
+      response:
+        "So do I. I have nowhere to be, no lawyer coming, and nothing I am keeping from you. What I do have is a report with my name on it that somebody else finished, and I would like that on the record before we go any further.",
+      tell: "Sits back. It is the first time she has looked comfortable.",
+      figure_url: null,
       created_at: "",
     },
   ],
@@ -215,6 +288,8 @@ const QUESTIONS: Record<string, InterviewQuestion[]> = {
 export default function InterviewPreviewPage() {
   const [personId, setPersonId] = useState<string | null>(null);
   const [open, setOpen] = useState<InterviewQuestion | null>(null);
+  const [chosen, setChosen] = useState<InterviewReply | null>(null);
+  const [heard, setHeard] = useState<Set<string>>(new Set());
   const [asked, setAsked] = useState<Set<string>>(new Set(["q1"]));
 
   const person = PEOPLE.find((p) => p.id === personId) ?? null;
@@ -237,13 +312,25 @@ export default function InterviewPreviewPage() {
       questions={QUESTIONS[person.id] ?? []}
       asked={asked}
       open={open}
+      replies={open ? (REPLIES[open.id] ?? []) : []}
+      chosen={chosen}
+      heard={heard}
+      onReply={(r) => {
+        setChosen(r);
+        setHeard((prev) => new Set(prev).add(r.id));
+      }}
       onAsk={(q) => {
         setOpen(q);
+        setChosen(null);
         setAsked((prev) => new Set(prev).add(q.id));
       }}
-      onClose={() => setOpen(null)}
+      onClose={() => {
+        setOpen(null);
+        setChosen(null);
+      }}
       onBack={() => {
         setOpen(null);
+        setChosen(null);
         setPersonId(null);
       }}
       busy={false}

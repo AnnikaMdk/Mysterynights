@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import ImageDrop from "@/components/ImageDrop";
-import type { Folder, InterviewQuestion } from "@/lib/types";
+import type { Folder, InterviewQuestion, InterviewReply } from "@/lib/types";
 
 /**
  * Writing the interviews.
@@ -22,6 +22,8 @@ export default function InterviewEditor() {
   const [people, setPeople] = useState<Folder[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [questions, setQuestions] = useState<InterviewQuestion[]>([]);
+  /** Replies, keyed by the question they belong to. */
+  const [replies, setReplies] = useState<Record<string, InterviewReply[]>>({});
   const [counts, setCounts] = useState<Record<string, number>>({});
 
   const [loaded, setLoaded] = useState(false);
@@ -77,7 +79,29 @@ export default function InterviewEditor() {
       setError(qError.message);
       return;
     }
-    setQuestions((data ?? []) as InterviewQuestion[]);
+
+    const rows = (data ?? []) as InterviewQuestion[];
+    setQuestions(rows);
+
+    if (rows.length === 0) {
+      setReplies({});
+      return;
+    }
+
+    const { data: replyRows } = await supabase
+      .from("interview_replies")
+      .select("*")
+      .in(
+        "question_id",
+        rows.map((q) => q.id),
+      )
+      .order("sort_order");
+
+    const grouped: Record<string, InterviewReply[]> = {};
+    for (const r of (replyRows ?? []) as InterviewReply[]) {
+      (grouped[r.question_id] ??= []).push(r);
+    }
+    setReplies(grouped);
   }, []);
 
   useEffect(() => {
@@ -169,7 +193,7 @@ export default function InterviewEditor() {
       .update({
         question: q.question,
         answer: q.answer,
-        tell: q.tell,
+        figure_url: q.figure_url,
         sort_order: q.sort_order,
       })
       .eq("id", q.id);
@@ -177,6 +201,73 @@ export default function InterviewEditor() {
     if (sError) setError(sError.message);
     else setNote("Saved.");
     setSaving(false);
+  }
+
+  async function addReply(q: InterviewQuestion) {
+    const existing = replies[q.id] ?? [];
+    if (existing.length >= 3) return;
+
+    const { data, error: aError } = await supabase
+      .from("interview_replies")
+      .insert({
+        question_id: q.id,
+        sort_order: existing.length,
+        reply: "Something you could say",
+        response: "",
+      })
+      .select()
+      .single();
+
+    if (aError) {
+      setError(aError.message);
+      return;
+    }
+
+    setReplies((prev) => ({
+      ...prev,
+      [q.id]: [...(prev[q.id] ?? []), data as InterviewReply],
+    }));
+  }
+
+  function editReply(qid: string, id: string, patch: Partial<InterviewReply>) {
+    setReplies((prev) => ({
+      ...prev,
+      [qid]: (prev[qid] ?? []).map((r) => (r.id === id ? { ...r, ...patch } : r)),
+    }));
+  }
+
+  async function saveReply(r: InterviewReply) {
+    setSaving(true);
+    setError(null);
+
+    const { error: sError } = await supabase
+      .from("interview_replies")
+      .update({
+        reply: r.reply,
+        response: r.response,
+        figure_url: r.figure_url,
+      })
+      .eq("id", r.id);
+
+    if (sError) setError(sError.message);
+    else setNote("Saved.");
+    setSaving(false);
+  }
+
+  async function removeReply(r: InterviewReply) {
+    if (!window.confirm(`Delete this line?\n\n"${r.reply}"`)) return;
+
+    setReplies((prev) => ({
+      ...prev,
+      [r.question_id]: (prev[r.question_id] ?? []).filter((x) => x.id !== r.id),
+    }));
+
+    const { error: dError } = await supabase
+      .from("interview_replies")
+      .delete()
+      .eq("id", r.id);
+
+    if (dError) setError(dError.message);
   }
 
   async function removeQuestion(q: InterviewQuestion) {
@@ -412,13 +503,16 @@ export default function InterviewEditor() {
                       className="dossier-body mt-2 w-full resize-y border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 focus:border-[var(--th-danger)] focus:outline-none"
                     />
 
-                    <input
-                      value={q.tell ?? ""}
-                      onChange={(e) =>
-                        editQuestion(q.id, { tell: e.target.value || null })
-                      }
-                      placeholder="The tell — what their face or hands do while they say it (optional)"
-                      className="dossier-body mt-2 w-full border-b border-[var(--th-label)]/50 bg-transparent pb-1 italic focus:border-[var(--th-danger)] focus:outline-none"
+                    {/* How they are while giving this answer. This is the
+                        body-language mechanic: a player should read the
+                        posture, not be told what it means. Leave it empty and
+                        the person's default picture is used. */}
+                    <ImageDrop
+                      className="mt-3"
+                      label="HOW THEY ARE WHILE ANSWERING (OPTIONAL)"
+                      value={q.figure_url}
+                      prefix="interviews"
+                      onChange={(url) => editQuestion(q.id, { figure_url: url })}
                     />
 
                     <button
@@ -429,6 +523,94 @@ export default function InterviewEditor() {
                     >
                       {saving ? "SAVING…" : "SAVE LINE"}
                     </button>
+
+                    {/* What the player can say back. Three is the shape the
+                        room is built for; none of them is correct and all
+                        three stay open to a player, so write them as three
+                        different pressures rather than one right answer and
+                        two wrong ones. */}
+                    <div className="mt-4 border-l-2 border-[var(--th-label)]/30 pl-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
+                          WHAT THEY CAN SAY BACK ({(replies[q.id] ?? []).length}/3)
+                        </p>
+                        {(replies[q.id] ?? []).length < 3 && (
+                          <button
+                            type="button"
+                            onClick={() => addReply(q)}
+                            className="btn btn-go btn-sm"
+                          >
+                            + LINE
+                          </button>
+                        )}
+                      </div>
+
+                      {(replies[q.id] ?? []).length === 0 && (
+                        <p className="dossier-body mt-2 text-[11px]">
+                          None yet. Without these the answer simply ends and the
+                          player closes the card.
+                        </p>
+                      )}
+
+                      {(replies[q.id] ?? []).map((r, ri) => (
+                        <div
+                          key={r.id}
+                          className="mt-3 border border-[var(--th-label)]/30 p-2.5"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="typewriter text-[9px] tracking-[0.18em] text-[var(--th-label)]">
+                              OPTION {ri + 1}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => removeReply(r)}
+                              aria-label={`Delete option ${ri + 1}`}
+                              className="btn btn-danger btn-sm"
+                            >
+                              DELETE
+                            </button>
+                          </div>
+
+                          <input
+                            value={r.reply}
+                            onChange={(e) =>
+                              editReply(q.id, r.id, { reply: e.target.value })
+                            }
+                            placeholder="What the player says"
+                            className="dossier-body mt-2 w-full border-b border-[var(--th-label)]/50 bg-transparent pb-1 focus:border-[var(--th-danger)] focus:outline-none"
+                          />
+
+                          <textarea
+                            value={r.response}
+                            rows={3}
+                            onChange={(e) =>
+                              editReply(q.id, r.id, { response: e.target.value })
+                            }
+                            placeholder="What they say back to that line"
+                            className="dossier-body mt-2 w-full resize-y border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 focus:border-[var(--th-danger)] focus:outline-none"
+                          />
+
+                          <ImageDrop
+                            className="mt-2"
+                            label="HOW THEY ARE AFTER THIS LINE (OPTIONAL)"
+                            value={r.figure_url}
+                            prefix="interviews"
+                            onChange={(url) =>
+                              editReply(q.id, r.id, { figure_url: url })
+                            }
+                          />
+
+                          <button
+                            type="button"
+                            onClick={() => saveReply(r)}
+                            disabled={saving}
+                            className="btn btn-primary btn-sm mt-2"
+                          >
+                            {saving ? "SAVING…" : "SAVE OPTION"}
+                          </button>
+                        </div>
+                      ))}
+                    </div>
                   </li>
                 ))}
               </ol>

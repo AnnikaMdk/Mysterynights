@@ -317,8 +317,10 @@ export type InterviewQuestion = {
   sort_order: number;
   question: string;
   answer: string;
-  /** What their face or hands do while they say it. */
+  /** No longer shown. See InterviewQuestion.tell. */
   tell: string | null;
+  /** The person after this line is put to them. Falls back to the question. */
+  figure_url: string | null;
   created_at: string;
 };
 
@@ -340,4 +342,27 @@ export type LeaderboardRow = {
   adjustment: number;
   score: number;
   is_mine: boolean;
+};
+
+/**
+ * One of the three things a player can say back, and what it gets them.
+ *
+ * None is correct and none is scored: the interview is for reading people,
+ * not for guessing which button the author preferred. All three stay
+ * available, so nothing in a case can be permanently missed by choosing
+ * badly. See supabase/schema-v23.sql.
+ */
+export type InterviewReply = {
+  id: string;
+  question_id: string;
+  sort_order: number;
+  /** What the player says. A line of dialogue, not a paragraph. */
+  reply: string;
+  /** What they say back to that particular line. */
+  response: string;
+  /** No longer shown. See InterviewQuestion.tell. */
+  tell: string | null;
+  /** The person after this line is put to them. Falls back to the question. */
+  figure_url: string | null;
+  created_at: string;
 };
