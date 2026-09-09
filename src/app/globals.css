@@ -1207,6 +1207,43 @@
   }
 
   /* ------------------------------------------------------------------------
+     Below the entrance.
+
+     The approach is a sticky stage that holds one screen while the camera
+     moves. Everything under it is ordinary flow — somebody who has arrived and
+     wants to know what they are being asked to do. A second cinematic here
+     would be the same trick twice, and the second time it reads as a delay.
+     ---------------------------------------------------------------------- */
+
+  .briefing-band {
+    height: clamp(240px, 38vh, 420px);
+  }
+
+  .briefing-close {
+    height: clamp(340px, 52vh, 560px);
+  }
+
+  /* The plates were graded to carry type on the approach, where the stage
+     puts its own vignette over them. Standing alone they are too even to read
+     a heading against, so this pulls them down at the edges and darkens the
+     middle enough for the type without flattening the photograph. */
+  .briefing-band-grade {
+    background:
+      radial-gradient(
+        ellipse 70% 80% at 50% 50%,
+        rgba(4, 8, 14, 0.55) 0%,
+        rgba(4, 8, 14, 0.82) 100%
+      ),
+      linear-gradient(
+        180deg,
+        var(--th-night) 0%,
+        rgba(4, 8, 14, 0) 22%,
+        rgba(4, 8, 14, 0) 78%,
+        var(--th-night) 100%
+      );
+  }
+
+  /* ------------------------------------------------------------------------
      Paper stays paper.
 
      Notes and evidence are physical objects in the fiction — somebody wrote

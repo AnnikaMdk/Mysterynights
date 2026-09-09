@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Player, Session } from "@/lib/types";
+import CyberBriefing from "@/components/landing/CyberBriefing";
 
 /**
  * The CIA terminal entrance.
@@ -270,7 +271,8 @@ export default function CyberCiaLanding({
   }, []);
 
   return (
-    <div ref={trackRef} className="approach approach-track relative w-full">
+    <>
+      <div ref={trackRef} className="approach approach-track relative w-full">
       <div
         ref={stageRef}
         className="approach-stage crt-screen crt-scanlines crt-flicker flex w-full flex-col text-[var(--th-text)]"
@@ -545,7 +547,13 @@ export default function CyberCiaLanding({
             </footer>
           </div>
         </div>
+        </div>
       </div>
-    </div>
+
+      {/* Everything past the console. The entrance answers "where am I"; this
+          answers "what am I being asked to do", which is a different question
+          and wants ordinary reading rather than a second camera move. */}
+      <CyberBriefing onEnter={onEnter} />
+    </>
   );
 }
