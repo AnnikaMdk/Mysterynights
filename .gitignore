@@ -44,3 +44,6 @@ next-env.d.ts
 # local scratch
 /Mysterynights_Source.zip
 /chat.txt
+
+# generated source art, kept locally — the processed webp in public/approach ships
+/assets-src/
