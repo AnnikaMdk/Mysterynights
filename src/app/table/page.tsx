@@ -12,6 +12,7 @@ import type {
   Accusation,
   AccusationStage,
   DeskItem,
+  DevicePublic,
   Folder,
   FloorPlan,
   LockPublic,
@@ -25,6 +26,7 @@ export default function TablePage() {
 
   const [items, setItems] = useState<DeskItem[]>([]);
   const [solvedLocks, setSolvedLocks] = useState<Set<string>>(new Set());
+  const [openedDevices, setOpenedDevices] = useState<Set<string>>(new Set());
   const [stage, setStage] = useState<AccusationStage>("closed");
   const [filed, setFiled] = useState(false);
   const [waitingOn, setWaitingOn] = useState<string[]>([]);
@@ -49,6 +51,8 @@ export default function TablePage() {
       lockGroup,
       lockPersonal,
       lockProgress,
+      deviceGroup,
+      deviceProgress,
     ] = await Promise.all([
         supabase
           .from("session_access")
@@ -77,6 +81,17 @@ export default function TablePage() {
         supabase
           .from("player_lock_progress")
           .select("lock_id, solved")
+          .eq("player_id", playerId),
+        // Devices are released to the whole case only; there is no personal
+        // grant for them. devices_public, never devices: the password column
+        // is not the desk's business.
+        supabase
+          .from("session_device_access")
+          .select("device:devices_public(*)")
+          .eq("session_id", sessionId),
+        supabase
+          .from("player_device_progress")
+          .select("device_id, unlocked")
           .eq("player_id", playerId),
       ]);
 
@@ -107,6 +122,25 @@ export default function TablePage() {
     const uniquePlans = new Map<string, FloorPlan>();
     for (const r of planRows) if (r.floor_plan) uniquePlans.set(r.floor_plan.id, r.floor_plan);
 
+    // A database without schema-v25 has no device tables at all. That is a
+    // case with no devices, not a broken desk, so its error is not fatal.
+    const deviceRows = (deviceGroup.error ? [] : deviceGroup.data ?? []) as unknown as {
+      device: DevicePublic | null;
+    }[];
+    const uniqueDevices = new Map<string, DevicePublic>();
+    for (const r of deviceRows) if (r.device) uniqueDevices.set(r.device.id, r.device);
+
+    setOpenedDevices(
+      new Set(
+        ((deviceProgress.error ? [] : deviceProgress.data ?? []) as {
+          device_id: string;
+          unlocked: boolean;
+        }[])
+          .filter((r) => r.unlocked)
+          .map((r) => r.device_id),
+      ),
+    );
+
     const lockRows = [
       ...(lockGroup.data ?? []),
       ...(lockPersonal.data ?? []),
@@ -131,6 +165,9 @@ export default function TablePage() {
       ),
       ...[...uniqueLocks.values()].map(
         (data): DeskItem => ({ kind: "lock", sortOrder: data.sort_order, data }),
+      ),
+      ...[...uniqueDevices.values()].map(
+        (data): DeskItem => ({ kind: "device", sortOrder: data.sort_order, data }),
       ),
     ].sort((a, b) => a.sortOrder - b.sortOrder);
 
@@ -268,6 +305,16 @@ export default function TablePage() {
         },
         () => loadDesk(session.id, player.id),
       )
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "session_device_access",
+          filter: `session_id=eq.${session.id}`,
+        },
+        () => loadDesk(session.id, player.id),
+      )
       // The ending. The stage moving is what puts the call on the desk and
       // what takes it off again; the answers arriving is what turns "still
       // writing" into a shorter list.
@@ -315,6 +362,7 @@ export default function TablePage() {
     session,
     items,
     solvedLocks,
+    openedDevices,
     justArrived,
     stage,
     filed,

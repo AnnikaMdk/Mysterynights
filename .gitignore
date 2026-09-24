@@ -47,3 +47,8 @@ next-env.d.ts
 
 # generated source art, kept locally — the processed webp in public/approach ships
 /assets-src/
+
+# screen captures and the zipped video sources, kept locally — one of them is
+# 195 MB and GitHub refuses anything over 100 MB
+/public/Screen Recording*.mp4
+/public/vid*.zip

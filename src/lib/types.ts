@@ -109,6 +109,11 @@ export type Folder = {
   interview_figure_url: string | null;
   /** What the room says before the first question. */
   interview_intro: string | null;
+  /**
+   * Interviews in one group share a quota — "two of these four". Null means
+   * no limit. See supabase/schema-v26.sql.
+   */
+  interview_group: string | null;
   sort_order: number;
   created_at: string;
 };
@@ -300,7 +305,8 @@ export type PlayerHotspotAttempt = {
 export type DeskItem =
   | { kind: "folder"; sortOrder: number; data: Folder }
   | { kind: "floorplan"; sortOrder: number; data: FloorPlan }
-  | { kind: "lock"; sortOrder: number; data: LockPublic };
+  | { kind: "lock"; sortOrder: number; data: LockPublic }
+  | { kind: "device"; sortOrder: number; data: DevicePublic };
 
 /**
  * One prepared question, and what they say back.
@@ -365,4 +371,101 @@ export type InterviewReply = {
   /** The person after this line is put to them. Falls back to the question. */
   figure_url: string | null;
   created_at: string;
+};
+
+/**
+ * A device is evidence you operate rather than look at.
+ *
+ * Everything below arrives as one JSON payload from open_device(); none of
+ * these tables has a player select policy of its own. A locked laptop comes
+ * back with `locked: true` and no `emails` or `files` keys at all — the
+ * contents are absent from the payload rather than hidden inside it, which
+ * is the whole point. See supabase/schema-v25.sql.
+ */
+export type DeviceKind = "phone" | "laptop";
+
+export type DeviceMessage = {
+  id: string;
+  /** True when they sent it: left and grey. False is the owner: right, lit. */
+  is_them: boolean;
+  body: string;
+  sent_label: string | null;
+};
+
+export type DeviceThread = {
+  id: string;
+  contact_name: string;
+  contact_meta: string | null;
+  sort_order: number;
+  messages: DeviceMessage[];
+};
+
+export type DeviceCall = {
+  id: string;
+  contact_name: string;
+  contact_meta: string | null;
+  direction: "in" | "out" | "missed";
+  duration_label: string | null;
+  called_label: string | null;
+};
+
+export type DeviceEmail = {
+  id: string;
+  from_name: string;
+  from_addr: string | null;
+  to_addr: string | null;
+  subject: string;
+  body: string | null;
+  sent_label: string | null;
+  unread: boolean;
+};
+
+export type DeviceFile = {
+  id: string;
+  folder: string;
+  name: string;
+  kind: "doc" | "image" | "sheet";
+  body: string | null;
+  image_url: string | null;
+  size_label: string | null;
+};
+
+/** The payload open_device() returns. Contents are absent while locked. */
+export type DevicePayload = {
+  id: string;
+  kind: DeviceKind;
+  label: string;
+  owner_name: string | null;
+  lock_hint: string | null;
+  locked: boolean;
+  attempts_left: number;
+  success_text: string | null;
+  threads?: DeviceThread[];
+  calls?: DeviceCall[];
+  emails?: DeviceEmail[];
+  files?: DeviceFile[];
+};
+
+/** What a player may read about a device directly: that it exists. */
+export type DevicePublic = {
+  id: string;
+  storyline_id: string | null;
+  kind: DeviceKind;
+  label: string;
+  owner_name: string | null;
+  lock_hint: string | null;
+  is_locked: boolean;
+  max_attempts: number;
+  sort_order: number;
+  created_at: string;
+};
+
+/** One row of interview_roster(): who this team can go and talk to. */
+export type InterviewRosterRow = {
+  folder_id: string;
+  interview_group: string | null;
+  /** The team chose them, or the game manager granted them. */
+  picked: boolean;
+  /** Choices left in their group. Null when they are in no group. */
+  picks_left: number | null;
 };

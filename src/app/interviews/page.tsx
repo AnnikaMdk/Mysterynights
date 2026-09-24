@@ -4,8 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
 import { useSession } from "@/components/SessionProvider";
-import InterviewGrid from "@/components/interview/InterviewGrid";
-import type { Folder } from "@/lib/types";
+import InterviewGrid, { type Choice } from "@/components/interview/InterviewGrid";
+import type { Folder, InterviewRosterRow } from "@/lib/types";
 
 /**
  * Who you can go and talk to.
@@ -23,6 +23,8 @@ export default function InterviewsPage() {
   const { player, session, loading: sessionLoading } = useSession();
 
   const [people, setPeople] = useState<Folder[]>([]);
+  /** Where each grouped person stands. Empty for a case with no groups. */
+  const [choices, setChoices] = useState<Record<string, Choice>>({});
   /**
    * Whether the first read has come back — not "am I busy". A plain loading
    * flag has to be switched off from inside the effect that decides there is
@@ -34,19 +36,45 @@ export default function InterviewsPage() {
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(async (): Promise<void> => {
-    // Only the folder ids RLS is willing to hand over. One row is enough to
-    // know somebody is available, so this asks for as little as it can.
-    const { data: questions, error: qError } = await supabase
-      .from("interview_questions")
-      .select("folder_id");
+    // interview_roster() (schema-v26) lists everyone released with an
+    // interview, INCLUDING grouped people the team has not chosen yet — whose
+    // questions the policy now withholds until they are chosen. So the roster
+    // can no longer be read off interview_questions alone.
+    const roster = await supabase.rpc("interview_roster");
 
-    if (qError) {
-      setError(qError.message);
-      setLoaded(true);
-      return;
+    let folderIds: string[];
+    const nextChoices: Record<string, Choice> = {};
+
+    if (!roster.error) {
+      const rows = (roster.data ?? []) as InterviewRosterRow[];
+      folderIds = [];
+      for (const r of rows) {
+        if (r.interview_group && !r.picked) {
+          // The choice is spent: whoever they passed over leaves the roster
+          // until the game manager grants them.
+          if (!r.picks_left) continue;
+          nextChoices[r.folder_id] = { picked: false, picksLeft: r.picks_left };
+        } else if (r.interview_group) {
+          nextChoices[r.folder_id] = { picked: true, picksLeft: r.picks_left ?? 0 };
+        }
+        folderIds.push(r.folder_id);
+      }
+    } else {
+      // No schema-v26 on this database: no groups, the roster as it was.
+      // Only the folder ids RLS is willing to hand over.
+      const { data: questions, error: qError } = await supabase
+        .from("interview_questions")
+        .select("folder_id");
+
+      if (qError) {
+        setError(qError.message);
+        setLoaded(true);
+        return;
+      }
+      folderIds = [...new Set((questions ?? []).map((q) => q.folder_id))];
     }
 
-    const folderIds = [...new Set((questions ?? []).map((q) => q.folder_id))];
+    setChoices(nextChoices);
 
     if (folderIds.length === 0) {
       setPeople([]);
@@ -107,6 +135,17 @@ export default function InterviewsPage() {
         { event: "*", schema: "public", table: "session_access" },
         () => load(),
       )
+      // A teammate choosing, or the manager granting, changes the roster.
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "session_interview_picks",
+          filter: `session_id=eq.${session.id}`,
+        },
+        () => load(),
+      )
       .subscribe();
 
     return () => {
@@ -114,9 +153,38 @@ export default function InterviewsPage() {
     };
   }, [session, load]);
 
+  /** Spend one of the team's choices on this person, then go in. */
+  async function choose(person: Folder) {
+    const left = choices[person.id]?.picksLeft ?? 0;
+    if (
+      !window.confirm(
+        `Question ${person.title}?\n\n` +
+          `Your team has ${left} ${left === 1 ? "choice" : "choices"} left in this round, ` +
+          `and a choice cannot be taken back. Whoever you do not choose leaves the list.`,
+      )
+    )
+      return;
+
+    const { data, error: pickError } = await supabase.rpc("pick_interview", {
+      p_folder_id: person.id,
+    });
+    const row = (Array.isArray(data) ? data[0] : data) as
+      | { ok: boolean; message: string }
+      | undefined;
+
+    if (pickError || !row?.ok) {
+      setError(pickError?.message ?? row?.message ?? "That choice did not go through.");
+      await load();
+      return;
+    }
+    router.push(`/interviews/${person.id}`);
+  }
+
   return (
     <InterviewGrid
       people={people}
+      choices={choices}
+      onChoose={choose}
       busy={sessionLoading || (!!player && !loaded)}
       error={error}
       onOpen={(id) => router.push(`/interviews/${id}`)}

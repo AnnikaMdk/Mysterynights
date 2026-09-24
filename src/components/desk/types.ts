@@ -17,6 +17,8 @@ export type DeskProps = {
   items: DeskItem[];
   /** Lock ids this player has already opened. */
   solvedLocks: Set<string>;
+  /** Device ids this player has signed in to. */
+  openedDevices: Set<string>;
   /** Ids that landed just now over Realtime, for an arrival cue. */
   justArrived: Set<string>;
   stage: AccusationStage;

@@ -9,6 +9,7 @@ import DeskReady from "@/components/DeskReady";
 import CyberRecord from "./CyberRecord";
 import CyberScene from "./CyberScene";
 import CyberCipher from "./CyberCipher";
+import CyberDevice from "./CyberDevice";
 import CyberNotepad from "./CyberNotepad";
 import EvidenceDrawer from "@/components/EvidenceDrawer";
 import type { DeskProps } from "@/components/desk/types";
@@ -23,6 +24,7 @@ export default function CyberDesk({
   session,
   items,
   solvedLocks,
+  openedDevices,
   justArrived,
   stage,
   filed,
@@ -52,6 +54,7 @@ export default function CyberDesk({
   const folderCount = items.filter((i) => i.kind === "folder").length;
   const planCount = items.filter((i) => i.kind === "floorplan").length;
   const lockCount = items.filter((i) => i.kind === "lock").length;
+  const deviceCount = items.filter((i) => i.kind === "device").length;
 
   const loudAccusation = stage === "open" && !filed;
 
@@ -332,6 +335,12 @@ export default function CyberDesk({
                   <span>SCHEMATICS: {planCount}</span>
                   <span className="text-[var(--th-text-faint)]">/</span>
                   <span>CIPHERS: {lockCount}</span>
+                  {deviceCount > 0 && (
+                    <>
+                      <span className="text-[var(--th-text-faint)]">/</span>
+                      <span>DEVICES: {deviceCount}</span>
+                    </>
+                  )}
                 </div>
               </div>
 
@@ -358,6 +367,12 @@ export default function CyberDesk({
                     heading: "CIPHERS",
                     note: "ENCRYPTED — REQUIRES A KEY",
                     of: items.filter((i) => i.kind === "lock"),
+                  },
+                  {
+                    key: "devices",
+                    heading: "SEIZED DEVICES",
+                    note: "RECOVERED HARDWARE",
+                    of: items.filter((i) => i.kind === "device"),
                   },
                 ]
                   .filter((group) => group.of.length > 0)
@@ -386,6 +401,14 @@ export default function CyberDesk({
                               key={item.data.id}
                               plan={item.data}
                               isNew={justArrived.has(item.data.id)}
+                              index={i}
+                            />
+                          ) : item.kind === "device" ? (
+                            <CyberDevice
+                              key={item.data.id}
+                              device={item.data}
+                              isNew={justArrived.has(item.data.id)}
+                              opened={openedDevices.has(item.data.id)}
                               index={i}
                             />
                           ) : (

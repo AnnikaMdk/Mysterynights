@@ -2032,4 +2032,913 @@
   }
 }
 
+/* ==========================================================================
+   Devices — a handset and a laptop you can actually operate.
 
+   These are objects, not panels. A player who recognises the hardware knows
+   how to use it without being told, which is why the chrome earns its bytes:
+   a status bar, a notch, a home indicator, a hinge, three lights on a title
+   bar. Everything that is not the screen never moves, because on the real
+   thing it never does.
+
+   THE ONE PLACE THIS FILE HARD-CODES COLOUR.
+   Everywhere else in the project, colour comes from --th-* and a hex is a
+   bug. Here it is the requirement. A phone does not change colour because
+   it is lying on a 1947 desk instead of a 1970s one, and a mail client is
+   white in every year the game is set in. Tinting these to the active theme
+   made them read as a prop drawn on the page rather than an object sitting
+   on it — they stopped looking like a phone, which is the entire feature.
+
+   So: the shell is its own dark plastic, the app screens are the light greys
+   and blues that mail clients and messaging apps actually use, and neither
+   answers to the theme. The only --th-* left is --th-font-display, because
+   the case's own lettering on a screen is fine.
+   ========================================================================== */
+
+@layer components {
+  .phone,
+  .laptop {
+    /* Hardware */
+    --dev-shell: #14181d;
+    --dev-shell-lit: #2a323b;
+
+    /* Screen, in app: a real interface */
+    --app-bg: #ffffff;
+    --app-bg2: #f2f2f7;
+    --app-bg3: #e9e9eb;
+    --app-line: #d5d5da;
+    --app-ink: #1c1c1e;
+    --app-ink2: #3a3a3c;
+    --app-dim: #8a8a8e;
+    --app-blue: #007aff;
+    --app-blue-deep: #0062cc;
+    --app-red: #ff3b30;
+    --app-green: #34c759;
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  }
+
+  /* ---- Phone hardware -------------------------------------------------- */
+
+  .phone { display: flex; justify-content: center; width: 100%; }
+
+  .phone-body {
+    position: relative;
+    width: min(100%, 340px);
+    aspect-ratio: 9 / 19;
+    padding: 11px;
+    border-radius: 46px;
+    background: linear-gradient(150deg, #39424c 0%, var(--dev-shell) 38%, #0d1116 100%);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.09),
+      0 2px 3px rgba(255, 255, 255, 0.12) inset,
+      0 34px 74px rgba(0, 0, 0, 0.62);
+  }
+
+  .phone-notch {
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 38%;
+    height: 27px;
+    border-radius: 0 0 17px 17px;
+    background: #080b0e;
+    z-index: 4;
+  }
+
+  .phone-screen {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 36px;
+    background: var(--app-bg);
+    color: var(--app-ink);
+  }
+
+  /* The home screen is a wallpaper; an app is white paper. The status bar
+     has to invert between them or it disappears into one of the two. */
+  .phone-screen.on-home {
+    background:
+      radial-gradient(ellipse at 28% 12%, #2f4a6d 0%, transparent 58%),
+      linear-gradient(165deg, #16202e 0%, #0a0f16 100%);
+    color: #fff;
+  }
+
+  .phone-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 26px 3px;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+    color: inherit;
+    z-index: 2;
+  }
+  .phone-status-time { min-width: 5ch; }
+  .phone-status-right { display: flex; align-items: center; gap: 5px; }
+  .phone-ico { height: 11px; width: auto; fill: currentColor; }
+
+  .phone-home-bar {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 34%;
+    height: 5px;
+    border-radius: 99px;
+    background: currentColor;
+    opacity: 0.34;
+    z-index: 3;
+  }
+
+  /* ---- Home screen ----------------------------------------------------- */
+
+  .phone-home {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 26px;
+    padding: 30px 26px 40px;
+  }
+  .phone-home-head { margin-top: 10px; text-align: center; }
+  .phone-owner {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #fff;
+  }
+  .phone-owner-sub {
+    margin: 4px 0 0;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  .phone-apps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px 14px;
+    margin-top: 4px;
+  }
+
+  .phone-app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+  .phone-app-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.3) inset,
+      0 8px 16px rgba(0, 0, 0, 0.4);
+    transition: transform 0.18s ease;
+  }
+  .phone-app:hover .phone-app-icon { transform: translateY(-2px) scale(1.04); }
+  .phone-app:active .phone-app-icon { transform: scale(0.94); }
+  /* The real apps: Messages is green, Phone is green too, so Phone takes the
+     blue it has on Android. Two identical green tiles are unreadable. */
+  .phone-app-chats { background: linear-gradient(180deg, #6ce67f 0%, #16b83c 100%); }
+  .phone-app-calls { background: linear-gradient(180deg, #5ab8ff 0%, #0a68d8 100%); }
+  .phone-app-glyph { width: 33px; height: 33px; fill: #fff; }
+  .phone-app-name {
+    font-size: 11px;
+    font-weight: 400;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+  }
+
+  .phone-badge {
+    position: absolute;
+    top: -5px;
+    right: -6px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    border-radius: 99px;
+    background: var(--app-red);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 17px;
+    text-align: center;
+  }
+
+  .phone-hint {
+    margin: auto 0 0;
+    text-align: center;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  /* ---- In-app chrome --------------------------------------------------- */
+
+  .phone-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px 8px;
+    background: rgba(249, 249, 249, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 0.5px solid var(--app-line);
+  }
+  .phone-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 1px;
+    padding: 4px 6px 4px 0;
+    border: 0;
+    background: none;
+    color: var(--app-blue);
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .phone-back-glyph { width: 17px; height: 17px; }
+  .phone-nav-title {
+    flex: 1;
+    padding-right: 52px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--app-ink);
+  }
+
+  /* iOS shows the screen's name large until you scroll. These lists are
+     short enough that it simply stays. */
+  .phone-largetitle {
+    margin: 0;
+    padding: 4px 18px 8px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--app-ink);
+    background: var(--app-bg);
+  }
+
+  .phone-list {
+    flex: 1;
+    margin: 0;
+    padding: 0 0 30px;
+    overflow-y: auto;
+    list-style: none;
+    background: var(--app-bg);
+  }
+  .phone-empty {
+    padding: 30px 18px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--app-dim);
+  }
+
+  .phone-row {
+    display: flex;
+    gap: 11px;
+    width: 100%;
+    padding: 9px 16px;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  /* The hairline starts after the avatar, as it does in a real list. */
+  .phone-row-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    flex: 1;
+    padding-bottom: 9px;
+    border-bottom: 0.5px solid var(--app-line);
+  }
+  .phone-row-static { cursor: default; }
+  .phone-row:not(.phone-row-static):active { background: var(--app-bg3); }
+
+  .phone-avatar {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    border-radius: 99px;
+    background: linear-gradient(180deg, #b4b4ba 0%, #8e8e93 100%);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .phone-avatar.alert { background: linear-gradient(180deg, #ff8078 0%, #e0342a 100%); }
+
+  .phone-row-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .phone-row-name { font-size: 15px; font-weight: 600; color: var(--app-ink); }
+  .phone-row-name.alert { color: var(--app-red); }
+  .phone-row-when { font-size: 12px; color: var(--app-dim); white-space: nowrap; }
+  .phone-row-preview {
+    font-size: 13px;
+    color: var(--app-dim);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .phone-dir { margin-right: 4px; }
+  .phone-chevron {
+    align-self: center;
+    color: #c4c4c6;
+    font-size: 19px;
+    padding-bottom: 9px;
+  }
+
+  /* ---- A conversation --------------------------------------------------- */
+
+  .phone-thread {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--app-bg);
+  }
+  .phone-thread-meta {
+    margin: 0;
+    padding: 9px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--app-dim);
+  }
+  .phone-bubbles {
+    flex: 1;
+    margin: 0;
+    padding: 4px 12px 12px;
+    overflow-y: auto;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .phone-msg { display: flex; flex-direction: column; max-width: 78%; gap: 2px; }
+  .phone-msg.them { align-self: flex-start; align-items: flex-start; }
+  .phone-msg.me { align-self: flex-end; align-items: flex-end; }
+  /* Extra air between a change of speaker, none between a run from one. */
+  .phone-msg.them + .phone-msg.me,
+  .phone-msg.me + .phone-msg.them { margin-top: 9px; }
+
+  .phone-bubble {
+    padding: 8px 13px;
+    border-radius: 19px;
+    font-size: 15px;
+    line-height: 1.34;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .phone-msg.them .phone-bubble {
+    background: var(--app-bg3);
+    color: var(--app-ink);
+    border-bottom-left-radius: 6px;
+  }
+  .phone-msg.me .phone-bubble {
+    background: var(--app-blue);
+    color: #fff;
+    border-bottom-right-radius: 6px;
+  }
+  .phone-stamp { font-size: 10px; color: var(--app-dim); padding: 0 6px; }
+
+  .phone-composer {
+    padding: 8px 12px 28px;
+    background: rgba(249, 249, 249, 0.94);
+    border-top: 0.5px solid var(--app-line);
+  }
+  .phone-composer-field {
+    display: block;
+    padding: 8px 14px;
+    border: 1px solid var(--app-line);
+    border-radius: 99px;
+    background: var(--app-bg);
+    font-size: 13px;
+    color: var(--app-dim);
+  }
+
+  /* ---- Laptop hardware -------------------------------------------------- */
+
+  .laptop { width: 100%; max-width: 900px; margin-inline: auto; }
+
+  .laptop-lid {
+    position: relative;
+    padding: 15px 15px 17px;
+    border-radius: 15px 15px 5px 5px;
+    background: linear-gradient(150deg, #444d57 0%, #22282f 40%, #12161b 100%);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.09),
+      0 28px 64px rgba(0, 0, 0, 0.58);
+  }
+  .laptop-camera {
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 5px;
+    border-radius: 99px;
+    background: #4a545f;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+  }
+
+  .laptop-screen {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #0b0f14;
+    color: var(--app-ink);
+  }
+
+  .laptop-base {
+    position: relative;
+    height: 14px;
+    margin-inline: -3.5%;
+    border-radius: 0 0 14px 14px;
+    background: linear-gradient(180deg, #39424c 0%, #1b2026 62%, #10141a 100%);
+    box-shadow: 0 16px 28px rgba(0, 0, 0, 0.45);
+  }
+  .laptop-notch {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15%;
+    height: 6px;
+    border-radius: 0 0 8px 8px;
+    background: #0c1015;
+  }
+
+  /* ---- Sign in ---------------------------------------------------------- */
+
+  .laptop-lock {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding: 20px;
+    background:
+      radial-gradient(ellipse at 50% 26%, rgba(120, 168, 220, 0.22), transparent 60%),
+      linear-gradient(165deg, #1d2836 0%, #0a0e14 100%);
+    color: #fff;
+  }
+  .laptop-lock-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(100%, 320px);
+  }
+  .laptop-user-face {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .laptop-user-glyph { width: 42px; height: 42px; fill: rgba(255, 255, 255, 0.85); }
+  .laptop-user-name {
+    margin: 12px 0 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .laptop-hint {
+    margin: 6px 0 0;
+    max-width: 32ch;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  .laptop-form { display: flex; gap: 8px; width: 100%; margin-top: 18px; }
+  .laptop-password {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+  }
+  .laptop-password::placeholder {
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.55);
+  }
+  .laptop-password:focus-visible,
+  .laptop-go:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+  .laptop-go {
+    width: 38px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .laptop-go:disabled,
+  .laptop-password:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .laptop-msg { margin: 12px 0 0; text-align: center; font-size: 13px; color: #ff9a93; }
+  .laptop-attempts {
+    margin: 7px 0 0;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+  .laptop-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ---- Desktop ---------------------------------------------------------- */
+
+  .laptop-desktop {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background:
+      radial-gradient(ellipse at 22% 14%, rgba(126, 176, 222, 0.3), transparent 56%),
+      linear-gradient(160deg, #24405e 0%, #14202f 55%, #0b1118 100%);
+  }
+  .laptop-menubar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 13px;
+    background: rgba(246, 246, 248, 0.82);
+    backdrop-filter: blur(18px) saturate(1.6);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    font-size: 12px;
+    color: var(--app-ink2);
+  }
+  .laptop-menu-left { display: flex; align-items: center; gap: 13px; }
+  .laptop-menu-left strong { color: var(--app-ink); font-weight: 600; }
+  .laptop-menu-item { color: var(--app-ink2); }
+  .laptop-apple {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: var(--app-ink2);
+    opacity: 0.8;
+  }
+  .laptop-menu-right { font-variant-numeric: tabular-nums; }
+
+  .laptop-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 22px;
+    align-content: flex-start;
+  }
+  .laptop-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    width: 86px;
+    padding: 8px 5px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+  }
+  .laptop-icon:hover { background: rgba(255, 255, 255, 0.14); }
+  .laptop-icon-art {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 6px 14px rgba(0, 0, 0, 0.4);
+  }
+  .laptop-icon-mail { background: linear-gradient(180deg, #5cb4ff 0%, #0a68d8 100%); color: #fff; }
+  .laptop-icon-folder { background: linear-gradient(180deg, #8fd0f5 0%, #4a9fd8 100%); color: #fff; }
+  .laptop-icon-glyph { width: 28px; height: 28px; }
+  .laptop-icon-name {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+  }
+  .laptop-dot { width: 7px; height: 7px; border-radius: 99px; background: var(--app-red); }
+
+  /* ---- A window ---------------------------------------------------------- */
+
+  .laptop-window {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    margin: 10px 14px 16px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: var(--app-bg);
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.24),
+      0 20px 44px rgba(0, 0, 0, 0.48);
+  }
+  .laptop-titlebar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    background: linear-gradient(180deg, #f2f2f4 0%, #e6e6ea 100%);
+    border-bottom: 1px solid #d2d2d7;
+  }
+  .laptop-lights { display: flex; gap: 7px; z-index: 1; }
+  .laptop-light {
+    display: grid;
+    place-items: center;
+    width: 13px;
+    height: 13px;
+    padding: 0;
+    border: 0;
+    border-radius: 99px;
+    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.16) inset;
+    font-size: 11px;
+    line-height: 1;
+    font-weight: 700;
+  }
+  .laptop-light-close { background: #ff5f57; cursor: pointer; color: #7d1a14; }
+  /* The glyph only appears on hover, the way the real ones do. */
+  .laptop-light-close span { opacity: 0; transition: opacity 0.12s ease; }
+  .laptop-lights:hover .laptop-light-close span,
+  .laptop-light-close:focus-visible span { opacity: 1; }
+  .laptop-light-min { background: #febc2e; }
+  .laptop-light-max { background: #28c840; }
+
+  .laptop-wintitle {
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--app-ink2);
+    pointer-events: none;
+  }
+
+  /* Says in words what the red light says in colour. */
+  .laptop-backdesk {
+    z-index: 1;
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border: 1px solid var(--app-line);
+    border-radius: 6px;
+    background: var(--app-bg);
+    color: var(--app-blue);
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .laptop-backdesk:hover { background: var(--app-bg3); }
+
+  /* ---- Mail -------------------------------------------------------------- */
+
+  .laptop-mail {
+    display: grid;
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+    flex: 1;
+    min-height: 0;
+    background: var(--app-bg);
+  }
+  .laptop-maillist {
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+    background: var(--app-bg2);
+    border-right: 1px solid var(--app-line);
+  }
+  .laptop-mailrow {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 100%;
+    padding: 9px 13px;
+    border: 0;
+    border-bottom: 1px solid var(--app-line);
+    background: none;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .laptop-mailrow:hover { background: rgba(0, 0, 0, 0.04); }
+  .laptop-mailrow.on { background: var(--app-blue); }
+  .laptop-mailrow.on .laptop-from,
+  .laptop-mailrow.on .laptop-subject,
+  .laptop-mailrow.on .laptop-when { color: #fff; }
+  .laptop-mailrow.on .laptop-unread { background: #fff; }
+
+  .laptop-mailtop { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .laptop-from {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--app-ink);
+  }
+  .laptop-unread {
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    background: var(--app-blue);
+    flex-shrink: 0;
+  }
+  .laptop-when { font-size: 11px; color: var(--app-dim); white-space: nowrap; }
+  .laptop-subject {
+    font-size: 12px;
+    color: var(--app-ink2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .laptop-reading { padding: 18px 22px; overflow-y: auto; background: var(--app-bg); }
+  .laptop-read-subject { margin: 0 0 8px; font-size: 17px; font-weight: 700; color: var(--app-ink); }
+  .laptop-read-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 0 0 4px;
+    font-size: 12px;
+    color: var(--app-dim);
+  }
+  .laptop-read-body {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--app-line);
+    font-size: 13.5px;
+    line-height: 1.62;
+    white-space: pre-wrap;
+    color: var(--app-ink);
+  }
+  .laptop-empty {
+    padding: 30px 18px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--app-dim);
+  }
+
+  /* ---- Files -------------------------------------------------------------- */
+
+  .laptop-files { display: flex; flex-direction: column; flex: 1; min-height: 0; background: var(--app-bg); }
+  .laptop-path {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-bottom: 1px solid var(--app-line);
+    background: var(--app-bg2);
+    font-size: 12px;
+    color: var(--app-dim);
+  }
+  .laptop-crumb {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--app-blue);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .laptop-crumb-here { color: var(--app-ink); }
+
+  .laptop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 6px;
+    padding: 16px;
+    overflow-y: auto;
+    align-content: flex-start;
+  }
+  .laptop-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 6px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: none;
+    color: var(--app-ink);
+    cursor: pointer;
+  }
+  .laptop-tile:hover { background: var(--app-bg2); }
+  .laptop-tile:focus-visible { background: var(--app-bg2); }
+  .laptop-tile-glyph { width: 44px; height: 44px; color: #4a9fd8; }
+  .laptop-tile-name { font-size: 11.5px; text-align: center; overflow-wrap: anywhere; }
+  .laptop-tile-sub { font-size: 10px; color: var(--app-dim); }
+
+  .laptop-fileview { display: flex; flex-direction: column; flex: 1; min-height: 0; background: var(--app-bg); }
+  .laptop-filehead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--app-line);
+    background: var(--app-bg2);
+  }
+  .laptop-filename { font-size: 13px; font-weight: 600; color: var(--app-ink); }
+  .laptop-menu-close {
+    padding: 3px 10px;
+    border: 1px solid var(--app-line);
+    border-radius: 5px;
+    background: var(--app-bg);
+    color: var(--app-blue);
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .laptop-menu-close:hover { background: var(--app-bg3); }
+
+  .laptop-filebody {
+    flex: 1;
+    margin: 0;
+    padding: 18px 22px;
+    overflow: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.62;
+    white-space: pre-wrap;
+    color: var(--app-ink);
+  }
+  .laptop-fileimg {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    padding: 14px;
+    background: #1b1b1d;
+  }
+
+  /* ---- Small screens ------------------------------------------------------ */
+  @media (max-width: 640px) {
+    .laptop-mail {
+      grid-template-columns: 1fr;
+      grid-template-rows: minmax(0, 42%) minmax(0, 1fr);
+    }
+    .laptop-maillist { border-right: 0; border-bottom: 1px solid var(--app-line); }
+    .laptop-screen { aspect-ratio: 4 / 3; }
+    .laptop-window { margin: 8px 9px 11px; }
+    .phone-apps { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .phone button:focus-visible,
+  .laptop button:focus-visible {
+    outline: 2px solid var(--app-blue);
+    outline-offset: 2px;
+  }
+  .phone-screen.on-home button:focus-visible,
+  .laptop-icon:focus-visible,
+  .laptop-light-close:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .phone-app-icon { transition: none; }
+    .phone-app:hover .phone-app-icon,
+    .phone-app:active .phone-app-icon { transform: none; }
+  }
+}

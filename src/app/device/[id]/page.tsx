@@ -1,0 +1,140 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import { useParams } from "next/navigation";
+import Link from "next/link";
+import { supabase } from "@/lib/supabase/client";
+import { useSettings } from "@/lib/settings";
+import { useSession } from "@/components/SessionProvider";
+import SettingsMenu from "@/components/SettingsMenu";
+import Notebook from "@/components/Notebook";
+import StoryBeats from "@/components/StoryBeats";
+import PhoneDevice from "@/components/devices/PhoneDevice";
+import LaptopDevice from "@/components/devices/LaptopDevice";
+import type { DevicePayload } from "@/lib/types";
+
+/**
+ * One seized device, operated.
+ *
+ * Everything on it comes from open_device(), which decides both whether this
+ * case has been given the device and what a locked laptop is allowed to show
+ * (nothing). This page never checks either itself; an error from the function
+ * is the denial.
+ */
+export default function DevicePage() {
+  const { id } = useParams<{ id: string }>();
+  const { settings } = useSettings();
+  const { player, session, loading: sessionLoading } = useSession();
+
+  const [device, setDevice] = useState<DevicePayload | null>(null);
+  const [state, setState] = useState<"loading" | "denied" | "ready">("loading");
+
+  const open = useCallback(async (): Promise<void> => {
+    const { data, error } = await supabase.rpc("open_device", { p_device_id: id });
+    if (error || !data) {
+      setState("denied");
+      return;
+    }
+    setDevice(data as DevicePayload);
+    setState("ready");
+  }, [id]);
+
+  useEffect(() => {
+    if (sessionLoading || !session || !player) return;
+    // Deferred off the synchronous phase of the effect; see interviews/page.
+    let active = true;
+    void Promise.resolve().then(() => (active ? open() : undefined));
+    return () => {
+      active = false;
+    };
+  }, [sessionLoading, session, player, open]);
+
+  /** The server checks the guess; on a yes, read the device again. */
+  async function onUnlock(guess: string) {
+    const { data, error } = await supabase.rpc("unlock_device", {
+      p_device_id: id,
+      p_guess: guess,
+    });
+    if (error) return { correct: false, message: error.message };
+    const row = (Array.isArray(data) ? data[0] : data) as
+      | { correct: boolean; attempts_left: number; message: string }
+      | undefined;
+    if (!row) return { correct: false, message: "No answer from the device." };
+    if (row.correct) await open();
+    else setDevice((d) => (d ? { ...d, attempts_left: row.attempts_left } : d));
+    return { correct: row.correct, message: row.message };
+  }
+
+  return (
+    <main className="desk relative min-h-screen overflow-hidden">
+      <div aria-hidden className="lamp-glow pointer-events-none absolute inset-0" />
+      <div aria-hidden className="vignette pointer-events-none absolute inset-0" />
+      {settings.grain && (
+        <div aria-hidden className="grain pointer-events-none absolute inset-0" />
+      )}
+
+      <SettingsMenu />
+
+      <Notebook />
+      <StoryBeats />
+
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col px-4 py-8 sm:px-6 sm:py-10">
+        <header className="flex flex-wrap items-center justify-between gap-3 pr-14 sm:pr-16">
+          <Link
+            href="/table"
+            className="typewriter text-[11px] tracking-[0.2em] text-[var(--th-mute-warm)] transition hover:text-[var(--th-brass-lit)]"
+          >
+            ‹ BACK TO THE TABLE
+          </Link>
+          {device && (
+            <h1 className="typewriter text-[11px] tracking-[0.14em] text-[var(--th-text-bright)] sm:text-base sm:tracking-[0.16em]">
+              {device.label}
+            </h1>
+          )}
+        </header>
+
+        <div className="flex flex-1 items-center justify-center py-8 sm:py-10">
+          {(state === "loading" || sessionLoading) && (
+            <p className="typewriter text-xs tracking-[0.3em] text-[var(--th-mute)]">
+              POWERING ON…
+            </p>
+          )}
+
+          {state === "denied" && (
+            <div className="paper grain animate-[riseIn_.5s_ease-out] max-w-sm rotate-[-1deg] p-8 text-center shadow-[0_20px_50px_rgba(0,0,0,.8)]">
+              <div className="relative z-10">
+                <span className="stamp inline-block rotate-[-6deg] text-[10px]">
+                  Access denied
+                </span>
+                <p className="dossier-body mt-5">
+                  {"This device hasn't been released to your case."}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {state === "ready" && device && device.kind === "phone" && (
+            <PhoneDevice
+              ownerName={device.owner_name}
+              threads={device.threads ?? []}
+              calls={device.calls ?? []}
+            />
+          )}
+
+          {state === "ready" && device && device.kind === "laptop" && (
+            <LaptopDevice
+              label={device.label}
+              ownerName={device.owner_name}
+              lockHint={device.lock_hint}
+              locked={device.locked}
+              attemptsLeft={device.attempts_left}
+              emails={device.emails ?? []}
+              files={device.files ?? []}
+              onUnlock={onUnlock}
+            />
+          )}
+        </div>
+      </div>
+    </main>
+  );
+}

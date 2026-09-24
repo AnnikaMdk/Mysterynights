@@ -1,0 +1,260 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { DeviceCall, DeviceThread } from "@/lib/types";
+
+/**
+ * A seized handset.
+ *
+ * It is a phone, not a list of messages with a border round it. That
+ * distinction is the whole feature: a player who recognises the object knows
+ * how to use it without being told, so the interface can be given over
+ * entirely to the evidence. Home screen, two apps, a back gesture, and the
+ * chrome a phone has — status bar, signal, battery, home indicator.
+ *
+ * The screen is the only thing that changes. The body, the notch and the
+ * hardware around it never move, because on a real phone they never do.
+ *
+ * Everything here is presentational. The payload arrives already filtered by
+ * open_device(); this component decides nothing about what may be seen.
+ */
+
+type Screen = "home" | "chats" | "thread" | "calls";
+
+const CALL_MARK: Record<DeviceCall["direction"], { glyph: string; label: string }> = {
+  in: { glyph: "↙", label: "Incoming" },
+  out: { glyph: "↗", label: "Outgoing" },
+  missed: { glyph: "↙", label: "Missed" },
+};
+
+/** Two letters, the way a contacts app does it. */
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0]?.toUpperCase() ?? "")
+    .join("");
+}
+
+export default function PhoneDevice({
+  ownerName,
+  threads,
+  calls,
+}: {
+  ownerName: string | null;
+  threads: DeviceThread[];
+  calls: DeviceCall[];
+}) {
+  const [screen, setScreen] = useState<Screen>("home");
+  const [threadId, setThreadId] = useState<string | null>(null);
+
+  // Empty first, then filled: a clock rendered during SSR disagrees with the
+  // client and React throws the tree away.
+  const [clock, setClock] = useState("");
+  useEffect(() => {
+    const tick = () =>
+      setClock(
+        new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+      );
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const thread = threads.find((t) => t.id === threadId) ?? null;
+  const unreadish = threads.length;
+  const missed = calls.filter((c) => c.direction === "missed").length;
+
+  function back() {
+    if (screen === "thread") {
+      setScreen("chats");
+      setThreadId(null);
+    } else {
+      setScreen("home");
+    }
+  }
+
+  const title =
+    screen === "chats" ? "Messages" : screen === "calls" ? "Recents" : thread?.contact_name ?? "";
+
+  return (
+    <div className="phone" role="group" aria-label="Seized handset">
+      <div className="phone-body">
+        <span aria-hidden className="phone-notch" />
+
+        {/* The home screen is a wallpaper and the apps are white, exactly as
+            on the real thing — so the status bar has to invert with them.
+            Carried as a class rather than a token because it is a fact about
+            which screen is open, not about the theme. */}
+        <div className={`phone-screen ${screen === "home" ? "on-home" : "in-app"}`}>
+          {/* ---- Status bar: the same on every screen, as on a real phone -- */}
+          <div className="phone-status" aria-hidden>
+            <span className="phone-status-time">{clock || " "}</span>
+            <span className="phone-status-right">
+              <svg viewBox="0 0 18 12" className="phone-ico" aria-hidden>
+                <rect x="0" y="8" width="3" height="4" rx="0.6" />
+                <rect x="5" y="5.5" width="3" height="6.5" rx="0.6" />
+                <rect x="10" y="3" width="3" height="9" rx="0.6" />
+                <rect x="15" y="0.5" width="3" height="11.5" rx="0.6" opacity="0.35" />
+              </svg>
+              <svg viewBox="0 0 26 12" className="phone-ico" aria-hidden>
+                <rect x="0.6" y="0.6" width="21" height="10.8" rx="3" fill="none"
+                      stroke="currentColor" strokeWidth="1.2" opacity="0.55" />
+                <rect x="2.4" y="2.4" width="13" height="7.2" rx="1.6" />
+                <path d="M23.4 4.2v3.6a2.4 2.4 0 0 0 0-3.6Z" opacity="0.55" />
+              </svg>
+            </span>
+          </div>
+
+          {/* ---- Home ---------------------------------------------------- */}
+          {screen === "home" && (
+            <div className="phone-home">
+              <div className="phone-home-head">
+                <p className="phone-owner">{ownerName ?? "Handset"}</p>
+                <p className="phone-owner-sub">Unlocked · evidence copy</p>
+              </div>
+
+              <div className="phone-apps">
+                <button type="button" className="phone-app" onClick={() => setScreen("chats")}>
+                  <span className="phone-app-icon phone-app-chats" aria-hidden>
+                    <svg viewBox="0 0 24 24" className="phone-app-glyph">
+                      <path d="M4 5.5h16v10H9.5L5.5 19v-3.5H4Z" />
+                    </svg>
+                    {unreadish > 0 && <span className="phone-badge">{unreadish}</span>}
+                  </span>
+                  <span className="phone-app-name">Messages</span>
+                </button>
+
+                <button type="button" className="phone-app" onClick={() => setScreen("calls")}>
+                  <span className="phone-app-icon phone-app-calls" aria-hidden>
+                    <svg viewBox="0 0 24 24" className="phone-app-glyph">
+                      <path d="M7 4c1 0 1.6 2.2 1.9 3 .3.9-.9 1.5-1.2 2.1-.3.7 2.3 4.6 3.4 5.1.6.3 1.4-1.4 2.3-1.2.8.2 3 .9 3 1.9 0 2.2-1.4 3.1-2.8 3.1C9.1 18 6 13.9 6 8.1 6 6.1 6 4 7 4Z" />
+                    </svg>
+                    {missed > 0 && <span className="phone-badge phone-badge-alert">{missed}</span>}
+                  </span>
+                  <span className="phone-app-name">Phone</span>
+                </button>
+              </div>
+
+              <p className="phone-hint">Open an app.</p>
+            </div>
+          )}
+
+          {/* ---- Anything that is not home gets a nav bar ---------------- */}
+          {screen !== "home" && (
+            <div className="phone-nav">
+              <button type="button" className="phone-back" onClick={back}>
+                <svg viewBox="0 0 24 24" className="phone-back-glyph" aria-hidden>
+                  <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor"
+                        strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+                {screen === "thread" ? "Messages" : "Home"}
+              </button>
+              {/* A list screen shows its name big, underneath; a conversation
+                  shows it small and centred, over the person's name. That is
+                  the split the real app makes. */}
+              {screen === "thread" && <span className="phone-nav-title">{title}</span>}
+            </div>
+          )}
+
+          {(screen === "chats" || screen === "calls") && (
+            <p className="phone-largetitle">{title}</p>
+          )}
+
+          {/* ---- Thread list --------------------------------------------- */}
+          {screen === "chats" && (
+            <ul className="phone-list">
+              {threads.length === 0 && <li className="phone-empty">No conversations.</li>}
+              {threads.map((t) => {
+                const last = t.messages[t.messages.length - 1];
+                return (
+                  <li key={t.id}>
+                    <button
+                      type="button"
+                      className="phone-row"
+                      onClick={() => {
+                        setThreadId(t.id);
+                        setScreen("thread");
+                      }}
+                    >
+                      <span className="phone-avatar" aria-hidden>{initials(t.contact_name)}</span>
+                      <span className="phone-row-main">
+                        <span className="phone-row-top">
+                          <span className="phone-row-name">{t.contact_name}</span>
+                          <span className="phone-row-when">{last?.sent_label ?? ""}</span>
+                        </span>
+                        <span className="phone-row-preview">{last?.body ?? "No messages"}</span>
+                      </span>
+                      <span aria-hidden className="phone-chevron">›</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+
+          {/* ---- One conversation ---------------------------------------- */}
+          {screen === "thread" && thread && (
+            <div className="phone-thread">
+              {thread.contact_meta && (
+                <p className="phone-thread-meta">{thread.contact_meta}</p>
+              )}
+              <ol className="phone-bubbles">
+                {thread.messages.map((m) => (
+                  <li key={m.id} className={m.is_them ? "phone-msg them" : "phone-msg me"}>
+                    <span className="phone-bubble">{m.body}</span>
+                    {m.sent_label && <span className="phone-stamp">{m.sent_label}</span>}
+                  </li>
+                ))}
+              </ol>
+              {/* A dead composer. It is there because a messages app has one;
+                  it is disabled because this handset is in evidence. */}
+              <div className="phone-composer" aria-hidden>
+                <span className="phone-composer-field">Evidence copy — read only</span>
+              </div>
+            </div>
+          )}
+
+          {/* ---- Call log ------------------------------------------------- */}
+          {screen === "calls" && (
+            <ul className="phone-list">
+              {calls.length === 0 && <li className="phone-empty">No recent calls.</li>}
+              {calls.map((c) => {
+                const mark = CALL_MARK[c.direction];
+                const alert = c.direction === "missed";
+                return (
+                  <li key={c.id}>
+                    <div className="phone-row phone-row-static">
+                      <span className={`phone-avatar${alert ? " alert" : ""}`} aria-hidden>
+                        {initials(c.contact_name)}
+                      </span>
+                      <span className="phone-row-main">
+                        <span className="phone-row-top">
+                          <span className={`phone-row-name${alert ? " alert" : ""}`}>
+                            {c.contact_name}
+                          </span>
+                          <span className="phone-row-when">{c.called_label ?? ""}</span>
+                        </span>
+                        <span className="phone-row-preview">
+                          <span aria-hidden className="phone-dir">{mark.glyph}</span>
+                          {/* The direction is written out, not left to the
+                              arrow: state must not be colour or glyph alone. */}
+                          {mark.label}
+                          {c.contact_meta ? ` · ${c.contact_meta}` : ""}
+                          {c.duration_label ? ` · ${c.duration_label}` : ""}
+                        </span>
+                      </span>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+
+          <span aria-hidden className="phone-home-bar" />
+        </div>
+      </div>
+    </div>
+  );
+}

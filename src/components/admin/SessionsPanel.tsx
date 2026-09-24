@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabase/client";
 import type {
   Accusation,
   AccusationStage,
+  DevicePublic,
   Evidence,
   Folder,
   FloorPlan,
@@ -38,6 +39,12 @@ export default function SessionsPanel() {
   const [planPersonal, setPlanPersonal] = useState<Set<string>>(new Set());
 
   const [locks, setLocks] = useState<LockPublic[]>([]);
+  // Devices need schema-v25 and interview picks schema-v26. Without them
+  // these stay empty and their sections simply don't show.
+  const [devices, setDevices] = useState<DevicePublic[]>([]);
+  const [deviceAccess, setDeviceAccess] = useState<Set<string>>(new Set());
+  const [interviewPicks, setInterviewPicks] = useState<Set<string>>(new Set());
+  const [pickedByTeam, setPickedByTeam] = useState<Set<string>>(new Set());
   const [lockAccess, setLockAccess] = useState<Set<string>>(new Set());
   const [lockPersonal, setLockPersonal] = useState<Set<string>>(new Set());
   /** Everyone's progress, keyed player:lock — how far they've got, and stuck. */
@@ -97,6 +104,9 @@ export default function SessionsPanel() {
       foundRes,
       accusationRes,
       evidenceRes,
+      deviceRes,
+      deviceAccessRes,
+      picksRes,
     ] = await Promise.all([
       supabase.from("sessions").select("*").order("created_at", { ascending: false }),
       supabase.from("storylines").select("*"),
@@ -120,6 +130,9 @@ export default function SessionsPanel() {
       supabase.from("accusations").select("*").order("created_at"),
       // Admin reads all evidence regardless of RLS (is_admin() is true here).
       supabase.from("evidence").select("id, folder_id, title, sort_order").order("sort_order"),
+      supabase.from("devices_public").select("*").order("sort_order"),
+      supabase.from("session_device_access").select("session_id, device_id"),
+      supabase.from("session_interview_picks").select("session_id, folder_id, picked_by"),
     ]);
 
     const firstError =
@@ -204,6 +217,26 @@ export default function SessionsPanel() {
     );
 
     setLocks((lockRes.data ?? []) as LockPublic[]);
+    setDevices(deviceRes.error ? [] : ((deviceRes.data ?? []) as DevicePublic[]));
+    setDeviceAccess(
+      new Set(
+        (deviceAccessRes.error ? [] : deviceAccessRes.data ?? []).map(
+          (r: { session_id: string; device_id: string }) =>
+            key(r.session_id, r.device_id),
+        ),
+      ),
+    );
+    const picks = (picksRes.error ? [] : picksRes.data ?? []) as {
+      session_id: string;
+      folder_id: string;
+      picked_by: string | null;
+    }[];
+    setInterviewPicks(new Set(picks.map((r) => key(r.session_id, r.folder_id))));
+    setPickedByTeam(
+      new Set(
+        picks.filter((r) => r.picked_by).map((r) => key(r.session_id, r.folder_id)),
+      ),
+    );
     setLockAccess(
       new Set(
         (lockAccessRes.data ?? []).map(
@@ -262,8 +295,10 @@ export default function SessionsPanel() {
     table:
       | "session_access"
       | "session_floor_plan_access"
-      | "session_lock_access",
-    itemColumn: "folder_id" | "floor_plan_id" | "lock_id",
+      | "session_lock_access"
+      | "session_device_access"
+      | "session_interview_picks",
+    itemColumn: "folder_id" | "floor_plan_id" | "lock_id" | "device_id",
     set: Set<string>,
     setSet: (s: Set<string>) => void,
     sessionId: string,
@@ -768,6 +803,8 @@ export default function SessionsPanel() {
 
   const storyLocks = (storylineId: string | undefined) =>
     locks.filter((l) => !storylineId || l.storyline_id === storylineId);
+  const storyDevices = (storylineId: string | undefined) =>
+    devices.filter((d) => !storylineId || d.storyline_id === storylineId);
 
   const playing = rows.filter((r) => r.session.status === "open").length;
   const held = rows.filter((r) => r.session.status === "paused").length;
@@ -835,6 +872,8 @@ export default function SessionsPanel() {
           const relevantFolders = storyFolders(storyline?.id);
           const relevantPlans = storyPlans(storyline?.id);
           const relevantLocks = storyLocks(storyline?.id);
+          const relevantDevices = storyDevices(storyline?.id);
+          const groupedInterviews = relevantFolders.filter((f) => f.interview_group);
           const solo = soloFor[session.id];
 
           return (
@@ -1218,6 +1257,62 @@ export default function SessionsPanel() {
                     emptyText="THIS STORYLINE HAS NO LOCKS YET."
                     className="mt-6"
                   />
+
+                  {/* Devices: the phone and laptop, handed over like a file. */}
+                  {relevantDevices.length > 0 && (
+                    <ReleaseGroupGrid
+                      title="DEVICES RELEASED TO THE WHOLE GROUP"
+                      items={relevantDevices.map((d) => ({ id: d.id, label: d.label }))}
+                      access={deviceAccess}
+                      pending={pending}
+                      sessionId={session.id}
+                      onToggle={(itemId, force) =>
+                        toggleGroup(
+                          "session_device_access",
+                          "device_id",
+                          deviceAccess,
+                          setDeviceAccess,
+                          session.id,
+                          itemId,
+                          force,
+                        )
+                      }
+                      emptyText=""
+                      className="mt-6"
+                    />
+                  )}
+
+                  {/* "Choose two of four." On means this team can question
+                      them: either they chose them, or you have granted them
+                      over and above the choice. Turning on somebody they
+                      did not choose is how the other two come back. */}
+                  {groupedInterviews.length > 0 && (
+                    <ReleaseGroupGrid
+                      title="INTERVIEWS OPEN TO THIS TEAM (CHOSEN, OR GRANTED BY YOU)"
+                      items={groupedInterviews.map((f) => ({
+                        id: f.id,
+                        label: `${f.title}${
+                          pickedByTeam.has(key(session.id, f.id)) ? " · CHOSEN" : ""
+                        } · ${f.interview_group}`,
+                      }))}
+                      access={interviewPicks}
+                      pending={pending}
+                      sessionId={session.id}
+                      onToggle={(itemId, force) =>
+                        toggleGroup(
+                          "session_interview_picks",
+                          "folder_id",
+                          interviewPicks,
+                          setInterviewPicks,
+                          session.id,
+                          itemId,
+                          force,
+                        )
+                      }
+                      emptyText=""
+                      className="mt-6"
+                    />
+                  )}
 
                   {/* How everyone is getting on with the locks. Attempts are
                       per player, so this is where you spot someone stuck. */}

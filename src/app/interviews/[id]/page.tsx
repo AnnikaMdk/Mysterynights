@@ -190,6 +190,7 @@ export default function InterviewPage() {
           interview_room_url: null,
           interview_figure_url: null,
           interview_intro: null,
+          interview_group: null,
           sort_order: 0,
           created_at: "",
         }

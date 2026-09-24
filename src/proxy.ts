@@ -9,6 +9,7 @@ const PROTECTED = [
   "/folder",
   "/floorplan",
   "/lock",
+  "/device",
   "/pinboard",
   "/accusation",
   "/profile",
@@ -24,6 +25,7 @@ const NEEDS_CASE = [
   "/folder",
   "/floorplan",
   "/lock",
+  "/device",
   "/pinboard",
   "/accusation",
 ];
@@ -147,6 +149,7 @@ export const config = {
     "/folder/:path*",
     "/floorplan/:path*",
     "/lock/:path*",
+    "/device/:path*",
     "/pinboard/:path*",
     "/accusation/:path*",
     "/profile/:path*",

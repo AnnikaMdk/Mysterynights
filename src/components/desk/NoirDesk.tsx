@@ -8,6 +8,7 @@ import StoryBeats from "@/components/StoryBeats";
 import DeskFolder from "@/components/DeskFolder";
 import DeskFloorPlan from "@/components/DeskFloorPlan";
 import DeskLock from "@/components/DeskLock";
+import DeskDevice from "@/components/DeskDevice";
 import DeskAccusation from "@/components/DeskAccusation";
 import DeskNotepad from "@/components/DeskNotepad";
 import DeskReady from "@/components/DeskReady";
@@ -30,6 +31,7 @@ export default function NoirDesk({
   session,
   items,
   solvedLocks,
+  openedDevices,
   justArrived,
   stage,
   filed,
@@ -49,11 +51,13 @@ export default function NoirDesk({
   const folders = items.filter((i) => i.kind === "folder");
   const plans = items.filter((i) => i.kind === "floorplan");
   const locks = items.filter((i) => i.kind === "lock");
+  const devices = items.filter((i) => i.kind === "device");
 
   const groups: { key: string; heading: string; note: string; of: DeskItem[] }[] = [
     { key: "folders", heading: "THE FILES", note: "READ THEM", of: folders },
     { key: "plans", heading: "THE SCENES", note: "SEARCH THEM", of: plans },
     { key: "locks", heading: "WHAT IS LOCKED", note: "OPEN THEM", of: locks },
+    { key: "devices", heading: "WHAT WAS ON HIM", note: "GO THROUGH THEM", of: devices },
   ];
 
   return (
@@ -178,6 +182,14 @@ export default function NoirDesk({
                           plan={item.data}
                           index={i}
                           isNew={justArrived.has(item.data.id)}
+                        />
+                      ) : item.kind === "device" ? (
+                        <DeskDevice
+                          key={item.data.id}
+                          device={item.data}
+                          index={i}
+                          isNew={justArrived.has(item.data.id)}
+                          opened={openedDevices.has(item.data.id)}
                         />
                       ) : (
                         <DeskLock

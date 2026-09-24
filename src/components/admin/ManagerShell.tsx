@@ -10,6 +10,7 @@ import EvidenceEditor from "./EvidenceEditor";
 import InterviewEditor from "./InterviewEditor";
 import FloorPlanEditor from "./FloorPlanEditor";
 import LockEditor from "./LockEditor";
+import DeviceEditor from "./DeviceEditor";
 import { useSession } from "@/components/SessionProvider";
 
 const TABS = [
@@ -34,6 +35,11 @@ const TABS = [
     id: "locks",
     label: "LOCKS",
     hint: "Ciphers and keypads players have to crack",
+  },
+  {
+    id: "devices",
+    label: "DEVICES",
+    hint: "Phones and laptops, and what is on them",
   },
   {
     id: "sessions",
@@ -116,6 +122,7 @@ export default function ManagerShell({ email }: { email: string }) {
         {tab === "interviews" && <InterviewEditor />}
         {tab === "scenes" && <FloorPlanEditor />}
         {tab === "locks" && <LockEditor />}
+        {tab === "devices" && <DeviceEditor />}
         {tab === "sessions" && <SessionsPanel />}
       </div>
     </main>
