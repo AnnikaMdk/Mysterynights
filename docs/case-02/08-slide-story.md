@@ -1,0 +1,213 @@
+# The slide story — Case 02
+
+Every slide is one **beat**: the words the players read, and what lands on the
+desk with it. The deck carries only what is not in the app. It does not read a
+file aloud, and it does not point at a clue.
+
+Each slide is set out as the builder reads it:
+
+- `## Slide N — title` starts a slide. The title is the card's heading.
+- `- **Fires:**` is the trigger: `start`, `ready`, or `lock: <lock title>`.
+- `- **Releases:**` names folders, locks and devices by their exact titles,
+  separated by ` · `. Leave it out when nothing arrives.
+- `- **Status:**` is `approved` or `draft`. Only the author approves.
+- Everything after the first `---` under the heading, up to the next slide, is
+  the narration exactly as the players see it.
+
+Slides that share a trigger fire together and are shown one after another, so
+slides 1–6 run straight through at the start and 7–10 run straight through the
+moment the IP opens.
+
+---
+
+## Slide 1 — Welcome to The Agency
+
+- **Fires:** start
+- **Status:** approved
+
+---
+
+"Welcome, detectives."
+
+"You have passed the first few rounds of tests and reached this far, and for that, I am proud of you all."
+
+"Welcome to The Agency."
+
+"Your first task arrives tomorrow."
+
+## Slide 2 — The line goes silent
+
+- **Fires:** start
+- **Status:** approved
+
+---
+
+The line goes silent.
+
+The team manager comes up front.
+
+"Everyone reports at seven a.m. sharp tomorrow."
+
+"Rest up. This is the last one you'll have."
+
+## Slide 3 — The next day
+
+- **Fires:** start
+- **Status:** approved
+
+---
+
+The next day.
+
+At your desk, a notification arrives without warning.
+
+[ ALL ROOKIE TEAMS ON STANDBY. GATHER AT THE MAIN HALL ASAP. ]
+
+## Slide 4 — The main hall
+
+- **Fires:** start
+- **Status:** approved
+
+---
+
+The main hall, ten minutes past seven.
+
+Every rookie team in the building is standing.
+
+At the front: Operations. Tactical. International. Cyber. The four heads of the Agency, side by side, and not one of them sitting down.
+
+The Head of Investigation steps forward, and the hall goes quiet.
+
+## Slide 5 — Find his location
+
+- **Fires:** start
+- **Status:** approved
+
+---
+
+"At three o'clock this morning, the President's home protocol stopped reporting movement."
+
+"It has reported nothing since."
+
+"We believe the sensor has failed. Or that it has been damaged."
+
+"Either way, it is a risk this Agency does not carry."
+
+A pause, the length of a held breath.
+
+"Nobody in this building knows where the President lives."
+
+"Rookies. It's time to prove yourselves."
+
+"Find his location."
+
+## Slide 6 — Three days
+
+- **Fires:** start
+- **Releases:** Three days of the President · The trace
+- **Status:** approved
+
+---
+
+Your desk is awake before you reach it.
+
+Three days of the President. Everything the Agency kept of him, up to the hour he went quiet.
+
+## Slide 7 — The address
+
+- **Fires:** lock: The trace
+- **Status:** approved
+
+---
+
+The number resolves to a house.
+
+The Hollywood Hills. A private road off Mulholland, and no name against the deed.
+
+The Head of Investigation reads it twice.
+
+"Move."
+
+## Slide 8 — The ridge
+
+- **Fires:** lock: The trace
+- **Status:** approved
+
+---
+
+Two hours of road, the last twenty minutes of it climbing.
+
+The house stands alone on the ridge, glass on three sides, the hills black behind it.
+
+It is noon, and every light inside is burning.
+
+The gate stands open. The door does not.
+
+Nobody answers it.
+
+## Slide 9 — The room
+
+- **Fires:** lock: The trace
+- **Releases:** The wallet · Hale — phone · Hale — laptop
+- **Status:** approved
+
+---
+
+The lock gives on the third try.
+
+The far wall is glass from the floor to the ceiling, and there is a hole in it at chest height, no wider than a coin.
+
+The room is cold.
+
+A man is sitting in the chair that faces the glass.
+
+## Slide 10 — Nothing leaves this room
+
+- **Fires:** lock: The trace
+- **Status:** approved
+
+---
+
+The Head of Investigation puts out an announcement across the Agency.
+
+"The President is alive."
+
+"He was taken into critical care this morning. He is not taking calls."
+
+Then he turns to you.
+
+"Nothing that is in this room leaves it."
+
+## Slide 11 — Two of four
+
+- **Fires:** ready
+- **Releases:** Morgan, Victoria · Reed, Marcus · Carter, Daniel · Cole, Ethan
+- **Status:** approved
+
+---
+
+Now you are back at the Agency.
+
+The four heads have been pulled out of their work and brought in for questioning. They cannot be kept long.
+
+You may interview two of them.
+
+Choose.
+
+## Slide 12 — What was left on the console
+
+- **Fires:** ready
+- **Releases:** Ward, Naomi · Menon, Ravi · Ruiz, Hector · Blake, Adrian · Console C-06 · Medical — Carter · Medical — Reed · Medical — Cole · Medical — Morgan · Medical — Blake
+- **Status:** approved
+
+---
+
+The interview rooms empty out.
+
+Dr. Ravi Menon is waiting in the corridor, a drive in his hand.
+
+"Director Cole's console. Nobody wiped it after the suspension. They want you to investigate."
+
+Behind him, a clerk from the medical wing sets a sealed case on your desk.
+
+Five files, released to the investigation team by order.

@@ -1,0 +1,34 @@
+# Folder — The wallet
+
+- **Title:** The wallet
+- **Subject:** Recovered from the body
+- **Kind:** topic
+- **Cover label:** EVIDENCE · ITEM 1
+- **Suspect:** no
+
+Released with slide 9. Its job: the President's name, which nobody in the
+Agency has ever known. The doctor's card is the other end of a thread that
+starts in Blake's medical record.
+
+---
+
+## Page 1 — Driver's licence
+
+STATE OF CALIFORNIA · DRIVER LICENSE
+
+HALE, RICHARD
+11 HALLORAN RIDGE ROAD
+LOS ANGELES CA 90046
+
+DOB 03/02/1961 · SEX M · HGT 6-01 · EYES GRY
+
+## Page 2 — Everything else
+
+$140 in cash, folded once.
+
+A business card:
+SAMUEL PRICE, MD · Internal Medicine · By appointment only
+
+A dry-cleaning ticket, collected.
+
+No Agency identification of any kind.
