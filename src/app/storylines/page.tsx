@@ -34,14 +34,28 @@ export default function StorylinesPage() {
       });
   }, []);
 
-  async function startCase(storyline: Storyline, autoRun: boolean) {
+  /**
+   * Open a case, always self-running.
+   *
+   * There used to be a second button here — "A MANAGER WILL RUN IT" — that
+   * opened the case with auto_run false. It was a trap at a hosted event. A
+   * leader reads that label, sees the manager standing at the front of the
+   * hall, and picks it; advance_session() then returns 0 forever and that
+   * room sits at an empty desk while the other thirty get their briefing.
+   * Nothing on screen says why.
+   *
+   * The capability is not gone, only the chance to choose it by accident:
+   * the manager can still take pacing off any room from the Control Room,
+   * which is where someone who actually wants it will be.
+   */
+  async function startCase(storyline: Storyline) {
     setBusy(true);
     setError(null);
 
     const { error } = await supabase.rpc("start_session", {
       p_storyline_id: storyline.id,
       p_name: storyline.title,
-      p_auto_run: autoRun,
+      p_auto_run: true,
     });
 
     if (error) {
@@ -338,27 +352,17 @@ export default function StorylinesPage() {
                 }
               </p>
               <p className="typewriter mt-3 border-t border-[var(--th-label)]/40 pt-3 text-[9px] leading-relaxed tracking-[0.12em] text-[var(--th-label)]">
-                TAKE THE CASE AND IT RUNS ITSELF — THE FILES ARRIVE AS YOU GO,
-                AND YOU NEED NOBODY IN THE CHAIR. CHOOSE THE OTHER IF SOMEBODY
-                IS GOING TO RUN IT FOR YOU.
+                THE CASE DOES ITSELF — THE FILES COME TO YOU AS YOU PROCEED,
+                AND NONE OF IT IS SCHEDULED.
               </p>
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => startCase(chosen, true)}
+                  onClick={() => startCase(chosen)}
                   disabled={busy}
                   className="btn btn-primary"
                 >
                   {busy ? "OPENING…" : "TAKE THE CASE"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => startCase(chosen, false)}
-                  disabled={busy}
-                  title="Nothing arrives until a game manager releases it"
-                  className="btn btn-ghost"
-                >
-                  A MANAGER WILL RUN IT
                 </button>
                 <button
                   type="button"

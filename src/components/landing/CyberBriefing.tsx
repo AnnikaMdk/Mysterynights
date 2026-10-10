@@ -22,31 +22,31 @@ const RULES = [
     n: "01",
     kicker: "TOGETHER",
     title: "Everyone starts at once",
-    body: "Nobody begins until the whole hall is opened. Mark yourself ready and wait — the case opens on every desk at the same moment.",
+    body: "Nobody starts before the hall opens. Make your own mark, and then wait; at the exact same instant, the case will open at every single desk.",
   },
   {
     n: "02",
     kicker: "NO CLOCK",
     title: "Nothing is timed",
-    body: "No slide expires and no puzzle runs out. A team that works carefully is never punished for it; a team that rushes reaches the same wall sooner.",
+    body: "There is never a slide that runs out, nor a puzzle that expires. Neither a careful nor a hurried team gets penalized for its speed or care.",
   },
   {
     n: "03",
     kicker: "ONE PASS",
     title: "Briefings do not repeat",
-    body: "A slide you dismiss does not come back. Write down anything that sounds like a fact — a time, a name, a number.",
+    body: "Once you have dismissed the slide, it is gone forever. Take note of any facts you hear — times, names, numbers.",
   },
   {
     n: "04",
     kicker: "ASK EVERYTHING",
     title: "Nothing is spent",
-    body: "Every question and every reply stays open. You cannot lose a piece of the case by choosing badly, so put all of it to them.",
+    body: "Every question and answer stays open. There is nothing to be lost by making the wrong choice.",
   },
   {
     n: "05",
     kicker: "SAY WHY",
     title: "A name is not enough",
-    body: "You submit one name and one reason. The reason is read, and it is what separates a team that worked it out from one that guessed the same name.",
+    body: "A single name, and a single reason. The reason is analyzed and is what determines whether the team figured out the name or came up with the name just by coincidence.",
   },
 ];
 
@@ -54,32 +54,32 @@ const PLAY = [
   {
     n: "01",
     title: "The desk",
-    body: "Everything released to you, sorted into files, scenes and locked things.",
+    body: "Everything handed over to you, classified in files, scenes and locked objects.",
   },
   {
     n: "02",
     title: "The dossiers",
-    body: "Read one page at a time. Legal records, bank statements, the official report.",
+    body: "One page at a time. Official documents, financial statements, and the official report.",
   },
   {
     n: "03",
     title: "The interview room",
-    body: "Five suspects. Choose a question, then choose what you say back to the answer.",
+    body: "Five suspects. Ask one question, and respond to the answer given.",
   },
   {
     n: "04",
     title: "The evidence",
-    body: "Documents and photographs. Enlarge them — the proof is usually in small print.",
+    body: "Documents and photos. Zoom in – the evidence is always found in fine print.",
   },
   {
     n: "05",
     title: "The board",
-    body: "Pin what matters and run threads between it. Your partner sees every change.",
+    body: "Pin important details and tie them up with threads. Your partner sees everything that changes.",
   },
   {
     n: "06",
     title: "The standings",
-    body: "Every room on the case, ranked, updating as the hall works.",
+    body: "Every room of the case, listed and updated while the hall works.",
   },
 ];
 
@@ -162,9 +162,9 @@ export default function CyberBriefing({ onEnter }: { onEnter: () => void }) {
               is the one place on this page that says what the case is. */}
           <li className="flex flex-col justify-center bg-[var(--th-night-soft)] p-6">
             <p className="text-[13px] leading-relaxed text-[var(--th-text-dim)]">
-              An assassination, five suspects, and an intelligence report that
-              is confident, well written and{" "}
-              <span className="text-[var(--th-accent)]">wrong</span>.
+              Assassination, five suspects and a report with full confidence,
+              good writing, and{" "}
+              <span className="text-[var(--th-accent)]">completely wrong</span>.
             </p>
             <p className="mt-3 font-mono text-[10px] tracking-[0.2em] text-[var(--th-text-faint)]">
               THREE HOURS · TEAMS OF TWO
