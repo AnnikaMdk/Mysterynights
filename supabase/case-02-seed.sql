@@ -1545,28 +1545,37 @@ values ($t$0c2a0009-0000-4000-8000-000000000007$t$::uuid, true, $t$Morning! Just
 insert into public.device_messages (thread_id, is_them, body, sent_label, sort_order)
 values ($t$0c2a0009-0000-4000-8000-000000000007$t$::uuid, false, $t$Thursday works fine.$t$, $t$Mon 11:30$t$, 2);
 insert into public.device_notes (device_id, title, body, edited_label, sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$codes$t$, $t$never the day itself
+values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$never the day itself$t$, $t$never the day itself
 
-gate            190372
-store, unit 4   230917
-safe (house)    260558
-AB              131184
-bike            0184
-car             7742
-alarm, old flat 1105$t$, $t$14 Nov$t$, 1);
+gate      190372
+store 4   230917
+safe      260558
+AB        131184
+bike      0184
+car       7742$t$, $t$14 Nov$t$, 1);
 insert into public.device_notes (device_id, title, body, edited_label, sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$thurs$t$, $t$gate motor 8-10
+values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$Thursday$t$, $t$Thursday
+
+gate motor, 8-10
 call Jean back
 flowers — Friday, before 11
 cancel the car$t$, $t$Thu$t$, 2);
 insert into public.device_notes (device_id, title, body, edited_label, sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$—$t$, $t$If he asks again, tell him the truth. He has earned that much and I have put it off for eleven years.
+values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$If he asks again, tell him$t$, $t$If he asks again, tell him.
 
-Not on a Tuesday. Not over the phone.$t$, $t$2 Dec$t$, 3);
+He has earned it and I have put it off for eleven years.
+
+Not over the phone.$t$, $t$2 Dec$t$, 3);
 insert into public.device_notes (device_id, title, body, edited_label, sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$reading$t$, $t$lake house — gutters
+values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$lake house$t$, $t$lake house
+
+gutters
 boat out before the frost
-renew the plates$t$, $t$Nov$t$, 4);
+someone about the road$t$, $t$Nov$t$, 4);
+insert into public.device_notes (device_id, title, body, edited_label, sort_order)
+values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$milk, coffee, batteries (AA)$t$, $t$milk, coffee, batteries (AA)
+bin bags
+the good bread if they have it$t$, $t$Sun$t$, 5);
 insert into public.device_calls
   (device_id, contact_name, contact_meta, direction, duration_label, called_label, sort_order)
 values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$Adrian Blake$t$, $t$+1 703 555 0119$t$, $t$out$t$, $t$11 min 2 sec$t$, $t$00:14$t$, 1);

@@ -368,32 +368,38 @@ CALLS = [
 # the one he gives Facilities in his own traffic, so a team can prove the
 # habit before spending an attempt on the laptop.
 NOTES = [
-    ("codes",
+    ("never the day itself",
      "never the day itself\n\n"
-     "gate            190372\n"
-     "store, unit 4   230917\n"
-     "safe (house)    260558\n"
-     "AB              131184\n"
-     "bike            0184\n"
-     "car             7742\n"
-     "alarm, old flat 1105",
+     "gate      190372\n"
+     "store 4   230917\n"
+     "safe      260558\n"
+     "AB        131184\n"
+     "bike      0184\n"
+     "car       7742",
      "14 Nov"),
-    ("thurs",
-     "gate motor 8-10\n"
+    ("Thursday",
+     "Thursday\n\n"
+     "gate motor, 8-10\n"
      "call Jean back\n"
      "flowers — Friday, before 11\n"
      "cancel the car",
      "Thu"),
-    ("—",
-     "If he asks again, tell him the truth. He has earned that much and I "
-     "have put it off for eleven years.\n\n"
-     "Not on a Tuesday. Not over the phone.",
+    ("If he asks again, tell him",
+     "If he asks again, tell him.\n\n"
+     "He has earned it and I have put it off for eleven years.\n\n"
+     "Not over the phone.",
      "2 Dec"),
-    ("reading",
-     "lake house — gutters\n"
+    ("lake house",
+     "lake house\n\n"
+     "gutters\n"
      "boat out before the frost\n"
-     "renew the plates",
+     "someone about the road",
      "Nov"),
+    ("milk, coffee, batteries (AA)",
+     "milk, coffee, batteries (AA)\n"
+     "bin bags\n"
+     "the good bread if they have it",
+     "Sun"),
 ]
 
 # (from_name, from_addr, to_addr, subject, body, sent_label, unread)
