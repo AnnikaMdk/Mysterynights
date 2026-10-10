@@ -30,10 +30,16 @@ Calls: Blake 00:14 (11 min) · two missed from Ethan — personal · **Morgan, T
 
 ## Hale — laptop
 
-Password `121184`. Lock hint: *Six digits.*
+Password `131184`. Lock hint: *Six digits.*
+
+**Not the birthday.** The phone gives them 12.11.84; the laptop wants the day
+after. The rule is in his own Notes thread — *never the day itself* — and it is
+checkable without guessing: the note says the gate code is `190372`, and his
+own message to Facilities in the traffic file says the real one is `180372`.
+One day on, every time.
 
 Emails: the succession instrument (which says the appointment is made, and not who holds it) · Carter's travel ("not a country we have an
-embassy in") · Morgan on the eastern border · the armoury reconciliation · the
+embassy in") · Morgan on the eastern border · the armory reconciliation · the
 reduced residence cover, Thursday 22:00 to Friday 04:00.
 
 Photographs: `AB-1998-langley.jpg`, `AB-graduation.jpg` (placeholder art) and

@@ -56,7 +56,8 @@ def q(text) -> str:
 
 FOLDER_DIR = DOCS / "files"
 META = re.compile(
-    r"^- \*\*(Title|Subject|Kind|Cover label|Suspect|Interview group):\*\*\s*(.+)$",
+    r"^- \*\*(Title|Subject|Kind|Cover label|Suspect|Interview group|"
+    r"Figure image|Room image):\*\*\s*(.+)$",
     re.MULTILINE,
 )
 PAGE = re.compile(r"^## Page (\d+)\s*—\s*(.+?)\s*$", re.MULTILINE)
@@ -105,6 +106,11 @@ def parse_folder(path: Path):
         "cover_label": meta.get("cover_label"),
         "is_suspect": meta.get("suspect", "no").lower() == "yes",
         "interview_group": meta.get("interview_group"),
+        # Them, cut out, standing in the room the app draws. No photographic
+        # backdrop: every room shot we have has the person in it, so using one
+        # puts a ghost of them at the table behind their own cut-out.
+        "interview_figure_url": meta.get("figure_image"),
+        "interview_room_url": meta.get("room_image"),
         "interview_intro": intro,
         "questions": questions,
     }
@@ -171,28 +177,27 @@ w11 · trace_7 · restored
 
 w06 · docs · restored   [beneath w11]
 
-  succession.txt · last edited 21:18
+  notes.txt · last edited 21:18
 
-  Not Morgan. Not Reed. Not Carter. Not me.
+  Wednesday.
 
-  H. has been raising his successor for years and never once
-  put him on a list. Home Security. A desk nobody wants.
+  Still chewing on this. It isn't Vicky, it isn't Reed, it
+  isn't Carter, and it was never going to be me.
 
-  BLAKE, Adrian
-  Service no. HS-40117
-  Every posting signed by H. personally.
-  Reports to nobody on paper. Reports to H. off it.
+  He's been bringing someone up for years and kept him off
+  every list. Home Security, of all places. Adrian Blake,
+  HS-40117. Every posting he's ever had, signed off by H.
+  himself. On paper the man reports to nobody.
 
-  The chair was never ours.
-
-  Leaving it alone."""
+  I've been telling myself for a year I should say something.
+  I'm not going to. Let it go."""
 
 LOCKS = [
     {
         "title": "The trace",
         "solution": "203.0.113.47",
         "max_attempts": 999,
-        "prompt": "Where did it come from?",
+        "prompt": "Find the address.",
         "success_text": "11 Halloran Ridge Road. The Hollywood Hills, off Mulholland.",
     },
     {
@@ -209,9 +214,8 @@ LOCKS = [
         "prompt": "CARTER, Daniel · Director of International Affairs\n\n"
                   "Verification required.\n\n"
                   "Destination of most recent foreign travel:",
-        "success_text": "Travel immunisations for Veskara, administered "
-                        "Monday 23 November 2026.\n\n"
-                        "Cleared for travel 1–8 December.",
+        "success_text": "Travel shots for Veskara, given Monday, November 23."
+                        "\n\nCleared to travel December 1-8.",
     },
     {
         "title": "Medical — Reed",
@@ -220,9 +224,8 @@ LOCKS = [
         "prompt": "REED, Marcus · Director of Tactical Operations\n\n"
                   "Verification required.\n\n"
                   "Date of most recent deployment (MM/DD/YYYY):",
-        "success_text": "Marksman certification, long range: current. "
-                        "Renewed October 2026.\n\n"
-                        "Fit for deployment.",
+        "success_text": "Long-range marksman certification: current, renewed "
+                        "in October.\n\nCleared for deployment.",
     },
     {
         "title": "Medical — Cole",
@@ -231,12 +234,12 @@ LOCKS = [
         "prompt": "COLE, Ethan · Director of Cyber Operations\n\n"
                   "Verification required.\n\n"
                   "Assigned workstation:",
-        "success_text": "Found unresponsive at his workstation, Wednesday "
-                        "9 December, 23:10. Onset estimated at about 21:30.\n\n"
-                        "Toxicology, sample taken Thursday 10 December, 08:00: "
-                        "positive for a sedative.\n\n"
-                        "Not prescribed to him. No history.\n\n"
-                        "Suspended pending review, Thursday 10 December.",
+        "success_text": "Found unresponsive at his desk Wednesday, December 9, "
+                        "11:10 PM. Best estimate is he went under around "
+                        "9:30.\n\nTox screen, sample taken Thursday morning: "
+                        "positive for a sedative. Not prescribed to him, no "
+                        "history of use.\n\nSuspended pending review, Thursday, "
+                        "December 10.",
     },
     {
         "title": "Medical — Morgan",
@@ -245,8 +248,8 @@ LOCKS = [
         "prompt": "MORGAN, Victoria · Head of Operations\n\n"
                   "Verification required.\n\n"
                   "Time of last call with the President (HH:MM):",
-        "success_text": "Emergency contact: A. Blake.\n\n"
-                        "Annual review current. No conditions.",
+        "success_text": "Emergency contact: A. Blake.\n\nAnnual physical up to "
+                        "date. Nothing on file.",
     },
     {
         "title": "Medical — Blake",
@@ -255,10 +258,10 @@ LOCKS = [
         "prompt": "BLAKE, Adrian · Head of Home Security\n\n"
                   "Verification required.\n\n"
                   "Service number:",
-        "success_text": "Record opened 2003, age 19. No next of kin listed.\n\n"
-                        "Attending physician: Samuel Price, MD. Private practice. "
-                        "Not an Agency physician.\n\n"
-                        "Every annual review since 2003 signed by the same hand.",
+        "success_text": "File opened in 2003. He was 19. No next of kin "
+                        "listed.\n\nSeen by Samuel Price, MD — private "
+                        "practice, not one of ours.\n\nEvery annual since 2003 "
+                        "signed by the same hand.",
     },
 ]
 
@@ -308,34 +311,43 @@ INTERVIEW_GROUPS = {"heads": 2, "staff": 3}
 THREADS = [
     ("Adrian Blake", "+1 703 555 0119", [
         (False, "Happy birthday, Adrian.", "00:02"),
-        (True, "You remembered.", "00:04"),
-        (False, "12.11.84. I have remembered every year since I started counting.", "00:05"),
-        (True, "Go to bed, sir.", "00:06"),
-        (False, "Soon. There is a thing I need to put in writing first, and it concerns you.", "00:11"),
+        (True, "you remembered", "00:04"),
+        (False, "12.11.84. I've never forgotten it.", "00:05"),
+        (True, "go to bed sir", "00:06"),
+        (False, "Soon. Just need to get something down in writing first.", "00:11"),
     ]),
     ("Victoria Morgan", "Head of Operations", [
-        (True, "Carter is back. He came in through Dulles on his own passport.", "Tue 19:40"),
-        (False, "On his own passport. From there.", "Tue 19:52"),
-        (True, "That is what I said when I saw it.", "Tue 19:53"),
-        (False, "Say nothing to the others yet. Not to any of the three.", "Tue 20:04"),
+        (True, "carter's back", "Tue 19:40"),
+        (True, "dulles, own passport", "Tue 19:41"),
+        (False, "His own passport? Coming from over there?", "Tue 19:52"),
+        (True, "yeah", "Tue 19:53"),
+        (False, "Keep this between us.", "Tue 20:04"),
+        (True, "ok", "Tue 20:04"),
     ]),
     ("Marcus Reed", "Director of Tactical Operations", [
-        (True, "Armoury audit is done. Everything signed back in.", "Mon 08:15"),
+        (True, "audit's done, everything's signed back in", "Mon 08:15"),
         (False, "Everything?", "Mon 09:31"),
-        (True, "Everything that was signed out.", "Mon 09:33"),
+        (True, "everything we went out with, yeah", "Mon 09:33"),
+        (True, "want me to send over the sheet?", "Mon 09:33"),
     ]),
     ("Daniel Carter", "Director of International Affairs", [
-        (True, "Landed. Nothing to report that will not keep until Thursday.", "Tue 17:22"),
-        (False, "Where did you land from, Daniel?", "Tue 21:10"),
+        (True, "just landed. nothing that can't wait until thurs", "Tue 17:22"),
+        (False, "Where exactly did you fly in from, Daniel?", "Tue 21:10"),
     ]),
     ("Ethan Cole", "Director of Cyber Operations", [
-        (True, "I know. I worked it out about a year ago and I have said nothing.", "Sun 23:47"),
-        (False, "Worked what out.", "Sun 23:58"),
-        (True, "Who it goes to. I am not standing for it. I never was.", "Mon 00:02"),
+        (True, "we need to talk. not over the phone", "Thu 14:20"),
+        (False, "Thursday.", "Thu 14:46"),
+        (True, "it can't wait", "Thu 14:47"),
+        (False, "Thursday, Ethan.", "Thu 18:02"),
     ]),
     ("Ethan — personal", "+1 571 555 0142", [
-        (True, "You should have told them there was a fifth name.", "01:44"),
-        (True, "Now they will find out the hard way.", "01:45"),
+        (True, "think someone's been screwing with my machine", "01:44"),
+        (True, "call me as soon as you see this", "01:45"),
+        (True, "please", "01:51"),
+    ]),
+    ("Cascade Gate & Fence", "+1 818 555 0186", [
+        (True, "Morning! Just confirming Thursday between 8-10am to fix the gate motor?", "Mon 11:02"),
+        (False, "Thursday works fine.", "Mon 11:30"),
     ]),
 ]
 
@@ -349,55 +361,120 @@ CALLS = [
     ("Duty Desk", "Extension 1", "out", "1 min 12 sec", "Mon 07:02"),
 ]
 
+# Notes on the phone. (title, body, edited_label)
+#
+# A man who keeps his numbers on his phone and never keeps the real one. The
+# rule is checkable without guessing: the gate code in here is one day on from
+# the one he gives Facilities in his own traffic, so a team can prove the
+# habit before spending an attempt on the laptop.
+NOTES = [
+    ("codes",
+     "never the day itself\n\n"
+     "gate            190372\n"
+     "store, unit 4   230917\n"
+     "safe (house)    260558\n"
+     "AB              131184\n"
+     "bike            0184\n"
+     "car             7742\n"
+     "alarm, old flat 1105",
+     "14 Nov"),
+    ("thurs",
+     "gate motor 8-10\n"
+     "call Jean back\n"
+     "flowers — Friday, before 11\n"
+     "cancel the car",
+     "Thu"),
+    ("—",
+     "If he asks again, tell him the truth. He has earned that much and I "
+     "have put it off for eleven years.\n\n"
+     "Not on a Tuesday. Not over the phone.",
+     "2 Dec"),
+    ("reading",
+     "lake house — gutters\n"
+     "boat out before the frost\n"
+     "renew the plates",
+     "Nov"),
+]
+
 # (from_name, from_addr, to_addr, subject, body, sent_label, unread)
 EMAILS = [
     ("Richard Hale", "hale.r@cia.gov", "legal-private@cia.gov",
-     "Succession — instrument of appointment",
-     "Hold the attached until it is needed and do not circulate it.\n\n"
-     "The appointment is made. It has been made, in writing, since 2019.\n\n"
-     "R.H.",
+     "the envelope",
+     "Jean,\n\nDon't pass the attached around, and don't tuck it away anywhere "
+     "clever. Nothing has changed since 2019.\n\nOpen it the day after I'm "
+     "gone. Not a moment before.\n\nR",
      "23:41", True),
     ("Daniel Carter", "carter.d@cia.gov", "hale.r@cia.gov",
-     "RE: Travel — week of the 9th",
-     "Routine liaison, nothing on the record required.\n\nI will brief you "
-     "Thursday. It is not a country we have an embassy in at present, which is "
-     "precisely why the channel is worth keeping open.\n\nD.C.",
+     "Re: your travel",
+     "Richard,\n\nThere's nothing I'd put in writing, and nothing that can't "
+     "wait until Thursday.\n\nI know exactly how it looks. We haven't had an "
+     "embassy there in six years, which is the exact reason someone needs to "
+     "keep talking to them.\n\nDan",
      "Tue 17:30", True),
+    ("Executive Office", "exec-office@cia.gov", "all-directors@cia.gov",
+     "Friday 9am — room change",
+     "Friday's directorate meeting has moved to the 6th floor conference room. "
+     "Same time.\n\nThe usual room is being recarpeted, of all things. Sorry "
+     "for the runaround.\n\nPriya",
+     "Tue 11:45", False),
+    ("Security Training", "no-reply@training.cia.gov", "hale.r@cia.gov",
+     "Reminder: annual refresher overdue (3rd notice)",
+     "Our records show your annual security refresher is overdue.\n\nThe module "
+     "takes about 40 minutes and can be completed at any workstation. Please "
+     "complete it by the end of the month.\n\nIf you believe you have received "
+     "this message in error, reply to this email.",
+     "Mon 06:00", False),
     ("Victoria Morgan", "morgan.v@cia.gov", "hale.r@cia.gov",
-     "Border posture — eastern desk",
-     "Two divisions have moved to the line in the last eleven days. Our "
-     "assessment is that it is a posture and not an intention, but the "
-     "assessment is eleven days old.\n\nIf Carter has been in the room with "
-     "them, we should be told what was said. I am asking as Operations, not as a "
-     "friend.\n\nV.",
+     "eastern desk",
+     "Two more divisions moved up to the line this week. We're still treating "
+     "it as posturing, but that intel is eleven days old and I don't feel good "
+     "relying on it.\n\nIf Daniel has been sitting in a room with these people, "
+     "I need to know what was said. Asking strictly from an Ops "
+     "standpoint.\n\nV",
      "Tue 09:12", False),
     ("Tactical Operations", "no-reply@tacops.cia.gov", "hale.r@cia.gov",
-     "Armoury reconciliation — Q4",
-     "Quarterly reconciliation complete.\n\nAll service weapons accounted for. "
-     "Restricted-issue sidearms (Tier III) remain limited to tactical teams under "
-     "Director Reed's signature. No Tier III item is issued outside a sanctioned "
-     "operation.\n\nNo action required.",
+     "Q4 reconciliation closed",
+     "The Q4 reconciliation is now closed. All gear is accounted for.\n\nJust a "
+     "reminder: Tier III equipment stays with the teams and cannot leave "
+     "without Director Reed's explicit signature for a sanctioned op.\n\nNo "
+     "action required on your end.\n\n— TacOps Automated Systems",
      "Mon 08:02", False),
+    ("Dolores Ntim", "ntim.d@cia.gov", "floor-4-all@cia.gov",
+     "Marjorie's last day!!",
+     "After 31 years (!!) Marjorie is finally getting out of here.\n\nCake in "
+     "the 4th floor kitchen Friday at 3. Card is going around with me — come "
+     "find me if you haven't signed it yet.\n\nNo gifts, she was very firm "
+     "about that, but she also said that twice, so.\n\nDee",
+     "Wed 15:08", False),
     ("Facilities", "no-reply@facilities.cia.gov", "all-directors@cia.gov",
-     "Residence detail — reduced cover Thursday",
-     "The residence detail will run at reduced cover between 22:00 Thursday and "
-     "04:00 Friday owing to the training rotation.\n\nDirectorate-level staff "
-     "have been notified. No visitors are logged for that window.",
+     "Residence cover Thursday night",
+     "All,\n\nSecurity coverage at the residence will drop between 22:00 "
+     "Thursday and 04:00 Friday due to a training rotation. Everything returns "
+     "to normal Friday morning.\n\nNo visitors are scheduled.\n\nFacilities",
      "Mon 16:20", False),
 ]
 
 # (folder, name, kind, body, image_url, size_label)
+#
+# Four of the six are filed AB-. Blake is in all four of those and in neither
+# of the others, and nothing says so out loud — the naming is the clue.
 FILES = [
-    ("Photographs", "AB-1998-langley.jpg", "image", None,
-     "/approach/50-ops.webp", "1.4 MB"),
-    ("Photographs", "AB-graduation.jpg", "image", None,
-     "/approach/10-facade.webp", "980 KB"),
+    ("Photographs", "AB-2009-langley.jpg", "image", None,
+     "/photos/ab-2009-langley.png", "1.4 MB"),
+    ("Photographs", "AB-2003-first-day.jpg", "image", None,
+     "/photos/ab-2003-first-day.png", "1.9 MB"),
+    ("Photographs", "AB-2011-outside-hq.jpg", "image", None,
+     "/photos/ab-2011-outside-hq.png", "1.8 MB"),
+    ("Photographs", "AB-2016-function.jpg", "image", None,
+     "/photos/ab-2016-function.png", "1.9 MB"),
+    ("Photographs", "dinner-oct.jpg", "image", None,
+     "/photos/dinner-oct.png", "2.0 MB"),
+    ("Photographs", "tahoe.jpg", "image", None,
+     "/photos/tahoe.png", "2.1 MB"),
     ("Photographs", "about-these.txt", "doc",
-     "Four of us, and the boy on the end carrying the case.\n\nHe was "
-     "fourteen and he had already worked out what the rest\nof them were "
-     "doing. I have kept every photograph of him and\nfiled none of them under "
-     "his name.\n\nThe initials are enough. Anyone who needs to know who he "
-     "is\nalready knows.",
+     "The four of us, and the kid standing on the end.\n\n"
+     "Twenty-five, and he'd already figured out what the rest of them were "
+     "up to.",
      None, "1 KB"),
 ]
 
@@ -413,7 +490,7 @@ def emit_devices(w) -> dict[str, str]:
     w(f"  ({q(phone)}::uuid, {q(STORYLINE_ID)}::uuid, 'phone', {q('Hale — phone')},")
     w(f"   {q('Richard Hale')}, null, null, false, 5, 20),")
     w(f"  ({q(laptop)}::uuid, {q(STORYLINE_ID)}::uuid, 'laptop', {q('Hale — laptop')},")
-    w(f"   {q('Richard Hale')}, {q('Six digits.')}, {q('121184')}, false, 5, 21)")
+    w(f"   {q('Richard Hale')}, {q('Six digits.')}, {q('131184')}, false, 5, 21)")
     w("on conflict (id) do update set")
     w("  storyline_id = excluded.storyline_id, kind = excluded.kind,")
     w("  label = excluded.label, owner_name = excluded.owner_name,")
@@ -424,6 +501,7 @@ def emit_devices(w) -> dict[str, str]:
     # Contents are replaced wholesale: they are text, and nothing keys off them.
     w(f"delete from public.device_threads where device_id = {q(phone)}::uuid;")
     w(f"delete from public.device_calls   where device_id = {q(phone)}::uuid;")
+    w(f"delete from public.device_notes   where device_id = {q(phone)}::uuid;")
     w(f"delete from public.device_emails  where device_id = {q(laptop)}::uuid;")
     w(f"delete from public.device_files   where device_id = {q(laptop)}::uuid;")
     for tn, (name, meta, messages) in enumerate(THREADS, start=1):
@@ -433,6 +511,9 @@ def emit_devices(w) -> dict[str, str]:
         for mn, (them, body, when) in enumerate(messages, start=1):
             w("insert into public.device_messages (thread_id, is_them, body, sent_label, sort_order)")
             w(f"values ({q(tid)}::uuid, {'true' if them else 'false'}, {q(body)}, {q(when)}, {mn});")
+    for nn, (title, body, when) in enumerate(NOTES, start=1):
+        w("insert into public.device_notes (device_id, title, body, edited_label, sort_order)")
+        w(f"values ({q(phone)}::uuid, {q(title)}, {q(body)}, {q(when)}, {nn});")
     for cn, (name, meta, direction, duration, when) in enumerate(CALLS, start=1):
         w("insert into public.device_calls")
         w("  (device_id, contact_name, contact_meta, direction, duration_label, called_label, sort_order)")
@@ -472,7 +553,7 @@ def main() -> None:
     w("-- Generated by supabase/build-case-02-seed.py. Edit docs/case-02/ and")
     w("-- re-run that script rather than editing this file.")
     w("--")
-    w("-- Run AFTER schema-v26.sql (devices, and 'choose two of four').")
+    w("-- Run AFTER schema-v27.sql (phone notes), which needs v25 and v26.")
     w("-- Every row has a fixed id and upserts, so running it twice is safe.")
     w("--")
     w("-- The storyline is seeded UNPUBLISHED: the deck is not finished yet.")
@@ -502,18 +583,22 @@ def main() -> None:
         w(f"-- {folder['title']}  (files/{path.name}, {len(pages)} pages)")
         w("insert into public.folders")
         w("  (id, storyline_id, title, subject, kind, cover_label, is_suspect,")
-        w("   interview_group, interview_intro, sort_order)")
+        w("   interview_group, interview_intro, interview_figure_url,")
+        w("   interview_room_url, sort_order)")
         w(f"values ({q(fid)}::uuid, {q(STORYLINE_ID)}::uuid,")
         w(f"        {q(folder['title'])}, {q(folder['subject'])},")
         w(f"        {q(folder['kind'])}, {q(folder['cover_label'])},")
         w(f"        {'true' if folder['is_suspect'] else 'false'},")
-        w(f"        {q(folder['interview_group'])}, {q(folder['interview_intro'])}, {n})")
+        w(f"        {q(folder['interview_group'])}, {q(folder['interview_intro'])},")
+        w(f"        {q(folder['interview_figure_url'])}, {q(folder['interview_room_url'])}, {n})")
         w("on conflict (id) do update set")
         w("  storyline_id = excluded.storyline_id, title = excluded.title,")
         w("  subject = excluded.subject, kind = excluded.kind,")
         w("  cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,")
         w("  interview_group = excluded.interview_group,")
         w("  interview_intro = excluded.interview_intro,")
+        w("  interview_figure_url = excluded.interview_figure_url,")
+        w("  interview_room_url = excluded.interview_room_url,")
         w("  sort_order = excluded.sort_order;")
         for p in pages:
             pid = uid("0003", n * 100 + p["page_order"])

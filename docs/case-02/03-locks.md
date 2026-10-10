@@ -126,7 +126,7 @@ in the case. The success text is the record.
 
 **What each record holds** — full text in the builder.
 
-- **Carter** — travel immunisations for Veskara, 23 November; cleared for
+- **Carter** — travel shots for Veskara, 23 November; cleared for
   travel 1–8 December.
 - **Reed** — long-range marksman certification, current. The herring.
 - **Cole** — found unresponsive Wed 9 Dec 23:10, onset about 21:30; tox

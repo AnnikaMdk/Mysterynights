@@ -6,12 +6,13 @@
 - **Cover label:** PERSONNEL · CYB-01
 - **Suspect:** yes
 - **Interview group:** heads
+- **Figure image:** /interview/cole-figure.png
 
-Drugged on Wednesday night; his console read while he was out. He does not
-know he was drugged — he believes he blacked out, and is ashamed. He hides the
-intrusion that told him about Blake. He is the "Ethan — personal" who texted
-Hale at 01:44 and rang him twice: the Agency took his handset on Thursday, and
-by Friday night he knew somebody had been at his screen.
+Drugged on Wednesday night; his console read while he was out. He doesn't
+know he was drugged — he thinks he blacked out, and he's ashamed of it. He
+hides how he found out about Blake. He's the "Ethan — personal" who texted
+Hale at 1:44 and called twice: the Agency took his work phone on Thursday, and
+by Friday night he knew somebody had been at his desk.
 
 ---
 
@@ -19,43 +20,43 @@ by Friday night he knew somebody had been at his screen.
 
 COLE, Ethan Marsh. Director of Cyber Operations.
 
-Eight years in the post. Assigned workstation: C-06.
+Eight years in the job. Assigned workstation: C-06.
 
-Runs every operation the Agency mounts against other people's machines.
+Runs every operation the Agency mounts against somebody else's machines.
 
-SUSPENDED · Thursday 10 December, pending review. Reason withheld by order of
+SUSPENDED · Thursday, December 10, pending review. Reason withheld by order of
 the President's office.
 
 ## Interview
 
-Intro: He is in a suit that does not fit this week. He has not slept.
+Intro: He's in a suit that doesn't fit him this week. He hasn't slept.
 
-### Q — You were suspended on Thursday.
-"I failed a test. I sat down at my desk on Wednesday at about nine, and I woke up in the medical wing. They say I took something. I didn't take anything. I have never taken anything."
-- R: Then how did it get into you? → "I have been asking that for two days."
-- R: Everybody says that. → "Yes. I imagine they do."
-- R: Did you eat or drink anything that evening? → "Coffee. Somebody brought me a coffee. I don't remember who, and I have tried."
+### Q — You got suspended on Thursday.
+"I failed a test. I sat down at my desk Wednesday around nine and woke up in the medical wing. They're saying I took something. I didn't take anything. I've never taken anything."
+- R: So how did it get into you? → "That's what I've been asking for two days."
+- R: Everybody says that. → "Yeah. I'm sure they do."
+- R: Did you eat or drink anything that night? → "Coffee. Somebody brought me a coffee. I can't remember who, and I've tried."
 
-### Q — Did anybody come to see you last week?
-"Daniel Carter came by one evening. He wanted to talk about the succession. I told him there was nothing to talk about."
-- R: Nothing to talk about? → "For me. I'm not in it."
-- R: Which evening? → "Tuesday, I think. Or Wednesday. The days have run together. Wednesday."
-- R: Why tell him that? → "Because I wanted him to leave."
+### Q — Did anybody come see you last week?
+"Daniel Carter stopped by one night. Wanted to talk about the succession. I told him there was nothing to talk about."
+- R: Nothing to talk about? → "Not for me, there isn't."
+- R: Which night? → "Tuesday, I think. Or Wednesday. It's all run together. Wednesday."
+- R: Why say that to him? → "Because I wanted him out of my office."
 
-### Q — Who takes the chair?
-"Not me. I stood down a year ago. Nobody noticed, because I had never stood up."
-- R: Why? → "Because I found out something I wasn't meant to, and it made the whole race look very stupid."
-- R: What did you find? → "Ask the President. He knows I know."
-- R: How did you find it? → "I'd rather not say that in a room with a recorder in it."
+### Q — Who takes over the chair?
+"Not me."
+- R: Why not? → "Because I found out something I wasn't supposed to, and it made the whole race look stupid."
+- R: What did you find out? → "Ask the President. He knows I know."
+- R: How did you find it? → "I'm not answering that in a room with a recorder in it."
 
-### Q — What was on your screen on Wednesday night?
+### Q — What was on your screen Wednesday night?
 "Work."
-- R: The President's traffic? → "I'd like to stop now."
-- R: We've seen the window journal. → "Then you know more about that night than I do."
-- R: Was anything on it worth taking? → "Everything on my screen is worth taking. That's why it locks."
+- R: The President's traffic? → "I'd like to stop."
+- R: We've seen the window log. → "Then you know more about that night than I do."
+- R: Was there anything on it worth taking? → "Everything on my screen is worth taking. That's why it locks."
 
-### Q — You texted the President at 1:44 on Friday morning.
-"From my own phone. They took the Agency one when they suspended me."
-- R: What did you mean, a fifth name? → "Ask the President."
-- R: Why were you awake at that hour? → "I'd been sitting in the dark, working out who had been at my desk. I got as far as knowing that somebody had."
-- R: Why call him twice? → "Because he didn't answer the first time. He always answers."
+### Q — You texted the President at 1:44 Friday morning.
+"From my own phone. They took my work one when they suspended me."
+- R: What did you mean, somebody's been in your machine? → "Exactly what it sounds like. Something was open that I didn't open."
+- R: Why were you up at that hour? → "I'd been sitting in the dark two nights trying to work out who'd been at my desk. I got as far as knowing somebody had."
+- R: Why call him twice? → "Because he didn't pick up. He always picks up."

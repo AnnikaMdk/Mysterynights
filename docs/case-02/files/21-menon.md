@@ -7,8 +7,10 @@
 - **Suspect:** no
 - **Interview group:** staff
 
-The console, the logs. His badge answer narrows Wednesday night to three
-people without naming one: Morgan, Reed or Carter.
+The console and the logs. Two jobs. His badge answer narrows Wednesday night
+to three people without naming one — Morgan, Reed or Carter. And he is where
+the players learn that the address they found was never Hale's slip: it was a
+trace somebody ran against the President, on Cole's machine.
 
 ---
 
@@ -16,17 +18,23 @@ people without naming one: Morgan, Reed or Carter.
 
 MENON, Ravi. Chief Scientist, Information Technology.
 
-Runs the Agency's own machines. Recovered console C-06 on Friday 11 December.
+Runs the Agency's own machines. Recovered console C-06 on Friday December 11.
 
 ## Interview
 
 Intro: He talks faster than you can write.
 
-### Q — What did you get off Director Cole's console?
-"The window journal for Wednesday night. Everything he opened and closed, and when. It's on your desk. Read it the way the machine does."
+### Q — What did you pull off Director Cole's machine?
+"The window log for Wednesday night. Everything he opened, everything he closed, and when. It's on your desk. Read it the way the machine would."
 
-### Q — Who was on the Cyber floor on Wednesday night?
-"Director Cole badged in at 20:40 and never badged out. They carried him out at ten past eleven. One other badge came through the Cyber door, at 21:24, and left at 21:52. Directorate grade. That door doesn't log the name on a directorate badge. Only the grade."
+### Q — Who was on the Cyber floor that night?
+"Cole badged in at 8:40 and never badged out — they carried him out at ten past eleven. One other badge came through that door at 9:24 and left at 9:52. Directorate level. That door doesn't log a name for a directorate badge. Just the grade."
+
+### Q — Where did our copy of the President's traffic come from?
+"Off C-06. Cole's machine. We seized it Thursday when they suspended him, and the traffic file you're reading is what was on it."
+- R: So it isn't the Agency's copy? → "It's a copy of the Agency's copy, with one difference. There's a line in there with a resolved address on it. No relay writes that field. A tracer does."
+- R: Meaning what? → "Meaning somebody ran a resolver against the President's traffic and got an answer. It wasn't us, and it wasn't him."
+- R: Who? → "It was running on Cole's box. Whether it was Cole sitting at it is your problem, not mine."
 
 ### Q — How many people carry a directorate badge?
-"Five. The four heads, and the President. And the President never comes into the building."
+"Five. The four heads and the President. And the President doesn't come into the building."

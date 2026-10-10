@@ -3,7 +3,13 @@
 import { useState } from "react";
 import PhoneDevice from "@/components/devices/PhoneDevice";
 import LaptopDevice from "@/components/devices/LaptopDevice";
-import type { DeviceCall, DeviceEmail, DeviceFile, DeviceThread } from "@/lib/types";
+import type {
+  DeviceCall,
+  DeviceEmail,
+  DeviceFile,
+  DeviceNote,
+  DeviceThread,
+} from "@/lib/types";
 
 /**
  * The handset and the laptop, with nothing behind them.
@@ -26,7 +32,7 @@ import type { DeviceCall, DeviceEmail, DeviceFile, DeviceThread } from "@/lib/ty
  */
 
 /** Adrian Blake's date of birth, as the phone gives it. */
-const PREVIEW_PASSWORD = "121184";
+const PREVIEW_PASSWORD = "131184";
 
 const THREADS: DeviceThread[] = [
   {
@@ -106,6 +112,13 @@ const THREADS: DeviceThread[] = [
       { id: "m19", is_them: true, body: "Now they will find out the hard way.", sent_label: "01:45" },
     ],
   },
+];
+
+const NOTES: DeviceNote[] = [
+  { id: "n1", title: "codes", body: "never the day itself\n\ngate            190372\nstore, unit 4   230917\nsafe (house)    260558\nAB              131184\nbike            0184\ncar             7742\nalarm, old flat 1105", edited_label: "14 Nov" },
+  { id: "n2", title: "thurs", body: "gate motor 8-10\ncall Jean back\nflowers — Friday, before 11\ncancel the car", edited_label: "Thu" },
+  { id: "n3", title: "—", body: "If he asks again, tell him the truth. He has earned that much and I have put it off for eleven years.\n\nNot on a Tuesday. Not over the phone.", edited_label: "2 Dec" },
+  { id: "n4", title: "reading", body: "lake house — gutters\nboat out before the frost\nrenew the plates", edited_label: "Nov" },
 ];
 
 const CALLS: DeviceCall[] = [
@@ -249,7 +262,7 @@ export default function DevicePreviewPage() {
           <h2 className="font-mono text-[11px] tracking-[0.3em] text-[var(--th-text-dim)]">
             HANDSET · R. HALE
           </h2>
-          <PhoneDevice ownerName="Richard Hale" threads={THREADS} calls={CALLS} />
+          <PhoneDevice ownerName="Richard Hale" threads={THREADS} calls={CALLS} notes={NOTES} />
         </section>
 
         <section className="flex flex-col gap-5">

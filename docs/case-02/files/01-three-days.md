@@ -6,88 +6,184 @@
 - **Cover label:** EYES ONLY · TRAFFIC
 - **Suspect:** no
 
-Released at the start, with the lock *The trace*. Every origin in this file is
-one of three Agency relays, `198.51.100.12`, `.13` and `.14` — except one
-message, Tuesday 23:20, which went out direct from `203.0.113.47` while relay
-14 was down for maintenance (the cable on page 2 says so, for anyone who looks).
-That message is to Cole, and it is the one he traced.
+Released at the start, with the lock *The trace*. Every message on page 1 went
+through one of three Agency relays — `198.51.100.12`, `.13` and `.14` — except
+the one on Tuesday at 23:20, which left from `203.0.113.47` while relay 14 was
+down (the notice on page 2 says so). That message is to Cole, and it is the one
+he traced.
 
-Dates follow the case timeline: Hale dies about 03:00 on Friday 11 December.
+Hale dies about 03:00 on Friday 11 December.
 
 ---
 
-## Page 1 — Outgoing messages
+## Page 1 — Messages he sent
 
 TUE 08 DEC
 
 04:10 · via 198.51.100.12 · to ALL-DIR
-Directorate in person, Friday 09:00. No proxies.
+Directorate meets Friday, 9am, in person. No stand-ins.
+
+05:38 · via 198.51.100.14 · to DUTY DESK
+Acknowledged. Nothing needed overnight.
 
 06:55 · via 198.51.100.13 · to DIR-OPS
-Hold the eastern assessment until Thursday.
+Sit on the eastern assessment until Thursday.
+
+07:02 · via 198.51.100.12 · to ARCHIVE
+Pull me everything on the 2019 reorganisation. Paper, not scans.
+
+08:14 · via 198.51.100.14 · to EXEC OFFICE
+Fine either room. Whichever one has a door that shuts.
 
 09:31 · via 198.51.100.12 · to DIR-TAC
-Quarterly count to me, not to committee.
+Send me the quarterly count directly. Not through the committee.
+
+09:47 · via 198.51.100.13 · to HR-SEC
+Approved. All four.
+
+10:20 · via 198.51.100.14 · to FINANCE
+That number is wrong and you know it is. Try again by Thursday.
+
+11:05 · via 198.51.100.12 · to DUTY DESK
+No.
+
+12:41 · via 198.51.100.13 · to ARCHIVE
+Yes, the whole box. I'll bring it back.
 
 13:02 · via 198.51.100.14 · to FACILITIES
-Residence rota approved as submitted.
+Rota's fine. Go ahead.
+
+14:19 · via 198.51.100.12 · to LEGAL-PRIV
+Thursday or Friday, your choice. Not Monday.
+
+15:50 · via 198.51.100.13 · to DIR-OPS
+Noted. Keep it at your level for now.
 
 17:40 · via 198.51.100.13 · to DIR-INT
-Thursday. Bring what you didn't file.
+Thursday. Bring the notes you didn't file.
+
+19:12 · via 198.51.100.14 · to TRAVEL OFFICE
+Close it out. I don't need the detail.
 
 21:15 · via 198.51.100.12 · to DIR-OPS
-Understood. Nothing to the others.
+Understood. Keep it off the others for now.
 
-23:20 · via 203.0.113.47 · to DIR-CYB
-Stop looking. You've found it.
+23:20 · via 198.51.100.12 · to DIR-CYB
+Ethan, stop. You've found it. We'll talk when you're ready to.
 
 WED 09 DEC
 
 02:48 · via 198.51.100.14 · to LEGAL-PRIV
-Instrument unchanged. Hold.
+Nothing's changed. Just hold it.
+
+05:30 · via 198.51.100.12 · to DUTY DESK
+Quiet night. Good.
+
+06:11 · via 198.51.100.13 · to FACILITIES
+The engineer comes Thursday morning for the gate motor. Panel code is 180372. Change it after he's gone.
 
 07:30 · via 198.51.100.13 · to DIR-INT
-Travel closed. Brief moved to Thursday 16:00.
+Your travel's closed off. I've moved your brief to Thursday, 4pm.
+
+08:05 · via 198.51.100.14 · to FINANCE
+Better. Still too high.
+
+09:22 · via 198.51.100.12 · to ARCHIVE
+Found it. Don't need the rest.
+
+10:40 · via 198.51.100.13 · to EXEC OFFICE
+Sixth floor is fine. Tell everyone twice, they don't read.
 
 11:12 · via 198.51.100.12 · to HR-SEC
-Investigation Section: all rookie teams confirmed.
+All the rookie teams are confirmed. Thanks.
+
+12:58 · via 198.51.100.14 · to DIR-OPS
+Agreed. Say nothing until I've seen it.
+
+14:35 · via 198.51.100.13 · to TRAVEL OFFICE
+No. Nobody flies that week.
 
 15:45 · via 198.51.100.14 · to DIR-TAC
 No.
 
+16:52 · via 203.0.113.47 · to DUTY DESK
+Nothing from me tonight. Don't hold the line open.
+
+18:08 · via 198.51.100.12 · to LEGAL-PRIV
+Jean, I'll send it tomorrow. Stop asking.
+
+20:30 · via 198.51.100.13 · to DIR-CYB
+Take the week. That's not a suggestion.
+
+22:14 · via 198.51.100.14 · to DUTY DESK
+Nothing needed. Goodnight.
+
 THU 10 DEC
 
+05:48 · via 198.51.100.12 · to DUTY DESK
+Fine. Log it and forget it.
+
+06:30 · via 198.51.100.13 · to FACILITIES
+He's been and gone. Code changed.
+
 07:50 · via 198.51.100.14 · to MEDICAL
-Director Cole's results to me before anyone.
+Send me Cole's results before anyone else sees them.
+
+08:36 · via 198.51.100.12 · to ARCHIVE
+Box is going back today. Everything's in it.
+
+09:14 · via 198.51.100.13 · to FINANCE
+Sign it off. I'm not reading a fourth version.
 
 10:05 · via 198.51.100.13 · to DIR-OPS
-Cole suspended. My decision. Tell nobody why.
+I've suspended Cole. My call. Don't tell anyone why.
+
+11:30 · via 198.51.100.14 · to HR-SEC
+Yes to both. No to the third.
+
+12:46 · via 198.51.100.12 · to EXEC OFFICE
+I'll be there at nine. Don't schedule anything after it.
+
+13:55 · via 198.51.100.13 · to DIR-TAC
+Understood. Your call on the team.
+
+15:02 · via 198.51.100.14 · to TRAVEL OFFICE
+Noted. File it.
 
 16:30 · via 198.51.100.12 · to DIR-INT
-You didn't come.
+You didn't show.
+
+17:48 · via 198.51.100.13 · to LEGAL-PRIV
+Sent. Read it tonight, then put it away.
 
 19:00 · via 198.51.100.14 · to INVESTIGATION SECTION
 [ video call · 6 min 12 sec ]
 
-22:58 · via 198.51.100.13 · to ALL-DIR
-Friday 09:00 stands.
+20:22 · via 198.51.100.12 · to DIR-OPS
+Tomorrow. Nine o'clock. Bring the eastern file.
 
-## Page 2 — Cables and fax
+21:40 · via 198.51.100.13 · to DUTY DESK
+Nothing tonight.
+
+22:58 · via 198.51.100.13 · to ALL-DIR
+Friday, 9am. Still on.
+
+## Page 2 — Notices and fax
 
 TUE 08 DEC · 16:58 · FAX · TRAVEL OFFICE · via 198.51.100.13
-Clearance closed: D. CARTER, DIR-INT. Travel 1–8 Dec. Destination: VESKARA. Liaison, unscheduled. Return IAD 17:05.
+Travel closed for D. CARTER (DIR-INT). 1–8 Dec, Veskara, liaison, unscheduled. Returned through IAD, 17:05.
 
-TUE 08 DEC · 22:51 · CABLE · NETWORK OPERATIONS · via 198.51.100.12
-Relay 14 offline for maintenance, 23:00–23:45. Traffic will fail over.
+TUE 08 DEC · 22:51 · NOTICE · NETWORK OPERATIONS · via 198.51.100.12
+Relay 14 goes down for maintenance tonight, 23:00 to 23:45. Traffic should fail over on its own.
 
 WED 09 DEC · 08:40 · CABLE · EASTERN DESK · via 198.51.100.13
-Two divisions holding at the line. No change.
+Two divisions still holding at the line. Nothing has changed since Friday.
 
 THU 10 DEC · 06:20 · FAX · TACTICAL OPERATIONS · via 198.51.100.12
-Tasking TAC-1210-03 raised on INT liaison information. Director Reed commanding. For information.
+Tasking TAC-1210-03 is live, raised on liaison information from International Affairs. Director Reed has it. For your information only.
 
-THU 10 DEC · 12:00 · FAX · FACILITIES · via 198.51.100.14
-Residence detail: reduced cover 22:00 Thu – 04:00 Fri confirmed.
+THU 10 DEC · 12:00 · NOTICE · FACILITIES · via 198.51.100.14
+Residence detail drops to reduced cover from 22:00 Thursday until 04:00 Friday, as circulated.
 
 ## Page 3 — Transactions
 

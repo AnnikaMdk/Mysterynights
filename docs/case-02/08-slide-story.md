@@ -74,7 +74,7 @@ The main hall, ten minutes past seven.
 
 Every rookie team in the building is standing.
 
-At the front: Operations. Tactical. International. Cyber. The four heads of the Agency, side by side, and not one of them sitting down.
+At the front: Operations. Tactical. International. Cyber. The four heads of the Agency, side by side.
 
 The Head of Investigation steps forward, and the hall goes quiet.
 
@@ -211,3 +211,23 @@ Dr. Ravi Menon is waiting in the corridor, a drive in his hand.
 Behind him, a clerk from the medical wing sets a sealed case on your desk.
 
 Five files, released to the investigation team by order.
+
+## Slide 13 — The other two
+
+- **Fires:** ready
+- **Status:** approved
+
+---
+
+It is dark outside by now.
+
+The Head of Investigation comes in with his sleeves rolled up, and doesn't sit down.
+
+"The Directorate has been asking questions since noon. They want a name for the chair by Monday."
+
+"So the two you didn't take this morning are downstairs."
+
+[ INTERVIEWS WITH THE OTHERS ARE OPEN ]
+
+*Note: a beat cannot open an interview quota yet. Until it can, the game
+manager turns the other two heads on in the Control Room when this lands.*

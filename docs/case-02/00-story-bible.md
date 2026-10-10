@@ -28,7 +28,7 @@ them: the succession is **Adrian Blake's** to decide, and until this week none
 of the four knew such a person existed.
 
 **Daniel Carter, Director of International Affairs, arranged it.** He
-invented a raid to get a strike-team weapon out of Reed's armoury, drugged
+invented a raid to get a strike-team weapon out of Reed's armory, drugged
 Ethan Cole and read the address off his screen, put the weapon in a hired man's
 hands, and killed that man afterwards. He took the one thing on Cole's screen
 he wanted, and so never learned the one thing that made it pointless.
@@ -67,7 +67,7 @@ The raid was Carter's. Reed **received** the assignment; the file shows
 International Affairs **sent** it, on a tip "from a source abroad".
 
 **What he is hiding: the count.** The weapon went out on that raid and never
-came back. Reed made the armoury count balance rather than report it — to
+came back. Reed made the armory count balance rather than report it — to
 protect his team, and his own chance at the chair. So in interview he lies
 about the one fact that looks worst for him, and he lies for a reason that is
 not murder.
@@ -81,7 +81,7 @@ What he did, in order:
 1. **Made the raid.** An intelligence tip, passed through International Affairs
    as coming "from a source abroad" — from the trip. It became the raid
    assignment Reed received the day before Hale died, and it brought the weapon
-   out of the armoury with Reed's name on the sign-out.
+   out of the armory with Reed's name on the sign-out.
 2. Saw that Cole did not want the chair, and tried to coax the address out of
    him. Cole gave him nothing.
 3. **Drugged Cole.** With Cole out, he read **the IP off Cole's console** —
@@ -160,11 +160,18 @@ house lands on the desk the moment they type it. Use a documentation range
 (`192.0.2.x`, `198.51.100.x`, `203.0.113.x`) so nobody runs a real stranger's
 address through a lookup site.
 
-It is the same IP that was on Cole's console the night Carter drugged him. The
-players and the killer arrive at the house by the same number.
+**It is not Hale's slip. It is somebody else's trace.**
 
-**OPEN — why the IP is in the log at all.** Hale is careful; the one slip wants a
-cause. See *Proposed*, item 5. *(Author: will look at this later.)*
+The file the players are handed is the copy that was on **C-06**, seized when
+Cole was suspended on Thursday. Cole had been running a resolver against the
+President's traffic — hunting Blake, and going through Hale to get at him — and
+his tracer wrote the answer into that one line. No relay writes that field.
+
+So act one reads as a careless President, and act three turns it over: somebody
+was already hunting him, and the address existed in exactly one place on
+earth — Cole's screen. Which is where Carter read it.
+
+Menon is where that lands. Nothing else says it.
 
 ---
 
@@ -193,6 +200,17 @@ saved under **his initials**.
 
 ---
 
+## The four secrets
+
+Four of them are hiding something. Three of the secrets end in themselves.
+
+| | What they are hiding | Why |
+| --- | --- | --- |
+| **Reed** | The rifle that never came back, and the count he squared | Covering his team |
+| **Cole** | That he hacked his own President's traffic | He was investigating Blake |
+| **Morgan** | That she has been helping Blake for a year | Hale told her to |
+| **Carter** | That he has been talking to somebody inside Veskara | The only one that does not end in itself |
+
 ## Act three — the five, and Blake
 
 **Round one is two of the four heads.** They are pulled out of their work and
@@ -211,7 +229,7 @@ Not heads, not suspects in the ordinary sense.
 - **Dr. Ravi Menon**, chief scientist, IT — the console, the session logs, the
   traffic. *(Menon runs the Agency's own machines; Cole runs operations against
   everyone else's.)*
-- **Sgt. Hector Ruiz**, quartermaster of the strike-team armoury — what went
+- **Sgt. Hector Ruiz**, quartermaster of the strike-team armory — what went
   out on the raid, and what came back. The man whose count Reed altered
 - **Adrian Blake**, Head of Home Security — and **Blake has to be interviewed**
   before the case can be closed.
@@ -234,7 +252,7 @@ forensic report on the weapon, Cole's medical test and suspension.
 
 ## The chain against Carter
 
-**The weapon: settled.** The raid tasking that took it out of the armoury
+**The weapon: settled.** The raid tasking that took it out of the armory
 originated on Carter's desk, sourced to his trip.
 
 **OPEN — the drugging.** The case proves Cole was drugged and that his console
@@ -265,14 +283,7 @@ Offered to be accepted, cut or overwritten. None of this is settled.
    learn what he knows. If he believes he took the drug himself, he is hiding
    that too — and the reveal that he was drugged is something *he* learns in the
    same moment the players do.
-5. **The log is Cole's trace.** The file of Hale's messages the players are
-   handed is pulled from Cole's workstation — the work he did to find Hale in
-   the first place. So the IP is in it because Cole had already isolated it,
-   and the players follow Carter's exact route to the house without knowing it.
-   Hiding it: every row names the relay it went through, always from the same
-   short list; one row shows a direct origin instead. Same column, same format,
-   nothing highlighted.
-6. **Hale on the call.** Make his appearance on screen an in-world convention —
+5. **Hale on the call.** Make his appearance on screen an in-world convention —
    a symbol and a filtered voice — rather than a borrowed one, so it reads as
    the Agency's rather than as a reference.
 

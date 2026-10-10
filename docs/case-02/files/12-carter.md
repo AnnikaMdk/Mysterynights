@@ -6,6 +6,7 @@
 - **Cover label:** PERSONNEL · INT-01
 - **Suspect:** yes
 - **Interview group:** heads
+- **Figure image:** /interview/carter-figure.png
 
 The killer. His file reads as ordinary as anybody's. The slip is in his third
 answer: the President is supposed to be alive in critical care, and Carter
@@ -17,39 +18,39 @@ says "would have".
 
 CARTER, Daniel Reid. Director of International Affairs.
 
-Eleven years in the post. Runs the Agency's liaison channels abroad, including
-the ones that do not appear in any treaty.
+Eleven years in the job. Runs the Agency's liaison channels overseas,
+including the ones that aren't in any treaty.
 
 Five languages. Commended three times.
 
-Recent travel: 1–8 December, liaison. Destination: see travel clearance.
+Recent travel: December 1–8, liaison. Destination: see his travel clearance.
 
-Has let it be known he would accept the Directorate chair.
+Has made it known he'd take the Directorate chair.
 
 ## Interview
 
-Intro: He stands when you come in, and offers you his hand.
+Intro: He stands up when you come in and puts his hand out.
 
-### Q — Where were you travelling last week?
-"Liaison. Routine. I won't give you the country in this room. It's on my travel clearance, if you have the clearance to read it."
-- R: We've read it. → "Then you know it's a channel worth keeping open. That's what liaison is."
-- R: Why is there no embassy there? → "Because sometimes a door is more use than a building."
-- R: Who did you meet? → "People who'll stop meeting me if I tell you."
+### Q — Where were you traveling last week?
+"Liaison work. Routine. I'm not going to say the country out loud in here. It's on my travel clearance, if you've got the clearance to read it."
+- R: We've read it. → "Then you know why somebody has to keep that channel open. That's the job."
+- R: Why is there no embassy there? → "Because sometimes a door works better than a building."
+- R: Who did you meet with? → "People who'd stop meeting me the second I said their names in a room like this."
 
-### Q — Thursday's raid came from your desk.
-"A tip crossed my desk and I passed it to Tactical. That's the job. I pass on dozens."
-- R: A tip from your trip? → "From a source abroad. I don't grade them. I forward them."
+### Q — Thursday's raid came out of your office.
+"A tip came across my desk and I passed it to Tactical. That's what I do. I pass on dozens of them."
+- R: A tip from your trip? → "From a source overseas. I don't grade them. I forward them."
 - R: The warehouse was empty. → "Most of them are."
-- R: Who at Tactical? → "Marcus. It's always Marcus."
+- R: Who did you send it to? → "Marcus. It's always Marcus."
 
-### Q — Who takes the chair?
-"The Directorate will choose between the four of us. Properly, and in good time. It's what he would have wanted."
-- R: Would have? → "Will. Would. You know what I mean. It's been a long week."
-- R: And you want it. → "I'd be good at it. I don't think that's a secret."
-- R: What if it isn't one of the four of you? → "Then who? There isn't anybody else."
+### Q — Who takes over the chair?
+"The Directorate picks one of the four of us. Properly, when there's time for it. It's what he would have wanted."
+- R: Would have? → "Would. Will. You know what I meant. It's been a long week."
+- R: You want it. → "I'd be good at it. I don't think that's a secret."
+- R: What if it's none of the four of you? → "Then who? There isn't anybody else."
 
 ### Q — When did you last see Director Cole?
-"Last week. I stopped by his office one evening. We talked about what comes after. He wasn't interested. Ethan has never been interested in anything that doesn't have a keyboard."
+"Last week sometime. I stopped by his office one evening. We talked about what happens next. He wasn't interested — Ethan's never been interested in anything that doesn't have a keyboard attached to it."
 - R: Which evening? → "Tuesday. Wednesday. One of the two."
-- R: He's been suspended. → "So I heard. Terrible. I'd never have had him down as a user."
-- R: What exactly did you talk about? → "The future. His and mine. He didn't want to talk about his."
+- R: He's been suspended. → "I heard. That's rough. I never would've pegged him for a user."
+- R: What did you two talk about, exactly? → "The future. His, mine. He didn't want to talk about his."

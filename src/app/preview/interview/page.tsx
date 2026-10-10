@@ -22,16 +22,16 @@ const PEOPLE: Folder[] = [
   {
     id: "p1",
     storyline_id: null,
-    title: "Sarah Morgan",
-    subject: "CIA intelligence analyst",
+    title: "Morgan, Victoria",
+    subject: "Head of Operations",
     kind: "person",
     cover_label: "ANALYST",
     is_suspect: true,
     // The two files already in public/interview. A bundled path is a
     // perfectly good value for these columns — they are not required to be
     // Storage URLs.
-    interview_room_url: "/interview/lady1-background.png",
-    interview_figure_url: "/interview/lady1.png",
+    interview_room_url: "/interview/morgan-room.png",
+    interview_figure_url: "/interview/morgan-figure.png",
     interview_intro:
       "She was already sitting down when you came in. The file in front of her is her own.",
     interview_group: null,
