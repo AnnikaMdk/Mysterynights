@@ -1561,21 +1561,15 @@ call Jean back
 flowers — Friday, before 11
 cancel the car$t$, $t$Thu$t$, 2);
 insert into public.device_notes (device_id, title, body, edited_label, sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$If he asks again, tell him$t$, $t$If he asks again, tell him.
-
-He has earned it and I have put it off for eleven years.
-
-Not over the phone.$t$, $t$2 Dec$t$, 3);
-insert into public.device_notes (device_id, title, body, edited_label, sort_order)
 values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$lake house$t$, $t$lake house
 
 gutters
 boat out before the frost
-someone about the road$t$, $t$Nov$t$, 4);
+someone about the road$t$, $t$Nov$t$, 3);
 insert into public.device_notes (device_id, title, body, edited_label, sort_order)
 values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$milk, coffee, batteries (AA)$t$, $t$milk, coffee, batteries (AA)
 bin bags
-the good bread if they have it$t$, $t$Sun$t$, 5);
+the good bread if they have it$t$, $t$Sun$t$, 4);
 insert into public.device_calls
   (device_id, contact_name, contact_meta, direction, duration_label, called_label, sort_order)
 values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$Adrian Blake$t$, $t$+1 703 555 0119$t$, $t$out$t$, $t$11 min 2 sec$t$, $t$00:14$t$, 1);

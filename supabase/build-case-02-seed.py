@@ -384,11 +384,6 @@ NOTES = [
      "flowers — Friday, before 11\n"
      "cancel the car",
      "Thu"),
-    ("If he asks again, tell him",
-     "If he asks again, tell him.\n\n"
-     "He has earned it and I have put it off for eleven years.\n\n"
-     "Not over the phone.",
-     "2 Dec"),
     ("lake house",
      "lake house\n\n"
      "gutters\n"

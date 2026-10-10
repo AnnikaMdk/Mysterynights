@@ -117,9 +117,8 @@ const THREADS: DeviceThread[] = [
 const NOTES: DeviceNote[] = [
   { id: "n1", title: "never the day itself", body: "never the day itself\n\ngate      190372\nstore 4   230917\nsafe      260558\nAB        131184\nbike      0184\ncar       7742", edited_label: "14 Nov" },
   { id: "n2", title: "Thursday", body: "Thursday\n\ngate motor, 8-10\ncall Jean back\nflowers — Friday, before 11\ncancel the car", edited_label: "Thu" },
-  { id: "n3", title: "If he asks again, tell him", body: "If he asks again, tell him.\n\nHe has earned it and I have put it off for eleven years.\n\nNot over the phone.", edited_label: "2 Dec" },
-  { id: "n4", title: "lake house", body: "lake house\n\ngutters\nboat out before the frost\nsomeone about the road", edited_label: "Nov" },
-  { id: "n5", title: "milk, coffee, batteries (AA)", body: "milk, coffee, batteries (AA)\nbin bags\nthe good bread if they have it", edited_label: "Sun" },
+  { id: "n3", title: "lake house", body: "lake house\n\ngutters\nboat out before the frost\nsomeone about the road", edited_label: "Nov" },
+  { id: "n4", title: "milk, coffee, batteries (AA)", body: "milk, coffee, batteries (AA)\nbin bags\nthe good bread if they have it", edited_label: "Sun" },
 ];
 
 const CALLS: DeviceCall[] = [
