@@ -52,3 +52,6 @@ next-env.d.ts
 # 195 MB and GitHub refuses anything over 100 MB
 /public/Screen Recording*.mp4
 /public/vid*.zip
+
+# python bytecode from the seed builders
+__pycache__/

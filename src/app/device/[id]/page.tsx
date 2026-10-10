@@ -118,6 +118,7 @@ export default function DevicePage() {
               ownerName={device.owner_name}
               threads={device.threads ?? []}
               calls={device.calls ?? []}
+              notes={device.notes ?? []}
             />
           )}
 

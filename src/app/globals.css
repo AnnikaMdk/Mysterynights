@@ -2216,7 +2216,17 @@
      blue it has on Android. Two identical green tiles are unreadable. */
   .phone-app-chats { background: linear-gradient(180deg, #6ce67f 0%, #16b83c 100%); }
   .phone-app-calls { background: linear-gradient(180deg, #5ab8ff 0%, #0a68d8 100%); }
+  .phone-app-notes {
+    background: linear-gradient(180deg, #ffd977 0%, #f0a500 100%);
+  }
   .phone-app-glyph { width: 33px; height: 33px; fill: #fff; }
+  /* The notes glyph is drawn in strokes, not filled shapes. */
+  .phone-app-notes .phone-app-glyph {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
   .phone-app-name {
     font-size: 11px;
     font-weight: 400;
@@ -2366,6 +2376,28 @@
   }
 
   /* ---- A conversation --------------------------------------------------- */
+
+  /* A note, open. Paper rather than chat: left aligned, nothing bubbled. */
+  .phone-note {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 14px 18px 24px;
+    background: var(--app-bg);
+  }
+  .phone-note-when {
+    margin: 0 0 10px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--app-dim);
+  }
+  .phone-note-body {
+    margin: 0;
+    white-space: pre-wrap;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--app-ink);
+  }
 
   .phone-thread {
     display: flex;

@@ -409,6 +409,14 @@ export type DeviceCall = {
   called_label: string | null;
 };
 
+/** A note somebody keeps on their phone. See supabase/schema-v27.sql. */
+export type DeviceNote = {
+  id: string;
+  title: string;
+  body: string;
+  edited_label: string | null;
+};
+
 export type DeviceEmail = {
   id: string;
   from_name: string;
@@ -442,6 +450,7 @@ export type DevicePayload = {
   success_text: string | null;
   threads?: DeviceThread[];
   calls?: DeviceCall[];
+  notes?: DeviceNote[];
   emails?: DeviceEmail[];
   files?: DeviceFile[];
 };

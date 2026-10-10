@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { DeviceCall, DeviceThread } from "@/lib/types";
+import type { DeviceCall, DeviceNote, DeviceThread } from "@/lib/types";
 
 /**
  * A seized handset.
@@ -19,7 +19,7 @@ import type { DeviceCall, DeviceThread } from "@/lib/types";
  * open_device(); this component decides nothing about what may be seen.
  */
 
-type Screen = "home" | "chats" | "thread" | "calls";
+type Screen = "home" | "chats" | "thread" | "calls" | "notes" | "note";
 
 const CALL_MARK: Record<DeviceCall["direction"], { glyph: string; label: string }> = {
   in: { glyph: "↙", label: "Incoming" },
@@ -41,13 +41,17 @@ export default function PhoneDevice({
   ownerName,
   threads,
   calls,
+  notes = [],
 }: {
   ownerName: string | null;
   threads: DeviceThread[];
   calls: DeviceCall[];
+  /** Absent on a device with none, and on one nobody has opened. */
+  notes?: DeviceNote[];
 }) {
   const [screen, setScreen] = useState<Screen>("home");
   const [threadId, setThreadId] = useState<string | null>(null);
+  const [noteId, setNoteId] = useState<string | null>(null);
 
   // Empty first, then filled: a clock rendered during SSR disagrees with the
   // client and React throws the tree away.
@@ -63,10 +67,15 @@ export default function PhoneDevice({
   }, []);
 
   const thread = threads.find((t) => t.id === threadId) ?? null;
+  const note = notes.find((n) => n.id === noteId) ?? null;
   const unreadish = threads.length;
   const missed = calls.filter((c) => c.direction === "missed").length;
 
   function back() {
+    if (screen === "note") {
+      setScreen("notes");
+      return;
+    }
     if (screen === "thread") {
       setScreen("chats");
       setThreadId(null);
@@ -76,7 +85,15 @@ export default function PhoneDevice({
   }
 
   const title =
-    screen === "chats" ? "Messages" : screen === "calls" ? "Recents" : thread?.contact_name ?? "";
+    screen === "chats"
+      ? "Messages"
+      : screen === "calls"
+        ? "Recents"
+        : screen === "notes"
+          ? "Notes"
+          : screen === "note"
+            ? note?.title ?? "Note"
+            : thread?.contact_name ?? "";
 
   return (
     <div className="phone" role="group" aria-label="Seized handset">
@@ -135,6 +152,18 @@ export default function PhoneDevice({
                   </span>
                   <span className="phone-app-name">Phone</span>
                 </button>
+
+                {notes.length > 0 && (
+                  <button type="button" className="phone-app" onClick={() => setScreen("notes")}>
+                    <span className="phone-app-icon phone-app-notes" aria-hidden>
+                      <svg viewBox="0 0 24 24" className="phone-app-glyph">
+                        <path d="M6 3.5h9l4 4V20.5H6Z" />
+                        <path d="M8.5 11h7M8.5 14h7M8.5 17h4" />
+                      </svg>
+                    </span>
+                    <span className="phone-app-name">Notes</span>
+                  </button>
+                )}
               </div>
 
               <p className="phone-hint">Open an app.</p>
@@ -154,11 +183,13 @@ export default function PhoneDevice({
               {/* A list screen shows its name big, underneath; a conversation
                   shows it small and centred, over the person's name. That is
                   the split the real app makes. */}
-              {screen === "thread" && <span className="phone-nav-title">{title}</span>}
+              {(screen === "thread" || screen === "note") && (
+                <span className="phone-nav-title">{title}</span>
+              )}
             </div>
           )}
 
-          {(screen === "chats" || screen === "calls") && (
+          {(screen === "chats" || screen === "calls" || screen === "notes") && (
             <p className="phone-largetitle">{title}</p>
           )}
 
@@ -250,6 +281,47 @@ export default function PhoneDevice({
                 );
               })}
             </ul>
+          )}
+
+          {/* ---- Notes ---------------------------------------------------- */}
+          {screen === "notes" && (
+            <ul className="phone-list">
+              {notes.length === 0 && <li className="phone-empty">No notes.</li>}
+              {notes.map((n) => (
+                <li key={n.id}>
+                  <button
+                    type="button"
+                    className="phone-row"
+                    onClick={() => {
+                      setNoteId(n.id);
+                      setScreen("note");
+                    }}
+                  >
+                    <span className="phone-row-main">
+                      <span className="phone-row-top">
+                        <span className="phone-row-name">{n.title}</span>
+                        <span className="phone-row-when">{n.edited_label ?? ""}</span>
+                      </span>
+                      {/* One line of the note, the way a notes list does it. */}
+                      <span className="phone-row-preview">
+                        {n.body.split("\n").find((l) => l.trim()) ?? "Empty note"}
+                      </span>
+                    </span>
+                    <span aria-hidden className="phone-chevron">›</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {/* ---- One note --------------------------------------------------- */}
+          {screen === "note" && note && (
+            <div className="phone-note">
+              {note.edited_label && (
+                <p className="phone-note-when">Edited {note.edited_label}</p>
+              )}
+              <p className="phone-note-body">{note.body}</p>
+            </div>
           )}
 
           <span aria-hidden className="phone-home-bar" />
