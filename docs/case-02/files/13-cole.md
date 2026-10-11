@@ -60,3 +60,17 @@ Intro: He's in a suit that doesn't fit him this week. He hasn't slept.
 - R: What did you mean, somebody's been in your machine? → "Exactly what it sounds like. Something was open that I didn't open."
 - R: Why were you up at that hour? → "I'd been sitting in the dark two nights trying to work out who'd been at my desk. I got as far as knowing somebody had."
 - R: Why call him twice? → "Because he didn't pick up. He always picks up."
+
+## Summary
+
+Cole was suspended Thursday after failing a test. He says he sat down at his
+desk Wednesday around nine and woke up in the medical wing, and that he has
+never taken anything. The only thing he remembers is a coffee somebody brought
+him; he cannot remember who.
+
+He says he found out something he was not supposed to know, which made the
+race for the chair look stupid to him. He would not say how he found it.
+
+He texted the President at 1:44 Friday morning from his personal phone,
+because something had been open on his machine that he had not opened. He
+called twice. The President did not pick up, which he says never happens.

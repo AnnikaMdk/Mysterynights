@@ -5,7 +5,12 @@ import { useParams, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
 import { useSession } from "@/components/SessionProvider";
 import InterviewRoom from "@/components/interview/InterviewRoom";
-import type { Folder, InterviewQuestion, InterviewReply } from "@/lib/types";
+import type {
+  Folder,
+  InterviewQuestion,
+  InterviewReply,
+  InterviewRosterRow,
+} from "@/lib/types";
 
 /**
  * One person, in the chair.
@@ -29,6 +34,9 @@ export default function InterviewPage() {
   const [heard, setHeard] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  /** Set when this team used their interview on this person in an earlier
+   *  round. What is left of it is a few lines, and no way to ask anything. */
+  const [summary, setSummary] = useState<string | null>(null);
 
   const load = useCallback(
     async (folderId: string, playerId: string) => {
@@ -49,13 +57,27 @@ export default function InterviewPage() {
 
       const rows = (questionRes.data ?? []) as InterviewQuestion[];
 
-      // No questions means no access, not an empty interview — the policy
-      // filtered them out. Say so plainly rather than showing an empty room.
+      // No questions means the policy filtered them out, and there are two
+      // reasons it does that. Ask the roster which one: a person this team
+      // has already used in an earlier round leaves a summary behind, and
+      // anybody else simply has not been released.
       if (rows.length === 0) {
-        setError(
-          "This interview has not been released to your case yet. It will " +
-            "appear on the roster the moment it is.",
+        const { data: rosterRows } = await supabase.rpc("interview_roster");
+        const mine = ((rosterRows ?? []) as InterviewRosterRow[]).find(
+          (r) => r.folder_id === folderId,
         );
+
+        if (mine?.state === "closed") {
+          setSummary(
+            mine.summary ??
+              "You spoke to them. That round is over and the room is shut.",
+          );
+        } else {
+          setError(
+            "This interview has not been released to your case yet. It will " +
+              "appear on the roster the moment it is.",
+          );
+        }
         setLoading(false);
         return;
       }
@@ -176,6 +198,46 @@ export default function InterviewPage() {
     }
   }
 
+  // A closed interview is not a room any more. It is a page of notes.
+  if (summary) {
+    return (
+      <main className="min-h-screen bg-[var(--th-night)] px-4 py-10 text-[var(--th-text)] sm:px-6">
+        <div className="mx-auto w-full max-w-2xl">
+          <button
+            type="button"
+            onClick={() => router.push("/interviews")}
+            className="font-mono text-[10px] tracking-[0.2em] text-[var(--th-text-dim)] transition hover:text-[var(--th-accent)]"
+          >
+            ‹ BACK TO THE ROSTER
+          </button>
+
+          <p className="mt-8 font-mono text-[10px] tracking-[0.28em] text-[var(--th-accent)]">
+            INTERVIEW CLOSED
+          </p>
+          <h1 className="mt-2 font-mono text-xl font-bold tracking-[0.12em] text-[var(--th-text-bright)]">
+            {person?.title ?? "SUBJECT"}
+          </h1>
+          {person?.subject && (
+            <p className="mt-1 font-mono text-[11px] text-[var(--th-text-dim)]">
+              {person.subject}
+            </p>
+          )}
+
+          <div className="mt-6 border-l-2 border-[var(--th-accent)] bg-[var(--th-surface)] p-5">
+            <p className="whitespace-pre-wrap text-sm leading-relaxed text-[var(--th-text)]">
+              {summary}
+            </p>
+          </div>
+
+          <p className="mt-6 font-mono text-[10px] leading-relaxed tracking-[0.14em] text-[var(--th-text-faint)]">
+            YOU QUESTIONED THEM EARLIER IN THE CASE. WHAT THEY SAID IS YOURS TO
+            REMEMBER; THE ROOM IS SHUT.
+          </p>
+        </div>
+      </main>
+    );
+  }
+
   return (
     <InterviewRoom
       person={
@@ -191,6 +253,7 @@ export default function InterviewPage() {
           interview_figure_url: null,
           interview_intro: null,
           interview_group: null,
+    interview_summary: null,
           sort_order: 0,
           created_at: "",
         }

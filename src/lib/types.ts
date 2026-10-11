@@ -111,9 +111,12 @@ export type Folder = {
   interview_intro: string | null;
   /**
    * Interviews in one group share a quota — "two of these four". Null means
-   * no limit. See supabase/schema-v26.sql.
+   * no limit. Ignored since schema-v28: a team now gets one interview per
+   * arc, whoever they are.
    */
   interview_group: string | null;
+  /** Shown in place of the interview once the round has turned. */
+  interview_summary: string | null;
   sort_order: number;
   created_at: string;
 };
@@ -469,12 +472,22 @@ export type DevicePublic = {
   created_at: string;
 };
 
-/** One row of interview_roster(): who this team can go and talk to. */
+/**
+ * One row of interview_roster(): who this team can go and talk to.
+ *
+ * `open` is the person they are questioning in the round the case is in now.
+ * `closed` is somebody they used in an earlier round — the questions are
+ * gone and only the summary is left. See supabase/schema-v28.sql.
+ */
+export type InterviewState = "open" | "closed" | "available" | "unavailable";
+
 export type InterviewRosterRow = {
   folder_id: string;
-  interview_group: string | null;
-  /** The team chose them, or the game manager granted them. */
-  picked: boolean;
-  /** Choices left in their group. Null when they are in no group. */
-  picks_left: number | null;
+  state: InterviewState;
+  /** The round they were picked in, when they were. */
+  round: number | null;
+  /** Picks the team has left in the round it is in now. */
+  picks_left: number;
+  /** Only ever set on a closed one. */
+  summary: string | null;
 };

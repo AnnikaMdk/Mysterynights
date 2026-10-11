@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
 import { useSession } from "@/components/SessionProvider";
-import InterviewGrid, { type Choice } from "@/components/interview/InterviewGrid";
+import InterviewGrid from "@/components/interview/InterviewGrid";
 import type { Folder, InterviewRosterRow } from "@/lib/types";
 
 /**
@@ -23,8 +23,9 @@ export default function InterviewsPage() {
   const { player, session, loading: sessionLoading } = useSession();
 
   const [people, setPeople] = useState<Folder[]>([]);
-  /** Where each grouped person stands. Empty for a case with no groups. */
-  const [choices, setChoices] = useState<Record<string, Choice>>({});
+  /** Where each person stands with this team, by folder id. */
+  const [roster, setRoster] = useState<Record<string, InterviewRosterRow>>({});
+  const [picksLeft, setPicksLeft] = useState(0);
   /**
    * Whether the first read has come back — not "am I busy". A plain loading
    * flag has to be switched off from inside the effect that decides there is
@@ -43,22 +44,15 @@ export default function InterviewsPage() {
     const roster = await supabase.rpc("interview_roster");
 
     let folderIds: string[];
-    const nextChoices: Record<string, Choice> = {};
+    const next: Record<string, InterviewRosterRow> = {};
 
     if (!roster.error) {
+      // The page is always open: everybody released stays on it, whatever
+      // state they are in. Nobody is hidden; they are just not clickable.
       const rows = (roster.data ?? []) as InterviewRosterRow[];
-      folderIds = [];
-      for (const r of rows) {
-        if (r.interview_group && !r.picked) {
-          // The choice is spent: whoever they passed over leaves the roster
-          // until the game manager grants them.
-          if (!r.picks_left) continue;
-          nextChoices[r.folder_id] = { picked: false, picksLeft: r.picks_left };
-        } else if (r.interview_group) {
-          nextChoices[r.folder_id] = { picked: true, picksLeft: r.picks_left ?? 0 };
-        }
-        folderIds.push(r.folder_id);
-      }
+      folderIds = rows.map((r) => r.folder_id);
+      for (const r of rows) next[r.folder_id] = r;
+      setPicksLeft(rows[0]?.picks_left ?? 0);
     } else {
       // No schema-v26 on this database: no groups, the roster as it was.
       // Only the folder ids RLS is willing to hand over.
@@ -74,7 +68,7 @@ export default function InterviewsPage() {
       folderIds = [...new Set((questions ?? []).map((q) => q.folder_id))];
     }
 
-    setChoices(nextChoices);
+    setRoster(next);
 
     if (folderIds.length === 0) {
       setPeople([]);
@@ -153,14 +147,14 @@ export default function InterviewsPage() {
     };
   }, [session, load]);
 
-  /** Spend one of the team's choices on this person, then go in. */
+  /** Spend this arc's one interview on a person, then go in. */
   async function choose(person: Folder) {
-    const left = choices[person.id]?.picksLeft ?? 0;
     if (
       !window.confirm(
         `Question ${person.title}?\n\n` +
-          `Your team has ${left} ${left === 1 ? "choice" : "choices"} left in this round, ` +
-          `and a choice cannot be taken back. Whoever you do not choose leaves the list.`,
+          `This is your interview for this stage of the case. You cannot ` +
+          `question anybody else until the case moves on, and you cannot ` +
+          `come back to them afterwards.`,
       )
     )
       return;
@@ -183,7 +177,8 @@ export default function InterviewsPage() {
   return (
     <InterviewGrid
       people={people}
-      choices={choices}
+      roster={roster}
+      picksLeft={picksLeft}
       onChoose={choose}
       busy={sessionLoading || (!!player && !loaded)}
       error={error}

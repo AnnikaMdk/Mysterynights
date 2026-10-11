@@ -54,3 +54,15 @@ Intro: He stands up when you come in and puts his hand out.
 - R: Which evening? → "Tuesday. Wednesday. One of the two."
 - R: He's been suspended. → "I heard. That's rough. I never would've pegged him for a user."
 - R: What did you two talk about, exactly? → "The future. His, mine. He didn't want to talk about his."
+
+## Summary
+
+Carter would not name the country he spent last week in. It is on his travel
+clearance. He passed a tip from a source overseas to Tactical, to Reed, which
+became Thursday's raid.
+
+He wants the chair and says so. Asked who takes over, he said it was what the
+President would have wanted, then corrected himself to will.
+
+He visited Ethan Cole one evening last week to talk about the succession —
+Tuesday or Wednesday, he could not say which. He says Cole wasn't interested.

@@ -10,6 +10,10 @@ Each slide is set out as the builder reads it:
 - `- **Fires:**` is the trigger: `start`, `ready`, or `lock: <lock title>`.
 - `- **Releases:**` names folders, locks and devices by their exact titles,
   separated by ` · `. Leave it out when nothing arrives.
+- `- **Turns the round:** yes` ends an arc. A team questions one person per
+  arc, so the slide that carries this closes whoever they took, hands them a
+  fresh interview, and shuts that person's door for the rest of the night.
+  Leave it out on every other slide.
 - `- **Status:**` is `approved` or `draft`. Only the author approves.
 - Everything after the first `---` under the heading, up to the next slide, is
   the narration exactly as the players see it.
@@ -178,7 +182,7 @@ Then he turns to you.
 
 "Nothing that is in this room leaves it."
 
-## Slide 11 — Two of four
+## Slide 11 — One of four
 
 - **Fires:** ready
 - **Releases:** Morgan, Victoria · Reed, Marcus · Carter, Daniel · Cole, Ethan
@@ -190,7 +194,7 @@ Now you are back at the Agency.
 
 The four heads have been pulled out of their work and brought in for questioning. They cannot be kept long.
 
-You may interview two of them.
+There is time for one of them.
 
 Choose.
 
@@ -212,9 +216,10 @@ Behind him, a clerk from the medical wing sets a sealed case on your desk.
 
 Five files, released to the investigation team by order.
 
-## Slide 13 — The other two
+## Slide 13 — One more
 
 - **Fires:** ready
+- **Turns the round:** yes
 - **Status:** approved
 
 ---
@@ -225,9 +230,6 @@ The Head of Investigation comes in with his sleeves rolled up, and doesn't sit d
 
 "The Directorate has been asking questions since noon. They want a name for the chair by Monday."
 
-"So the two you didn't take this morning are downstairs."
+"The rooms downstairs are open again. One more. Anybody you haven't already sat with."
 
-[ INTERVIEWS WITH THE OTHERS ARE OPEN ]
-
-*Note: a beat cannot open an interview quota yet. Until it can, the game
-manager turns the other two heads on in the Control Room when this lands.*
+[ THE INTERVIEW ROOMS ARE OPEN AGAIN ]

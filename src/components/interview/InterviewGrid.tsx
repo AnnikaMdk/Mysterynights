@@ -4,24 +4,18 @@
    Storage URLs and the project configures no remotePatterns, so
    next/image would refuse them at runtime. Plain <img> is deliberate. */
 
-import type { Folder } from "@/lib/types";
-
-/** Where one person in a limited group stands with this team. */
-export type Choice = {
-  /** Chosen by the team, or granted by the game manager. */
-  picked: boolean;
-  /** Choices the team has left in this person's group. */
-  picksLeft: number;
-};
+import type { Folder, InterviewRosterRow } from "@/lib/types";
 
 export type InterviewGridProps = {
   people: Folder[];
-  /** Only people in a limited group appear here. */
-  choices?: Record<string, Choice>;
+  /** Where each person stands with this team, by folder id. */
+  roster?: Record<string, InterviewRosterRow>;
+  /** Interviews the team has left in the round it is in now. */
+  picksLeft?: number;
   busy: boolean;
   error: string | null;
   onOpen: (personId: string) => void;
-  /** Spend a choice on somebody not yet chosen. */
+  /** Spend this round's interview on somebody. */
   onChoose?: (person: Folder) => void;
   onBack: () => void;
 };
@@ -66,7 +60,8 @@ function FigurePlaceholder({ name }: { name: string }) {
 
 export default function InterviewGrid({
   people,
-  choices = {},
+  roster = {},
+  picksLeft = 0,
   busy,
   error,
   onOpen,
@@ -74,9 +69,6 @@ export default function InterviewGrid({
   onBack,
 }: InterviewGridProps) {
   const suspectCount = people.filter((p) => p.is_suspect).length;
-  // Everybody still waiting to be chosen shares one count, so any of them
-  // can report it.
-  const openChoice = Object.values(choices).find((c) => !c.picked);
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-[var(--th-night)] px-4 py-6 text-[var(--th-text)] sm:px-6 sm:py-8 lg:px-10 font-mono">
@@ -132,11 +124,11 @@ export default function InterviewGrid({
               <p className="mt-1 text-xs text-[var(--th-text-dim)]">
                 Select an operative or person of interest to proceed to their interrogation room.
               </p>
-              {openChoice && (
-                <p className="mt-2 text-xs font-bold tracking-wider text-[var(--th-danger)]">
-                  YOU MAY CHOOSE {openChoice.picksLeft} MORE. A CHOICE IS FINAL.
-                </p>
-              )}
+              <p className="mt-2 text-xs font-bold tracking-wider text-[var(--th-danger)]">
+                {picksLeft > 0
+                  ? "ONE INTERVIEW AT THIS STAGE. IT CANNOT BE TAKEN BACK."
+                  : "NO INTERVIEW LEFT UNTIL THE CASE MOVES ON."}
+              </p>
             </div>
 
             {/* Counts readout */}
@@ -209,12 +201,14 @@ export default function InterviewGrid({
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-6">
               {people.map((person) => {
                 const isSuspect = person.is_suspect;
-                const choice = choices[person.id];
-                const toChoose = !!choice && !choice.picked;
+                const state = roster[person.id]?.state ?? "available";
+                const toChoose = state === "available";
+                const shut = state === "unavailable";
                 return (
                   <button
                     key={person.id}
                     type="button"
+                    disabled={shut}
                     onClick={() =>
                       toChoose && onChoose ? onChoose(person) : onOpen(person.id)
                     }
@@ -305,7 +299,13 @@ export default function InterviewGrid({
                     <div className="mt-4 flex items-center justify-between border-t border-[var(--th-line)] pt-2 text-[10px] text-[var(--th-text-dim)]">
                       <span className="text-[var(--th-text-faint)]">STAGE: ADMISSIBLE</span>
                       <span className="font-bold text-[var(--th-accent)] transition-transform duration-150 group-hover:translate-x-1">
-                        {toChoose ? "CHOOSE ›" : "ENTER ROOM ›"}
+                        {state === "open"
+                          ? "ENTER ROOM ›"
+                          : state === "closed"
+                            ? "READ THE SUMMARY ›"
+                            : state === "available"
+                              ? "QUESTION THEM ›"
+                              : "NOT NOW"}
                       </span>
                     </div>
                   </button>

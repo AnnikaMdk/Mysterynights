@@ -66,3 +66,15 @@ Intro: He sits stiffly, like a man who's been ordered to stay put.
 - R: What numbers? → "Who'd vote for me. Two, maybe. That's not a crime."
 - R: You were counting votes before anything happened to him? → "Nothing has happened to him. He's in a hospital bed. Right?"
 - R: And if it's none of the four of you? → "Then I have no idea who it'd be. Neither does anybody else."
+
+## Summary
+
+Thursday night Reed ran a raid on a warehouse in Van Nuys, on a tip that came
+down from International Affairs. In at eleven, the place empty, out before
+midnight. Six of his men and a sergeant put him there.
+
+Six service rifles and one Tier III long gun, serial T3-0417, went out of the
+armory on his signature. He says every piece came back, and that he signed the
+returns in himself because Ruiz had gone home.
+
+He admits he has counted who would vote for him for the chair.

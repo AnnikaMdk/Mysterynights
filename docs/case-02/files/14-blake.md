@@ -53,3 +53,17 @@ Intro: He's early. He's been waiting outside the door.
 - R: Four? → "Operations. Tactical. International. Cyber. Count them."
 - R: That's a lot of insight for a guy who checks doors. → "You learn things standing next to doors."
 - R: Which one of them? → "That's your job. I'm not taking it off you."
+
+## Summary
+
+Blake runs Home Security — doors, badges, building access. He would not say
+one straight thing about the President, and went around the question every
+time it was put to him.
+
+Thursday night he was home. He took an eleven-minute call a little after
+midnight from a man he would not name while that man cannot speak for himself.
+The call was about something the man wanted put in writing. He said it was
+done.
+
+He was not surprised by any of it. He counted four people in the building who
+want what the President has, and would not pick one.

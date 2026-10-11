@@ -38,3 +38,18 @@ Intro: He talks faster than you can write.
 
 ### Q — How many people carry a directorate badge?
 "Five. The four heads and the President. And the President doesn't come into the building."
+
+## Summary
+
+Menon pulled the Wednesday night window log off console C-06 and put it on
+your desk — everything Cole opened and closed, and when.
+
+Cole badged onto the Cyber floor at 8:40 and never badged out; he was carried
+out at ten past eleven. One other badge came through that door at 9:24 and
+left at 9:52. Directorate grade, and that door does not log a name for a
+directorate badge. Five people carry one: the four heads and the President,
+and the President does not come into the building.
+
+The copy of the President's traffic you are reading came off Cole's machine.
+It has a resolved address in it. No relay writes that field — a tracer does.
+Somebody ran a resolver against the President's traffic and got an answer.

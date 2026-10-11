@@ -53,3 +53,16 @@ Intro: She's already sitting down when you walk in. She doesn't bother getting u
 - R: The President messaged him at midnight. → "Did he? Then he had a good reason."
 - R: Do you trust him? → "I believe in the kid."
 - R: Why him? → "Because I've watched him for a long time. And I'm not explaining myself to you in this room."
+
+## Summary
+
+Morgan called the President herself on Tuesday, just after seven-thirty — she
+wanted him to hear about Daniel Carter's trip from her first.
+
+The trip was to Veskara. No embassy there in six years; they closed it with
+Agency people still inside. Carter calls it maintaining contact.
+
+She says the chair was never going to be decided by the four of them. Two of
+them want it badly, she says, and the third stopped wanting it a year ago.
+
+She backs Adrian Blake without hesitation, and would not say why.
