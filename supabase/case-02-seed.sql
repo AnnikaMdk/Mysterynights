@@ -2041,9 +2041,7 @@ values ($t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0001-0000-4000-
 
 The four heads have been pulled out of their work and brought in for questioning. They cannot be kept long.
 
-There is time for one of them.
-
-Choose.$t$,
+[ INTERVIEW ROOMS ARE OPEN ]$t$,
         'ready', null, null, false,
         false)
 on conflict (id) do update set
@@ -2093,7 +2091,7 @@ The Head of Investigation comes in with his sleeves rolled up, and doesn't sit d
 
 "The rooms downstairs are open again. One more. Anybody you haven't already sat with."
 
-[ THE INTERVIEW ROOMS ARE OPEN AGAIN ]$t$,
+[ INTERVIEW ROOMS ARE OPEN AGAIN ]$t$,
         'ready', null, null, false,
         true)
 on conflict (id) do update set

@@ -194,9 +194,7 @@ Now you are back at the Agency.
 
 The four heads have been pulled out of their work and brought in for questioning. They cannot be kept long.
 
-There is time for one of them.
-
-Choose.
+[ INTERVIEW ROOMS ARE OPEN ]
 
 ## Slide 12 — What was left on the console
 
@@ -232,4 +230,4 @@ The Head of Investigation comes in with his sleeves rolled up, and doesn't sit d
 
 "The rooms downstairs are open again. One more. Anybody you haven't already sat with."
 
-[ THE INTERVIEW ROOMS ARE OPEN AGAIN ]
+[ INTERVIEW ROOMS ARE OPEN AGAIN ]
