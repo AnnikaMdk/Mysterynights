@@ -1,7 +1,7 @@
 -- ============================================================================
 -- Mystery Nights — phase 28
 --
--- One person per arc.
+-- One person per arc (two, where the deck says so).
 --
 -- v26 gave a case "choose two of these four", counted once for the whole
 -- night. This replaces it with something simpler to explain and harder to
@@ -9,6 +9,11 @@
 -- team may question ONE person. When the arc's lock comes open, the round
 -- turns over: that interview closes, a new pick is available, and the person
 -- they used cannot be chosen again.
+--
+-- An arc is a RUN of slides, not a slide. The beat that opens one is marked
+-- advances_interview_round, and grants_interviews on that same beat says how
+-- many interviews the arc is worth — two, for the arc where the heads are
+-- brought in; one everywhere else.
 --
 -- A closed interview is not taken away. It leaves a short recap — written by
 -- the author, one per person — so a team that misread a line still knows who
@@ -50,6 +55,19 @@ alter table public.storylines
 
 alter table public.storyline_beats
   add column if not exists advances_interview_round boolean not null default false;
+
+-- How many interviews the arc this beat opens is worth. Null means the
+-- storyline's own number. Arc 4 of case 02 is worth two; the rest are one.
+alter table public.storyline_beats
+  add column if not exists grants_interviews integer
+    check (grants_interviews is null or grants_interviews >= 0);
+
+alter table public.sessions
+  add column if not exists interview_picks_this_round integer;
+
+comment on column public.sessions.interview_picks_this_round is
+  'The arc''s allowance, set by the beat that opened it. Null falls back to '
+  'storylines.interview_picks_per_round.';
 
 alter table public.folders
   add column if not exists interview_summary text;
@@ -98,9 +116,14 @@ begin
   select * into v_beat from public.storyline_beats where id = new.beat_id;
 
   if coalesce(v_beat.advances_interview_round, false) then
-    update public.sessions
-       set interview_round = interview_round + 1
-     where id = new.session_id;
+    update public.sessions s
+       set interview_round = s.interview_round + 1,
+           interview_picks_this_round = coalesce(
+             v_beat.grants_interviews,
+             (select st.interview_picks_per_round
+                from public.storylines st where st.id = s.storyline_id),
+             1)
+     where s.id = new.session_id;
   end if;
 
   return new;
@@ -163,12 +186,14 @@ security definer
 set search_path = public
 as $$
   with me as (
-    select s.id as session_id, s.interview_round, s.storyline_id
+    select s.id as session_id, s.interview_round, s.storyline_id,
+           s.interview_picks_this_round
     from public.sessions s
     where s.id = public.current_session_id()
   ),
   allowed as (
-    select coalesce(st.interview_picks_per_round, 1) as per_round
+    select coalesce(me.interview_picks_this_round,
+                    st.interview_picks_per_round, 1) as per_round
     from me join public.storylines st on st.id = me.storyline_id
   ),
   used as (
@@ -252,7 +277,8 @@ begin
   -- Two teammates pressing at the same moment must not spend two picks.
   perform pg_advisory_xact_lock(hashtext('pick:' || v_session.id::text));
 
-  select coalesce(st.interview_picks_per_round, 1) into v_per
+  select coalesce(v_session.interview_picks_this_round,
+                  st.interview_picks_per_round, 1) into v_per
   from public.storylines st where st.id = v_session.storyline_id;
 
   select count(*) into v_used
@@ -263,7 +289,7 @@ begin
 
   if v_used >= coalesce(v_per, 1) then
     return query select false,
-      'You have already questioned somebody this round.'::text;
+      'You have used every interview this stage of the case allows.'::text;
     return;
   end if;
 
@@ -293,7 +319,9 @@ begin
   if not public.is_admin() then
     raise exception 'Only the game manager can do that.';
   end if;
-  update public.sessions set interview_round = 1 where id = p_session_id;
+  update public.sessions
+     set interview_round = 1, interview_picks_this_round = null
+   where id = p_session_id;
   delete from public.session_interview_picks where session_id = p_session_id;
 end;
 $$;
@@ -325,7 +353,9 @@ begin
   delete from public.session_lock_access       where session_id = p_session_id;
   delete from public.session_device_access     where session_id = p_session_id;
   delete from public.session_interview_picks   where session_id = p_session_id;
-  update public.sessions set interview_round = 1 where id = p_session_id;
+  update public.sessions
+     set interview_round = 1, interview_picks_this_round = null
+   where id = p_session_id;
 
   delete from public.player_lock_progress
    where player_id in (

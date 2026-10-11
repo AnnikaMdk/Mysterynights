@@ -1798,7 +1798,7 @@ on conflict (storyline_id) do update set
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
-   advances_interview_round)
+   advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 1,
         $t$Welcome to The Agency$t$,
         $t$"Welcome, detectives."
@@ -1809,19 +1809,21 @@ values ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0001-0000-4000-
 
 "Your first task arrives tomorrow."$t$,
         'start', null, null, false,
-        false)
+        false,
+        null)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
   title = excluded.title, narration = excluded.narration,
   trigger_kind = excluded.trigger_kind,
   trigger_lock_id = excluded.trigger_lock_id,
   opens_accusation = excluded.opens_accusation,
-  advances_interview_round = excluded.advances_interview_round;
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
 -- Slide 2: The line goes silent  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
-   advances_interview_round)
+   advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 2,
         $t$The line goes silent$t$,
         $t$The line goes silent.
@@ -1832,19 +1834,21 @@ The team manager comes up front.
 
 "Rest up. This is the last one you'll have."$t$,
         'start', null, null, false,
-        false)
+        false,
+        null)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
   title = excluded.title, narration = excluded.narration,
   trigger_kind = excluded.trigger_kind,
   trigger_lock_id = excluded.trigger_lock_id,
   opens_accusation = excluded.opens_accusation,
-  advances_interview_round = excluded.advances_interview_round;
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
 -- Slide 3: The next day  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
-   advances_interview_round)
+   advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 3,
         $t$The next day$t$,
         $t$The next day.
@@ -1853,19 +1857,21 @@ At your desk, a notification arrives without warning.
 
 [ ALL ROOKIE TEAMS ON STANDBY. GATHER AT THE MAIN HALL ASAP. ]$t$,
         'start', null, null, false,
-        false)
+        false,
+        null)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
   title = excluded.title, narration = excluded.narration,
   trigger_kind = excluded.trigger_kind,
   trigger_lock_id = excluded.trigger_lock_id,
   opens_accusation = excluded.opens_accusation,
-  advances_interview_round = excluded.advances_interview_round;
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
 -- Slide 4: The main hall  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
-   advances_interview_round)
+   advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 4,
         $t$The main hall$t$,
         $t$The main hall, ten minutes past seven.
@@ -1876,19 +1882,21 @@ At the front: Operations. Tactical. International. Cyber. The four heads of the 
 
 The Head of Investigation steps forward, and the hall goes quiet.$t$,
         'start', null, null, false,
-        false)
+        false,
+        null)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
   title = excluded.title, narration = excluded.narration,
   trigger_kind = excluded.trigger_kind,
   trigger_lock_id = excluded.trigger_lock_id,
   opens_accusation = excluded.opens_accusation,
-  advances_interview_round = excluded.advances_interview_round;
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
 -- Slide 5: Find his location  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
-   advances_interview_round)
+   advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 5,
         $t$Find his location$t$,
         $t$"At three o'clock this morning, the President's home protocol stopped reporting movement."
@@ -1907,38 +1915,42 @@ A pause, the length of a held breath.
 
 "Find his location."$t$,
         'start', null, null, false,
-        false)
+        false,
+        null)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
   title = excluded.title, narration = excluded.narration,
   trigger_kind = excluded.trigger_kind,
   trigger_lock_id = excluded.trigger_lock_id,
   opens_accusation = excluded.opens_accusation,
-  advances_interview_round = excluded.advances_interview_round;
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
 -- Slide 6: Three days  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
-   advances_interview_round)
+   advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 6,
         $t$Three days$t$,
         $t$Your desk is awake before you reach it.
 
 Three days of the President. Everything the Agency kept of him, up to the hour he went quiet.$t$,
         'start', null, null, false,
-        false)
+        false,
+        null)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
   title = excluded.title, narration = excluded.narration,
   trigger_kind = excluded.trigger_kind,
   trigger_lock_id = excluded.trigger_lock_id,
   opens_accusation = excluded.opens_accusation,
-  advances_interview_round = excluded.advances_interview_round;
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
 -- Slide 7: The address  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
-   advances_interview_round)
+   advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 7,
         $t$The address$t$,
         $t$The number resolves to a house.
@@ -1949,19 +1961,21 @@ The Head of Investigation reads it twice.
 
 "Move."$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid, false,
-        false)
+        false,
+        null)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
   title = excluded.title, narration = excluded.narration,
   trigger_kind = excluded.trigger_kind,
   trigger_lock_id = excluded.trigger_lock_id,
   opens_accusation = excluded.opens_accusation,
-  advances_interview_round = excluded.advances_interview_round;
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
 -- Slide 8: The ridge  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
-   advances_interview_round)
+   advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 8,
         $t$The ridge$t$,
         $t$Two hours of road, the last twenty minutes of it climbing.
@@ -1974,19 +1988,21 @@ The gate stands open. The door does not.
 
 Nobody answers it.$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid, false,
-        false)
+        false,
+        null)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
   title = excluded.title, narration = excluded.narration,
   trigger_kind = excluded.trigger_kind,
   trigger_lock_id = excluded.trigger_lock_id,
   opens_accusation = excluded.opens_accusation,
-  advances_interview_round = excluded.advances_interview_round;
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
 -- Slide 9: The room  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
-   advances_interview_round)
+   advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 9,
         $t$The room$t$,
         $t$The lock gives on the third try.
@@ -1997,19 +2013,21 @@ The room is cold.
 
 A man is sitting in the chair that faces the glass.$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid, false,
-        false)
+        false,
+        null)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
   title = excluded.title, narration = excluded.narration,
   trigger_kind = excluded.trigger_kind,
   trigger_lock_id = excluded.trigger_lock_id,
   opens_accusation = excluded.opens_accusation,
-  advances_interview_round = excluded.advances_interview_round;
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
 -- Slide 10: Nothing leaves this room  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
-   advances_interview_round)
+   advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 10,
         $t$Nothing leaves this room$t$,
         $t$The Head of Investigation puts out an announcement across the Agency.
@@ -2022,19 +2040,21 @@ Then he turns to you.
 
 "Nothing that is in this room leaves it."$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid, false,
-        false)
+        false,
+        null)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
   title = excluded.title, narration = excluded.narration,
   trigger_kind = excluded.trigger_kind,
   trigger_lock_id = excluded.trigger_lock_id,
   opens_accusation = excluded.opens_accusation,
-  advances_interview_round = excluded.advances_interview_round;
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
 -- Slide 11: One of four  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
-   advances_interview_round)
+   advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 11,
         $t$One of four$t$,
         $t$Now you are back at the Agency.
@@ -2043,19 +2063,21 @@ The four heads have been pulled out of their work and brought in for questioning
 
 [ INTERVIEW ROOMS ARE OPEN ]$t$,
         'ready', null, null, false,
-        false)
+        true,
+        2)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
   title = excluded.title, narration = excluded.narration,
   trigger_kind = excluded.trigger_kind,
   trigger_lock_id = excluded.trigger_lock_id,
   opens_accusation = excluded.opens_accusation,
-  advances_interview_round = excluded.advances_interview_round;
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
 -- Slide 12: What was left on the console  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
-   advances_interview_round)
+   advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 12,
         $t$What was left on the console$t$,
         $t$The interview rooms empty out.
@@ -2068,19 +2090,21 @@ Behind him, a clerk from the medical wing sets a sealed case on your desk.
 
 Five files, released to the investigation team by order.$t$,
         'ready', null, null, false,
-        false)
+        false,
+        null)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
   title = excluded.title, narration = excluded.narration,
   trigger_kind = excluded.trigger_kind,
   trigger_lock_id = excluded.trigger_lock_id,
   opens_accusation = excluded.opens_accusation,
-  advances_interview_round = excluded.advances_interview_round;
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
 -- Slide 13: One more  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
-   advances_interview_round)
+   advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 13,
         $t$One more$t$,
         $t$It is dark outside by now.
@@ -2093,14 +2117,16 @@ The Head of Investigation comes in with his sleeves rolled up, and doesn't sit d
 
 [ INTERVIEW ROOMS ARE OPEN AGAIN ]$t$,
         'ready', null, null, false,
-        true)
+        false,
+        null)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
   title = excluded.title, narration = excluded.narration,
   trigger_kind = excluded.trigger_kind,
   trigger_lock_id = excluded.trigger_lock_id,
   opens_accusation = excluded.opens_accusation,
-  advances_interview_round = excluded.advances_interview_round;
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
 
 -- 7. What each slide releases ----------------------------------------
 delete from public.beat_folder_releases where beat_id in ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000013$t$::uuid);

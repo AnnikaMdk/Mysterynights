@@ -147,14 +147,16 @@ export default function InterviewsPage() {
     };
   }, [session, load]);
 
-  /** Spend this arc's one interview on a person, then go in. */
+  /** Spend one of this arc's interviews on a person, then go in. */
   async function choose(person: Folder) {
+    const after = picksLeft - 1;
     if (
       !window.confirm(
         `Question ${person.title}?\n\n` +
-          `This is your interview for this stage of the case. You cannot ` +
-          `question anybody else until the case moves on, and you cannot ` +
-          `come back to them afterwards.`,
+          (after > 0
+            ? `That leaves you ${after} more at this stage of the case. `
+            : `That is your last interview until the case moves on. `) +
+          `You cannot come back to them afterwards.`,
       )
     )
       return;

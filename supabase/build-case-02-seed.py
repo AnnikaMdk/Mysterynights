@@ -279,7 +279,8 @@ CULPRIT = "Carter, Daniel"
 
 SLIDE = re.compile(r"^## Slide (\d+)\s*—\s*(.+?)\s*$", re.MULTILINE)
 FIELD = re.compile(
-    r"^- \*\*(Fires|Releases|Status|Turns the round):\*\*\s*(.+)$", re.MULTILINE
+    r"^- \*\*(Fires|Releases|Status|Turns the round|Interviews):\*\*\s*(.+)$",
+    re.MULTILINE,
 )
 
 
@@ -300,6 +301,9 @@ def parse_slides():
             "releases": releases,
             "status": fields.get("status", "draft"),
             "turns_round": fields.get("turns the round", "no").lower().startswith("y"),
+            # How many interviews the arc this slide opens is worth. Absent
+            # means the storyline's own number.
+            "interviews": int(fields["interviews"]) if "interviews" in fields else None,
             "narration": narration.strip(),
         })
     return slides
@@ -724,19 +728,21 @@ def main() -> None:
         w("insert into public.storyline_beats")
         w("  (id, storyline_id, sort_order, title, narration, trigger_kind,")
         w("   trigger_minutes, trigger_lock_id, opens_accusation,")
-        w("   advances_interview_round)")
+        w("   advances_interview_round, grants_interviews)")
         w(f"values ({q(bid)}::uuid, {q(STORYLINE_ID)}::uuid, {s['n']},")
         w(f"        {q(s['title'])},")
         w(f"        {q(s['narration'])},")
         w(f"        '{kind}', null, {lock_ref}, false,")
-        w(f"        {'true' if s['turns_round'] else 'false'})")
+        w(f"        {'true' if s['turns_round'] else 'false'},")
+        w(f"        {s['interviews'] if s['interviews'] is not None else 'null'})")
         w("on conflict (id) do update set")
         w("  storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,")
         w("  title = excluded.title, narration = excluded.narration,")
         w("  trigger_kind = excluded.trigger_kind,")
         w("  trigger_lock_id = excluded.trigger_lock_id,")
         w("  opens_accusation = excluded.opens_accusation,")
-        w("  advances_interview_round = excluded.advances_interview_round;")
+        w("  advances_interview_round = excluded.advances_interview_round,")
+        w("  grants_interviews = excluded.grants_interviews;")
         if s["status"] != "approved":
             warnings.append(f"slide {s['n']} ({s['title']}) is still a {s['status']}")
     w("")

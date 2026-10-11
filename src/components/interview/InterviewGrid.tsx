@@ -126,7 +126,7 @@ export default function InterviewGrid({
               </p>
               <p className="mt-2 text-xs font-bold tracking-wider text-[var(--th-danger)]">
                 {picksLeft > 0
-                  ? "ONE INTERVIEW AT THIS STAGE. IT CANNOT BE TAKEN BACK."
+                  ? `${picksLeft === 1 ? "ONE INTERVIEW" : `${picksLeft} INTERVIEWS`} AT THIS STAGE. THEY CANNOT BE TAKEN BACK.`
                   : "NO INTERVIEW LEFT UNTIL THE CASE MOVES ON."}
               </p>
             </div>

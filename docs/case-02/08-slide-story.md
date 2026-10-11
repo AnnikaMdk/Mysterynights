@@ -10,10 +10,12 @@ Each slide is set out as the builder reads it:
 - `- **Fires:**` is the trigger: `start`, `ready`, or `lock: <lock title>`.
 - `- **Releases:**` names folders, locks and devices by their exact titles,
   separated by ` · `. Leave it out when nothing arrives.
-- `- **Turns the round:** yes` ends an arc. A team questions one person per
-  arc, so the slide that carries this closes whoever they took, hands them a
-  fresh interview, and shuts that person's door for the rest of the night.
-  Leave it out on every other slide.
+- `- **Turns the round:** yes` opens an arc. A team's interviews are counted
+  per arc, so the slide that carries this closes whoever they took, hands them
+  a fresh allowance, and shuts the used person's door for the rest of the
+  night. Leave it out on every other slide.
+- `- **Interviews:** 2` says what the arc this slide opens is worth. Leave it
+  out and the arc is worth one.
 - `- **Status:**` is `approved` or `draft`. Only the author approves.
 - Everything after the first `---` under the heading, up to the next slide, is
   the narration exactly as the players see it.
@@ -186,6 +188,8 @@ Then he turns to you.
 
 - **Fires:** ready
 - **Releases:** Morgan, Victoria · Reed, Marcus · Carter, Daniel · Cole, Ethan
+- **Turns the round:** yes
+- **Interviews:** 2
 - **Status:** approved
 
 ---
@@ -217,7 +221,6 @@ Five files, released to the investigation team by order.
 ## Slide 13 — One more
 
 - **Fires:** ready
-- **Turns the round:** yes
 - **Status:** approved
 
 ---
