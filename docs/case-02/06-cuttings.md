@@ -26,17 +26,25 @@ hints — they are there so the forgery looks as handled as the rest.
 ## The prop
 
 All six are built: `props/cuttings.html`. Open it in a browser and print.
+Everything travels inside that one file — the photographs are embedded, so it
+can be moved or mailed on its own.
 
 - **Print setup:** A4, scale 100%, margins **none**, and **background graphics
-  on** — without that last one the dark sidebar panel comes out as an empty
-  white box. One cutting per sheet, six sheets.
-- The masthead is drawn as SVG text stretched to the measure, so renaming a
-  paper can never push it off the page or change its height.
-- Pictures are drawn halftones, not photographs. They are deliberately the
-  same kind of nothing on every page.
-- Hale's pencil sits in the bottom margin of each sheet. If you would rather
-  write the notes by hand, delete the `<div class="pencil">` line from each
-  page and print clean.
+  on** — without that last one the dark rail on page one and the panels on the
+  others come out as empty white boxes. One cutting per sheet, six sheets.
+- **Six different designs**, because six different papers thirty years apart
+  would not share a template: a modern broadsheet, a trade weekly, a county
+  paper with a condensed nameplate, a science review with one accent colour, a
+  capital-city broadsheet, and a small American harbour daily.
+- **Every page is filled** — second stories, letters, weather, tides, small
+  ads, a police log, a sports brief. The forgery gets as much of it as the
+  others.
+- **Photographs supplied by the author**, converted to grayscale and embedded.
+  Page four (the Meridian Review, 1992) has none yet; it carries a pull-quote
+  in that column instead. A plain sea or beach photograph would fill it.
+- Hale's pencil sits in a clear band at the foot of every sheet, below the
+  furniture, so it cannot land on a rule. To write the notes by hand instead,
+  delete the `<div class="pencil">` line from each page.
 
 ## Three rules for the page itself
 
