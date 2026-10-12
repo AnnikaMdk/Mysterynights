@@ -491,3 +491,27 @@ export type InterviewRosterRow = {
   /** Only ever set on a closed one. */
   summary: string | null;
 };
+
+/**
+ * One line of request_menu(): something this team may ask the Agency for.
+ *
+ * `label` is all a team gets until they ask. Whether a request is granted,
+ * and what comes back, lives in a table with no player SELECT policy — so an
+ * unanswered row carries nulls rather than a hidden answer. See
+ * supabase/schema-v29.sql.
+ */
+export type RequestMenuRow = {
+  request_id: string;
+  label: string;
+  answered: boolean;
+  granted: boolean | null;
+  response: string | null;
+  asked_at: string | null;
+};
+
+/** What submit_request() says back. */
+export type RequestResult = {
+  ok: boolean;
+  granted: boolean;
+  message: string;
+};

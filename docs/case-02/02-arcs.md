@@ -62,10 +62,11 @@ worth two.
 19. The request comes back: he was drugged. They ask for the log files, and
     among the logs is a location.
 
-**Built:** slide 12, the five medical locks.
-**Not built:** the request desk. New feature — a preset list of requests in a
-dropdown; an allowed one returns what it releases, anything else returns a
-refusal.
+**Built:** slide 12, the five medical locks, and the request desk
+(`supabase/schema-v29.sql`, `/requests`, `07-requests.md`). Seven entries so
+far: two granted, five refused. The second grant is a follow-up and stays off
+the menu until the first has been asked.
+**Open:** the menu is a draft, and it is the author's to cut or rewrite.
 
 > Open: what happens to a team who never notices the suspension, or never asks.
 > Undecided on purpose.

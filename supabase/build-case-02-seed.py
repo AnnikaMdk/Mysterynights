@@ -284,6 +284,42 @@ FIELD = re.compile(
 )
 
 
+REQUEST = re.compile(r"^## Request\s*—\s*(.+?)\s*$", re.MULTILINE)
+RFIELD = re.compile(
+    r"^- \*\*(Answer|Available from|After|Releases|Status):\*\*\s*(.+)$",
+    re.MULTILINE,
+)
+
+
+def parse_requests():
+    """The preset menu at the request desk. See docs/case-02/07-requests.md."""
+    path = DOCS / "07-requests.md"
+    if not path.exists():
+        return []
+    text = path.read_text(encoding="utf-8")
+    marks = list(REQUEST.finditer(text))
+    requests = []
+    for i, m in enumerate(marks):
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
+        block = text[m.end():end]
+        head, _, response = block.partition("\n---\n")
+        fields = {k.lower(): v.strip() for k, v in RFIELD.findall(head)}
+        answer = fields.get("answer", "denied").lower()
+        if answer not in ("granted", "denied"):
+            sys.exit(f"Request {m.group(1)!r}: answer must be granted or denied.")
+        requests.append({
+            "n": i + 1,
+            "label": m.group(1).strip(),
+            "granted": answer == "granted",
+            "from_slide": fields.get("available from"),
+            "after": fields.get("after"),
+            "releases": [r.strip() for r in fields.get("releases", "").split("·") if r.strip()],
+            "status": fields.get("status", "draft"),
+            "response": response.strip(),
+        })
+    return requests
+
+
 def parse_slides():
     text = (DOCS / "08-slide-story.md").read_text(encoding="utf-8")
     marks = list(SLIDE.finditer(text))
@@ -549,6 +585,70 @@ def emit_devices(w) -> dict[str, str]:
 # Emit
 # ---------------------------------------------------------------------------
 
+def emit_requests(w, requests, folder_ids, lock_ids, device_ids, warnings) -> None:
+    """The request desk: what may be asked, and what the Agency says back."""
+    w("-- 8. The request desk ------------------------------------------------")
+    ids = {r["label"]: uid("0008", r["n"]) for r in requests}
+    all_ids = ", ".join(f"{q(i)}::uuid" for i in ids.values()) or "null"
+    w("-- Requests cut from the menu.")
+    w("delete from public.storyline_requests")
+    w(f" where storyline_id = {q(STORYLINE_ID)}::uuid and id not in ({all_ids});")
+    w("")
+
+    for r in requests:
+        rid = ids[r["label"]]
+        beat_ref = "null"
+        if r["from_slide"]:
+            n = re.search(r"\d+", r["from_slide"])
+            if not n:
+                sys.exit(f"Request {r['label']!r}: 'Available from' needs a slide number.")
+            beat_ref = f"{q(uid('0007', int(n.group())))}::uuid"
+        after_ref = "null"
+        if r["after"]:
+            if r["after"] not in ids:
+                sys.exit(f"Request {r['label']!r} comes after {r['after']!r}, which is no request.")
+            after_ref = f"{q(ids[r['after']])}::uuid"
+
+        w(f"-- {r['label']}  [{'granted' if r['granted'] else 'denied'} · {r['status']}]")
+        w("insert into public.storyline_requests")
+        w("  (id, storyline_id, label, is_granted, response,")
+        w("   available_from_beat_id, requires_request_id, sort_order)")
+        w(f"values ({q(rid)}::uuid, {q(STORYLINE_ID)}::uuid,")
+        w(f"        {q(r['label'])}, {'true' if r['granted'] else 'false'},")
+        w(f"        {q(r['response'])},")
+        w(f"        {beat_ref}, {after_ref}, {r['n']})")
+        w("on conflict (id) do update set")
+        w("  storyline_id = excluded.storyline_id, label = excluded.label,")
+        w("  is_granted = excluded.is_granted, response = excluded.response,")
+        w("  available_from_beat_id = excluded.available_from_beat_id,")
+        w("  requires_request_id = excluded.requires_request_id,")
+        w("  sort_order = excluded.sort_order;")
+        if r["status"] != "approved":
+            warnings.append(f"request '{r['label']}' is still a {r['status']}")
+        if r["releases"] and not r["granted"]:
+            sys.exit(f"Request {r['label']!r} is denied but releases something.")
+
+    if ids:
+        w(f"delete from public.request_folder_releases where request_id in ({all_ids});")
+        w(f"delete from public.request_lock_releases   where request_id in ({all_ids});")
+        w(f"delete from public.request_device_releases where request_id in ({all_ids});")
+    for r in requests:
+        rid = ids[r["label"]]
+        for name in r["releases"]:
+            if name in folder_ids:
+                w("insert into public.request_folder_releases (request_id, folder_id)")
+                w(f"values ({q(rid)}::uuid, {q(folder_ids[name])}::uuid);")
+            elif name in lock_ids:
+                w("insert into public.request_lock_releases (request_id, lock_id)")
+                w(f"values ({q(rid)}::uuid, {q(lock_ids[name])}::uuid);")
+            elif name in device_ids:
+                w("insert into public.request_device_releases (request_id, device_id)")
+                w(f"values ({q(rid)}::uuid, {q(device_ids[name])}::uuid);")
+            else:
+                sys.exit(f"Request {r['label']!r} releases {name!r}, which nothing is called.")
+    w("")
+
+
 def main() -> None:
     # Windows consoles default to cp1252, which cannot print the ⟨OPEN⟩ marks.
     sys.stdout.reconfigure(encoding="utf-8")
@@ -566,7 +666,7 @@ def main() -> None:
     w("-- Generated by supabase/build-case-02-seed.py. Edit docs/case-02/ and")
     w("-- re-run that script rather than editing this file.")
     w("--")
-    w("-- Run AFTER schema-v28.sql (one interview per arc), which needs v25-v27.")
+    w("-- Run AFTER schema-v29.sql (the request desk), which needs v25-v28.")
     w("-- Every row has a fixed id and upserts, so running it twice is safe.")
     w("--")
     w("-- The storyline is seeded UNPUBLISHED: the deck is not finished yet.")
@@ -774,6 +874,8 @@ def main() -> None:
                 w(f"values ({q(bid)}::uuid, {q(device_ids[r])}::uuid);")
             else:
                 sys.exit(f"Slide {s['n']} releases {r!r}, which nothing in the case is called.")
+    emit_requests(w, parse_requests(), folder_ids, lock_ids, device_ids, warnings)
+
     w("")
     w("commit;")
     w("")
@@ -790,7 +892,8 @@ def main() -> None:
     n_r = sum(len(x["replies"]) for _, f, _ in parsed for x in f["questions"])
     print(f"  {n_q} interview questions, {n_r} replies")
     print(f"  {len(parsed)} folders, {sum(len(p) for _, _, p in parsed)} pages, "
-          f"{len(LOCKS)} locks, 2 devices, {len(slides)} slides")
+          f"{len(LOCKS)} locks, 2 devices, {len(slides)} slides, "
+          f"{len(parse_requests())} requests")
     if warnings:
         print("\nwarnings:")
         for x in warnings:

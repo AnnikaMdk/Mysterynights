@@ -166,6 +166,12 @@ export default function CyberDesk({
                 INTERVIEW ROOM ›
               </Link>
               <Link
+                href="/requests"
+                className="rounded border border-[var(--th-line)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-text-dim)] transition-all hover:border-[var(--th-thread)] hover:text-[var(--th-thread)]"
+              >
+                REQUEST DESK ›
+              </Link>
+              <Link
                 href="/pinboard"
                 className="rounded border border-[var(--th-accent)] bg-[var(--th-glow)] px-4 py-1.5 text-xs font-bold tracking-wider text-[var(--th-accent)] shadow-[0_0_12px_var(--th-glow)] transition-all hover:bg-[var(--th-accent)] hover:text-[var(--th-night)]"
               >
