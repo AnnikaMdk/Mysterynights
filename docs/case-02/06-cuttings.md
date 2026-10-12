@@ -23,6 +23,21 @@ as a hoax rather than a prop.
 Hale's pencil is on every one, in the margin. The notes are his filing, not
 hints — they are there so the forgery looks as handled as the rest.
 
+## The prop
+
+All six are built: `props/cuttings.html`. Open it in a browser and print.
+
+- **Print setup:** A4, scale 100%, margins **none**, and **background graphics
+  on** — without that last one the dark sidebar panel comes out as an empty
+  white box. One cutting per sheet, six sheets.
+- The masthead is drawn as SVG text stretched to the measure, so renaming a
+  paper can never push it off the page or change its height.
+- Pictures are drawn halftones, not photographs. They are deliberately the
+  same kind of nothing on every page.
+- Hale's pencil sits in the bottom margin of each sheet. If you would rather
+  write the notes by hand, delete the `<div class="pencil">` line from each
+  page and print clean.
+
 ## Three rules for the page itself
 
 The whole puzzle rests on one line of each page — the dateline — and on the

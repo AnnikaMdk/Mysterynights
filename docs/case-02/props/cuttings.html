@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The cuttings — Case 02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  /* ----------------------------------------------------------------
+     Six cuttings, built identically on purpose. The puzzle lives in
+     one line of each page (the dateline) and in whether the story
+     survives a search — so nothing here may distinguish the forgery
+     from the rest. Same masthead, same grid, same picture, same
+     footer, six times.
+     Print at A4, no scaling, margins off.
+     ---------------------------------------------------------------- */
+
+  :root {
+    --paper: #f4f1e8;
+    --ink: #15130f;
+    --rule: #15130f;
+    --pencil: #5a5750;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #6b6a66;
+    font-family: "Lora", Georgia, serif;
+    color: var(--ink);
+  }
+
+  .sheet-note {
+    max-width: 210mm;
+    margin: 18px auto 0;
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #e8e5dc;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 18px auto;
+    padding: 14mm 13mm 17mm;
+    background: var(--paper);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 6px 28px rgba(0,0,0,.45);
+  }
+
+  /* --- furniture ------------------------------------------------- */
+
+  .rule-heavy { border-top: 3px solid var(--rule); }
+  .rule-thin  { border-top: 1px solid var(--rule); }
+
+  .folio {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    font-size: 10.5pt;
+    letter-spacing: .04em;
+    padding: 4px 0 5px;
+    border-top: 3px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    text-transform: uppercase;
+  }
+
+  .house {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 7px 0 2px;
+    font-family: "Playfair Display", serif;
+    font-size: 10pt;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .house::before, .house::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* Drawn as SVG text stretched to exactly fill the measure, so every
+     masthead is the same height and the same width whatever the paper is
+     called - the condensed look of the real thing, and no page can be the
+     odd one out. */
+  .masthead { display: block; width: 100%; height: 26mm; margin: 2px 0 6px; }
+  .masthead text {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 900;
+    text-transform: uppercase;
+    fill: #15130f;
+  }
+
+  .double-rule {
+    border-top: 3px solid var(--rule);
+    border-bottom: 3px solid var(--rule);
+    height: 4px;
+    margin-bottom: 7mm;
+  }
+
+  /* --- body grid -------------------------------------------------- */
+
+  .top {
+    display: grid;
+    grid-template-columns: 1.72fr 1fr;
+    gap: 7mm;
+    margin-bottom: 6mm;
+  }
+
+  .cut-head {
+    font-family: "Playfair Display", serif;
+    font-weight: 700;
+    font-size: 16pt;
+    letter-spacing: .01em;
+    text-transform: uppercase;
+    margin: 0 0 7px;
+  }
+
+  .top-stories li {
+    font-family: "Playfair Display", serif;
+    font-size: 10.5pt;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    line-height: 1.3;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(21,19,15,.25);
+    list-style: none;
+  }
+  .top-stories { margin: 0; padding: 0; }
+  .top-stories li:first-child { font-weight: 700; }
+
+  .lead {
+    display: grid;
+    grid-template-columns: 1.72fr 1fr;
+    gap: 7mm;
+    border-top: 1px solid var(--rule);
+    padding-top: 5mm;
+    flex: 1;
+  }
+
+  .headline {
+    font-family: "Playfair Display", serif;
+    font-weight: 900;
+    font-size: 21pt;
+    line-height: 1.04;
+    text-transform: uppercase;
+    margin: 0 0 4mm;
+  }
+  .headline.long { font-size: 17pt; }
+
+  .story {
+    font-size: 10.5pt;
+    line-height: 1.5;
+    text-align: justify;
+    hyphens: auto;
+    margin: 0 0 4mm;
+  }
+  .story .dateline {
+    font-variant: small-caps;
+    letter-spacing: .05em;
+    font-weight: 600;
+  }
+
+  .panel {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 5mm;
+    align-self: start;
+  }
+  .panel h3 {
+    font-family: "Playfair Display", serif;
+    font-weight: 900;
+    font-size: 15pt;
+    text-transform: uppercase;
+    margin: 0 0 3mm;
+    letter-spacing: .01em;
+  }
+  .panel p {
+    font-size: 9.5pt;
+    line-height: 1.5;
+    text-align: justify;
+    hyphens: auto;
+    margin: 0;
+  }
+
+  .foot-story {
+    border-top: 1px solid var(--rule);
+    padding-top: 4mm;
+    margin-top: 4mm;
+  }
+  .foot-story .cut-head { font-size: 13pt; }
+  .foot-cols {
+    columns: 2;
+    column-gap: 7mm;
+    font-size: 9.5pt;
+    line-height: 1.45;
+    text-align: justify;
+    hyphens: auto;
+  }
+  .foot-cols p { margin: 0; }
+
+  /* Bottom strip: the small stuff that fills a real page. Three boxes on
+     every cutting, so no page is emptier than another. */
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6mm;
+    border-top: 1px solid var(--rule);
+    padding-top: 3.5mm;
+    margin-top: 4mm;
+    font-size: 8.5pt;
+    line-height: 1.4;
+  }
+  .strip h4 {
+    font-family: "Playfair Display", serif;
+    font-size: 9.5pt;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin: 0 0 1.5mm;
+    border-bottom: 1px solid rgba(21,19,15,.35);
+    padding-bottom: 1mm;
+  }
+  .strip p { margin: 0; }
+
+  .colophon {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-top: 1px solid var(--rule);
+    margin-top: auto;
+    padding-top: 3mm;
+    font-size: 9.5pt;
+  }
+  .colophon .bar { flex: 1; border-top: 3px solid var(--rule); }
+
+  /* --- the picture ------------------------------------------------
+     Drawn, not photographed: a halftone harbour, the same build on
+     every page so no cutting is the odd one out.                   */
+
+  figure { margin: 0; }
+  .plate {
+    border: 1px solid var(--ink);
+    display: block;
+    width: 100%;
+    height: 56mm;
+    background: #ddd9cd;
+  }
+  .plate.small { height: 34mm; }
+
+  /* --- pencil ----------------------------------------------------- */
+
+  .pencil {
+    position: absolute;
+    font-family: "Caveat", cursive;
+    font-size: 17pt;
+    color: var(--pencil);
+    transform: rotate(-6deg);
+    right: 11mm;
+    bottom: 4mm;
+    max-width: 42mm;
+    line-height: 1.15;
+    opacity: .85;
+  }
+  .pencil.ringed {
+    border: 2px solid var(--pencil);
+    border-radius: 50%;
+    padding: 2mm 4mm;
+    transform: rotate(-9deg);
+  }
+
+  @media print {
+    body { background: none; }
+    .sheet-note { display: none; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      break-after: page;
+    }
+    .page:last-child { break-after: auto; }
+  }
+  @page { size: A4; margin: 0; }
+</style>
+</head>
+<body>
+
+<p class="sheet-note">Six cuttings · print A4, no scaling · one per sheet</p>
+
+<!-- ================================================= 1 · SUEZ ==== -->
+<section class="page">
+  <div class="folio"><span>Late Edition</span><span>Vol. 01</span><span>Tuesday, March 23, 2021</span></div>
+  <div class="house">Ingoude Company</div>
+  <svg class="masthead" viewBox="0 0 1000 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><text x="0" y="118" font-size="130" textLength="1000" lengthAdjust="spacingAndGlyphs">THE EVENING COMPASS</text></svg>
+  <div class="double-rule"></div>
+
+  <div class="top">
+    <figure><svg class="plate" viewBox="0 0 600 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="h1" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#15130f" opacity=".35"/></pattern></defs><rect width="600" height="300" fill="#e3dfd2"/><rect width="600" height="300" fill="url(#h1)"/><rect y="196" width="600" height="104" fill="#15130f" opacity=".16"/><rect x="60" y="120" width="420" height="78" fill="#15130f" opacity=".72"/><rect x="60" y="100" width="56" height="20" fill="#15130f" opacity=".72"/><rect x="420" y="96" width="60" height="24" fill="#15130f" opacity=".72"/><rect x="92" y="138" width="330" height="10" fill="#e3dfd2" opacity=".5"/><rect x="0" y="186" width="600" height="10" fill="#15130f" opacity=".3"/></svg></figure>
+    <div>
+      <h2 class="cut-head">Today's Top Stories</h2>
+      <ul class="top-stories">
+        <li>Ship wedged across Suez Canal, traffic halted both ways</li>
+        <li>Planning committee to meet Thursday on city centre</li>
+        <li>Letters: the market, and the car park wind</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lead">
+    <div>
+      <h2 class="headline">Ship wedged across Suez Canal, traffic halted both ways</h2>
+      <p class="story"><span class="dateline">Suez —</span> A 400-metre container vessel ran aground across the Suez Canal early this morning, turning broadside and blocking the waterway in both directions. Tugs worked through the afternoon without shifting her. Dozens of ships are already waiting at either end, and the canal authority would not say when traffic might move again.</p>
+      <div class="foot-story">
+        <h2 class="cut-head">Letters to the Editor</h2>
+        <div class="foot-cols"><p>Sir: your correspondent last week wants the market moved to the car park. I have sold fish on that corner for thirty-one years. The car park has a wind that would take your coat off, and the gentleman proposing it has never once stood in it before nine in the morning. — <em>M. Lassiter</em></p></div>
+      </div>
+    </div>
+    <div>
+      <figure><svg class="plate small" viewBox="0 0 300 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="h1b" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#15130f" opacity=".35"/></pattern></defs><rect width="300" height="180" fill="#e3dfd2"/><rect width="300" height="180" fill="url(#h1b)"/><rect x="30" y="70" width="240" height="60" fill="#15130f" opacity=".6"/><rect x="118" y="40" width="22" height="30" fill="#15130f" opacity=".6"/><rect y="130" width="300" height="50" fill="#15130f" opacity=".18"/></svg></figure>
+      <div class="panel" style="margin-top:4mm">
+        <h3>Urban Insights</h3>
+        <p>Another year of working from kitchen tables has left the planning department with a question it did not have in 2019: what a city centre is for, if nobody has to be in it. The committee meets Thursday and will not answer it.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pencil">six days</div>
+  <div class="strip">
+    <div><h4>Weather</h4><p>Cloud breaking by afternoon, wind light and backing. Cooler overnight. Outlook for the weekend unsettled.</p></div>
+    <div><h4>Births &amp; Deaths</h4><p>Notices for Saturday's edition must reach the office by four on Thursday. The charge is unchanged this year.</p></div>
+    <div><h4>Wanted</h4><p>Reliable van, long wheelbase, any condition considered. Also wanted: a quantity of shelving. Box 114.</p></div>
+  </div>
+  <div class="colophon"><span>www.theeveningcompass.com</span><span class="bar"></span><span>Page 02</span></div>
+</section>
+
+<!-- ============================================== 2 · THE AZORES == -->
+<section class="page">
+  <div class="folio"><span>Late Edition</span><span>Vol. 01</span><span>Wednesday, February 16, 2022</span></div>
+  <div class="house">Ingoude Company</div>
+  <svg class="masthead" viewBox="0 0 1000 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><text x="0" y="118" font-size="130" textLength="1000" lengthAdjust="spacingAndGlyphs">HARBOUR &amp; TRADE WEEKLY</text></svg>
+  <div class="double-rule"></div>
+
+  <div class="top">
+    <figure><svg class="plate" viewBox="0 0 600 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="h2" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#15130f" opacity=".35"/></pattern></defs><rect width="600" height="300" fill="#e3dfd2"/><rect width="600" height="300" fill="url(#h2)"/><rect y="210" width="600" height="90" fill="#15130f" opacity=".16"/><rect x="90" y="128" width="400" height="82" fill="#15130f" opacity=".72"/><rect x="150" y="96" width="46" height="32" fill="#15130f" opacity=".72"/><rect x="330" y="104" width="120" height="24" fill="#15130f" opacity=".72"/><rect x="120" y="150" width="340" height="8" fill="#e3dfd2" opacity=".45"/><rect y="202" width="600" height="10" fill="#15130f" opacity=".3"/></svg></figure>
+    <div>
+      <h2 class="cut-head">Today's Top Stories</h2>
+      <ul class="top-stories">
+        <li>Crew lifted off burning car carrier</li>
+        <li>Freight rates hold at two and a half times</li>
+        <li>Harbour office to close at noon for training</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lead">
+    <div>
+      <h2 class="headline">Crew lifted off burning car carrier</h2>
+      <p class="story"><span class="dateline">Mid-Atlantic —</span> All twenty-two crew were taken off by helicopter after fire broke out aboard a car carrier south-west of the Azores. The ship was carrying several thousand new cars from Germany to the United States. She was left burning and under tow, with salvage crews unable to board.</p>
+      <div class="foot-story">
+        <h2 class="cut-head">Notices</h2>
+        <div class="foot-cols"><p>The harbour office will close at noon on the last Friday of the month for staff training. Collections may be made the following morning from the side counter. Standing orders are unaffected, and the night book will be kept as usual by the duty clerk.</p></div>
+      </div>
+    </div>
+    <div>
+      <figure><svg class="plate small" viewBox="0 0 300 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="h2b" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#15130f" opacity=".35"/></pattern></defs><rect width="300" height="180" fill="#e3dfd2"/><rect width="300" height="180" fill="url(#h2b)"/><rect x="20" y="84" width="260" height="46" fill="#15130f" opacity=".6"/><rect x="60" y="58" width="80" height="26" fill="#15130f" opacity=".6"/><rect y="130" width="300" height="50" fill="#15130f" opacity=".18"/></svg></figure>
+      <div class="panel" style="margin-top:4mm">
+        <h3>Freight Watch</h3>
+        <p>Rates out of the east are still two and a half times what they were two winters ago, and every broker on this page will tell you a different month for when that ends. None of them will put it in writing.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pencil">sank under tow.<br>insurers paid.</div>
+  <div class="strip">
+    <div><h4>Tides</h4><p>High water 06:12 and 18:34. Low water 12:21. Masters are reminded to confirm against the office board.</p></div>
+    <div><h4>Positions</h4><p>Clerk required, harbour office, five days. Experience of manifests preferred but not essential. Apply in writing.</p></div>
+    <div><h4>For Sale</h4><p>Twelve pallets, sound. Two filing cabinets. Offers to the side counter, mornings only.</p></div>
+  </div>
+  <div class="colophon"><span>www.harbourandtrade.com</span><span class="bar"></span><span>Page 02</span></div>
+</section>
+
+<!-- ============================================== 3 · CORNWALL ==== -->
+<section class="page">
+  <div class="folio"><span>Late Edition</span><span>Vol. 01</span><span>Thursday, February 13, 1997</span></div>
+  <div class="house">Ingoude Company</div>
+  <svg class="masthead" viewBox="0 0 1000 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><text x="0" y="118" font-size="130" textLength="1000" lengthAdjust="spacingAndGlyphs">THE WESTERN TIDE</text></svg>
+  <div class="double-rule"></div>
+
+  <div class="top">
+    <figure><svg class="plate" viewBox="0 0 600 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="h3" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#15130f" opacity=".35"/></pattern></defs><rect width="600" height="300" fill="#e3dfd2"/><rect width="600" height="300" fill="url(#h3)"/><rect y="188" width="600" height="112" fill="#15130f" opacity=".16"/><path d="M0 188 L130 96 L260 188 Z" fill="#15130f" opacity=".66"/><path d="M240 188 L360 120 L470 188 Z" fill="#15130f" opacity=".55"/><rect x="430" y="150" width="120" height="38" fill="#15130f" opacity=".7"/><rect y="180" width="600" height="10" fill="#15130f" opacity=".3"/></svg></figure>
+    <div>
+      <h2 class="cut-head">Today's Top Stories</h2>
+      <ul class="top-stories">
+        <li>Containers lost off Land's End</li>
+        <li>Cliff path at Sennen remains closed</li>
+        <li>Letters: a bucket, and nobody to write to</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lead">
+    <div>
+      <h2 class="headline">Containers lost off Land's End</h2>
+      <p class="story"><span class="dateline">Cornwall —</span> A container ship bound for New York lost sixty-two containers in heavy weather off Land's End. One of them held almost five million plastic toy pieces. Beachcombers have been warned to expect debris along the south coast for some weeks.</p>
+      <div class="foot-story">
+        <h2 class="cut-head">Letters to the Editor</h2>
+        <div class="foot-cols"><p>Sir: my grandson has filled a bucket with these things and wants to know who to write to. I have told him nobody. He is writing anyway, and has asked me to enclose a drawing, which I have not. — <em>E. Treloar, Penzance</em></p></div>
+      </div>
+    </div>
+    <div>
+      <figure><svg class="plate small" viewBox="0 0 300 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="h3b" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#15130f" opacity=".35"/></pattern></defs><rect width="300" height="180" fill="#e3dfd2"/><rect width="300" height="180" fill="url(#h3b)"/><path d="M0 128 L90 62 L180 128 Z" fill="#15130f" opacity=".6"/><rect y="128" width="300" height="52" fill="#15130f" opacity=".2"/></svg></figure>
+      <div class="panel" style="margin-top:4mm">
+        <h3>Along the Coast</h3>
+        <p>The coastguard reminds walkers that anything washed up above the tideline is not a free gift, however much of it there is, and that the cliff path at Sennen remains closed where it slipped in the autumn.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pencil">still arriving.<br>28 yrs</div>
+  <div class="strip">
+    <div><h4>Weather</h4><p>Westerly, strong at first, easing by evening. Showers along the coast. Fog patches inland after midnight.</p></div>
+    <div><h4>Parish Notices</h4><p>The hall is booked Tuesday for the whist drive. The committee thanks those who returned the chairs.</p></div>
+    <div><h4>Small Ads</h4><p>Lost: a dog lead, blue, near the harbour steps. Found: a quantity of plastic, which nobody wants. Box 61.</p></div>
+  </div>
+  <div class="colophon"><span>www.thewesterntide.com</span><span class="bar"></span><span>Page 02</span></div>
+</section>
+
+<!-- ========================================= 4 · NORTH PACIFIC ==== -->
+<section class="page">
+  <div class="folio"><span>Late Edition</span><span>Vol. 01</span><span>Friday, January 10, 1992</span></div>
+  <div class="house">Ingoude Company</div>
+  <svg class="masthead" viewBox="0 0 1000 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><text x="0" y="118" font-size="130" textLength="1000" lengthAdjust="spacingAndGlyphs">THE MERIDIAN REVIEW</text></svg>
+  <div class="double-rule"></div>
+
+  <div class="top">
+    <figure><svg class="plate" viewBox="0 0 600 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="h4" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#15130f" opacity=".35"/></pattern></defs><rect width="600" height="300" fill="#e3dfd2"/><rect width="600" height="300" fill="url(#h4)"/><rect y="170" width="600" height="130" fill="#15130f" opacity=".2"/><path d="M120 170 L160 120 L470 120 L500 170 Z" fill="#15130f" opacity=".72"/><rect x="250" y="84" width="40" height="36" fill="#15130f" opacity=".72"/><path d="M0 206 q 150 -16 300 0 t 300 0" fill="none" stroke="#15130f" stroke-width="6" opacity=".35"/><path d="M0 238 q 150 -16 300 0 t 300 0" fill="none" stroke="#15130f" stroke-width="6" opacity=".28"/></svg></figure>
+    <div>
+      <h2 class="cut-head">Today's Top Stories</h2>
+      <ul class="top-stories">
+        <li>Twenty-eight thousand bath toys overboard</li>
+        <li>Drift researchers ask beachcombers to write in</li>
+        <li>Shipping: gales, severe at times, northern areas</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lead">
+    <div>
+      <h2 class="headline">Twenty-eight thousand bath toys overboard</h2>
+      <p class="story"><span class="dateline">North Pacific —</span> A storm has put some twenty-eight thousand plastic bath toys into the sea between Hong Kong and Washington State. Oceanographers say they intend to follow them. The toys, they point out, float indefinitely and do not sink when they strand.</p>
+      <div class="foot-story">
+        <h2 class="cut-head">Shipping Forecast</h2>
+        <div class="foot-cols"><p>Gales, severe at times, in the northern sea areas. Visibility moderate, falling poor in rain. Later, slowly improving. Vessels are advised that the eastern approaches remain closed to small craft until further notice.</p></div>
+      </div>
+    </div>
+    <div>
+      <figure><svg class="plate small" viewBox="0 0 300 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="h4b" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#15130f" opacity=".35"/></pattern></defs><rect width="300" height="180" fill="#e3dfd2"/><rect width="300" height="180" fill="url(#h4b)"/><rect y="104" width="300" height="76" fill="#15130f" opacity=".2"/><path d="M70 104 L94 72 L212 72 L236 104 Z" fill="#15130f" opacity=".62"/></svg></figure>
+      <div class="panel" style="margin-top:4mm">
+        <h3>The Long View</h3>
+        <p>Drift research is the slowest science there is. You put a thing in the water, you write down where and when, and then you wait for a stranger on a beach to tell you where it got to. Nobody funds patience.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pencil">still finding them<br>20 yrs on</div>
+  <div class="strip">
+    <div><h4>Weather</h4><p>Rain at times, heavy in the north. Winds freshening overnight. Frost inland by morning.</p></div>
+    <div><h4>Appointments</h4><p>Research assistant sought, two years, coastal survey work. Applicants should not mind the weather.</p></div>
+    <div><h4>Notices</h4><p>The lecture on ocean currents has been moved to the lower theatre. Admission remains free to members.</p></div>
+  </div>
+  <div class="colophon"><span>www.themeridianreview.com</span><span class="bar"></span><span>Page 02</span></div>
+</section>
+
+<!-- =============================================== 5 · PANAMA ==== -->
+<section class="page">
+  <div class="folio"><span>Late Edition</span><span>Vol. 01</span><span>Sunday, June 26, 2016</span></div>
+  <div class="house">Ingoude Company</div>
+  <svg class="masthead" viewBox="0 0 1000 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><text x="0" y="118" font-size="130" textLength="1000" lengthAdjust="spacingAndGlyphs">THE ISTHMUS RECORD</text></svg>
+  <div class="double-rule"></div>
+
+  <div class="top">
+    <figure><svg class="plate" viewBox="0 0 600 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="h5" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#15130f" opacity=".35"/></pattern></defs><rect width="600" height="300" fill="#e3dfd2"/><rect width="600" height="300" fill="url(#h5)"/><rect y="200" width="600" height="100" fill="#15130f" opacity=".16"/><rect x="40" y="110" width="26" height="90" fill="#15130f" opacity=".7"/><rect x="534" y="110" width="26" height="90" fill="#15130f" opacity=".7"/><rect x="66" y="140" width="468" height="60" fill="#15130f" opacity=".66"/><rect x="150" y="112" width="300" height="28" fill="#15130f" opacity=".5"/><rect y="192" width="600" height="10" fill="#15130f" opacity=".3"/></svg></figure>
+    <div>
+      <h2 class="cut-head">Today's Top Stories</h2>
+      <ul class="top-stories">
+        <li>New locks open after nine years</li>
+        <li>Harbours dredge for ships that call twice a year</li>
+        <li>Pilots' annual meeting moved to second hall</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lead">
+    <div>
+      <h2 class="headline">New locks open after nine years</h2>
+      <p class="story"><span class="dateline">Panama —</span> The canal's new locks opened to traffic this morning, nine years after work began and two years behind schedule. The first ship through was a chartered container vessel under a Chinese operator. The locks take ships nearly three times the cargo of the old ones.</p>
+      <div class="foot-story">
+        <h2 class="cut-head">Notices</h2>
+        <div class="foot-cols"><p>The pilots' association annual meeting has moved to the second hall. Members are asked to bring their own copies of the schedule, as none will be printed this year. Subscriptions remain payable at the office until the end of the month.</p></div>
+      </div>
+    </div>
+    <div>
+      <figure><svg class="plate small" viewBox="0 0 300 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="h5b" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#15130f" opacity=".35"/></pattern></defs><rect width="300" height="180" fill="#e3dfd2"/><rect width="300" height="180" fill="url(#h5b)"/><rect x="18" y="66" width="18" height="62" fill="#15130f" opacity=".66"/><rect x="264" y="66" width="18" height="62" fill="#15130f" opacity=".66"/><rect x="36" y="92" width="228" height="36" fill="#15130f" opacity=".6"/><rect y="128" width="300" height="52" fill="#15130f" opacity=".2"/></svg></figure>
+      <div class="panel" style="margin-top:4mm">
+        <h3>On the Trade</h3>
+        <p>Bigger locks mean bigger ships, and bigger ships mean ports that cannot take them. Half the harbours on this coast are now dredging for a vessel that will call twice a year, if that, and the bill lands locally either way.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pencil">everything<br>bigger now</div>
+  <div class="strip">
+    <div><h4>Weather</h4><p>Hot, with afternoon storms. Humidity high through the week. Shipping advised of poor visibility in squalls.</p></div>
+    <div><h4>Positions</h4><p>Line handlers wanted, shift work, immediate start. Apply at the gate office with papers.</p></div>
+    <div><h4>Notices</h4><p>The office will not take payments in cash from the first of next month. Cards and transfers only.</p></div>
+  </div>
+  <div class="colophon"><span>www.theisthmusrecord.com</span><span class="bar"></span><span>Page 02</span></div>
+</section>
+
+<!-- ======================================= 6 · SAN PEDRO · FAKE == -->
+<section class="page">
+  <div class="folio"><span>Late Edition</span><span>Vol. 01</span><span>Thursday, June 14, 2019</span></div>
+  <div class="house">Ingoude Company</div>
+  <svg class="masthead" viewBox="0 0 1000 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><text x="0" y="118" font-size="130" textLength="1000" lengthAdjust="spacingAndGlyphs">THE HARBOR LEDGER</text></svg>
+  <div class="double-rule"></div>
+
+  <div class="top">
+    <figure><svg class="plate" viewBox="0 0 600 300" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="h6" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#15130f" opacity=".35"/></pattern></defs><rect width="600" height="300" fill="#e3dfd2"/><rect width="600" height="300" fill="url(#h6)"/><rect y="204" width="600" height="96" fill="#15130f" opacity=".16"/><rect x="70" y="150" width="90" height="54" fill="#15130f" opacity=".72"/><rect x="170" y="150" width="90" height="54" fill="#15130f" opacity=".6"/><rect x="270" y="150" width="90" height="54" fill="#15130f" opacity=".72"/><rect x="370" y="150" width="90" height="54" fill="#15130f" opacity=".6"/><path d="M470 150 L470 60 L486 60 L486 150 Z" fill="#15130f" opacity=".72"/><path d="M486 70 L560 70 L560 82 L486 82 Z" fill="#15130f" opacity=".72"/><rect y="196" width="600" height="10" fill="#15130f" opacity=".3"/></svg></figure>
+    <div>
+      <h2 class="cut-head">Today's Top Stories</h2>
+      <ul class="top-stories">
+        <li>Container held overnight at Terminal Island, released without comment</li>
+        <li>Resurfacing on approach road begins Monday</li>
+        <li>Overnight parking decision deferred again</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lead">
+    <div>
+      <h2 class="headline long">Container held overnight at Terminal Island, released without comment</h2>
+      <p class="story"><span class="dateline">San Pedro —</span> Customs officers held a single container at Berth 162 on Terminal Island on Wednesday evening after what one officer described as a discrepancy in the manifest. The paperwork listed agricultural machinery. The container was opened, inspected and released the same night. No seizure was recorded and no arrest was made. A spokesman declined to say what had been inside.</p>
+      <div class="foot-story">
+        <h2 class="cut-head">Notices</h2>
+        <div class="foot-cols"><p>The port commission meets the first Tuesday of the month at seven. Agendas are posted at the office and on the board outside the hall. Written comment may be left with the clerk up to the Friday before.</p></div>
+      </div>
+    </div>
+    <div>
+      <figure><svg class="plate small" viewBox="0 0 300 180" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="h6b" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#15130f" opacity=".35"/></pattern></defs><rect width="300" height="180" fill="#e3dfd2"/><rect width="300" height="180" fill="url(#h6b)"/><rect x="28" y="92" width="62" height="36" fill="#15130f" opacity=".66"/><rect x="98" y="92" width="62" height="36" fill="#15130f" opacity=".56"/><rect x="168" y="92" width="62" height="36" fill="#15130f" opacity=".66"/><rect y="128" width="300" height="52" fill="#15130f" opacity=".2"/></svg></figure>
+      <div class="panel" style="margin-top:4mm">
+        <h3>Around the Harbor</h3>
+        <p>Resurfacing on the approach road begins Monday and is expected to take three weeks. One lane will stay open in each direction. The commission has again deferred a decision on overnight parking.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pencil ringed">162</div>
+  <div class="strip">
+    <div><h4>Weather</h4><p>Morning overcast, clearing by noon. Light onshore wind. No change expected through the weekend.</p></div>
+    <div><h4>Positions</h4><p>Yard clerk wanted, nights. Forklift certification preferred. Applications at the office, weekdays.</p></div>
+    <div><h4>Notices</h4><p>Street sweeping on the even-numbered side resumes Tuesday. Vehicles left in place will be ticketed.</p></div>
+  </div>
+  <div class="colophon"><span>www.theharborledger.com</span><span class="bar"></span><span>Page 02</span></div>
+</section>
+
+
+</body>
+</html>
