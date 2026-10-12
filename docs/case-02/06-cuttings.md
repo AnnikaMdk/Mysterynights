@@ -23,6 +23,34 @@ as a hoax rather than a prop.
 Hale's pencil is on every one, in the margin. The notes are his filing, not
 hints — they are there so the forgery looks as handled as the rest.
 
+## Three rules for the page itself
+
+The whole puzzle rests on one line of each page — the dateline — and on the
+six pages looking like one stack. So:
+
+1. **The six have to be identical in build.** Same masthead weight, same
+   columns, same picture count, same footer. The forgery must not be the
+   plain one, or the busy one, or the one without a photo. Any difference in
+   the furniture is a seventh tell nobody earned, and it beats the real
+   puzzle to the answer.
+2. **Filler must be uncheckable, and it must fit its year.** Columns,
+   letters, weather, small ads. Nothing that states a fact a player could go
+   and test, because a real cutting whose side column does not survive a
+   search makes every cutting suspect and the forgery stops standing out. And
+   nothing from the wrong decade: the 2021 page can talk about a pandemic;
+   the 1992 and 1997 pages cannot.
+3. **Photographs are decoration, so keep them equally irrelevant.** A city
+   street on every page is fine. What is not fine is five apt photographs and
+   one stock one. If a picture is hard to source for any page, drop pictures
+   from all six.
+
+The template's own placeholders — *INGOUDE COMPANY*, *Page 02*, *VOL-01* —
+can stay as long as they stay on all six. One more thing worth doing: the
+headline currently sits in the sidebar while the story runs under *FACTS,
+CONTEXT, AND INSIGHT*. Put the headline directly over its own story. A player
+who has to work out which text belongs to which heading is doing the wrong
+puzzle.
+
 ---
 
 ## Cutting 1 — Suez
@@ -129,6 +157,72 @@ transited by the *Cosco Shipping Panama*. 26 June 2016 was a Sunday.
 wording. And June 14, 2019 was a Friday, not a Thursday.
 
 ---
+
+## Filler, by cutting
+
+Two blocks for each page: a sidebar and a second story. None of it states
+anything a player could look up and fail to find, and none of it belongs to
+the wrong decade. Headings are the template's.
+
+**Cutting 1 · 2021 — Suez**
+
+> **URBAN INSIGHTS** — Another year of working from kitchen tables has left
+> the planning department with a question it did not have in 2019: what a city
+> centre is for, if nobody has to be in it. The committee meets Thursday and
+> will not answer it.
+>
+> **LETTERS** — Sir: your correspondent last week wants the market moved to
+> the car park. I have sold fish on that corner for thirty-one years. The car
+> park has a wind that would take your coat off. — *M. Lassiter*
+
+**Cutting 2 · 2022 — The Azores**
+
+> **FREIGHT WATCH** — Rates out of the east are still two and a half times
+> what they were two winters ago, and every broker on this page will tell you
+> a different month for when that ends. None of them will put it in writing.
+>
+> **NOTICES** — The harbour office will close at noon on the last Friday of
+> the month for staff training. Collections may be made the following morning
+> from the side counter.
+
+**Cutting 3 · 1997 — Cornwall**
+
+> **ALONG THE COAST** — The coastguard reminds walkers that anything washed up
+> above the tideline is not a free gift, however much of it there is, and that
+> the cliff path at Sennen remains closed where it slipped in the autumn.
+>
+> **LETTERS** — Sir: my grandson has filled a bucket with these things and
+> wants to know who to write to. I have told him nobody. He is writing anyway.
+> — *E. Treloar, Penzance*
+
+**Cutting 4 · 1992 — The North Pacific**
+
+> **THE LONG VIEW** — Drift research is the slowest science there is. You put
+> a thing in the water, you write down where and when, and then you wait for a
+> stranger on a beach to tell you where it got to. Nobody funds patience.
+>
+> **SHIPPING** — Gales, severe at times, in the northern sea areas. Visibility
+> moderate, falling poor in rain. Later, slowly improving.
+
+**Cutting 5 · 2016 — Panama**
+
+> **ON THE TRADE** — Bigger locks mean bigger ships, and bigger ships mean
+> ports that cannot take them. Half the harbours on this coast are now dredging
+> for a vessel that will call twice a year, if that, and the bill lands locally
+> either way.
+>
+> **NOTICES** — The pilots' association annual meeting has moved to the second
+> hall. Members are asked to bring their own copies of the schedule, as none
+> will be printed this year.
+
+**Cutting 6 · 2019 — San Pedro (the forgery)**
+
+> **AROUND THE HARBOR** — Resurfacing on the approach road begins Monday and
+> is expected to take three weeks. One lane will stay open in each direction.
+> The commission has again deferred a decision on overnight parking.
+>
+> **NOTICES** — The port commission meets the first Tuesday of the month at
+> seven. Agendas are posted at the office and on the board outside the hall.
 
 ## The lock
 
