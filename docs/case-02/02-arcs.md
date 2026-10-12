@@ -77,9 +77,9 @@ refusal.
 22. There is a spy in the Agency. They have 48 hours.
 23. He hands them a stack of newspaper cuttings. That is the first clue.
 
-**Not built:** any of it. The cuttings are a lock whose answer is not in the
-Agency's own data — it is in the cuttings, and in whatever a player can look
-up about them.
+**Not built:** the slides, and the lock. The cuttings themselves are written:
+six of them, five true and one forged, in `06-cuttings.md`. The forgery is an
+address, and the address is the Yard.
 
 ---
 

@@ -217,20 +217,3 @@ Dr. Ravi Menon is waiting in the corridor, a drive in his hand.
 Behind him, a clerk from the medical wing sets a sealed case on your desk.
 
 Five files, released to the investigation team by order.
-
-## Slide 13 — One more
-
-- **Fires:** ready
-- **Status:** approved
-
----
-
-It is dark outside by now.
-
-The Head of Investigation comes in with his sleeves rolled up, and doesn't sit down.
-
-"The Directorate has been asking questions since noon. They want a name for the chair by Monday."
-
-"The rooms downstairs are open again. One more. Anybody you haven't already sat with."
-
-[ INTERVIEW ROOMS ARE OPEN AGAIN ]

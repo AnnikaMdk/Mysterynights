@@ -1,0 +1,154 @@
+# The cuttings — arc 6, first clue
+
+Hale hands over a stack of six newspaper cuttings. Five of them report things
+that really happened, and a player with a phone can confirm every one in under
+a minute. The sixth is a forgery, and the forgery is the clue: it is the only
+one that reports something nobody ever wrote about, and the place it says it
+happened is the Yard's own dock.
+
+**What they have to notice:** five of these survive a search. One doesn't.
+
+**Two tells, so nobody is stuck on a hunch:**
+
+1. Search the event. Five are famous. The sixth returns nothing, anywhere.
+2. Check the day against the date. Every real cutting's day of the week is
+   correct for its date. The forgery says **Thursday, June 14, 2019** — and
+   June 14, 2019 was a **Friday**.
+
+**Put invented mastheads on all six.** Nothing should carry the name of a real
+paper. What a player searches is the *event*, not the paper, so the names are
+free — and a real masthead over invented copy is the one thing that could read
+as a hoax rather than a prop.
+
+Hale's pencil is on every one, in the margin. The notes are his filing, not
+hints — they are there so the forgery looks as handled as the rest.
+
+---
+
+## Cutting 1 — Suez
+
+> **THE EVENING COMPASS** · Tuesday, March 23, 2021
+>
+> ### SHIP WEDGED ACROSS SUEZ CANAL, TRAFFIC HALTED BOTH WAYS
+>
+> SUEZ — A 400-metre container vessel ran aground across the Suez Canal early
+> this morning, turning broadside and blocking the waterway in both
+> directions. Tugs worked through the afternoon without shifting her. Dozens
+> of ships are already waiting at either end, and the canal authority would
+> not say when traffic might move again.
+
+*Pencil, margin:* `six days`
+
+**A search confirms:** the *Ever Given* grounded in the Suez Canal on 23 March
+2021 and was refloated on 29 March, six days later. 23 March 2021 was a
+Tuesday.
+
+## Cutting 2 — The Azores
+
+> **HARBOUR & TRADE WEEKLY** · Wednesday, February 16, 2022
+>
+> ### CREW LIFTED OFF BURNING CAR CARRIER
+>
+> MID-ATLANTIC — All twenty-two crew were taken off by helicopter after fire
+> broke out aboard a car carrier south-west of the Azores. The ship was
+> carrying several thousand new cars from Germany to the United States. She
+> was left burning and under tow, with salvage crews unable to board.
+
+*Pencil, margin:* `sank under tow. insurers paid.`
+
+**A search confirms:** the *Felicity Ace* caught fire near the Azores on
+16 February 2022 with 22 crew rescued, and sank on 1 March while under tow.
+16 February 2022 was a Wednesday.
+
+## Cutting 3 — Cornwall
+
+> **THE WESTERN TIDE** · Thursday, February 13, 1997
+>
+> ### CONTAINERS LOST OFF LAND'S END
+>
+> CORNWALL — A container ship bound for New York lost sixty-two containers in
+> heavy weather off Land's End. One of them held almost five million plastic
+> toy pieces. Beachcombers have been warned to expect debris along the south
+> coast for some weeks.
+
+*Pencil, margin:* `still arriving. 28 years.`
+
+**A search confirms:** the *Tokio Express* lost 62 containers off Land's End
+on 13 February 1997, one holding roughly 4.8 million Lego pieces, which are
+still washing up in Cornwall. 13 February 1997 was a Thursday.
+
+## Cutting 4 — The North Pacific
+
+> **THE MERIDIAN REVIEW** · Friday, January 10, 1992
+>
+> ### TWENTY-EIGHT THOUSAND BATH TOYS OVERBOARD
+>
+> NORTH PACIFIC — A storm has put some twenty-eight thousand plastic bath toys
+> into the sea between Hong Kong and Washington State. Oceanographers say they
+> intend to follow them. The toys, they point out, float indefinitely and do
+> not sink when they strand.
+
+*Pencil, margin:* `they were still finding them 20 yrs on`
+
+**A search confirms:** the "Friendly Floatees" spill of about 28,800 bath toys
+in the North Pacific in January 1992, tracked for decades afterwards.
+10 January 1992 was a Friday.
+
+## Cutting 5 — Panama
+
+> **THE ISTHMUS RECORD** · Sunday, June 26, 2016
+>
+> ### NEW LOCKS OPEN AFTER NINE YEARS
+>
+> PANAMA — The canal's new locks opened to traffic this morning, nine years
+> after work began and two years behind schedule. The first ship through was a
+> chartered container vessel under a Chinese operator. The locks take ships
+> nearly three times the cargo of the old ones.
+
+*Pencil, margin:* `everything bigger now`
+
+**A search confirms:** the expanded Panama Canal opened on 26 June 2016, first
+transited by the *Cosco Shipping Panama*. 26 June 2016 was a Sunday.
+
+## Cutting 6 — San Pedro · **THE FORGERY**
+
+> **THE HARBOR LEDGER** · Thursday, June 14, 2019
+>
+> ### CONTAINER HELD OVERNIGHT AT TERMINAL ISLAND, RELEASED WITHOUT COMMENT
+>
+> SAN PEDRO — Customs officers held a single container at **Berth 162** on
+> Terminal Island on Wednesday evening after what one officer described as a
+> discrepancy in the manifest. The paperwork listed agricultural machinery.
+> The container was opened, inspected and released the same night. No seizure
+> was recorded and no arrest was made. A spokesman declined to say what had
+> been inside.
+
+*Pencil, margin, and this one is circled:* `162`
+
+**Nothing confirms it.** There is no record of this, in any archive, under any
+wording. And June 14, 2019 was a Friday, not a Thursday.
+
+---
+
+## The lock
+
+- **Title:** The cuttings
+- **Prompt:** Five of these happened. One did not. Where?
+- **Answer:** `Berth 162` — also accept `162`, `berth162`, `terminal island
+  berth 162`
+- **Tries:** 3
+- **Hint, after the second wrong try:** One of them is the only thing nobody
+  wrote about twice.
+
+## What it opens onto
+
+Berth 162, Terminal Island is the Yard — the Agency's own dock. The forgery
+was written to be found, and it is an address.
+
+The slide that fires on this lock has to do two things and nothing else: say
+that Berth 162 is the Yard, and send them there. It does not say what the
+forgery means, and it does not name anybody.
+
+> Open: who planted it. Hale calling his own people out to the right building
+> reads differently from the rat baiting them toward it, and the second is
+> better. Needs a decision before the Yard chapters are written.

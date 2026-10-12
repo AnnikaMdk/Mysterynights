@@ -747,8 +747,15 @@ def main() -> None:
             warnings.append(f"slide {s['n']} ({s['title']}) is still a {s['status']}")
     w("")
 
-    # Releases -------------------------------------------------------------------
+    # A slide cut from the deck has to leave the database too, or it keeps
+    # firing in a room that was seeded before the cut.
     ids_sql = ", ".join(f"{q(b)}::uuid" for b in beat_ids)
+    w("-- Slides that have been cut from the deck.")
+    w("delete from public.storyline_beats")
+    w(f" where storyline_id = {q(STORYLINE_ID)}::uuid and id not in ({ids_sql});")
+    w("")
+
+    # Releases -------------------------------------------------------------------
     w("-- 7. What each slide releases ----------------------------------------")
     w(f"delete from public.beat_folder_releases where beat_id in ({ids_sql});")
     w(f"delete from public.beat_lock_releases   where beat_id in ({ids_sql});")
