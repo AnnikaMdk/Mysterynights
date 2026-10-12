@@ -50,7 +50,9 @@ const RULES = [
   },
 ];
 
-const PLAY = [
+/** `src` is a photograph of that screen in /public/landing. Left off until
+ *  there is a case worth photographing on it. */
+const PLAY: { n: string; title: string; body: string; src?: string }[] = [
   {
     n: "01",
     title: "The desk",
@@ -184,18 +186,29 @@ export default function CyberBriefing({ onEnter }: { onEnter: () => void }) {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PLAY.map((p) => (
             <figure key={p.n} className="flex flex-col">
-              {/* The screenshot goes here once there is a case to photograph.
-                  Until then this is a framed placeholder rather than a broken
-                  image — the section has to be presentable before the content
-                  it documents exists. */}
-              <div className="relative grid aspect-[16/10] place-items-center border border-[var(--th-line)] bg-[var(--th-surface)]">
-                <span className="font-mono text-[9px] tracking-[0.24em] text-[var(--th-text-faint)]">
-                  {p.n}
-                </span>
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-3 border border-[var(--th-line)] opacity-40"
-                />
+              {/* A screen of the real thing once one has been photographed.
+                  A card with no shot yet keeps the framed placeholder rather
+                  than a broken image, so the section stays presentable while
+                  they arrive one at a time. */}
+              <div className="relative grid aspect-[16/10] place-items-center overflow-hidden border border-[var(--th-line)] bg-[var(--th-surface)]">
+                {p.src ? (
+                  <img
+                    src={p.src}
+                    alt={p.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top"
+                  />
+                ) : (
+                  <>
+                    <span className="font-mono text-[9px] tracking-[0.24em] text-[var(--th-text-faint)]">
+                      {p.n}
+                    </span>
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute inset-3 border border-[var(--th-line)] opacity-40"
+                    />
+                  </>
+                )}
               </div>
               <figcaption className="mt-3">
                 <h3 className="font-mono text-[13px] font-bold tracking-[0.08em] text-[var(--th-text-bright)]">
