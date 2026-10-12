@@ -41,15 +41,15 @@ Intro: He talks faster than you can write.
 
 ## Summary
 
-Menon pulled the Wednesday night window log off console C-06 and put it on
-your desk — everything Cole opened and closed, and when.
+You spoke to Menon. He talks faster than you can write, and he is certain of
+all of it.
 
-Cole badged onto the Cyber floor at 8:40 and never badged out; he was carried
-out at ten past eleven. One other badge came through that door at 9:24 and
-left at 9:52. Directorate grade, and that door does not log a name for a
-directorate badge. Five people carry one: the four heads and the President,
-and the President does not come into the building.
+He pulled the night's window log off Cole's console and left it on your desk.
 
-The copy of the President's traffic you are reading came off Cole's machine.
-It has a resolved address in it. No relay writes that field — a tracer does.
-Somebody ran a resolver against the President's traffic and got an answer.
+Cole went onto that floor and did not come off it on his own feet. One other
+badge came and went while he was down — senior enough that the door records a
+grade and no name.
+
+The copy of the President's traffic you are reading came off Cole's machine,
+and there is something written into it that no relay puts there. Somebody ran
+a search against the President and got an answer back.

@@ -56,14 +56,14 @@ Intro: He's early. He's been waiting outside the door.
 
 ## Summary
 
-Blake runs Home Security — doors, badges, building access. He would not say
-one straight thing about the President, and went around the question every
-time it was put to him.
+You spoke to Blake. Early, polite, and not once straight about the President —
+he went around the question every single time.
 
-Thursday night he was home. He took an eleven-minute call a little after
-midnight from a man he would not name while that man cannot speak for himself.
-The call was about something the man wanted put in writing. He said it was
+He took a call late that night from a man he would not name while that man
+cannot speak for himself. Something the man wanted put in writing. It was
 done.
 
-He was not surprised by any of it. He counted four people in the building who
-want what the President has, and would not pick one.
+None of this surprised him.
+
+He counted the people in this building who want what the President has, and
+would not pick one of them.

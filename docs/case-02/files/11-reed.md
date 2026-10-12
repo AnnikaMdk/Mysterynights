@@ -69,12 +69,13 @@ Intro: He sits stiffly, like a man who's been ordered to stay put.
 
 ## Summary
 
-Thursday night Reed ran a raid on a warehouse in Van Nuys, on a tip that came
-down from International Affairs. In at eleven, the place empty, out before
-midnight. Six of his men and a sergeant put him there.
+You spoke to Reed. Defensive from the first question, and sure of his own
+paperwork.
 
-Six service rifles and one Tier III long gun, serial T3-0417, went out of the
-armory on his signature. He says every piece came back, and that he signed the
-returns in himself because Ruiz had gone home.
+He ran a raid that night on a tip that came out of another director's office,
+and found an empty building.
 
-He admits he has counted who would vote for him for the chair.
+Weapons went out of the armory and he says every piece came back. He signed
+the returns in himself, and had a reason ready for why.
+
+He admits he has already counted who would vote for him.

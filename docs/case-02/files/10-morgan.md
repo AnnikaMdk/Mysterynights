@@ -56,13 +56,13 @@ Intro: She's already sitting down when you walk in. She doesn't bother getting u
 
 ## Summary
 
-Morgan called the President herself on Tuesday, just after seven-thirty — she
-wanted him to hear about Daniel Carter's trip from her first.
+You spoke to Morgan. Twenty-six years in, and not remotely impressed to be
+sitting in that room.
 
-The trip was to Veskara. No embassy there in six years; they closed it with
-Agency people still inside. Carter calls it maintaining contact.
+She called the President herself that week, before anybody else could get to
+him.
 
-She says the chair was never going to be decided by the four of them. Two of
-them want it badly, she says, and the third stopped wanting it a year ago.
+She would not say who takes the chair. Only that it was never going to be
+decided by the four of them.
 
-She backs Adrian Blake without hesitation, and would not say why.
+She backs Blake, and would not explain why.

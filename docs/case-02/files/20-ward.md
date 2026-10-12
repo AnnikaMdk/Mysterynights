@@ -33,12 +33,14 @@ Intro: She's got the report open before you sit down.
 
 ## Summary
 
-One round, through the west glass at chest height, fired from a long way out.
-The angle puts the shooter on the ridge across the canyon — about nine hundred
-yards. Nobody was in the room with him.
+You spoke to Ward. She had the report open before you sat down and no interest
+in anything else.
 
-The round is Tier III. Restricted. In this Agency they sit with the tactical
-teams and nowhere else.
+One shot, from outside the house, from a long way out. Nobody was in the room
+with him.
 
-Between two-thirty and three-fifteen in the morning. The house sensor says
-three, and she has no reason to argue with it.
+The round is restricted. In this Agency only one part of the building holds
+them.
+
+She gave you a window for when it happened, and said the house itself agrees
+with her.

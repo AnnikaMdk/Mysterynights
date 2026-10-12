@@ -317,16 +317,16 @@ values ($t$0c2a0002-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0001-0000-4000-
         true,
         $t$heads$t$, $t$She's already sitting down when you walk in. She doesn't bother getting up.$t$,
         $t$/interview/morgan-figure.png$t$, null,
-        $t$Morgan called the President herself on Tuesday, just after seven-thirty — she
-wanted him to hear about Daniel Carter's trip from her first.
+        $t$You spoke to Morgan. Twenty-six years in, and not remotely impressed to be
+sitting in that room.
 
-The trip was to Veskara. No embassy there in six years; they closed it with
-Agency people still inside. Carter calls it maintaining contact.
+She called the President herself that week, before anybody else could get to
+him.
 
-She says the chair was never going to be decided by the four of them. Two of
-them want it badly, she says, and the third stopped wanting it a year ago.
+She would not say who takes the chair. Only that it was never going to be
+decided by the four of them.
 
-She backs Adrian Blake without hesitation, and would not say why.$t$, 3)
+She backs Blake, and would not explain why.$t$, 3)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -465,15 +465,16 @@ values ($t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0001-0000-4000-
         true,
         $t$heads$t$, $t$He sits stiffly, like a man who's been ordered to stay put.$t$,
         $t$/interview/reed-figure.png$t$, null,
-        $t$Thursday night Reed ran a raid on a warehouse in Van Nuys, on a tip that came
-down from International Affairs. In at eleven, the place empty, out before
-midnight. Six of his men and a sergeant put him there.
+        $t$You spoke to Reed. Defensive from the first question, and sure of his own
+paperwork.
 
-Six service rifles and one Tier III long gun, serial T3-0417, went out of the
-armory on his signature. He says every piece came back, and that he signed the
-returns in himself because Ruiz had gone home.
+He ran a raid that night on a tip that came out of another director's office,
+and found an empty building.
 
-He admits he has counted who would vote for him for the chair.$t$, 4)
+Weapons went out of the armory and he says every piece came back. He signed
+the returns in himself, and had a reason ready for why.
+
+He admits he has already counted who would vote for him.$t$, 4)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -610,15 +611,16 @@ values ($t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0001-0000-4000-
         true,
         $t$heads$t$, $t$He stands up when you come in and puts his hand out.$t$,
         $t$/interview/carter-figure.png$t$, null,
-        $t$Carter would not name the country he spent last week in. It is on his travel
-clearance. He passed a tip from a source overseas to Tactical, to Reed, which
-became Thursday's raid.
+        $t$You spoke to Carter. Smooth the whole way through, and happy to say out loud
+that he wants the chair.
 
-He wants the chair and says so. Asked who takes over, he said it was what the
-President would have wanted, then corrected himself to will.
+He would not name the country he had been in, and would not name who he met
+there.
 
-He visited Ethan Cole one evening last week to talk about the succession —
-Tuesday or Wednesday, he could not say which. He says Cole wasn't interested.$t$, 5)
+He had been to see Cole that week about the succession, and could not keep
+straight which evening it was.
+
+He slipped once, on a tense, and corrected it fast.$t$, 5)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -757,17 +759,17 @@ values ($t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0001-0000-4000-
         true,
         $t$heads$t$, $t$He's in a suit that doesn't fit him this week. He hasn't slept.$t$,
         $t$/interview/cole-figure.png$t$, null,
-        $t$Cole was suspended Thursday after failing a test. He says he sat down at his
-desk Wednesday around nine and woke up in the medical wing, and that he has
-never taken anything. The only thing he remembers is a coffee somebody brought
-him; he cannot remember who.
+        $t$You spoke to Cole. He has not slept, and he is ashamed of himself.
 
-He says he found out something he was not supposed to know, which made the
-race for the chair look stupid to him. He would not say how he found it.
+He says he has never taken anything. He sat down at his desk one night and
+woke up in the medical wing, and the only thing he remembers is a drink
+somebody handed him.
 
-He texted the President at 1:44 Friday morning from his personal phone,
-because something had been open on his machine that he had not opened. He
-called twice. The President did not pick up, which he says never happens.$t$, 6)
+He says he found out something he was not supposed to know. He would not say
+how, and would not say it in that room.
+
+He called the President in the middle of the night because something on his
+machine had been open that he had not opened.$t$, 6)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -928,17 +930,17 @@ values ($t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0001-0000-4000-
         true,
         $t$staff$t$, $t$He's early. He's been waiting outside the door.$t$,
         $t$/interview/blake-figure.png$t$, null,
-        $t$Blake runs Home Security — doors, badges, building access. He would not say
-one straight thing about the President, and went around the question every
-time it was put to him.
+        $t$You spoke to Blake. Early, polite, and not once straight about the President —
+he went around the question every single time.
 
-Thursday night he was home. He took an eleven-minute call a little after
-midnight from a man he would not name while that man cannot speak for himself.
-The call was about something the man wanted put in writing. He said it was
+He took a call late that night from a man he would not name while that man
+cannot speak for himself. Something the man wanted put in writing. It was
 done.
 
-He was not surprised by any of it. He counted four people in the building who
-want what the President has, and would not pick one.$t$, 7)
+None of this surprised him.
+
+He counted the people in this building who want what the President has, and
+would not pick one of them.$t$, 7)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -1076,15 +1078,17 @@ values ($t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0001-0000-4000-
         false,
         $t$staff$t$, $t$She's got the report open before you sit down.$t$,
         null, null,
-        $t$One round, through the west glass at chest height, fired from a long way out.
-The angle puts the shooter on the ridge across the canyon — about nine hundred
-yards. Nobody was in the room with him.
+        $t$You spoke to Ward. She had the report open before you sat down and no interest
+in anything else.
 
-The round is Tier III. Restricted. In this Agency they sit with the tactical
-teams and nowhere else.
+One shot, from outside the house, from a long way out. Nobody was in the room
+with him.
 
-Between two-thirty and three-fifteen in the morning. The house sensor says
-three, and she has no reason to argue with it.$t$, 8)
+The round is restricted. In this Agency only one part of the building holds
+them.
+
+She gave you a window for when it happened, and said the house itself agrees
+with her.$t$, 8)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -1147,18 +1151,18 @@ values ($t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0001-0000-4000-
         false,
         $t$staff$t$, $t$He talks faster than you can write.$t$,
         null, null,
-        $t$Menon pulled the Wednesday night window log off console C-06 and put it on
-your desk — everything Cole opened and closed, and when.
+        $t$You spoke to Menon. He talks faster than you can write, and he is certain of
+all of it.
 
-Cole badged onto the Cyber floor at 8:40 and never badged out; he was carried
-out at ten past eleven. One other badge came through that door at 9:24 and
-left at 9:52. Directorate grade, and that door does not log a name for a
-directorate badge. Five people carry one: the four heads and the President,
-and the President does not come into the building.
+He pulled the night's window log off Cole's console and left it on your desk.
 
-The copy of the President's traffic you are reading came off Cole's machine.
-It has a resolved address in it. No relay writes that field — a tracer does.
-Somebody ran a resolver against the President's traffic and got an answer.$t$, 9)
+Cole went onto that floor and did not come off it on his own feet. One other
+badge came and went while he was down — senior enough that the door records a
+grade and no name.
+
+The copy of the President's traffic you are reading came off Cole's machine,
+and there is something written into it that no relay puts there. Somebody ran
+a search against the President and got an answer back.$t$, 9)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -1245,15 +1249,17 @@ values ($t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0001-0000-4000-
         false,
         $t$staff$t$, $t$He keeps his cap in his hands the whole time.$t$,
         null, null,
-        $t$Six service rifles and one Tier III long gun, serial T3-0417, went out for
-Thursday's raid on Director Reed's signature.
+        $t$You spoke to Ruiz. Cap in his hands the whole time, and plainly uneasy about
+saying any of it out loud.
 
-The book says all of it came back. Ruiz did not see it. Reed sent him home at
-ten and signed the returns himself — the first time in the four years Ruiz has
-had the job.
+Rifles went out for the raid on the Director's signature, the restricted one
+among them.
 
-A case with that serial on it is sitting in the rack. He has not opened it.
-Nobody has told him to.$t$, 10)
+The book says all of it came back. He did not see it come back. He was sent
+home early and the Director signed the returns himself, which had never
+happened before.
+
+The case is sitting in the rack. Nobody has told him to open it.$t$, 10)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,

@@ -63,14 +63,14 @@ Intro: He's in a suit that doesn't fit him this week. He hasn't slept.
 
 ## Summary
 
-Cole was suspended Thursday after failing a test. He says he sat down at his
-desk Wednesday around nine and woke up in the medical wing, and that he has
-never taken anything. The only thing he remembers is a coffee somebody brought
-him; he cannot remember who.
+You spoke to Cole. He has not slept, and he is ashamed of himself.
 
-He says he found out something he was not supposed to know, which made the
-race for the chair look stupid to him. He would not say how he found it.
+He says he has never taken anything. He sat down at his desk one night and
+woke up in the medical wing, and the only thing he remembers is a drink
+somebody handed him.
 
-He texted the President at 1:44 Friday morning from his personal phone,
-because something had been open on his machine that he had not opened. He
-called twice. The President did not pick up, which he says never happens.
+He says he found out something he was not supposed to know. He would not say
+how, and would not say it in that room.
+
+He called the President in the middle of the night because something on his
+machine had been open that he had not opened.

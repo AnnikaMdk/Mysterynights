@@ -57,12 +57,13 @@ Intro: He stands up when you come in and puts his hand out.
 
 ## Summary
 
-Carter would not name the country he spent last week in. It is on his travel
-clearance. He passed a tip from a source overseas to Tactical, to Reed, which
-became Thursday's raid.
+You spoke to Carter. Smooth the whole way through, and happy to say out loud
+that he wants the chair.
 
-He wants the chair and says so. Asked who takes over, he said it was what the
-President would have wanted, then corrected himself to will.
+He would not name the country he had been in, and would not name who he met
+there.
 
-He visited Ethan Cole one evening last week to talk about the succession —
-Tuesday or Wednesday, he could not say which. He says Cole wasn't interested.
+He had been to see Cole that week about the succession, and could not keep
+straight which evening it was.
+
+He slipped once, on a tense, and corrected it fast.
