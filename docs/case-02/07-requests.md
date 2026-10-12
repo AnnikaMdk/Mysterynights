@@ -48,6 +48,7 @@ did not volunteer it.
 
 - **Answer:** granted
 - **After:** Ask what Director Cole was suspended for
+- **Releases:** Window log, C-06 · The cabin
 - **Status:** draft
 
 ---

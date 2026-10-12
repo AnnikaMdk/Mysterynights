@@ -1311,6 +1311,78 @@ delete from public.interview_replies
 delete from public.interview_questions
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid and sort_order > 3;
 
+-- Window log, C-06  (files/30-c06-log.md, 1 pages)
+insert into public.folders
+  (id, storyline_id, title, subject, kind, cover_label, is_suspect,
+   interview_group, interview_intro, interview_figure_url,
+   interview_room_url, interview_summary, sort_order)
+values ($t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+        $t$Window log, C-06$t$, $t$Workstation C-06, Wed 9 Dec 2026, 20:02 – 23:08$t$,
+        $t$topic$t$, $t$IT RECOVERY · C-06$t$,
+        false,
+        null, null,
+        null, null,
+        null, 11)
+on conflict (id) do update set
+  storyline_id = excluded.storyline_id, title = excluded.title,
+  subject = excluded.subject, kind = excluded.kind,
+  cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
+  interview_group = excluded.interview_group,
+  interview_intro = excluded.interview_intro,
+  interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
+  interview_summary = excluded.interview_summary,
+  sort_order = excluded.sort_order;
+insert into public.folder_pages (id, folder_id, page_order, heading, content)
+values ($t$0c2a0003-0000-4000-8000-000000001101$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, 1,
+        $t$Window log$t$,
+        $t$WORKSTATION C-06 · RECOVERED BY R. MENON, FRI 11 DEC
+SESSION OPENED 20:02 · BADGE 4471 · COLE, E.
+
+20:02  session start
+20:04  MAIL — inbox
+20:09  TASKING — open items (3)
+20:11  TASKING — item 7714, eastern assessment
+20:26  MAIL — compose, discarded
+20:31  TRAFFIC VIEWER — DIR-level, last 30 days
+20:44  TRAFFIC VIEWER — filter: PRES
+20:58  TRAFFIC VIEWER — filter: PRES, relay 198.51.100.14
+21:09  NOTES — untitled
+21:17  NOTES — saved, "ask him myself"
+21:22  MAIL — inbox
+21:24  idle
+21:31  idle
+21:38  idle
+
+21:46  TRAFFIC VIEWER — filter: PRES, 8–10 DEC
+21:48  RESOLVER — query 203.0.113.47
+21:49  RESOLVER — result written to session
+21:52  TRAFFIC VIEWER — export, 1 file
+21:55  ASSESSOR · KERN COUNTY — parcel 118-402-11 · OKAFOR, D. · 9 CANDELA WAY, TEHACHAPI
+21:58  ASSESSOR · SAN BERNARDINO COUNTY — parcel 220-884-03 · LINDQVIST, P. · 44 ARROWHEAD LANE, BIG BEAR CITY
+22:03  ASSESSOR · VENTURA COUNTY — parcel 066-150-27 · ABARA, J. · 7 SALT CREEK ROAD, OJAI
+22:07  ASSESSOR · INYO COUNTY — parcel 041-213-06 · HALE, M. · 2 BLACKPINE ROAD, LONE PINE
+22:09  ASSESSOR · INYO COUNTY — parcel 041-213-06, print preview
+22:12  REMOVABLE VOLUME — mounted
+22:14  REMOVABLE VOLUME — write, 4 files
+22:16  REMOVABLE VOLUME — ejected
+22:17  TRAFFIC VIEWER — closed
+22:18  idle
+22:31  idle
+22:44  idle
+23:02  idle
+23:08  session ended at the console, no sign-out
+
+NOTE (R. MENON): The badge on this session is Director Cole's and it is the
+only badge on it. A session does not change hands when the chair does.$t$)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, page_order = excluded.page_order,
+  heading = excluded.heading, content = excluded.content;
+delete from public.folder_pages
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid and page_order > 1;
+delete from public.interview_questions
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid and sort_order > 0;
+
 -- Interview groups: how many of each a team may choose.
 delete from public.storyline_interview_groups where storyline_id = $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid;
 insert into public.storyline_interview_groups (storyline_id, group_name, picks)
@@ -1548,6 +1620,30 @@ Seen by Samuel Price, MD — private practice, not one of ours.
 Every annual since 2003 signed by the same hand.$t$,
         $t$Nothing moves.$t$, null,
         5, 7)
+on conflict (id) do update set
+  storyline_id = excluded.storyline_id, title = excluded.title,
+  prompt = excluded.prompt, kind = excluded.kind,
+  code_length = excluded.code_length, solution = excluded.solution,
+  case_sensitive = excluded.case_sensitive,
+  success_text = excluded.success_text,
+  failure_text = excluded.failure_text, hint_text = excluded.hint_text,
+  max_attempts = excluded.max_attempts, sort_order = excluded.sort_order;
+
+-- Lock 8: The cabin  (answer: Lone Pine)
+insert into public.locks
+  (id, storyline_id, title, prompt, kind, code_length, solution,
+   case_sensitive, success_text, failure_text, hint_text,
+   max_attempts, sort_order)
+values ($t$0c2a0006-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+        $t$The cabin$t$,
+        $t$Somebody went looking for him on a machine that was not theirs.
+
+Where?$t$,
+        'text', 9,
+        $t$Lone Pine$t$, false,
+        $t$2 Blackpine Road, Lone Pine. Two hundred miles north, in a name that is not his.$t$,
+        $t$Nothing moves.$t$, null,
+        5, 8)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   prompt = excluded.prompt, kind = excluded.kind,
@@ -2302,6 +2398,10 @@ on conflict (id) do update set
 delete from public.request_folder_releases where request_id in ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000007$t$::uuid);
 delete from public.request_lock_releases   where request_id in ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000007$t$::uuid);
 delete from public.request_device_releases where request_id in ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000007$t$::uuid);
+insert into public.request_folder_releases (request_id, folder_id)
+values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid);
+insert into public.request_lock_releases (request_id, lock_id)
+values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000008$t$::uuid);
 
 
 commit;

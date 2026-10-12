@@ -268,6 +268,19 @@ LOCKS = [
                         "practice, not one of ours.\n\nEvery annual since 2003 "
                         "signed by the same hand.",
     },
+    {
+        # Arc six. The answer is one line of the C-06 window log, and which
+        # line it is comes from the medical record: the sedative took hold
+        # around 21:30, so everything logged after that was somebody else at
+        # Cole's desk. Three of the four property lookups are decoys.
+        "title": "The cabin",
+        "solution": "Lone Pine",
+        "max_attempts": 5,
+        "prompt": "Somebody went looking for him on a machine that was not "
+                  "theirs.\n\nWhere?",
+        "success_text": "2 Blackpine Road, Lone Pine. Two hundred miles north, "
+                        "in a name that is not his.",
+    },
 ]
 
 CULPRIT = "Carter, Daniel"
