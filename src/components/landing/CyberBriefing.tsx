@@ -38,9 +38,9 @@ const RULES = [
   },
   {
     n: "04",
-    kicker: "ASK EVERYTHING",
-    title: "Nothing is spent",
-    body: "Every question and answer stays open. There is nothing to be lost by making the wrong choice.",
+    kicker: "CHOOSE ONE",
+    title: "An interview is spent",
+    body: "Each stage of the case buys your team one interview, and it cannot be taken back. Inside that room nothing runs out; ask the person everything you have.",
   },
   {
     n: "05",
@@ -64,7 +64,7 @@ const PLAY = [
   {
     n: "03",
     title: "The interview room",
-    body: "Five suspects. Ask one question, and respond to the answer given.",
+    body: "Everyone released, one of them per stage. Ask a question, then answer them back.",
   },
   {
     n: "04",
