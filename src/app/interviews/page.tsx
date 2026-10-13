@@ -147,41 +147,12 @@ export default function InterviewsPage() {
     };
   }, [session, load]);
 
-  /** Spend one of this arc's interviews on a person, then go in. */
-  async function choose(person: Folder) {
-    const after = picksLeft - 1;
-    if (
-      !window.confirm(
-        `Question ${person.title}?\n\n` +
-          (after > 0
-            ? `That leaves you ${after} more at this stage of the case. `
-            : `That is your last interview until the case moves on. `) +
-          `You cannot come back to them afterwards.`,
-      )
-    )
-      return;
-
-    const { data, error: pickError } = await supabase.rpc("pick_interview", {
-      p_folder_id: person.id,
-    });
-    const row = (Array.isArray(data) ? data[0] : data) as
-      | { ok: boolean; message: string }
-      | undefined;
-
-    if (pickError || !row?.ok) {
-      setError(pickError?.message ?? row?.message ?? "That choice did not go through.");
-      await load();
-      return;
-    }
-    router.push(`/interviews/${person.id}`);
-  }
-
   return (
     <InterviewGrid
       people={people}
       roster={roster}
       picksLeft={picksLeft}
-      onChoose={choose}
+      onAskAtDesk={() => router.push("/requests")}
       busy={sessionLoading || (!!player && !loaded)}
       error={error}
       onOpen={(id) => router.push(`/interviews/${id}`)}

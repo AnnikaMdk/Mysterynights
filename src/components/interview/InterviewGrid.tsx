@@ -15,8 +15,8 @@ export type InterviewGridProps = {
   busy: boolean;
   error: string | null;
   onOpen: (personId: string) => void;
-  /** Spend this round's interview on somebody. */
-  onChoose?: (person: Folder) => void;
+  /** Take them to the request desk, which is the only way into a new room. */
+  onAskAtDesk?: () => void;
   onBack: () => void;
 };
 
@@ -65,7 +65,7 @@ export default function InterviewGrid({
   busy,
   error,
   onOpen,
-  onChoose,
+  onAskAtDesk,
   onBack,
 }: InterviewGridProps) {
   const suspectCount = people.filter((p) => p.is_suspect).length;
@@ -126,7 +126,7 @@ export default function InterviewGrid({
               </p>
               <p className="mt-2 text-xs font-bold tracking-wider text-[var(--th-danger)]">
                 {picksLeft > 0
-                  ? `${picksLeft === 1 ? "ONE INTERVIEW" : `${picksLeft} INTERVIEWS`} AT THIS STAGE. THEY CANNOT BE TAKEN BACK.`
+                  ? `${picksLeft === 1 ? "ONE INTERVIEW" : `${picksLeft} INTERVIEWS`} AT THIS STAGE, REQUESTED AT THE DESK. THEY CANNOT BE TAKEN BACK.`
                   : "NO INTERVIEW LEFT UNTIL THE CASE MOVES ON."}
               </p>
             </div>
@@ -202,7 +202,9 @@ export default function InterviewGrid({
               {people.map((person) => {
                 const isSuspect = person.is_suspect;
                 const state = roster[person.id]?.state ?? "available";
-                const toChoose = state === "available";
+                // Nothing on this page spends an interview any more. A name
+                // they could still ask for sends them to the desk to do it.
+                const toAsk = state === "available";
                 const shut = state === "unavailable";
                 return (
                   <button
@@ -210,7 +212,7 @@ export default function InterviewGrid({
                     type="button"
                     disabled={shut}
                     onClick={() =>
-                      toChoose && onChoose ? onChoose(person) : onOpen(person.id)
+                      toAsk && onAskAtDesk ? onAskAtDesk() : onOpen(person.id)
                     }
                     aria-label={`Enter interview room for ${person.title}${person.subject ? `, ${person.subject}` : ""}`}
                     className="group relative flex flex-col justify-between overflow-hidden rounded border border-[var(--th-line)] bg-[var(--th-surface)] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--th-accent)] hover:shadow-[0_0_20px_var(--th-glow)] focus:border-[var(--th-accent)] focus:outline-none focus:ring-1 focus:ring-[var(--th-accent)]"
@@ -304,7 +306,7 @@ export default function InterviewGrid({
                           : state === "closed"
                             ? "READ THE SUMMARY ›"
                             : state === "available"
-                              ? "QUESTION THEM ›"
+                              ? "ASK AT THE DESK ›"
                               : "NOT NOW"}
                       </span>
                     </div>

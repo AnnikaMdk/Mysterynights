@@ -138,3 +138,142 @@ We can match a round to a weapon. We cannot match it to a rack.
 
 Bring us the weapon that fired it, or an order opening a case against the
 section that holds them, and we will do the work in an afternoon.
+
+---
+
+# The interviews
+
+Every interview is asked for here. A granted one spends the arc's interview on
+that person; the response is what the desk says on the way in, and it is the
+last thing they read before the room.
+
+Three rules the mechanism enforces, so none of these have to say it:
+
+- One person per arc, and the arc that opens with slide 11 is worth two.
+- Nobody twice. A person used in an earlier arc stays on the roster as a page
+  of notes.
+- A team with nothing left is told so and keeps the name on their menu. It is
+  not written to their file, because they never got an answer.
+
+## Request — Request an interview with Head of Operations Morgan
+
+- **Answer:** granted
+- **Available from:** Slide 11
+- **Interview:** Morgan, Victoria
+- **Status:** draft
+
+---
+
+Scheduling, to the investigation team.
+
+She is in the building until six and has asked that this not run long.
+
+Room 4.
+
+## Request — Request an interview with Director Reed
+
+- **Answer:** granted
+- **Available from:** Slide 11
+- **Interview:** Reed, Marcus
+- **Status:** draft
+
+---
+
+Scheduling, to the investigation team.
+
+He is downstairs and has been told to wait. He has asked twice what this is
+about and has not been told.
+
+Room 2.
+
+## Request — Request an interview with Director Carter
+
+- **Answer:** granted
+- **Available from:** Slide 11
+- **Interview:** Carter, Daniel
+- **Status:** draft
+
+---
+
+Scheduling, to the investigation team.
+
+He has moved two things to make room for you and wanted that passed on.
+
+Room 4.
+
+## Request — Request an interview with Director Cole
+
+- **Answer:** granted
+- **Available from:** Slide 11
+- **Interview:** Cole, Ethan
+- **Status:** draft
+
+---
+
+Scheduling, to the investigation team.
+
+He is suspended, so he comes in as a visitor and goes out the same way. No
+badge, and somebody walks him to the door afterwards.
+
+Room 2.
+
+## Request — Request an interview with Adrian Blake
+
+- **Answer:** granted
+- **Available from:** Slide 12
+- **Interview:** Blake, Adrian
+- **Status:** draft
+
+---
+
+Scheduling, to the investigation team.
+
+He was already waiting when we called down. He says he has the afternoon.
+
+Room 1.
+
+## Request — Request an interview with the forensic examiner
+
+- **Answer:** granted
+- **Available from:** Slide 12
+- **Interview:** Ward, Naomi
+- **Status:** draft
+
+---
+
+Forensics, to the investigation team.
+
+She will come up, and she will bring the report rather than talk around it.
+
+Room 1.
+
+## Request — Request an interview with the chief scientist, IT
+
+- **Answer:** granted
+- **Available from:** Slide 12
+- **Interview:** Menon, Ravi
+- **Status:** draft
+
+---
+
+Information Technology, to the investigation team.
+
+He has fifteen minutes between two things and says that is plenty.
+
+Room 3.
+
+## Request — Request an interview with the armory sergeant
+
+- **Answer:** granted
+- **Available from:** Slide 12
+- **Interview:** Ruiz, Hector
+- **Status:** draft
+
+---
+
+Scheduling, to the investigation team.
+
+He asked whether he was in trouble. We told him we did not know, which is
+true.
+
+Room 3.

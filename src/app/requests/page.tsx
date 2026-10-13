@@ -75,6 +75,15 @@ export default function RequestsPage() {
     }
 
     const row = (Array.isArray(data) ? data[0] : data) as RequestResult | null;
+
+    // An interview the arc cannot pay for comes back ok:false, and it is not
+    // written to the log. The desk says why, the name stays on the menu, and
+    // the choice stays in the box so it is obvious nothing was spent.
+    if (row && !row.ok) {
+      setError(row.message);
+      return;
+    }
+
     if (row?.ok) setJustAnswered(choice);
     setChoice("");
     setError(null);
