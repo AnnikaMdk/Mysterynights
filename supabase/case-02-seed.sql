@@ -2493,14 +2493,14 @@ values ($t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0006-0000-4000-
 -- 8. The request desk ------------------------------------------------
 -- Requests cut from the menu.
 delete from public.storyline_requests
- where storyline_id = $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid and id not in ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000015$t$::uuid);
+ where storyline_id = $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid and id not in ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000015$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000016$t$::uuid);
 
 -- Ask what Director Cole was suspended for  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
    sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Ask what Director Cole was suspended for$t$, true,
         $t$Medical, to the investigation team.
 
@@ -2525,7 +2525,7 @@ insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
    sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Ask for the console logs from the night Director Cole was suspended$t$, true,
         $t$Information Technology, to the investigation team.
 
@@ -2535,7 +2535,7 @@ cleared. Everything opened, everything closed, and the times.
 Dr. Menon has sent it up without comment, except to say you should read it the
 way the machine would, and that the part worth your evening is not in the part
 Director Cole was awake for.$t$,
-        null, $t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, null, 2)
+        null, $t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, null, 2)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -2548,7 +2548,7 @@ insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
    sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Ask the Directorate to name the President's successor$t$, false,
         $t$Office of the Directorate.
 
@@ -2570,7 +2570,7 @@ insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
    sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request a search of the tactical armory$t$, false,
         $t$Office of the Directorate.
 
@@ -2591,7 +2591,7 @@ insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
    sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request Director Carter's travel file in full$t$, false,
         $t$International Affairs.
 
@@ -2612,7 +2612,7 @@ insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
    sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Ask for road or gate footage from the President's house$t$, false,
         $t$Home Security.
 
@@ -2634,7 +2634,7 @@ insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
    sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Ask Forensics to match the round against armory stock$t$, false,
         $t$Forensics, to the investigation team.
 
@@ -2671,7 +2671,7 @@ insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
    sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request an interview with Head of Operations Morgan$t$, true,
         $t$Scheduling, to the investigation team.
 
@@ -2693,7 +2693,7 @@ insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
    sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request an interview with Director Reed$t$, true,
         $t$Scheduling, to the investigation team.
 
@@ -2716,7 +2716,7 @@ insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
    sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request an interview with Director Carter$t$, true,
         $t$Scheduling, to the investigation team.
 
@@ -2738,7 +2738,7 @@ insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
    sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request an interview with Director Cole$t$, true,
         $t$Scheduling, to the investigation team.
 
@@ -2761,7 +2761,7 @@ insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
    sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request an interview with Adrian Blake$t$, true,
         $t$Scheduling, to the investigation team.
 
@@ -2783,7 +2783,7 @@ insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
    sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request an interview with the forensic examiner$t$, true,
         $t$Forensics, to the investigation team.
 
@@ -2805,7 +2805,7 @@ insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
    sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request an interview with the chief scientist, IT$t$, true,
         $t$Information Technology, to the investigation team.
 
@@ -2827,7 +2827,7 @@ insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
    sort_order)
-values ($t$0c2a0008-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a000a-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request an interview with the armory sergeant$t$, true,
         $t$Scheduling, to the investigation team.
 
@@ -2845,13 +2845,29 @@ on conflict (id) do update set
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
   sort_order = excluded.sort_order;
-delete from public.request_folder_releases where request_id in ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000015$t$::uuid);
-delete from public.request_lock_releases   where request_id in ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000015$t$::uuid);
-delete from public.request_device_releases where request_id in ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000015$t$::uuid);
+-- <label>` starts one. The label is exactly what the dropdown  [denied · draft]
+insert into public.storyline_requests
+  (id, storyline_id, label, is_granted, response,
+   available_from_beat_id, requires_request_id, interview_folder_id,
+   sort_order)
+values ($t$0c2a000a-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+        $t$<label>` starts one. The label is exactly what the dropdown$t$, false,
+        $t$$t$,
+        null, null, null, 16)
+on conflict (id) do update set
+  storyline_id = excluded.storyline_id, label = excluded.label,
+  is_granted = excluded.is_granted, response = excluded.response,
+  available_from_beat_id = excluded.available_from_beat_id,
+  requires_request_id = excluded.requires_request_id,
+  interview_folder_id = excluded.interview_folder_id,
+  sort_order = excluded.sort_order;
+delete from public.request_folder_releases where request_id in ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000015$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000016$t$::uuid);
+delete from public.request_lock_releases   where request_id in ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000015$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000016$t$::uuid);
+delete from public.request_device_releases where request_id in ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000015$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000016$t$::uuid);
 insert into public.request_folder_releases (request_id, folder_id)
-values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid);
+values ($t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid);
 insert into public.request_lock_releases (request_id, lock_id)
-values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000008$t$::uuid);
+values ($t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000008$t$::uuid);
 
 
 commit;

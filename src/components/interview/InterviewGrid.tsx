@@ -124,11 +124,16 @@ export default function InterviewGrid({
               <p className="mt-1 text-xs text-[var(--th-text-dim)]">
                 Select an operative or person of interest to proceed to their interrogation room.
               </p>
-              <p className="mt-2 text-xs font-bold tracking-wider text-[var(--th-danger)]">
-                {picksLeft > 0
-                  ? `${picksLeft === 1 ? "ONE INTERVIEW" : `${picksLeft} INTERVIEWS`} AT THIS STAGE, REQUESTED AT THE DESK. THEY CANNOT BE TAKEN BACK.`
-                  : "NO INTERVIEW LEFT UNTIL THE CASE MOVES ON."}
-              </p>
+              {/* An empty roster means nobody has been released yet, which is
+                  not the same as having nothing left to spend. The count only
+                  means anything once there is somebody to spend it on. */}
+              {people.length > 0 && (
+                <p className="mt-2 text-xs font-bold tracking-wider text-[var(--th-danger)]">
+                  {picksLeft > 0
+                    ? `${picksLeft === 1 ? "ONE INTERVIEW" : `${picksLeft} INTERVIEWS`} AT THIS STAGE, REQUESTED AT THE DESK. THEY CANNOT BE TAKEN BACK.`
+                    : "NO INTERVIEW LEFT UNTIL THE CASE MOVES ON."}
+                </p>
+              )}
             </div>
 
             {/* Counts readout */}
@@ -206,6 +211,17 @@ export default function InterviewGrid({
                 // they could still ask for sends them to the desk to do it.
                 const toAsk = state === "available";
                 const shut = state === "unavailable";
+                // The card footer tells a sighted player which of the four
+                // things this button does. Say the same thing out loud.
+                const who = `${person.title}${person.subject ? `, ${person.subject}` : ""}`;
+                const label =
+                  state === "open"
+                    ? `Enter the interview room for ${who}`
+                    : state === "closed"
+                      ? `Read your notes on ${who}`
+                      : toAsk
+                        ? `Ask the request desk for an interview with ${who}`
+                        : `${who}. No interview left at this stage of the case`;
                 return (
                   <button
                     key={person.id}
@@ -214,7 +230,7 @@ export default function InterviewGrid({
                     onClick={() =>
                       toAsk && onAskAtDesk ? onAskAtDesk() : onOpen(person.id)
                     }
-                    aria-label={`Enter interview room for ${person.title}${person.subject ? `, ${person.subject}` : ""}`}
+                    aria-label={label}
                     className="group relative flex flex-col justify-between overflow-hidden rounded border border-[var(--th-line)] bg-[var(--th-surface)] p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--th-accent)] hover:shadow-[0_0_20px_var(--th-glow)] focus:border-[var(--th-accent)] focus:outline-none focus:ring-1 focus:ring-[var(--th-accent)]"
                   >
                     {/* Corner targeting brackets */}

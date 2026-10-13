@@ -600,10 +600,21 @@ def emit_devices(w) -> dict[str, str]:
 # Emit
 # ---------------------------------------------------------------------------
 
-def emit_requests(w, requests, folder_ids, lock_ids, device_ids, warnings) -> None:
+def emit_requests(w, requests, folder_ids, lock_ids, device_ids, slide_ns,
+                  warnings) -> None:
     """The request desk: what may be asked, and what the Agency says back."""
     w("-- 8. The request desk ------------------------------------------------")
-    ids = {r["label"]: uid("0008", r["n"]) for r in requests}
+
+    # Prefix "000a" is the requests’. It used to be "0008", which is the
+    # devices’ — so the first two requests carried the phone’s and the
+    # laptop’s ids exactly. Nothing joined the two tables, so nothing broke,
+    # but an id is supposed to name one thing in this case and those named two.
+    dupes = [l for l in {r["label"] for r in requests}
+             if sum(1 for r in requests if r["label"] == l) > 1]
+    if dupes:
+        sys.exit("Two requests share a label, and a label is how they are "
+                 f"referred to: {dupes[0]!r}.")
+    ids = {r["label"]: uid("000a", r["n"]) for r in requests}
     all_ids = ", ".join(f"{q(i)}::uuid" for i in ids.values()) or "null"
     w("-- Requests cut from the menu.")
     w("delete from public.storyline_requests")
@@ -617,6 +628,12 @@ def emit_requests(w, requests, folder_ids, lock_ids, device_ids, warnings) -> No
             n = re.search(r"\d+", r["from_slide"])
             if not n:
                 sys.exit(f"Request {r['label']!r}: 'Available from' needs a slide number.")
+            # The seed deletes beats that have been cut from the deck, so a
+            # request pointing at one would take the whole transaction down
+            # with a foreign key error instead of a sentence.
+            if int(n.group()) not in slide_ns:
+                sys.exit(f"Request {r['label']!r} waits on slide {n.group()}, "
+                         "which is not in the deck.")
             beat_ref = f"{q(uid('0007', int(n.group())))}::uuid"
         after_ref = "null"
         if r["after"]:
@@ -649,6 +666,12 @@ def emit_requests(w, requests, folder_ids, lock_ids, device_ids, warnings) -> No
             warnings.append(f"request '{r['label']}' is still a {r['status']}")
         if r["releases"] and not r["granted"]:
             sys.exit(f"Request {r['label']!r} is denied but releases something.")
+        # submit_request() spends the arc’s interview before it looks at the
+        # answer, so a refused interview would cost a team the arc and tell
+        # them nothing. See supabase/schema-v30.sql.
+        if r["interview"] and not r["granted"]:
+            sys.exit(f"Request {r['label']!r} interviews somebody but is "
+                     "denied. An interview request has to be granted.")
 
     if ids:
         w(f"delete from public.request_folder_releases where request_id in ({all_ids});")
@@ -896,7 +919,8 @@ def main() -> None:
                 w(f"values ({q(bid)}::uuid, {q(device_ids[r])}::uuid);")
             else:
                 sys.exit(f"Slide {s['n']} releases {r!r}, which nothing in the case is called.")
-    emit_requests(w, parse_requests(), folder_ids, lock_ids, device_ids, warnings)
+    emit_requests(w, parse_requests(), folder_ids, lock_ids, device_ids,
+                  {s["n"] for s in slides}, warnings)
 
     w("")
     w("commit;")

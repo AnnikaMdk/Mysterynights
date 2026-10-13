@@ -57,7 +57,8 @@ export default function RequestsPage() {
       asked &&
       !window.confirm(
         `Put this to the Agency?\n\n${asked.label}\n\n` +
-          `It goes on your case file either way.`,
+          `An answer is final, and anything they agree to goes on your ` +
+          `case file.`,
       )
     )
       return;
