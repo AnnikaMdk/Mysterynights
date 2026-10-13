@@ -18,6 +18,25 @@ RUIZ, Hector. Sergeant, quartermaster of the strike-team armory.
 
 Four years in the job. Signs every weapon out, counts every weapon back in.
 
+## Page 2 — Staff summary
+
+RUIZ, Hector · Sergeant, quartermaster of the strike-team armory.
+
+With the Agency since 2022. Eleven years' military service before that.
+
+Clearance: Section. Status: active.
+
+Signs every weapon out and counts every weapon back in. The book is his, and
+his name is on all of it except Thursday night.
+
+## Page 3 — Medical, latest
+
+Last examination: August 30, 2026. Agency medical wing.
+
+Fitness: cleared. No restrictions.
+
+Nothing further on file.
+
 ## Interview
 
 Intro: He keeps his cap in his hands the whole time.

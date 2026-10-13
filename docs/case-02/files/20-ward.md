@@ -18,6 +18,25 @@ WARD, Naomi. Senior forensic examiner.
 
 Attached to the Investigation Section by order, Friday December 11.
 
+## Page 2 — Staff summary
+
+WARD, Naomi · Senior forensic examiner.
+
+With the Agency since 2011. Attached to the Investigation Section by order,
+Friday December 11.
+
+Clearance: Section. Status: active.
+
+Signs her own reports and will not sign anybody else's.
+
+## Page 3 — Medical, latest
+
+Last examination: September 8, 2026. Agency medical wing.
+
+Fitness: cleared. No restrictions.
+
+Nothing further on file.
+
 ## Interview
 
 Intro: She's got the report open before you sit down.

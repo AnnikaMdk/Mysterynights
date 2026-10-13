@@ -47,6 +47,31 @@ OUTCOME · Site empty. No contact.
 
 RETURNS · Everything signed back in, 23:58. Signed: M. Reed.
 
+## Page 3 — Personnel summary
+
+REED, Marcus James · Director of Tactical Operations · Code 162
+
+With the Agency since 2017. Fourteen years' military service before that.
+
+Clearance: Directorate. Status: active.
+
+Holds the armory. Every Tier III weapon in this building leaves it on his
+signature and comes back to his count.
+
+Two commendations. One reprimand, 2019, for an entry made without the warrant
+in hand.
+
+## Page 4 — Medical, latest
+
+Last examination: October 2, 2026. Agency medical wing.
+
+Examining physician: J. Harlow, MD.
+
+Fitness: cleared for deployment. No restrictions.
+
+FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
+verification.
+
 ## Interview
 
 Intro: He sits stiffly, like a man who's been ordered to stay put.

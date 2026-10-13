@@ -29,6 +29,31 @@ Recent travel: December 1–8, liaison. Destination: see his travel clearance.
 
 Has made it known he'd take the Directorate chair.
 
+## Page 2 — Personnel summary
+
+CARTER, Daniel Reid · Director of International Affairs · Code 149
+
+With the Agency since 2015. In post eleven years.
+
+Clearance: Directorate. Status: active.
+
+Five languages. Three commendations, all for work abroad, all with the
+citations sealed.
+
+Travels more than any other head in this building. The destinations sit on his
+clearances rather than here.
+
+## Page 3 — Medical, latest
+
+Last examination: November 23, 2026. Agency medical wing.
+
+Examining physician: J. Harlow, MD.
+
+Fitness: cleared, including for travel.
+
+FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
+verification.
+
 ## Interview
 
 Intro: He stands up when you come in and puts his hand out.

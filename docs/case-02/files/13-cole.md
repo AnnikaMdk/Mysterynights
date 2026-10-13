@@ -29,6 +29,31 @@ Runs every operation the Agency mounts against somebody else's machines.
 SUSPENDED · Thursday, December 10, pending review. Reason withheld by order of
 the President's office.
 
+## Page 2 — Personnel summary
+
+COLE, Ethan Marsh · Director of Cyber Operations · Code 173
+
+With the Agency since 2018. In post eight years.
+
+Clearance: Directorate, currently held. Status: SUSPENDED, December 10,
+pending review.
+
+Assigned workstation C-06. Badge withdrawn the same morning; the machine was
+seized with it.
+
+No commendations. No disciplinary record before this one.
+
+## Page 3 — Medical, latest
+
+Last examination: December 10, 2026. Agency medical wing. Not a scheduled one.
+
+Examining physician: J. Harlow, MD.
+
+Fitness: withheld pending review.
+
+FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
+verification.
+
 ## Interview
 
 Intro: He's in a suit that doesn't fit him this week. He hasn't slept.

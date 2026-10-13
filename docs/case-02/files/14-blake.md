@@ -28,6 +28,32 @@ Responsible for building access, badges and doors.
 
 Approving officer on file: withheld.
 
+## Page 2 — Personnel summary
+
+BLAKE, Adrian · Head of Home Security · Code 205
+
+With the Agency since 2003. Six postings, all domestic.
+
+Clearance: Directorate. Status: active.
+
+Doors, badges and building access. Nothing operational, nothing overseas, and
+nothing that would put him in a room with any of the other four.
+
+Every posting approved at Directorate level. Approving officer on file:
+withheld.
+
+## Page 3 — Medical, latest
+
+Last examination: October 2, 2026.
+
+Examining physician: not one of ours. He is seen privately, and has been for
+as long as the file runs.
+
+Fitness: cleared. No restrictions.
+
+FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
+verification.
+
 ## Interview
 
 Intro: He's early. He's been waiting outside the door.

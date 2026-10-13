@@ -20,6 +20,26 @@ MENON, Ravi. Chief Scientist, Information Technology.
 
 Runs the Agency's own machines. Recovered console C-06 on Friday December 11.
 
+## Page 2 — Staff summary
+
+MENON, Ravi · Chief Scientist, Information Technology.
+
+With the Agency since 2009. Runs the Agency's own machines, which is a
+different job from running operations against anybody else's.
+
+Clearance: Section. Status: active.
+
+Recovered console C-06 on Friday December 11, on a written order he keeps a
+copy of.
+
+## Page 3 — Medical, latest
+
+Last examination: July 21, 2026. Agency medical wing.
+
+Fitness: cleared. Desk duties, which is all he has ever had.
+
+Nothing further on file.
+
 ## Interview
 
 Intro: He talks faster than you can write.

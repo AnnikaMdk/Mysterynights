@@ -306,7 +306,7 @@ delete from public.folder_pages
 delete from public.interview_questions
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000002$t$::uuid and sort_order > 0;
 
--- Morgan, Victoria  (files/10-morgan.md, 1 pages)
+-- Morgan, Victoria  (files/10-morgan.md, 3 pages)
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
@@ -355,8 +355,38 @@ No disciplinary record.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
+insert into public.folder_pages (id, folder_id, page_order, heading, content)
+values ($t$0c2a0003-0000-4000-8000-000000000302$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000003$t$::uuid, 2,
+        $t$Personnel summary$t$,
+        $t$MORGAN, Victoria Anne · Head of Operations · Code 118
+
+With the Agency since 2000. In post nine years.
+
+Clearance: Directorate. Status: active.
+
+Four commendations. No disciplinary record, and no complaint on file against
+her in twenty-six years.
+
+Considered for the Directorate chair twice. Declined both times, in writing.$t$)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, page_order = excluded.page_order,
+  heading = excluded.heading, content = excluded.content;
+insert into public.folder_pages (id, folder_id, page_order, heading, content)
+values ($t$0c2a0003-0000-4000-8000-000000000303$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000003$t$::uuid, 3,
+        $t$Medical, latest$t$,
+        $t$Last examination: October 14, 2026. Agency medical wing.
+
+Examining physician: J. Harlow, MD.
+
+Fitness: cleared. No restrictions, no duty limitations.
+
+FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
+verification.$t$)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, page_order = excluded.page_order,
+  heading = excluded.heading, content = excluded.content;
 delete from public.folder_pages
- where folder_id = $t$0c2a0002-0000-4000-8000-000000000003$t$::uuid and page_order > 1;
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000003$t$::uuid and page_order > 3;
 insert into public.interview_questions (id, folder_id, sort_order, question, answer)
 values ($t$0c2a000d-0000-4000-8000-000000000301$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000003$t$::uuid, 1,
         $t$When was the last time you talked to the President?$t$,
@@ -456,7 +486,7 @@ delete from public.interview_replies
 delete from public.interview_questions
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000003$t$::uuid and sort_order > 4;
 
--- Reed, Marcus  (files/11-reed.md, 2 pages)
+-- Reed, Marcus  (files/11-reed.md, 4 pages)
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
@@ -527,8 +557,39 @@ RETURNS · Everything signed back in, 23:58. Signed: M. Reed.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
+insert into public.folder_pages (id, folder_id, page_order, heading, content)
+values ($t$0c2a0003-0000-4000-8000-000000000403$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 3,
+        $t$Personnel summary$t$,
+        $t$REED, Marcus James · Director of Tactical Operations · Code 162
+
+With the Agency since 2017. Fourteen years' military service before that.
+
+Clearance: Directorate. Status: active.
+
+Holds the armory. Every Tier III weapon in this building leaves it on his
+signature and comes back to his count.
+
+Two commendations. One reprimand, 2019, for an entry made without the warrant
+in hand.$t$)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, page_order = excluded.page_order,
+  heading = excluded.heading, content = excluded.content;
+insert into public.folder_pages (id, folder_id, page_order, heading, content)
+values ($t$0c2a0003-0000-4000-8000-000000000404$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 4,
+        $t$Medical, latest$t$,
+        $t$Last examination: October 2, 2026. Agency medical wing.
+
+Examining physician: J. Harlow, MD.
+
+Fitness: cleared for deployment. No restrictions.
+
+FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
+verification.$t$)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, page_order = excluded.page_order,
+  heading = excluded.heading, content = excluded.content;
 delete from public.folder_pages
- where folder_id = $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid and page_order > 2;
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid and page_order > 4;
 insert into public.interview_questions (id, folder_id, sort_order, question, answer)
 values ($t$0c2a000d-0000-4000-8000-000000000401$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 1,
         $t$Where were you on Thursday night?$t$,
@@ -604,7 +665,7 @@ delete from public.interview_replies
 delete from public.interview_questions
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid and sort_order > 3;
 
--- Carter, Daniel  (files/12-carter.md, 1 pages)
+-- Carter, Daniel  (files/12-carter.md, 3 pages)
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
@@ -653,8 +714,39 @@ Has made it known he'd take the Directorate chair.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
+insert into public.folder_pages (id, folder_id, page_order, heading, content)
+values ($t$0c2a0003-0000-4000-8000-000000000502$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 2,
+        $t$Personnel summary$t$,
+        $t$CARTER, Daniel Reid · Director of International Affairs · Code 149
+
+With the Agency since 2015. In post eleven years.
+
+Clearance: Directorate. Status: active.
+
+Five languages. Three commendations, all for work abroad, all with the
+citations sealed.
+
+Travels more than any other head in this building. The destinations sit on his
+clearances rather than here.$t$)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, page_order = excluded.page_order,
+  heading = excluded.heading, content = excluded.content;
+insert into public.folder_pages (id, folder_id, page_order, heading, content)
+values ($t$0c2a0003-0000-4000-8000-000000000503$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 3,
+        $t$Medical, latest$t$,
+        $t$Last examination: November 23, 2026. Agency medical wing.
+
+Examining physician: J. Harlow, MD.
+
+Fitness: cleared, including for travel.
+
+FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
+verification.$t$)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, page_order = excluded.page_order,
+  heading = excluded.heading, content = excluded.content;
 delete from public.folder_pages
- where folder_id = $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid and page_order > 1;
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid and page_order > 3;
 insert into public.interview_questions (id, folder_id, sort_order, question, answer)
 values ($t$0c2a000d-0000-4000-8000-000000000501$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 1,
         $t$Where were you traveling last week?$t$,
@@ -754,7 +846,7 @@ delete from public.interview_replies
 delete from public.interview_questions
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid and sort_order > 4;
 
--- Cole, Ethan  (files/13-cole.md, 1 pages)
+-- Cole, Ethan  (files/13-cole.md, 3 pages)
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
@@ -802,8 +894,39 @@ the President's office.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
+insert into public.folder_pages (id, folder_id, page_order, heading, content)
+values ($t$0c2a0003-0000-4000-8000-000000000602$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 2,
+        $t$Personnel summary$t$,
+        $t$COLE, Ethan Marsh · Director of Cyber Operations · Code 173
+
+With the Agency since 2018. In post eight years.
+
+Clearance: Directorate, currently held. Status: SUSPENDED, December 10,
+pending review.
+
+Assigned workstation C-06. Badge withdrawn the same morning; the machine was
+seized with it.
+
+No commendations. No disciplinary record before this one.$t$)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, page_order = excluded.page_order,
+  heading = excluded.heading, content = excluded.content;
+insert into public.folder_pages (id, folder_id, page_order, heading, content)
+values ($t$0c2a0003-0000-4000-8000-000000000603$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 3,
+        $t$Medical, latest$t$,
+        $t$Last examination: December 10, 2026. Agency medical wing. Not a scheduled one.
+
+Examining physician: J. Harlow, MD.
+
+Fitness: withheld pending review.
+
+FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
+verification.$t$)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, page_order = excluded.page_order,
+  heading = excluded.heading, content = excluded.content;
 delete from public.folder_pages
- where folder_id = $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid and page_order > 1;
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid and page_order > 3;
 insert into public.interview_questions (id, folder_id, sort_order, question, answer)
 values ($t$0c2a000d-0000-4000-8000-000000000601$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 1,
         $t$You got suspended on Thursday.$t$,
@@ -927,7 +1050,7 @@ delete from public.interview_replies
 delete from public.interview_questions
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid and sort_order > 5;
 
--- Blake, Adrian  (files/14-blake.md, 1 pages)
+-- Blake, Adrian  (files/14-blake.md, 3 pages)
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
@@ -976,8 +1099,40 @@ Approving officer on file: withheld.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
+insert into public.folder_pages (id, folder_id, page_order, heading, content)
+values ($t$0c2a0003-0000-4000-8000-000000000702$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 2,
+        $t$Personnel summary$t$,
+        $t$BLAKE, Adrian · Head of Home Security · Code 205
+
+With the Agency since 2003. Six postings, all domestic.
+
+Clearance: Directorate. Status: active.
+
+Doors, badges and building access. Nothing operational, nothing overseas, and
+nothing that would put him in a room with any of the other four.
+
+Every posting approved at Directorate level. Approving officer on file:
+withheld.$t$)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, page_order = excluded.page_order,
+  heading = excluded.heading, content = excluded.content;
+insert into public.folder_pages (id, folder_id, page_order, heading, content)
+values ($t$0c2a0003-0000-4000-8000-000000000703$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 3,
+        $t$Medical, latest$t$,
+        $t$Last examination: October 2, 2026.
+
+Examining physician: not one of ours. He is seen privately, and has been for
+as long as the file runs.
+
+Fitness: cleared. No restrictions.
+
+FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
+verification.$t$)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, page_order = excluded.page_order,
+  heading = excluded.heading, content = excluded.content;
 delete from public.folder_pages
- where folder_id = $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid and page_order > 1;
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid and page_order > 3;
 insert into public.interview_questions (id, folder_id, sort_order, question, answer)
 values ($t$0c2a000d-0000-4000-8000-000000000701$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 1,
         $t$How well do you know the President?$t$,
@@ -1077,7 +1232,7 @@ delete from public.interview_replies
 delete from public.interview_questions
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid and sort_order > 4;
 
--- Ward, Naomi  (files/20-ward.md, 1 pages)
+-- Ward, Naomi  (files/20-ward.md, 3 pages)
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
@@ -1118,8 +1273,33 @@ Attached to the Investigation Section by order, Friday December 11.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
+insert into public.folder_pages (id, folder_id, page_order, heading, content)
+values ($t$0c2a0003-0000-4000-8000-000000000802$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 2,
+        $t$Staff summary$t$,
+        $t$WARD, Naomi · Senior forensic examiner.
+
+With the Agency since 2011. Attached to the Investigation Section by order,
+Friday December 11.
+
+Clearance: Section. Status: active.
+
+Signs her own reports and will not sign anybody else's.$t$)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, page_order = excluded.page_order,
+  heading = excluded.heading, content = excluded.content;
+insert into public.folder_pages (id, folder_id, page_order, heading, content)
+values ($t$0c2a0003-0000-4000-8000-000000000803$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 3,
+        $t$Medical, latest$t$,
+        $t$Last examination: September 8, 2026. Agency medical wing.
+
+Fitness: cleared. No restrictions.
+
+Nothing further on file.$t$)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, page_order = excluded.page_order,
+  heading = excluded.heading, content = excluded.content;
 delete from public.folder_pages
- where folder_id = $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid and page_order > 1;
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid and page_order > 3;
 insert into public.interview_questions (id, folder_id, sort_order, question, answer)
 values ($t$0c2a000d-0000-4000-8000-000000000801$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 1,
         $t$How was he shot?$t$,
@@ -1150,7 +1330,7 @@ delete from public.interview_replies
 delete from public.interview_questions
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid and sort_order > 3;
 
--- Menon, Ravi  (files/21-menon.md, 1 pages)
+-- Menon, Ravi  (files/21-menon.md, 3 pages)
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
@@ -1192,8 +1372,34 @@ Runs the Agency's own machines. Recovered console C-06 on Friday December 11.$t$
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
+insert into public.folder_pages (id, folder_id, page_order, heading, content)
+values ($t$0c2a0003-0000-4000-8000-000000000902$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 2,
+        $t$Staff summary$t$,
+        $t$MENON, Ravi · Chief Scientist, Information Technology.
+
+With the Agency since 2009. Runs the Agency's own machines, which is a
+different job from running operations against anybody else's.
+
+Clearance: Section. Status: active.
+
+Recovered console C-06 on Friday December 11, on a written order he keeps a
+copy of.$t$)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, page_order = excluded.page_order,
+  heading = excluded.heading, content = excluded.content;
+insert into public.folder_pages (id, folder_id, page_order, heading, content)
+values ($t$0c2a0003-0000-4000-8000-000000000903$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 3,
+        $t$Medical, latest$t$,
+        $t$Last examination: July 21, 2026. Agency medical wing.
+
+Fitness: cleared. Desk duties, which is all he has ever had.
+
+Nothing further on file.$t$)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, page_order = excluded.page_order,
+  heading = excluded.heading, content = excluded.content;
 delete from public.folder_pages
- where folder_id = $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid and page_order > 1;
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid and page_order > 3;
 insert into public.interview_questions (id, folder_id, sort_order, question, answer)
 values ($t$0c2a000d-0000-4000-8000-000000000901$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 1,
         $t$What did you pull off Director Cole's machine?$t$,
@@ -1248,7 +1454,7 @@ delete from public.interview_replies
 delete from public.interview_questions
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid and sort_order > 4;
 
--- Ruiz, Hector  (files/22-ruiz.md, 1 pages)
+-- Ruiz, Hector  (files/22-ruiz.md, 3 pages)
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
@@ -1289,8 +1495,33 @@ Four years in the job. Signs every weapon out, counts every weapon back in.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
+insert into public.folder_pages (id, folder_id, page_order, heading, content)
+values ($t$0c2a0003-0000-4000-8000-000000001002$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 2,
+        $t$Staff summary$t$,
+        $t$RUIZ, Hector · Sergeant, quartermaster of the strike-team armory.
+
+With the Agency since 2022. Eleven years' military service before that.
+
+Clearance: Section. Status: active.
+
+Signs every weapon out and counts every weapon back in. The book is his, and
+his name is on all of it except Thursday night.$t$)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, page_order = excluded.page_order,
+  heading = excluded.heading, content = excluded.content;
+insert into public.folder_pages (id, folder_id, page_order, heading, content)
+values ($t$0c2a0003-0000-4000-8000-000000001003$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 3,
+        $t$Medical, latest$t$,
+        $t$Last examination: August 30, 2026. Agency medical wing.
+
+Fitness: cleared. No restrictions.
+
+Nothing further on file.$t$)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, page_order = excluded.page_order,
+  heading = excluded.heading, content = excluded.content;
 delete from public.folder_pages
- where folder_id = $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid and page_order > 1;
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid and page_order > 3;
 insert into public.interview_questions (id, folder_id, sort_order, question, answer)
 values ($t$0c2a000d-0000-4000-8000-000000001001$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 1,
         $t$What went out on Thursday's raid?$t$,

@@ -28,6 +28,30 @@ Turned down consideration for the Directorate chair twice, in writing.
 
 No disciplinary record.
 
+## Page 2 — Personnel summary
+
+MORGAN, Victoria Anne · Head of Operations · Code 118
+
+With the Agency since 2000. In post nine years.
+
+Clearance: Directorate. Status: active.
+
+Four commendations. No disciplinary record, and no complaint on file against
+her in twenty-six years.
+
+Considered for the Directorate chair twice. Declined both times, in writing.
+
+## Page 3 — Medical, latest
+
+Last examination: October 14, 2026. Agency medical wing.
+
+Examining physician: J. Harlow, MD.
+
+Fitness: cleared. No restrictions, no duty limitations.
+
+FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
+verification.
+
 ## Interview
 
 Intro: She's already sitting down when you walk in. She doesn't bother getting up.
