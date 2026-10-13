@@ -20,5 +20,10 @@ public/vid*.zip
 
 # The case pack is source, not runtime: the seed SQL is run by hand against
 # Supabase and the props are printed, so neither belongs on a web server.
-docs
-supabase
+#
+# Both are anchored with a leading slash, and have to be. A bare `supabase`
+# matches a directory of that name at ANY depth, which takes src/lib/supabase
+# with it — the client and server helpers every page imports — and the build
+# fails on the machine with 34 unresolved modules while passing here.
+/docs
+/supabase
