@@ -259,13 +259,26 @@ the wrong decade. Headings are the template's.
 
 ## What it opens onto
 
-Berth 162, Terminal Island is the Yard — the Agency's own dock. The forgery
-was written to be found, and it is an address.
+**162 is not a place. It is a person.**
 
-The slide that fires on this lock has to do two things and nothing else: say
-that Berth 162 is the Yard, and send them there. It does not say what the
-forgery means, and it does not name anybody.
+Every head of the Agency carries a personnel code on the first page of their
+own file, and the files have been on the team's desk since arc five:
 
-> Open: who planted it. Hale calling his own people out to the right building
-> reads differently from the rat baiting them toward it, and the second is
-> better. Needs a decision before the Yard chapters are written.
+| | |
+| --- | --- |
+| 118 | Morgan, Victoria |
+| 149 | Carter, Daniel |
+| **162** | **Reed, Marcus** |
+| 173 | Cole, Ethan |
+| 205 | Blake, Adrian |
+
+The berth is only where the number is hidden. A team that reads 162 as an
+address gets a dock with nothing on it; a team that goes back to the files
+gets Marcus Reed, and Reed is the way into the armory.
+
+The slide that fires on this lock does one thing: it says the number is not an
+address. It does not open a file and it does not say whose code it is — the
+files are already theirs, and matching a three-digit number against five of
+them is a minute's work they should do themselves.
+
+> The forgery was planted to be found. Who planted it is open.

@@ -79,13 +79,39 @@ the menu until the first has been asked.
 23. He hands them a stack of newspaper cuttings. That is the first clue.
 
 **Not built:** the slides, and the lock. The cuttings themselves are written:
-six of them, five true and one forged, in `06-cuttings.md`. The forgery is an
-address, and the address is the Yard.
+six of them, five true and one forged, in `06-cuttings.md`. The forgery hides
+a number, and the number is a personnel code.
+
+## Arc 7 — The number, and the armory
+
+24. **Lock — the cuttings.** Five of them survive a search; one does not. The
+    forgery gives **162**.
+25. 162 is not an address. Every head's file carries a personnel code, and the
+    files have been theirs since arc five. 162 is **Marcus Reed**.
+26. Reed runs the armory. They ask for it, and a gun is missing.
+27. They put Reed in a room. He denies all of it.
+28. So they ask for the **armory logs**, and the logs carry a date: the gun
+    went out while **Daniel Carter was out of the country**.
+29. **The accusation opens.** A passport is seized, movement is checked, and a
+    full investigation is launched on whoever they name.
+30. **Carter is the answer. Reed is the trap** — he is the man every piece of
+    this points at, and he is the loud wrong one, exactly as he has been since
+    arc two.
+
+**Not built:** any of it. Needs the lock, the armory folder, the logs, the
+requests that release them, and the closing slides.
+
+> Open: why the gun left the armory under Carter's absence rather than his
+> presence — whether Carter timed it so the record would read as an alibi, or
+> whether Reed's signature is simply the only one on the book that night.
 
 ---
 
 ## What this changes
 
+- **Every interview is requested, at the desk.** The roster no longer hands a
+  team a room; they ask for one and the Agency answers. The cap is unchanged:
+  one person per arc, nobody twice, and the next arc buys a different name.
 - **Interviews are per arc, and the count varies.** Arc 4 is two; every other
   arc that offers one at all is one. The number belongs on the beat that opens
   the arc, not on the storyline.

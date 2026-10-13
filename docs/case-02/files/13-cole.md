@@ -20,6 +20,8 @@ by Friday night he knew somebody had been at his desk.
 
 COLE, Ethan Marsh. Director of Cyber Operations.
 
+Personnel code 173.
+
 Eight years in the job. Assigned workstation: C-06.
 
 Runs every operation the Agency mounts against somebody else's machines.
