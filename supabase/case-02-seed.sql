@@ -2677,7 +2677,9 @@ values ($t$0c2a0008-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0001-0000-4000-
 
 She is in the building until six and has asked that this not run long.
 
-Room 4.$t$,
+Room 4.
+
+Please proceed to the interview desk.$t$,
         $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000003$t$::uuid, 8)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
@@ -2698,7 +2700,9 @@ values ($t$0c2a0008-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0001-0000-4000-
 He is downstairs and has been told to wait. He has asked twice what this is
 about and has not been told.
 
-Room 2.$t$,
+Room 2.
+
+Please proceed to the interview desk.$t$,
         $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 9)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
@@ -2718,7 +2722,9 @@ values ($t$0c2a0008-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0001-0000-4000-
 
 He has moved two things to make room for you and wanted that passed on.
 
-Room 4.$t$,
+Room 4.
+
+Please proceed to the interview desk.$t$,
         $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 10)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
@@ -2739,7 +2745,9 @@ values ($t$0c2a0008-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0001-0000-4000-
 He is suspended, so he comes in as a visitor and goes out the same way. No
 badge, and somebody walks him to the door afterwards.
 
-Room 2.$t$,
+Room 2.
+
+Please proceed to the interview desk.$t$,
         $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 11)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
@@ -2759,7 +2767,9 @@ values ($t$0c2a0008-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0001-0000-4000-
 
 He was already waiting when we called down. He says he has the afternoon.
 
-Room 1.$t$,
+Room 1.
+
+Please proceed to the interview desk.$t$,
         $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 12)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
@@ -2779,7 +2789,9 @@ values ($t$0c2a0008-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0001-0000-4000-
 
 She will come up, and she will bring the report rather than talk around it.
 
-Room 1.$t$,
+Room 1.
+
+Please proceed to the interview desk.$t$,
         $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 13)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
@@ -2799,7 +2811,9 @@ values ($t$0c2a0008-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0001-0000-4000-
 
 He has fifteen minutes between two things and says that is plenty.
 
-Room 3.$t$,
+Room 3.
+
+Please proceed to the interview desk.$t$,
         $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 14)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
@@ -2820,7 +2834,9 @@ values ($t$0c2a0008-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0001-0000-4000-
 He asked whether he was in trouble. We told him we did not know, which is
 true.
 
-Room 3.$t$,
+Room 3.
+
+Please proceed to the interview desk.$t$,
         $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 15)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,

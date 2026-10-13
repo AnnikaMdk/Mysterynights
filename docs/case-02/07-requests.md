@@ -170,6 +170,8 @@ She is in the building until six and has asked that this not run long.
 
 Room 4.
 
+Please proceed to the interview desk.
+
 ## Request — Request an interview with Director Reed
 
 - **Answer:** granted
@@ -186,6 +188,8 @@ about and has not been told.
 
 Room 2.
 
+Please proceed to the interview desk.
+
 ## Request — Request an interview with Director Carter
 
 - **Answer:** granted
@@ -200,6 +204,8 @@ Scheduling, to the investigation team.
 He has moved two things to make room for you and wanted that passed on.
 
 Room 4.
+
+Please proceed to the interview desk.
 
 ## Request — Request an interview with Director Cole
 
@@ -217,6 +223,8 @@ badge, and somebody walks him to the door afterwards.
 
 Room 2.
 
+Please proceed to the interview desk.
+
 ## Request — Request an interview with Adrian Blake
 
 - **Answer:** granted
@@ -231,6 +239,8 @@ Scheduling, to the investigation team.
 He was already waiting when we called down. He says he has the afternoon.
 
 Room 1.
+
+Please proceed to the interview desk.
 
 ## Request — Request an interview with the forensic examiner
 
@@ -247,6 +257,8 @@ She will come up, and she will bring the report rather than talk around it.
 
 Room 1.
 
+Please proceed to the interview desk.
+
 ## Request — Request an interview with the chief scientist, IT
 
 - **Answer:** granted
@@ -261,6 +273,8 @@ Information Technology, to the investigation team.
 He has fifteen minutes between two things and says that is plenty.
 
 Room 3.
+
+Please proceed to the interview desk.
 
 ## Request — Request an interview with the armory sergeant
 
@@ -277,3 +291,6 @@ He asked whether he was in trouble. We told him we did not know, which is
 true.
 
 Room 3.
+
+Please proceed to the interview desk.
+

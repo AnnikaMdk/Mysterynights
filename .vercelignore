@@ -1,0 +1,24 @@
+# What never needs to reach a deployment.
+#
+# The CLI uploads the working directory, and this machine keeps half a
+# gigabyte of raw material in it — screen recordings, asset archives, the
+# build output. None of it is used at build time, and anything under public/
+# would be served to the open internet if it went up.
+
+.next
+node_modules
+
+# Raw material and archives.
+assets-src
+*.zip
+chat.txt
+
+# Recordings parked in public/ while editing.
+public/Screen Recording*.mp4
+public/*.mp4
+public/vid*.zip
+
+# The case pack is source, not runtime: the seed SQL is run by hand against
+# Supabase and the props are printed, so neither belongs on a web server.
+docs
+supabase
