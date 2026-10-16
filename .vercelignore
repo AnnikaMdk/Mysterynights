@@ -14,8 +14,14 @@ assets-src
 chat.txt
 
 # Recordings parked in public/ while editing.
+#
+# Named, not globbed. `public/*.mp4` took landing.mp4 with it — the corridor
+# footage behind the landing page, which every player sees before they sign
+# in — and the page shipped with a 404 where the video should be. A new
+# recording parked here needs a line; that is the cost of not breaking the
+# one video the site actually serves.
 public/Screen Recording*.mp4
-public/*.mp4
+public/animation-*.mp4
 public/vid*.zip
 
 # The case pack is source, not runtime: the seed SQL is run by hand against
