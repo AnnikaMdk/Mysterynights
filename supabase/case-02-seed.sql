@@ -2186,20 +2186,18 @@ on conflict (storyline_id) do update set
   culprit_folder_id = excluded.culprit_folder_id;
 
 -- 6. The slide deck, as beats -----------------------------------------
--- Slide 1: Welcome to The Agency  [approved]
+-- Slide 1: The building  [draft]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 1,
-        $t$Welcome to The Agency$t$,
-        $t$"Welcome, detectives."
+        $t$The building$t$,
+        $t$Your first morning in the building.
 
-"You have passed the first few rounds of tests and reached this far, and for that, I am proud of you all."
+You expected it to feel like an arrival. It feels like a bank.
 
-"Welcome to The Agency."
-
-"Your first task arrives tomorrow."$t$,
+Nobody is told anything on a first day. You are shown a desk and left at it.$t$,
         'start', null, null,
         false,
         false,
@@ -2212,20 +2210,18 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 2: The line goes silent  [approved]
+-- Slide 2: The call  [draft]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 2,
-        $t$The line goes silent$t$,
-        $t$The line goes silent.
+        $t$The call$t$,
+        $t$At nine, your terminal takes a message with no sender on it.
 
-The team manager comes up front.
+[ TEAM 14 · ROOM 2-C · NOW · THE TWO OF YOU ]
 
-"Everyone reports at seven a.m. sharp tomorrow."
-
-"Rest up. This is the last one you'll have."$t$,
+Nobody at the other desks looks up.$t$,
         'start', null, null,
         false,
         false,
@@ -2238,18 +2234,18 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 3: The next day  [approved]
+-- Slide 3: Room 2-C  [draft]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 3,
-        $t$The next day$t$,
-        $t$The next day.
+        $t$Room 2-C$t$,
+        $t$Three floors down. No name on the door.
 
-At your desk, a notification arrives without warning.
+Four people are standing inside it. Nobody is sitting.
 
-[ ALL ROOKIE TEAMS ON STANDBY. GATHER AT THE MAIN HALL ASAP. ]$t$,
+You have read about all four of them. You have met none of them.$t$,
         'start', null, null,
         false,
         false,
@@ -2262,20 +2258,18 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 4: The main hall  [approved]
+-- Slide 4: The four  [draft]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 4,
-        $t$The main hall$t$,
-        $t$The main hall, ten minutes past seven.
+        $t$The four$t$,
+        $t$Operations. Tactical. International. Cyber.
 
-Every rookie team in the building is standing.
+The four heads of the Agency, in a room with two rookies, with the door shut.
 
-At the front: Operations. Tactical. International. Cyber. The four heads of the Agency, side by side.
-
-The Head of Investigation steps forward, and the hall goes quiet.$t$,
+The Head of Investigation does the talking.$t$,
         'start', null, null,
         false,
         false,
@@ -2288,7 +2282,7 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 5: Find his location  [approved]
+-- Slide 5: Find his location  [draft]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
@@ -2322,14 +2316,18 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 6: Three days  [approved]
+-- Slide 6: The badge  [draft]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 6,
-        $t$Three days$t$,
-        $t$Your desk is awake before you reach it.
+        $t$The badge$t$,
+        $t$He puts a badge on the table and slides it across.
+
+"That opens every door in this building and most of the mouths. Use it."
+
+Back at your desk, the terminal is already awake.
 
 Three days of the President. Everything the Agency kept of him, up to the hour he went quiet.$t$,
         'start', null, null,
@@ -2456,7 +2454,7 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 11: One of four  [approved]
+-- Slide 11: One of four  [draft]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
@@ -2465,9 +2463,11 @@ values ($t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0001-0000-4000-
         $t$One of four$t$,
         $t$Now you are back at the Agency.
 
-The four heads have been pulled out of their work and brought in for questioning. They cannot be kept long.
+The four heads have been pulled out of their work. They are in the building and they cannot be kept long.
 
-[ INTERVIEW ROOMS ARE OPEN ]$t$,
+Nobody is brought to you. You ask for them, and the desk decides.
+
+[ ASK FOR AN INTERVIEW AT THE REQUEST DESK ]$t$,
         'ready', null, null,
         false,
         true,
@@ -2480,7 +2480,7 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 12: What was left on the console  [approved]
+-- Slide 12: What was left on the console  [draft]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
@@ -2493,9 +2493,11 @@ Dr. Ravi Menon is waiting in the corridor, a drive in his hand.
 
 "Director Cole's console. Nobody wiped it after the suspension. They want you to investigate."
 
-Behind him, a clerk from the medical wing sets a sealed case on your desk.
+Behind him, a clerk from Personnel waits to be spoken to, and goes away again when nobody speaks to her.
 
-Five files, released to the investigation team by order.$t$,
+"They do not send files down. You ask for a name, and they pull it."
+
+[ PERSONNEL FILES CAN BE REQUESTED ]$t$,
         'ready', null, null,
         false,
         false,

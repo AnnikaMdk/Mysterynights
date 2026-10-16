@@ -26,68 +26,62 @@ moment the IP opens.
 
 ---
 
-## Slide 1 — Welcome to The Agency
+## Slide 1 — The building
 
 - **Fires:** start
-- **Status:** approved
+- **Status:** draft
 
 ---
 
-"Welcome, detectives."
+Your first morning in the building.
 
-"You have passed the first few rounds of tests and reached this far, and for that, I am proud of you all."
+You expected it to feel like an arrival. It feels like a bank.
 
-"Welcome to The Agency."
+Nobody is told anything on a first day. You are shown a desk and left at it.
 
-"Your first task arrives tomorrow."
-
-## Slide 2 — The line goes silent
+## Slide 2 — The call
 
 - **Fires:** start
-- **Status:** approved
+- **Status:** draft
 
 ---
 
-The line goes silent.
+At nine, your terminal takes a message with no sender on it.
 
-The team manager comes up front.
+[ TEAM 14 · ROOM 2-C · NOW · THE TWO OF YOU ]
 
-"Everyone reports at seven a.m. sharp tomorrow."
+Nobody at the other desks looks up.
 
-"Rest up. This is the last one you'll have."
-
-## Slide 3 — The next day
+## Slide 3 — Room 2-C
 
 - **Fires:** start
-- **Status:** approved
+- **Status:** draft
 
 ---
 
-The next day.
+Three floors down. No name on the door.
 
-At your desk, a notification arrives without warning.
+Four people are standing inside it. Nobody is sitting.
 
-[ ALL ROOKIE TEAMS ON STANDBY. GATHER AT THE MAIN HALL ASAP. ]
+You have read about all four of them. You have met none of them.
 
-## Slide 4 — The main hall
+## Slide 4 — The four
 
 - **Fires:** start
-- **Status:** approved
+- **Status:** draft
 
 ---
 
-The main hall, ten minutes past seven.
+Operations. Tactical. International. Cyber.
 
-Every rookie team in the building is standing.
+The four heads of the Agency, in a room with two rookies, with the door shut.
 
-At the front: Operations. Tactical. International. Cyber. The four heads of the Agency, side by side.
-
-The Head of Investigation steps forward, and the hall goes quiet.
+The Head of Investigation does the talking.
 
 ## Slide 5 — Find his location
 
 - **Fires:** start
-- **Status:** approved
+- **Status:** draft
 
 ---
 
@@ -107,15 +101,19 @@ A pause, the length of a held breath.
 
 "Find his location."
 
-## Slide 6 — Three days
+## Slide 6 — The badge
 
 - **Fires:** start
 - **Releases:** Three days of the President · The trace
-- **Status:** approved
+- **Status:** draft
 
 ---
 
-Your desk is awake before you reach it.
+He puts a badge on the table and slides it across.
+
+"That opens every door in this building and most of the mouths. Use it."
+
+Back at your desk, the terminal is already awake.
 
 Three days of the President. Everything the Agency kept of him, up to the hour he went quiet.
 
@@ -193,21 +191,23 @@ Then he turns to you.
 - **Fires:** ready
 - **Turns the round:** yes
 - **Interviews:** 2
-- **Status:** approved
+- **Status:** draft
 
 ---
 
 Now you are back at the Agency.
 
-The four heads have been pulled out of their work and brought in for questioning. They cannot be kept long.
+The four heads have been pulled out of their work. They are in the building and they cannot be kept long.
 
-[ INTERVIEW ROOMS ARE OPEN ]
+Nobody is brought to you. You ask for them, and the desk decides.
+
+[ ASK FOR AN INTERVIEW AT THE REQUEST DESK ]
 
 ## Slide 12 — What was left on the console
 
 - **Fires:** ready
 - **Releases:** Console C-06
-- **Status:** approved
+- **Status:** draft
 
 ---
 
@@ -217,9 +217,11 @@ Dr. Ravi Menon is waiting in the corridor, a drive in his hand.
 
 "Director Cole's console. Nobody wiped it after the suspension. They want you to investigate."
 
-Behind him, a clerk from the medical wing sets a sealed case on your desk.
+Behind him, a clerk from Personnel waits to be spoken to, and goes away again when nobody speaks to her.
 
-Five files, released to the investigation team by order.
+"They do not send files down. You ask for a name, and they pull it."
+
+[ PERSONNEL FILES CAN BE REQUESTED ]
 
 ## Slide 13 — Two Hundred Miles
 
