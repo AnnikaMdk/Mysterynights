@@ -5,7 +5,6 @@ import Link from "next/link";
 import SettingsMenu from "@/components/SettingsMenu";
 import Notebook from "@/components/Notebook";
 import StoryBeats from "@/components/StoryBeats";
-import DeskReady from "@/components/DeskReady";
 import CyberRecord from "./CyberRecord";
 import CyberScene from "./CyberScene";
 import CyberCipher from "./CyberCipher";
@@ -170,12 +169,6 @@ export default function CyberDesk({
                 className="rounded border border-[var(--th-line)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-text-dim)] transition-all hover:border-[var(--th-thread)] hover:text-[var(--th-thread)]"
               >
                 REQUEST DESK ›
-              </Link>
-              <Link
-                href="/pinboard"
-                className="rounded border border-[var(--th-accent)] bg-[var(--th-glow)] px-4 py-1.5 text-xs font-bold tracking-wider text-[var(--th-accent)] shadow-[0_0_12px_var(--th-glow)] transition-all hover:bg-[var(--th-accent)] hover:text-[var(--th-night)]"
-              >
-                PINBOARD RECON ›
               </Link>
             </div>
           </div>
@@ -448,8 +441,6 @@ export default function CyberDesk({
             </div>
           )}
 
-          {/* Self-running case progression button */}
-          {!busy && <DeskReady />}
         </section>
 
         {/* No onPin: here the drawer is for reading what you have been given.

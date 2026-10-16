@@ -28,7 +28,6 @@ export default function SettingsMenu() {
     ...(session
       ? [
           { href: "/table", label: "THE TABLE" },
-          { href: "/pinboard", label: "THE PINBOARD" },
         ]
       : [{ href: "/storylines", label: "PICK OR JOIN A CASE" }]),
     { href: "/profile", label: "YOUR PROFILE" },

@@ -47,6 +47,11 @@ export type Session = {
   accusation_stage: AccusationStage;
   /** The case releases its own beats and needs no game manager. */
   auto_run: boolean;
+  /**
+   * How many times the manager has pressed RUN NEXT. A 'ready' beat fires on
+   * the room's hands, or on a banked press for a stuck room — schema-v36.
+   */
+  beats_released: number;
   created_by: string | null;
   created_at: string;
 };
@@ -59,7 +64,8 @@ export type BeatTrigger =
   | "accusation_revealed"
   // Added to the database by schema-v10 and never added here, so any code
   // reading a 'ready' beat's trigger_kind was being told a value it had been
-  // promised could not exist.
+  // promised could not exist. Since schema-v36: the whole room pressing
+  // READY, or the manager pressing RUN NEXT for a stuck room.
   | "ready";
 
 /**

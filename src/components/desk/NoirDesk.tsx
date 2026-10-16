@@ -11,7 +11,6 @@ import DeskLock from "@/components/DeskLock";
 import DeskDevice from "@/components/DeskDevice";
 import DeskAccusation from "@/components/DeskAccusation";
 import DeskNotepad from "@/components/DeskNotepad";
-import DeskReady from "@/components/DeskReady";
 import EvidenceDrawer from "@/components/EvidenceDrawer";
 import type { DeskItem } from "@/lib/types";
 import type { DeskProps } from "@/components/desk/types";
@@ -110,9 +109,6 @@ export default function NoirDesk({
             </Link>
             <Link href="/scoreboard" className="btn btn-ghost btn-sm">
               STANDINGS
-            </Link>
-            <Link href="/pinboard" className="btn btn-primary">
-              PINBOARD ›
             </Link>
           </div>
         </header>
@@ -217,9 +213,6 @@ export default function NoirDesk({
           </div>
         )}
 
-        {/* Only ever shown on a case that runs itself. This is the thing that
-            moves it along, in place of a manager reaching for a switch. */}
-        {!busy && <DeskReady />}
       </div>
 
       {/* No onPin: on the desk the drawer is for reading what you have been

@@ -5,8 +5,17 @@ import type { StorylineBeat } from "@/lib/types";
 
 export type BeatCardProps = {
   beat: StorylineBeat;
-  remaining: number;
-  onDismiss: () => void;
+  /** 1-based place of this slide in the deck the room has had so far. */
+  position: number;
+  total: number;
+  onNext: () => void;
+  /** Absent on the first slide. */
+  onBack?: () => void;
+  onClose: () => void;
+  /** NEXT on the last slide is asking for the one after it. */
+  busy: boolean;
+  /** NEXT on the last slide found nothing more yet. */
+  nothingYet: boolean;
 };
 
 /**
@@ -15,16 +24,32 @@ export type BeatCardProps = {
  */
 export default function CyberBeatCard({
   beat,
-  remaining,
-  onDismiss,
+  position,
+  total,
+  onNext,
+  onBack,
+  onClose,
+  busy,
+  nothingYet,
 }: BeatCardProps) {
-  const dismissButtonRef = useRef<HTMLButtonElement>(null);
+  const nextButtonRef = useRef<HTMLButtonElement>(null);
   const isAccusation = beat.opens_accusation;
 
-  // Move focus directly to dismiss button so operatives can acknowledge via keyboard
+  // Focus NEXT so the deck can be clicked through from the keyboard.
   useEffect(() => {
-    dismissButtonRef.current?.focus();
-  }, [beat.id]);
+    nextButtonRef.current?.focus();
+  }, [beat.id, nothingYet]);
+
+  // Arrow keys, as in a presentation.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "ArrowRight" && !nothingYet) onNext();
+      if (e.key === "ArrowLeft" && onBack) onBack();
+      if (e.key === "Escape") onClose();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onNext, onBack, onClose, nothingYet]);
 
   return (
     <div
@@ -101,20 +126,19 @@ export default function CyberBeatCard({
             </div>
 
             {/* Slide deck position telemetry */}
-            <div className="flex items-center gap-2 text-[var(--th-text-faint)]">
-              <span>DECK POS: 01</span>
-              <span>|</span>
-              <span
-                className={
-                  remaining > 0
-                    ? isAccusation
-                      ? "font-bold text-[var(--th-danger)]"
-                      : "font-bold text-[var(--th-accent)]"
-                    : "text-[var(--th-text-dim)]"
-                }
-              >
-                {remaining > 0 ? `+${remaining} QUEUED` : "TERMINAL SLIDE"}
+            <div className="flex items-center gap-3 text-[var(--th-text-faint)]">
+              <span>
+                SLIDE {String(position).padStart(2, "0")} /{" "}
+                {String(total).padStart(2, "0")}
               </span>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close the slides and return to the desk"
+                className="text-[var(--th-text-dim)] transition hover:text-[var(--th-accent)]"
+              >
+                ✕
+              </button>
             </div>
           </div>
 
@@ -169,34 +193,34 @@ export default function CyberBeatCard({
 
         {/* Pinned action footer with dismiss button */}
         <footer className="relative z-20 shrink-0 border-t border-[var(--th-line)] bg-[var(--th-night-soft)]/90 px-5 py-4 sm:px-7 sm:py-5">
+          {nothingYet && (
+            <p className="mb-3 text-[10px] leading-relaxed tracking-[0.18em] text-[var(--th-text-dim)]">
+              THERE ARE NO FURTHER SLIDES AT PRESENT; THE NEXT ONE WILL OPEN BY
+              ITSELF WHEN IT ARRIVES.
+            </p>
+          )}
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-[9px] tracking-widest text-[var(--th-text-faint)]">
-              <span
-                aria-hidden="true"
-                className={`inline-block h-1.5 w-1.5 rounded-full ${
-                  isAccusation ? "bg-[var(--th-danger)]" : "bg-[var(--th-thread)]"
-                }`}
-              />
-              <span>TRANSMISSION BUFFER CLEARED FOR DESK EXECUTION</span>
-            </div>
+            <button
+              type="button"
+              onClick={onBack}
+              disabled={!onBack}
+              className="inline-flex items-center justify-center rounded border border-[var(--th-line)] px-4 py-2.5 text-xs font-bold tracking-[0.2em] text-[var(--th-text-dim)] transition hover:border-[var(--th-thread)] hover:text-[var(--th-thread)] disabled:cursor-default disabled:opacity-30 disabled:hover:border-[var(--th-line)] disabled:hover:text-[var(--th-text-dim)]"
+            >
+              ‹ BACK
+            </button>
 
             <button
-              ref={dismissButtonRef}
+              ref={nextButtonRef}
               type="button"
-              onClick={onDismiss}
-              className={`inline-flex items-center justify-center gap-2 rounded border px-5 py-2.5 text-xs font-bold tracking-[0.2em] transition duration-200 focus:outline-none focus:ring-1 ${
+              onClick={nothingYet ? onClose : onNext}
+              disabled={busy}
+              className={`inline-flex items-center justify-center gap-2 rounded border px-5 py-2.5 text-xs font-bold tracking-[0.2em] transition duration-200 focus:outline-none focus:ring-1 disabled:opacity-50 ${
                 isAccusation
                   ? "border-[var(--th-danger)] bg-[var(--th-danger)] text-[var(--th-night)] shadow-[0_0_20px_var(--th-glow-danger)] hover:bg-[var(--th-night)] hover:text-[var(--th-danger)] focus:ring-[var(--th-danger)]"
                   : "border-[var(--th-accent)] bg-[var(--th-accent)]/10 text-[var(--th-accent)] shadow-[0_0_16px_var(--th-glow)] hover:bg-[var(--th-accent)] hover:text-[var(--th-night)] focus:ring-[var(--th-accent)]"
               }`}
             >
-              {isAccusation
-                ? remaining > 0
-                  ? `CONFIRM DIRECTIVE (${remaining} QUEUED) ›`
-                  : "CONFIRM DIRECTIVE // ENTER ACCUSATION ›"
-                : remaining > 0
-                  ? `ACKNOWLEDGE BRIEFING (${remaining} QUEUED) ›`
-                  : "ACKNOWLEDGE & PROCEED ›"}
+              {busy ? "…" : nothingYet ? "TO THE DESK ›" : "NEXT ›"}
             </button>
           </div>
         </footer>

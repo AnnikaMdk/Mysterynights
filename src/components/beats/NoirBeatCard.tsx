@@ -1,13 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { StorylineBeat } from "@/lib/types";
-
-export type BeatCardProps = {
-  beat: StorylineBeat;
-  remaining: number;
-  onDismiss: () => void;
-};
+import type { BeatCardProps } from "@/components/beats/CyberBeatCard";
 
 /**
  * The 1947 aged paper story beat card.
@@ -15,15 +9,29 @@ export type BeatCardProps = {
  */
 export default function NoirBeatCard({
   beat,
-  remaining,
-  onDismiss,
+  position,
+  total,
+  onNext,
+  onBack,
+  onClose,
+  busy,
+  nothingYet,
 }: BeatCardProps) {
-  const dismissButtonRef = useRef<HTMLButtonElement>(null);
+  const nextButtonRef = useRef<HTMLButtonElement>(null);
 
-  // Automatically focus dismiss button on appearance so keyboard users can proceed immediately
   useEffect(() => {
-    dismissButtonRef.current?.focus();
-  }, [beat.id]);
+    nextButtonRef.current?.focus();
+  }, [beat.id, nothingYet]);
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "ArrowRight" && !nothingYet) onNext();
+      if (e.key === "ArrowLeft" && onBack) onBack();
+      if (e.key === "Escape") onClose();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onNext, onBack, onClose, nothingYet]);
 
   return (
     <div
@@ -40,6 +48,8 @@ export default function NoirBeatCard({
           {/* Eyebrow */}
           <p className="typewriter shrink-0 text-[9px] tracking-[0.3em] text-[var(--th-label)]">
             {beat.opens_accusation ? "THE ROOM IS ASKED" : "THE CASE MOVES"}
+            {" · "}
+            {position} OF {total}
           </p>
 
           {/* Heading */}
@@ -58,16 +68,27 @@ export default function NoirBeatCard({
           {/* Action footer pinned at bottom */}
           <div className="mt-7 flex shrink-0 flex-wrap items-center gap-3">
             <button
-              ref={dismissButtonRef}
               type="button"
-              onClick={onDismiss}
+              onClick={onBack}
+              disabled={!onBack}
+              className="btn btn-ghost disabled:opacity-30"
+            >
+              ‹ BACK
+            </button>
+            <button
+              ref={nextButtonRef}
+              type="button"
+              onClick={nothingYet ? onClose : onNext}
+              disabled={busy}
               className="btn btn-primary"
             >
-              {remaining > 0 ? `GO ON (${remaining} MORE)` : "GO ON"}
+              {busy ? "…" : nothingYet ? "TO THE DESK" : "GO ON"}
             </button>
-            <span className="typewriter text-[9px] tracking-[0.14em] text-[var(--th-label)]">
-              WHATEVER CAME WITH THIS IS ON YOUR DESK
-            </span>
+            {nothingYet && (
+              <span className="typewriter text-[9px] tracking-[0.14em] text-[var(--th-label)]">
+                NOTHING MORE YET
+              </span>
+            )}
           </div>
         </div>
       </div>

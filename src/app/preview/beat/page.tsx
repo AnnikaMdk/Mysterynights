@@ -138,8 +138,13 @@ export default function BeatPreviewPage() {
         <div className={style === "noir" ? "paper-noir" : undefined}>
           <Card
             beat={beat}
-            remaining={remaining}
-            onDismiss={() => setShowing(false)}
+            position={1}
+            total={remaining + 1}
+            onNext={() => setShowing(false)}
+            onBack={remaining > 0 ? () => {} : undefined}
+            onClose={() => setShowing(false)}
+            busy={false}
+            nothingYet={false}
           />
         </div>
       )}

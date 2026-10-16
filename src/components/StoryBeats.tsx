@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import { useSession } from "@/components/SessionProvider";
 import { useSettings } from "@/lib/settings";
@@ -11,22 +11,41 @@ import { playSfx, SFX } from "@/lib/sfx";
 import type { StorylineBeat } from "@/lib/types";
 
 /**
- * The night, running itself.
+ * The slides, as a deck each player clicks through on their own laptop.
  *
- * Two jobs. It asks the database now and then whether the case has moved on —
- * advance_session() decides that for itself from the clock and the lock
- * progress, so nothing here can bring a beat forward by asking harder. And it
- * shows what landed, once, as a card on the desk.
+ * Nothing shows until the player presses START on the desk; then the deck
+ * opens at slide 1, and NEXT and BACK move through every slide the room has
+ * had. NEXT on the last one asks for the slide after it (next_slide() in
+ * schema-v37), which lands only if that slide waits on 'ready'. A slide that
+ * waits on a lock is not skipped: the player is told there is nothing more
+ * yet and goes back to the desk. A slide that lands later — a solved lock, or
+ * the other player pressing NEXT first — opens the deck at that slide.
  *
- * Which beats *this* player has read is kept in localStorage rather than a
- * table: it's a display concern, everyone on the case gets the same beats, and
- * somebody joining an hour late should not be handed nine slides in a row.
+ * Which slides *this* player has read is kept in localStorage rather than a
+ * table: it's a display concern, and it only decides what pushes the deck
+ * open. BACK can always reach every slide the room has had.
  */
 
-/** Slow. The triggers are minutes apart, and the desk updates over Realtime. */
-const POLL_MS = 25_000;
+/**
+ * A backstop, not a heartbeat.
+ *
+ * This used to be 25s, which at a table of eight is nothing and in a hall of
+ * seventy is around a hundred and seventy calls a minute — and
+ * advance_session() is not a cheap read.
+ *
+ * Nothing a player can see waits for this now. A solved lock fires its slide
+ * from a database trigger, the opening slides fire when the case opens, and a
+ * 'ready' slide fires when a player presses NEXT. What is left for the poll
+ * is the two kinds of slide that have nothing to announce them — 'elapsed',
+ * which only a clock can notice, and 'accusation_revealed' — so it stays,
+ * slowly, rather than letting a slide silently never land. Falling Star uses
+ * neither.
+ */
+const POLL_MS = 180_000;
 
 const seenKey = (playerId: string) => `mn.beats.seen.v1.${playerId}`;
+const startedKey = (playerId: string, sessionId: string) =>
+  `mn.deck.started.v1.${playerId}.${sessionId}`;
 
 function readSeen(playerId: string): Set<string> {
   try {
@@ -38,21 +57,58 @@ function readSeen(playerId: string): Set<string> {
   }
 }
 
+function writeSeen(playerId: string, seen: Set<string>) {
+  try {
+    window.localStorage.setItem(seenKey(playerId), JSON.stringify([...seen]));
+  } catch {
+    /* private mode — a slide may push open twice, which is survivable */
+  }
+}
+
+function readStarted(playerId: string, sessionId: string): boolean {
+  try {
+    return window.localStorage.getItem(startedKey(playerId, sessionId)) === "1";
+  } catch {
+    return false;
+  }
+}
+
 export default function StoryBeats() {
   const { player, session } = useSession();
   const { settings } = useSettings();
   const { theme } = useTheme();
 
-  const [queue, setQueue] = useState<StorylineBeat[]>([]);
-  const [ready, setReady] = useState(false);
+  const [beats, setBeats] = useState<StorylineBeat[]>([]);
+  const [loaded, setLoaded] = useState(false);
+  const [started, setStarted] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [index, setIndex] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [nothingYet, setNothingYet] = useState(false);
 
   const sessionId = session?.id ?? null;
   const playerId = player?.id ?? null;
   const autoRun = session?.auto_run ?? false;
+  const caseOpen = session?.status === "open";
 
-  /** Everything this case has had, minus what this player has already read. */
-  const refresh = useCallback(async () => {
+  // Read inside refresh() without making it a dependency of the polling.
+  const startedRef = useRef(false);
+  const openRef = useRef(false);
+  useEffect(() => {
+    startedRef.current = started;
+    openRef.current = open;
+  }, [started, open]);
+
+  useEffect(() => {
     if (!sessionId || !playerId) return;
+    void Promise.resolve().then(() =>
+      setStarted(readStarted(playerId, sessionId)),
+    );
+  }, [sessionId, playerId]);
+
+  /** Every slide the room has had, in deck order. */
+  const refresh = useCallback(async (): Promise<StorylineBeat[] | null> => {
+    if (!sessionId || !playerId) return null;
 
     const { data, error } = await supabase
       .from("session_beats")
@@ -60,21 +116,32 @@ export default function StoryBeats() {
       .eq("session_id", sessionId)
       .order("fired_at");
 
-    if (error || !data) return;
+    if (error || !data) return null;
 
-    const seen = readSeen(playerId);
-    const beats = (data as unknown as { beat: StorylineBeat | null }[])
+    const all = (data as unknown as { beat: StorylineBeat | null }[])
       .map((r) => r.beat)
       .filter((b): b is StorylineBeat => Boolean(b))
-      .filter((b) => !seen.has(b.id))
       .sort((a, b) => a.sort_order - b.sort_order);
 
-    setQueue(beats);
-    setReady(true);
+    setBeats(all);
+    setLoaded(true);
+
+    // Something new landed for a player who has already started: open the
+    // deck at the first slide they have not read.
+    if (startedRef.current && !openRef.current) {
+      const seen = readSeen(playerId);
+      const first = all.findIndex((b) => !seen.has(b.id));
+      if (first >= 0) {
+        setIndex(first);
+        setNothingYet(false);
+        setOpen(true);
+      }
+    }
+
+    return all;
   }, [sessionId, playerId]);
 
-  // Ask whether the case has moved on. Cheap, idempotent, and the only thing
-  // that makes a manager-free night advance at all.
+  // The backstop for slides nothing announces. See POLL_MS.
   const advance = useCallback(async () => {
     if (!sessionId || !autoRun) return;
     const { error } = await supabase.rpc("advance_session", {
@@ -99,8 +166,7 @@ export default function StoryBeats() {
 
     const timer = window.setInterval(tick, POLL_MS);
 
-    // A beat fired by somebody else's poll should reach this screen at once,
-    // rather than waiting out the rest of our own interval.
+    // A slide landed by somebody else should reach this screen at once.
     const channel = supabase
       .channel(`beats:${sessionId}`)
       .on(
@@ -122,48 +188,120 @@ export default function StoryBeats() {
     };
   }, [sessionId, playerId, advance, refresh]);
 
-  const current = queue[0] ?? null;
+  const current = open ? (beats[index] ?? null) : null;
 
-  // The paper landing is worth hearing, and it's the same sheet of paper the
-  // dossier uses.
+  // Mark what is on screen as read, so a slide only ever pushes open once.
+  useEffect(() => {
+    if (!current || !playerId) return;
+    const seen = readSeen(playerId);
+    if (seen.has(current.id)) return;
+    seen.add(current.id);
+    writeSeen(playerId, seen);
+  }, [current, playerId]);
+
+  // The paper landing is worth hearing.
   useEffect(() => {
     if (current && settings.sfx) playSfx(SFX.pageFlip, settings.volume);
   }, [current, settings.sfx, settings.volume]);
 
-  function dismiss() {
-    if (!current || !playerId) return;
-    const seen = readSeen(playerId);
-    seen.add(current.id);
+  function start() {
+    if (!sessionId || !playerId) return;
     try {
-      window.localStorage.setItem(
-        seenKey(playerId),
-        JSON.stringify([...seen]),
-      );
+      window.localStorage.setItem(startedKey(playerId, sessionId), "1");
     } catch {
-      /* private mode — they'll see it again, which is survivable */
+      /* they will be shown START again after a reload; harmless */
     }
-    setQueue((q) => q.slice(1));
+    setStarted(true);
+    setIndex(0);
+    setNothingYet(false);
+    setOpen(true);
   }
 
-  if (!ready || !current) return null;
+  function reopen() {
+    setIndex(Math.max(0, beats.length - 1));
+    setNothingYet(false);
+    setOpen(true);
+  }
+
+  function back() {
+    setNothingYet(false);
+    setIndex((i) => Math.max(0, i - 1));
+  }
+
+  async function next() {
+    if (index < beats.length - 1) {
+      setIndex(index + 1);
+      return;
+    }
+
+    // The last slide the room has had. Ask for the one after it.
+    if (!sessionId || !current || busy) return;
+    setBusy(true);
+    const { error } = await supabase.rpc("next_slide", {
+      p_session_id: sessionId,
+      p_after_beat: current.id,
+    });
+
+    if (error) {
+      setBusy(false);
+      console.error("[mn] could not move to the next slide:", error.message);
+      return;
+    }
+
+    // Read the deck back rather than trusting the count: if the other player
+    // pressed first, this press landed nothing but there is still a slide to
+    // step on to.
+    const all = await refresh();
+    setBusy(false);
+    const at = all?.findIndex((b) => b.id === current.id) ?? -1;
+    if (all && at >= 0 && at < all.length - 1) {
+      setIndex(at + 1);
+    } else {
+      setNothingYet(true);
+    }
+  }
+
+  function close() {
+    setNothingYet(false);
+    setOpen(false);
+  }
+
+  if (!loaded || !caseOpen || beats.length === 0) return null;
+
+  // Closed: the desk shows START, or a way back into the deck.
+  if (!current) {
+    return (
+      <button
+        type="button"
+        onClick={started ? reopen : start}
+        className={`fixed bottom-5 left-4 z-[60] sm:left-5 ${
+          started ? "btn btn-ghost btn-sm" : "btn btn-go"
+        }`}
+      >
+        {started ? "SLIDES" : "START"}
+      </button>
+    );
+  }
 
   /**
-   * Which card, not whether. Everything above this line — the polling, the
-   * queue, the record of what this player has already read, the sound — is
-   * the same in both worlds, and a beat that behaved differently depending on
-   * the theme would be a second copy of the rules about what the night does.
+   * Which card, not whether. Everything above this line is the same in both
+   * worlds, and a deck that behaved differently depending on the theme would
+   * be a second copy of the rules about what the night does.
    */
+  const props = {
+    beat: current,
+    position: index + 1,
+    total: beats.length,
+    onNext: next,
+    onBack: index > 0 ? back : undefined,
+    onClose: close,
+    busy,
+    nothingYet,
+  };
+
   return theme === "cyber_cia" ? (
-    <CyberBeatCard
-      beat={current}
-      remaining={queue.length - 1}
-      onDismiss={dismiss}
-    />
+    <CyberBeatCard {...props} />
   ) : (
-    <NoirBeatCard
-      beat={current}
-      remaining={queue.length - 1}
-      onDismiss={dismiss}
-    />
+    <NoirBeatCard {...props} />
   );
 }

@@ -1,80 +1,18 @@
-"use client";
+import { redirect } from "next/navigation";
 
-import Link from "next/link";
-import { useState } from "react";
-import PinBoard from "@/components/PinBoard";
-import SettingsMenu from "@/components/SettingsMenu";
-import Notebook from "@/components/Notebook";
-import StoryBeats from "@/components/StoryBeats";
-import { useSession } from "@/components/SessionProvider";
-
+/**
+ * The pinboard is off.
+ *
+ * It put every player on one realtime channel with presence tracking, and
+ * presence is fan-out: one person picking up a pin cost a message to every
+ * other person at the table. That is fine at eight players and falls over
+ * well before seventy.
+ *
+ * The board itself is still in src/components/PinBoard.tsx and the page that
+ * showed it is page.tsx.disabled beside this file. To put it back: restore
+ * that file over this one, and restore the links in desk/CyberDesk.tsx,
+ * desk/NoirDesk.tsx and SettingsMenu.tsx.
+ */
 export default function PinboardPage() {
-  const { player, session, user, loading } = useSession();
-  const [copied, setCopied] = useState(false);
-
-  async function copyCode() {
-    if (!session) return;
-    try {
-      await navigator.clipboard.writeText(session.join_code);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // clipboard blocked — the code is on screen anyway
-    }
-  }
-
-  return (
-    <main className="flex h-[100dvh] flex-col bg-[#0d0b09]">
-      <SettingsMenu />
-      <Notebook />
-      <StoryBeats />
-
-      <header className="flex flex-wrap items-center justify-between gap-3 px-4 pt-4 pr-16 sm:px-5 sm:pr-20">
-        <Link
-          href="/table"
-          className="typewriter text-[11px] tracking-[0.2em] text-[var(--th-mute-warm)] transition hover:text-[var(--th-brass-lit)]"
-        >
-          ‹ BACK TO THE TABLE
-        </Link>
-
-        <div className="flex items-center gap-3">
-          {session && (
-            <button
-              type="button"
-              onClick={copyCode}
-              title="Share this code so others can join your board"
-              className="btn btn-ghost btn-sm"
-            >
-              {copied ? "COPIED" : `CODE ${session.join_code}`}
-            </button>
-          )}
-          <h1 className="typewriter text-[11px] tracking-[0.22em] text-[var(--th-text-bright)] sm:text-sm">
-            THE PINBOARD
-          </h1>
-        </div>
-      </header>
-
-      <div className="mt-3 min-h-0 flex-1">
-        {loading ? (
-          <p className="typewriter mt-20 text-center text-xs tracking-[0.3em] text-[var(--th-mute)]">
-            CHECKING YOUR BADGE…
-          </p>
-        ) : player && session && user ? (
-          <PinBoard player={player} session={session} userId={user.id} />
-        ) : (
-          <div className="mt-20 text-center">
-            <p className="typewriter text-xs tracking-[0.24em] text-[var(--th-mute)]">
-              YOU&apos;RE NOT ON A CASE YET.
-            </p>
-            <Link
-              href="/storylines"
-              className="btn btn-primary mt-4"
-            >
-              PICK ONE
-            </Link>
-          </div>
-        )}
-      </div>
-    </main>
-  );
+  redirect("/table");
 }

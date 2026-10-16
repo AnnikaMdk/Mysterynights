@@ -33,6 +33,35 @@ export default function SessionsPanel() {
   const [folders, setFolders] = useState<Folder[]>([]);
   const [plans, setPlans] = useState<FloorPlan[]>([]);
 
+  // What the last press of RUN NEXT did, per room, shown for a moment.
+  const [ran, setRan] = useState<Record<string, "LANDED" | "BANKED">>({});
+  // How many in each open room have pressed READY, so a stuck room shows.
+  const [readiness, setReadiness] = useState<
+    Record<string, { ready: number; players: number }>
+  >({});
+
+  const loadReadiness = useCallback(async () => {
+    const { data, error } = await supabase.rpc("room_readiness");
+    if (error) return; // before schema-v36 there is nothing to show
+    const next: Record<string, { ready: number; players: number }> = {};
+    for (const r of (data ?? []) as {
+      session_id: string;
+      ready: number;
+      players: number;
+    }[]) {
+      next[r.session_id] = { ready: r.ready, players: r.players };
+    }
+    setReadiness(next);
+  }, []);
+
+  // One manager's screen, so a short poll is cheap: it is what tells you
+  // which of thirty-five rooms is sitting on one pair of hands.
+  useEffect(() => {
+    void Promise.resolve().then(loadReadiness);
+    const t = window.setInterval(() => void loadReadiness(), 10_000);
+    return () => window.clearInterval(t);
+  }, [loadReadiness]);
+
   const [folderAccess, setFolderAccess] = useState<Set<string>>(new Set());
   const [folderPersonal, setFolderPersonal] = useState<Set<string>>(new Set());
   const [planAccess, setPlanAccess] = useState<Set<string>>(new Set());
@@ -505,6 +534,43 @@ export default function SessionsPanel() {
   }
 
   /**
+   * Push a stuck room on to its next waiting slide.
+   *
+   * A 'ready' slide fires by itself once both players press READY. This is
+   * for the room where one of them has walked off and never will.
+   *
+   * A press that lands before the room has reached a waiting slide is banked,
+   * not lost, and the next one to come up claims it.
+   */
+  async function runNextBeat(session: Session) {
+    const { data, error } = await supabase.rpc("release_next_beat", {
+      p_session_id: session.id,
+    });
+
+    if (error) {
+      setError(error.message);
+      return;
+    }
+
+    setRan((prev) => ({
+      ...prev,
+      [session.id]: (data as number) > 0 ? "LANDED" : "BANKED",
+    }));
+    window.setTimeout(
+      () =>
+        setRan((prev) => {
+          const next = { ...prev };
+          delete next[session.id];
+          return next;
+        }),
+      2200,
+    );
+
+    load();
+    void loadReadiness();
+  }
+
+  /**
    * Hand the case over to itself, or take it back.
    *
    * Switching it on advances immediately rather than leaving the table on an
@@ -564,6 +630,15 @@ export default function SessionsPanel() {
       setError(error.message);
       return;
     }
+
+    // restart_session clears session_beats, so the count of presses already
+    // answered falls to zero on its own. The banked count has to come down
+    // with it, or a replayed room runs its waiting slides off unpressed.
+    const { error: pressError } = await supabase.rpc("clear_beat_presses", {
+      p_session_id: session.id,
+    });
+    if (pressError) setError(pressError.message);
+
     load();
   }
 
@@ -947,6 +1022,46 @@ export default function SessionsPanel() {
                   >
                     RESTART
                   </button>
+
+                  {/* The slides that wait for you. Only useful once the
+                      case is actually running. */}
+                  {session.status === "open" && (
+                    <span className="flex items-center gap-1.5">
+                      {readiness[session.id] && (
+                        <span
+                          className={`typewriter text-[9px] tracking-[0.14em] ${
+                            readiness[session.id].players > 0 &&
+                            readiness[session.id].ready >=
+                              readiness[session.id].players
+                              ? "text-[var(--th-ok)]"
+                              : "text-[var(--th-mute-warm)]"
+                          }`}
+                        >
+                          {readiness[session.id].ready}/
+                          {readiness[session.id].players} READY
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => runNextBeat(session)}
+                        title="Push this room on to its next waiting slide, for when one player has gone and will not press READY. If no slide is waiting yet, the press is kept and the next one takes it."
+                        className="btn btn-go btn-sm"
+                      >
+                        RUN NEXT ›
+                      </button>
+                      {ran[session.id] && (
+                        <span
+                          className={`typewriter text-[9px] tracking-[0.14em] ${
+                            ran[session.id] === "LANDED"
+                              ? "text-[var(--th-ok)]"
+                              : "text-[var(--th-mute-warm)]"
+                          }`}
+                        >
+                          {ran[session.id] === "LANDED" ? "LANDED" : "KEPT"}
+                        </span>
+                      )}
+                    </span>
+                  )}
 
                   {/* The run of the night, in the order it happens: the room
                       fills, you start it, you hold it at the break, you let
