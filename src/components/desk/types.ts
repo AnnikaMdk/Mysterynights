@@ -21,6 +21,13 @@ export type DeskProps = {
   openedDevices: Set<string>;
   /** Ids that landed just now over Realtime, for an arrival cue. */
   justArrived: Set<string>;
+  /**
+   * Slides this room has had that this player has not read yet.
+   *
+   * While it is above zero the desk holds everything back: the files for an
+   * arc are not supposed to be readable before the arc is.
+   */
+  briefingUnread: number;
   stage: AccusationStage;
   /** Whether this player has filed their accusation. */
   filed: boolean;

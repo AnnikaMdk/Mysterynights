@@ -8,6 +8,7 @@ import { useTheme } from "@/components/ThemeProvider";
 import NoirDesk from "@/components/desk/NoirDesk";
 import WaitingRoom from "@/components/desk/WaitingRoom";
 import CyberDesk from "@/components/desk/CyberDesk";
+import { BEATS_READ_EVENT, countUnread } from "@/lib/beats";
 import type {
   Accusation,
   AccusationStage,
@@ -25,6 +26,15 @@ export default function TablePage() {
   const { player, session, isAdmin, loading: sessionLoading } = useSession();
 
   const [items, setItems] = useState<DeskItem[]>([]);
+  /**
+   * Slides this room has had that this player has not read.
+   *
+   * The desk holds everything back while this is above zero: the files for
+   * an arc are not meant to be readable before the arc is. It is counted
+   * here rather than inside the deck because the desk is what has to know,
+   * and both read the same localStorage key through @/lib/beats.
+   */
+  const [briefingUnread, setBriefingUnread] = useState(0);
   const [solvedLocks, setSolvedLocks] = useState<Set<string>>(new Set());
   const [openedDevices, setOpenedDevices] = useState<Set<string>>(new Set());
   const [stage, setStage] = useState<AccusationStage>("closed");
@@ -357,6 +367,46 @@ export default function TablePage() {
    * wood; the CIA case gets a terminal. Both take the same props, so a third
    * world would be one more component and one more branch here.
    */
+  useEffect(() => {
+    const sid = session?.id;
+    const pid = player?.id;
+    if (!sid || !pid) return;
+
+    let alive = true;
+    const recount = async () => {
+      const { data } = await supabase
+        .from("session_beats")
+        .select("beat_id")
+        .eq("session_id", sid);
+      if (!alive) return;
+      const ids = (data ?? []).map((r) => r.beat_id as string);
+      setBriefingUnread(countUnread(ids, pid));
+    };
+    void recount();
+
+    // A slide read in the deck, and a slide landing for the room.
+    window.addEventListener(BEATS_READ_EVENT, recount);
+    const channel = supabase
+      .channel(`desk-beats:${sid}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "session_beats",
+          filter: `session_id=eq.${sid}`,
+        },
+        () => void recount(),
+      )
+      .subscribe();
+
+    return () => {
+      alive = false;
+      window.removeEventListener(BEATS_READ_EVENT, recount);
+      supabase.removeChannel(channel);
+    };
+  }, [session?.id, player?.id]);
+
   const deskProps = {
     player,
     session,
@@ -364,6 +414,7 @@ export default function TablePage() {
     solvedLocks,
     openedDevices,
     justArrived,
+    briefingUnread,
     stage,
     filed,
     waitingOn,

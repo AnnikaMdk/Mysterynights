@@ -8,6 +8,7 @@ import { useTheme } from "@/components/ThemeProvider";
 import NoirBeatCard from "@/components/beats/NoirBeatCard";
 import CyberBeatCard from "@/components/beats/CyberBeatCard";
 import { playSfx, SFX } from "@/lib/sfx";
+import { announceBeatsRead, readSeen, writeSeen } from "@/lib/beats";
 import type { StorylineBeat } from "@/lib/types";
 
 /**
@@ -43,27 +44,8 @@ import type { StorylineBeat } from "@/lib/types";
  */
 const POLL_MS = 180_000;
 
-const seenKey = (playerId: string) => `mn.beats.seen.v1.${playerId}`;
 const startedKey = (playerId: string, sessionId: string) =>
   `mn.deck.started.v1.${playerId}.${sessionId}`;
-
-function readSeen(playerId: string): Set<string> {
-  try {
-    const raw = window.localStorage.getItem(seenKey(playerId));
-    const list = raw ? (JSON.parse(raw) as string[]) : [];
-    return new Set(Array.isArray(list) ? list : []);
-  } catch {
-    return new Set();
-  }
-}
-
-function writeSeen(playerId: string, seen: Set<string>) {
-  try {
-    window.localStorage.setItem(seenKey(playerId), JSON.stringify([...seen]));
-  } catch {
-    /* private mode — a slide may push open twice, which is survivable */
-  }
-}
 
 function readStarted(playerId: string, sessionId: string): boolean {
   try {
@@ -197,6 +179,9 @@ export default function StoryBeats() {
     if (seen.has(current.id)) return;
     seen.add(current.id);
     writeSeen(playerId, seen);
+    // The desk keeps its files shut while a slide is unread; it has no other
+    // way of hearing that this one no longer is.
+    announceBeatsRead();
   }, [current, playerId]);
 
   // The paper landing is worth hearing.
@@ -274,10 +259,10 @@ export default function StoryBeats() {
       <button
         type="button"
         onClick={started ? reopen : start}
-        /* Bottom RIGHT, not left. Bottom-left is where the browser puts its
-           own furniture — the Next dev badge sits exactly there and covers
-           this button on every machine running the dev server. */
-        className={`fixed bottom-5 right-4 z-[60] sm:right-5 ${
+        /* Centred. Bottom-left is where the browser keeps its own
+           furniture — the Next dev badge sits exactly there and covered this
+           button on every machine running the dev server. */
+        className={`fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 ${
           started ? "btn btn-ghost btn-sm" : "btn btn-go"
         }`}
       >

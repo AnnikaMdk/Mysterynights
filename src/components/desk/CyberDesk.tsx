@@ -33,6 +33,7 @@ export default function CyberDesk({
   error,
   isAdmin,
   grain,
+  briefingUnread,
 }: DeskProps) {
   // Safe hydration: start empty and hydrate UTC timestamp on client mount
   const [utcTime, setUtcTime] = useState("");
@@ -278,6 +279,51 @@ export default function CyberDesk({
               <p className="mt-1 text-[10px] tracking-widest text-[var(--th-text-dim)]">
                 QUERYING ARCHIVE DIRECTORIES OVER SECURE WIRE
               </p>
+            </div>
+          ) : briefingUnread > 0 ? (
+            /* The briefing comes first.
+               A slide releases the files for its arc, and both land at once:
+               without this, a team reads the dossier on the way to the
+               slide that was supposed to introduce it, and the story is
+               told backwards. The terminal holds everything until the deck
+               has been read to the end. */
+            <div className="flex flex-col items-center justify-center py-12">
+              <div className="w-full max-w-xl rounded border border-[var(--th-accent)] bg-[var(--th-surface)] p-6 text-left shadow-[0_0_24px_var(--th-glow)] sm:p-8">
+                <div className="flex items-center justify-between border-b border-[var(--th-line)] pb-2 text-[9px] tracking-widest text-[var(--th-text-dim)]">
+                  <span className="text-[var(--th-accent)]">
+                    PRIORITY CHANNEL // BRIEFING
+                  </span>
+                  <span>
+                    {briefingUnread} UNREAD
+                  </span>
+                </div>
+
+                <div className="mt-4">
+                  <h2 className="text-sm font-bold tracking-wider text-[var(--th-text-bright)]">
+                    THE TERMINAL IS HELD UNTIL YOU HAVE READ THE BRIEFING
+                  </h2>
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--th-text-dim)]">
+                    {briefingUnread === 1
+                      ? "One transmission is waiting."
+                      : `${briefingUnread} transmissions are waiting.`}{" "}
+                    Everything released to this terminal is attached to them
+                    and will be listed here the moment you have read to the
+                    end.
+                  </p>
+                  <p className="mt-4 text-[11px] text-[var(--th-accent-soft)]">
+                    OPEN THE DECK AT THE FOOT OF THIS SCREEN…{" "}
+                    <span className="cyber-cursor-blink">█</span>
+                  </p>
+                </div>
+              </div>
+
+              {/* The scratchpad is theirs, and is not part of the case. */}
+              <div className="mt-10 w-full max-w-sm">
+                <p className="mb-2 text-center text-[10px] tracking-widest text-[var(--th-text-dim)]">
+                  ANALYST HARDWARE BUFFER
+                </p>
+                <CyberNotepad index={0} />
+              </div>
             </div>
           ) : items.length === 0 ? (
             /* Empty Manifest State — Notepad is always shown! */
