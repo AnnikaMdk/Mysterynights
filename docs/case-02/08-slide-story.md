@@ -187,7 +187,6 @@ Then he turns to you.
 ## Slide 11 — One of four
 
 - **Fires:** ready
-- **Releases:** Morgan, Victoria · Reed, Marcus · Carter, Daniel · Cole, Ethan
 - **Turns the round:** yes
 - **Interviews:** 2
 - **Status:** approved
@@ -203,7 +202,7 @@ The four heads have been pulled out of their work and brought in for questioning
 ## Slide 12 — What was left on the console
 
 - **Fires:** ready
-- **Releases:** Ward, Naomi · Menon, Ravi · Ruiz, Hector · Blake, Adrian · Console C-06 · Medical — Carter · Medical — Reed · Medical — Cole · Medical — Morgan · Medical — Blake
+- **Releases:** Console C-06
 - **Status:** approved
 
 ---

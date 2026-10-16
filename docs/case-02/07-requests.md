@@ -141,6 +141,140 @@ section that holds them, and we will do the work in an afternoon.
 
 ---
 
+# The personnel files
+
+Since the desk opened, a file is asked for rather than handed over. Slides 11
+and 12 no longer release anybody: they put the people in the building, and a
+team that wants to read about one goes to the desk and says so.
+
+Every one of these is granted. Asking for paper costs nothing — it is asking
+for a *person* that spends the arc's interview, and an interview only appears
+on the menu once that person's file has been pulled.
+
+Their own medical record comes with the file, still behind its lock. The
+cover sheet says when the exam was and who signed it; the findings are the
+lock, and the lock is the whole of arc five.
+
+## Request — Request the personnel file on Victoria Morgan
+
+- **Answer:** granted
+- **Available from:** Slide 11
+- **Releases:** Morgan, Victoria · Medical — Morgan
+- **Status:** draft
+
+---
+
+Personnel, to the investigation team.
+
+MORGAN, Victoria Anne. Head of Operations. Twenty-six years, nine of them in the chair she has now.
+
+Service record and the cover sheet from her last medical. The findings are on the terminal, behind her own details, as they are for everybody.
+
+## Request — Request the personnel file on Marcus Reed
+
+- **Answer:** granted
+- **Available from:** Slide 11
+- **Releases:** Reed, Marcus · Medical — Reed
+- **Status:** draft
+
+---
+
+Personnel, to the investigation team.
+
+REED, Marcus James. Director of Tactical Operations. Fourteen years in uniform before this.
+
+Service record, the cover sheet from his last medical, and the tasking order he filed for Thursday night, which is in the file because he put it there himself.
+
+## Request — Request the personnel file on Daniel Carter
+
+- **Answer:** granted
+- **Available from:** Slide 11
+- **Releases:** Carter, Daniel · Medical — Carter
+- **Status:** draft
+
+---
+
+Personnel, to the investigation team.
+
+CARTER, Daniel Reid. Director of International Affairs. Eleven years, five languages, three commendations.
+
+Service record and the cover sheet from his last medical. His travel clearance is named in the record and is not in it.
+
+## Request — Request the personnel file on Ethan Cole
+
+- **Answer:** granted
+- **Available from:** Slide 11
+- **Releases:** Cole, Ethan · Medical — Cole
+- **Status:** draft
+
+---
+
+Personnel, to the investigation team.
+
+COLE, Ethan Marsh. Director of Cyber Operations. Suspended the tenth of December, review pending.
+
+Service record and the cover sheet from his last medical. The reason for the suspension is withheld by order of the President's office, and we are not the office that can lift it.
+
+## Request — Request the personnel file on Adrian Blake
+
+- **Answer:** granted
+- **Available from:** Slide 12
+- **Releases:** Blake, Adrian · Medical — Blake
+- **Status:** draft
+
+---
+
+Personnel, to the investigation team.
+
+BLAKE, Adrian. Head of Home Security. Joined 2003. Six postings, all domestic.
+
+Service record and the cover sheet from his last medical. The approving officer on his postings is withheld, which is unusual at his grade and is not an error.
+
+## Request — Request the personnel file on Naomi Ward
+
+- **Answer:** granted
+- **Available from:** Slide 12
+- **Releases:** Ward, Naomi
+- **Status:** draft
+
+---
+
+Personnel, to the investigation team.
+
+WARD, Naomi. Senior forensic examiner, attached to this investigation by order on Friday.
+
+Staff record. She is one of ours and she is inside the case, which is why there is nothing in here you could not have asked her yourself.
+
+## Request — Request the personnel file on Ravi Menon
+
+- **Answer:** granted
+- **Available from:** Slide 12
+- **Releases:** Menon, Ravi
+- **Status:** draft
+
+---
+
+Personnel, to the investigation team.
+
+MENON, Ravi. Chief Scientist, Information Technology. Runs the Agency's own machines.
+
+Staff record. He recovered console C-06 on Friday and logged it the same hour, which is in here and is the only thing in here.
+
+## Request — Request the personnel file on Hector Ruiz
+
+- **Answer:** granted
+- **Available from:** Slide 12
+- **Releases:** Ruiz, Hector
+- **Status:** draft
+
+---
+
+Personnel, to the investigation team.
+
+RUIZ, Hector. Sergeant, quartermaster of the strike-team armory. Four years in the post.
+
+Staff record. No disciplinary entries. He signs every weapon out and counts every weapon back, and the one night he did not is not in his file, because it is not his signature on it.
+
 # The interviews
 
 Every interview is asked for here. A granted one spends the arc's interview on
