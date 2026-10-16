@@ -386,7 +386,7 @@ export default function CyberDesk({
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
                         {group.of.map((item, i) =>
                           item.kind === "folder" ? (
                             <CyberRecord
@@ -433,7 +433,7 @@ export default function CyberDesk({
                       THIS MACHINE ONLY
                     </span>
                   </div>
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
                     <CyberNotepad index={0} />
                   </div>
                 </section>

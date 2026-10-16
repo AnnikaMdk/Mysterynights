@@ -274,7 +274,10 @@ export default function StoryBeats() {
       <button
         type="button"
         onClick={started ? reopen : start}
-        className={`fixed bottom-5 left-4 z-[60] sm:left-5 ${
+        /* Bottom RIGHT, not left. Bottom-left is where the browser puts its
+           own furniture — the Next dev badge sits exactly there and covers
+           this button on every machine running the dev server. */
+        className={`fixed bottom-5 right-4 z-[60] sm:right-5 ${
           started ? "btn btn-ghost btn-sm" : "btn btn-go"
         }`}
       >
