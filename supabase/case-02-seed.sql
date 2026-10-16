@@ -1552,14 +1552,14 @@ delete from public.interview_replies
 delete from public.interview_questions
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid and sort_order > 3;
 
--- Window log, C-06  (files/30-c06-log.md, 1 pages)
+-- Disk activity, C-06  (files/30-c06-log.md, 1 pages)
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
    interview_room_url, interview_summary, sort_order)
 values ($t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
-        $t$Window log, C-06$t$, $t$Workstation C-06, Wed 9 Dec 2026, 20:02 – 23:08$t$,
-        $t$topic$t$, $t$IT RECOVERY · C-06$t$,
+        $t$Disk activity, C-06$t$, $t$Workstation C-06, Wed 9 Dec 2026, 20:02 – 23:08$t$,
+        $t$topic$t$, $t$IT RECOVERY · DISK$t$,
         false,
         null, null,
         null, null,
@@ -1576,8 +1576,9 @@ on conflict (id) do update set
   sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000001101$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, 1,
-        $t$Window log$t$,
-        $t$WORKSTATION C-06 · RECOVERED BY R. MENON, FRI 11 DEC
+        $t$Disk activity$t$,
+        $t$WORKSTATION C-06 · REBUILT FROM THE DISK BY R. MENON, FRI 11 DEC
+NOT THE WINDOW JOURNAL. What was read, written and mounted, in order.
 SESSION OPENED 20:02 · BADGE 4471 · COLE, E.
 
 20:02  session start
