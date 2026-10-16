@@ -7,8 +7,9 @@
 - **Suspect:** no
 - **Interview group:** staff
 
-The wound, the range, the weapon. She's inside the investigation, so she knows
-he's dead.
+The round, the range, the weapon. There is no body and she says so first:
+somebody fired at an empty chair from nine hundred yards, and that is the
+thing worth knowing.
 
 ---
 
@@ -41,22 +42,30 @@ Nothing further on file.
 
 Intro: She's got the report open before you sit down.
 
-### Q — How was he shot?
-"One round, through the west glass, chest height, from a long way out. The angle puts your shooter on the ridge across the canyon. Call it nine hundred yards. Nobody was in the room with him."
+### Q — What happened in that room?
+"One round, through the west glass, chest height, and into the plaster behind the chair. No blood, no body, nothing to examine but a hole at each end."
+- R: So nobody was hit? → "Nobody was in the chair. Somebody went to a great deal of trouble on the assumption that he was."
+- R: Where was it fired from? → "The angle puts your shooter on the ridge across the canyon. Call it nine hundred yards."
+- R: Could he have moved after? → "Not out of a chair he was never in. There is no second set of anything in that room.\""
 
 ### Q — What kind of weapon?
 "The round is Tier III. Restricted. You can't go buy one. In this Agency they sit with the tactical teams and nowhere else."
 
 ### Q — When did it happen?
-"Between two-thirty and three-fifteen. His house sensor says three, and I've got no reason to argue with it."
+"Between two-thirty and three-fifteen. His house sensor stops at three, and I've got no reason to argue with it."
+- R: So the sensor stopped because of the shot? → "The sensor stopped. That is all it did. I am not going to tell you why, because I do not know."
 
 ## Summary
 
 You spoke to Ward. She had the report open before you sat down and no interest
 in anything else.
 
-One shot, from outside the house, from a long way out. Nobody was in the room
-with him.
+One shot, from the ridge across the canyon, nine hundred yards out. It went
+through the glass and into the plaster behind an empty chair.
+
+No blood and no body. Somebody fired on the assumption that he was sitting in
+it. The round is Tier III, which in this Agency means tactical and nowhere
+else.
 
 The round is restricted. In this Agency only one part of the building holds
 them.

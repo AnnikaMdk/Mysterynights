@@ -1246,8 +1246,12 @@ values ($t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0001-0000-4000-
         $t$You spoke to Ward. She had the report open before you sat down and no interest
 in anything else.
 
-One shot, from outside the house, from a long way out. Nobody was in the room
-with him.
+One shot, from the ridge across the canyon, nine hundred yards out. It went
+through the glass and into the plaster behind an empty chair.
+
+No blood and no body. Somebody fired on the assumption that he was sitting in
+it. The round is Tier III, which in this Agency means tactical and nowhere
+else.
 
 The round is restricted. In this Agency only one part of the building holds
 them.
@@ -1302,13 +1306,28 @@ delete from public.folder_pages
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid and page_order > 3;
 insert into public.interview_questions (id, folder_id, sort_order, question, answer)
 values ($t$0c2a000d-0000-4000-8000-000000000801$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 1,
-        $t$How was he shot?$t$,
-        $t$"One round, through the west glass, chest height, from a long way out. The angle puts your shooter on the ridge across the canyon. Call it nine hundred yards. Nobody was in the room with him."$t$)
+        $t$What happened in that room?$t$,
+        $t$"One round, through the west glass, chest height, and into the plaster behind the chair. No blood, no body, nothing to examine but a hole at each end."$t$)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
   answer = excluded.answer;
+insert into public.interview_replies (id, question_id, sort_order, reply, response)
+values ($t$0c2a000e-0000-4000-8000-000000008011$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000801$t$::uuid, 1, $t$So nobody was hit?$t$, $t$"Nobody was in the chair. Somebody went to a great deal of trouble on the assumption that he was."$t$)
+on conflict (id) do update set question_id = excluded.question_id,
+  sort_order = excluded.sort_order, reply = excluded.reply,
+  response = excluded.response;
+insert into public.interview_replies (id, question_id, sort_order, reply, response)
+values ($t$0c2a000e-0000-4000-8000-000000008012$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000801$t$::uuid, 2, $t$Where was it fired from?$t$, $t$"The angle puts your shooter on the ridge across the canyon. Call it nine hundred yards."$t$)
+on conflict (id) do update set question_id = excluded.question_id,
+  sort_order = excluded.sort_order, reply = excluded.reply,
+  response = excluded.response;
+insert into public.interview_replies (id, question_id, sort_order, reply, response)
+values ($t$0c2a000e-0000-4000-8000-000000008013$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000801$t$::uuid, 3, $t$Could he have moved after?$t$, $t$"Not out of a chair he was never in. There is no second set of anything in that room.\""$t$)
+on conflict (id) do update set question_id = excluded.question_id,
+  sort_order = excluded.sort_order, reply = excluded.reply,
+  response = excluded.response;
 delete from public.interview_replies
- where question_id = $t$0c2a000d-0000-4000-8000-000000000801$t$::uuid and sort_order > 0;
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000801$t$::uuid and sort_order > 3;
 insert into public.interview_questions (id, folder_id, sort_order, question, answer)
 values ($t$0c2a000d-0000-4000-8000-000000000802$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 2,
         $t$What kind of weapon?$t$,
@@ -1321,12 +1340,17 @@ delete from public.interview_replies
 insert into public.interview_questions (id, folder_id, sort_order, question, answer)
 values ($t$0c2a000d-0000-4000-8000-000000000803$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 3,
         $t$When did it happen?$t$,
-        $t$"Between two-thirty and three-fifteen. His house sensor says three, and I've got no reason to argue with it."$t$)
+        $t$"Between two-thirty and three-fifteen. His house sensor stops at three, and I've got no reason to argue with it."$t$)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
   answer = excluded.answer;
+insert into public.interview_replies (id, question_id, sort_order, reply, response)
+values ($t$0c2a000e-0000-4000-8000-000000008031$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000803$t$::uuid, 1, $t$So the sensor stopped because of the shot?$t$, $t$"The sensor stopped. That is all it did. I am not going to tell you why, because I do not know."$t$)
+on conflict (id) do update set question_id = excluded.question_id,
+  sort_order = excluded.sort_order, reply = excluded.reply,
+  response = excluded.response;
 delete from public.interview_replies
- where question_id = $t$0c2a000d-0000-4000-8000-000000000803$t$::uuid and sort_order > 0;
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000803$t$::uuid and sort_order > 1;
 delete from public.interview_questions
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid and sort_order > 3;
 
@@ -2385,9 +2409,11 @@ values ($t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0001-0000-4000-
 
 The far wall is glass from the floor to the ceiling, and there is a hole in it at chest height, no wider than a coin.
 
-The room is cold.
+The room is cold, and there is nobody in it.
 
-A man is sitting in the chair that faces the glass.$t$,
+The chair facing the glass is empty. Behind it, in the plaster, a hole.
+
+On the table: his wallet, his phone, and a laptop with the lid down.$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid,
         false,
         false,
@@ -2409,11 +2435,13 @@ values ($t$0c2a0007-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0001-0000-4000-
         $t$Nothing leaves this room$t$,
         $t$The Head of Investigation puts out an announcement across the Agency.
 
-"The President is alive."
+"The President is alive. He was taken into critical care this morning, and he is not taking calls."
 
-"He was taken into critical care this morning. He is not taking calls."
+He is not. Nobody knows where he is.
 
 Then he turns to you.
+
+"Somebody fired at that chair. Whoever it was believes he was sitting in it."
 
 "Nothing that is in this room leaves it."$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid,

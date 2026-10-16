@@ -163,9 +163,11 @@ The lock gives on the third try.
 
 The far wall is glass from the floor to the ceiling, and there is a hole in it at chest height, no wider than a coin.
 
-The room is cold.
+The room is cold, and there is nobody in it.
 
-A man is sitting in the chair that faces the glass.
+The chair facing the glass is empty. Behind it, in the plaster, a hole.
+
+On the table: his wallet, his phone, and a laptop with the lid down.
 
 ## Slide 10 — Nothing leaves this room
 
@@ -176,11 +178,13 @@ A man is sitting in the chair that faces the glass.
 
 The Head of Investigation puts out an announcement across the Agency.
 
-"The President is alive."
+"The President is alive. He was taken into critical care this morning, and he is not taking calls."
 
-"He was taken into critical care this morning. He is not taking calls."
+He is not. Nobody knows where he is.
 
 Then he turns to you.
+
+"Somebody fired at that chair. Whoever it was believes he was sitting in it."
 
 "Nothing that is in this room leaves it."
 
