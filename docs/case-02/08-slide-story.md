@@ -217,3 +217,127 @@ Dr. Ravi Menon is waiting in the corridor, a drive in his hand.
 Behind him, a clerk from the medical wing sets a sealed case on your desk.
 
 Five files, released to the investigation team by order.
+
+## Slide 13 — Two hundred miles
+
+- **Fires:** lock: The cabin
+- **Status:** draft
+
+---
+
+North out of the city, and then north of that.
+
+The road runs out of towns before it runs out of road.
+
+Blackpine Road is a mile of gravel with four mailboxes on it. The last one has no name on it.
+
+There is a light on.
+
+## Slide 14 — The door
+
+- **Fires:** lock: The cabin
+- **Status:** draft
+
+---
+
+The door opens before anybody knocks.
+
+A man in a coat is standing in it with a watering can in his hand.
+
+Nobody in the building has met him. Everybody in the car knows the face.
+
+"You're late," says Richard Hale. "Come in. It's cold."
+
+## Slide 15 — That was the point
+
+- **Fires:** lock: The cabin
+- **Status:** draft
+
+---
+
+He makes coffee. He lets you finish before he says anything.
+
+"You found me. That was the point."
+
+"I left a house with the heating on and three things on a table. Three days, and the people who came looking were the two of you."
+
+"So. You pass."
+
+## Slide 16 — The part he did not arrange
+
+- **Fires:** lock: The cabin
+- **Status:** draft
+
+---
+
+"Now the part I did not arrange."
+
+"Somebody put a round through my window while I was two hundred miles from it. That one isn't mine."
+
+"For two years, things that exist in one building at a time have been turning up on the other side of the world."
+
+"There is somebody in my Agency who is not mine. You have forty-eight hours."
+
+## Slide 17 — The cuttings
+
+- **Fires:** lock: The cabin
+- **Releases:** The cuttings
+- **Status:** draft
+
+---
+
+He goes out of the room and comes back with a folder, and tips it onto the table.
+
+Newspaper. Six of them, cut out and kept, one of them older than you are.
+
+"I have been collecting those since the spring."
+
+"Start there."
+
+## Slide 18 — Not an address
+
+- **Fires:** lock: The cuttings
+- **Turns the round:** yes
+- **Interviews:** 1
+- **Status:** draft
+
+---
+
+The number is real. The page around it is not.
+
+Nothing was ever held at that berth, and the day it names is not the day that date fell on.
+
+Somebody wrote a whole page of newspaper to carry three digits.
+
+It is not an address.
+
+## Slide 19 — Forty hours
+
+- **Fires:** ready
+- **Status:** draft
+
+---
+
+Back at the Agency, and nobody asks where you have been.
+
+The Head of Investigation has stopped asking what you are doing. He signs what you put in front of him and goes back to his office.
+
+Forty hours.
+
+[ ANYTHING YOU WANT SEEN, ASK FOR IT ]
+
+## Slide 20 — A name
+
+- **Fires:** ready
+- **Opens the accusation:** yes
+- **Status:** draft
+
+---
+
+The second night.
+
+The Head of Investigation comes in without knocking and stays standing.
+
+"Whatever you have is what you have."
+
+"Give me a name."

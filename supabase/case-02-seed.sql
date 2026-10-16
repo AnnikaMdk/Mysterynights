@@ -1870,12 +1870,36 @@ on conflict (id) do update set
   failure_text = excluded.failure_text, hint_text = excluded.hint_text,
   max_attempts = excluded.max_attempts, sort_order = excluded.sort_order;
 
--- Lock 8: The cabin  (answer: Lone Pine)
+-- Lock 8: The cuttings  (answer: 162)
 insert into public.locks
   (id, storyline_id, title, prompt, kind, code_length, solution,
    case_sensitive, success_text, failure_text, hint_text,
    max_attempts, sort_order)
 values ($t$0c2a0006-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+        $t$The cuttings$t$,
+        $t$Five of these happened. One did not.
+
+The one that did not carries a number. What is it?$t$,
+        'text', 3,
+        $t$162$t$, false,
+        $t$It is not an address.$t$,
+        $t$Nothing moves.$t$, null,
+        3, 8)
+on conflict (id) do update set
+  storyline_id = excluded.storyline_id, title = excluded.title,
+  prompt = excluded.prompt, kind = excluded.kind,
+  code_length = excluded.code_length, solution = excluded.solution,
+  case_sensitive = excluded.case_sensitive,
+  success_text = excluded.success_text,
+  failure_text = excluded.failure_text, hint_text = excluded.hint_text,
+  max_attempts = excluded.max_attempts, sort_order = excluded.sort_order;
+
+-- Lock 9: The cabin  (answer: Lone Pine)
+insert into public.locks
+  (id, storyline_id, title, prompt, kind, code_length, solution,
+   case_sensitive, success_text, failure_text, hint_text,
+   max_attempts, sort_order)
+values ($t$0c2a0006-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$The cabin$t$,
         $t$Somebody went looking for him on a machine that was not theirs.
 
@@ -1884,7 +1908,7 @@ Where?$t$,
         $t$Lone Pine$t$, false,
         $t$2 Blackpine Road, Lone Pine. Two hundred miles north, in a name that is not his.$t$,
         $t$Nothing moves.$t$, null,
-        5, 8)
+        5, 9)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   prompt = excluded.prompt, kind = excluded.kind,
@@ -2151,7 +2175,8 @@ values ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0001-0000-4000-
 "Welcome to The Agency."
 
 "Your first task arrives tomorrow."$t$,
-        'start', null, null, false,
+        'start', null, null,
+        false,
         false,
         null)
 on conflict (id) do update set
@@ -2176,7 +2201,8 @@ The team manager comes up front.
 "Everyone reports at seven a.m. sharp tomorrow."
 
 "Rest up. This is the last one you'll have."$t$,
-        'start', null, null, false,
+        'start', null, null,
+        false,
         false,
         null)
 on conflict (id) do update set
@@ -2199,7 +2225,8 @@ values ($t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0001-0000-4000-
 At your desk, a notification arrives without warning.
 
 [ ALL ROOKIE TEAMS ON STANDBY. GATHER AT THE MAIN HALL ASAP. ]$t$,
-        'start', null, null, false,
+        'start', null, null,
+        false,
         false,
         null)
 on conflict (id) do update set
@@ -2224,7 +2251,8 @@ Every rookie team in the building is standing.
 At the front: Operations. Tactical. International. Cyber. The four heads of the Agency, side by side.
 
 The Head of Investigation steps forward, and the hall goes quiet.$t$,
-        'start', null, null, false,
+        'start', null, null,
+        false,
         false,
         null)
 on conflict (id) do update set
@@ -2257,7 +2285,8 @@ A pause, the length of a held breath.
 "Rookies. It's time to prove yourselves."
 
 "Find his location."$t$,
-        'start', null, null, false,
+        'start', null, null,
+        false,
         false,
         null)
 on conflict (id) do update set
@@ -2278,7 +2307,8 @@ values ($t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0001-0000-4000-
         $t$Your desk is awake before you reach it.
 
 Three days of the President. Everything the Agency kept of him, up to the hour he went quiet.$t$,
-        'start', null, null, false,
+        'start', null, null,
+        false,
         false,
         null)
 on conflict (id) do update set
@@ -2303,7 +2333,8 @@ The Hollywood Hills. A private road off Mulholland, and no name against the deed
 The Head of Investigation reads it twice.
 
 "Move."$t$,
-        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid, false,
+        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid,
+        false,
         false,
         null)
 on conflict (id) do update set
@@ -2330,7 +2361,8 @@ It is noon, and every light inside is burning.
 The gate stands open. The door does not.
 
 Nobody answers it.$t$,
-        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid, false,
+        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid,
+        false,
         false,
         null)
 on conflict (id) do update set
@@ -2355,7 +2387,8 @@ The far wall is glass from the floor to the ceiling, and there is a hole in it a
 The room is cold.
 
 A man is sitting in the chair that faces the glass.$t$,
-        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid, false,
+        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid,
+        false,
         false,
         null)
 on conflict (id) do update set
@@ -2382,7 +2415,8 @@ values ($t$0c2a0007-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0001-0000-4000-
 Then he turns to you.
 
 "Nothing that is in this room leaves it."$t$,
-        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid, false,
+        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid,
+        false,
         false,
         null)
 on conflict (id) do update set
@@ -2405,7 +2439,8 @@ values ($t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0001-0000-4000-
 The four heads have been pulled out of their work and brought in for questioning. They cannot be kept long.
 
 [ INTERVIEW ROOMS ARE OPEN ]$t$,
-        'ready', null, null, false,
+        'ready', null, null,
+        false,
         true,
         2)
 on conflict (id) do update set
@@ -2432,7 +2467,216 @@ Dr. Ravi Menon is waiting in the corridor, a drive in his hand.
 Behind him, a clerk from the medical wing sets a sealed case on your desk.
 
 Five files, released to the investigation team by order.$t$,
-        'ready', null, null, false,
+        'ready', null, null,
+        false,
+        false,
+        null)
+on conflict (id) do update set
+  storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
+  title = excluded.title, narration = excluded.narration,
+  trigger_kind = excluded.trigger_kind,
+  trigger_lock_id = excluded.trigger_lock_id,
+  opens_accusation = excluded.opens_accusation,
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
+-- Slide 13: Two hundred miles  [draft]
+insert into public.storyline_beats
+  (id, storyline_id, sort_order, title, narration, trigger_kind,
+   trigger_minutes, trigger_lock_id, opens_accusation,
+   advances_interview_round, grants_interviews)
+values ($t$0c2a0007-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 13,
+        $t$Two hundred miles$t$,
+        $t$North out of the city, and then north of that.
+
+The road runs out of towns before it runs out of road.
+
+Blackpine Road is a mile of gravel with four mailboxes on it. The last one has no name on it.
+
+There is a light on.$t$,
+        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid,
+        false,
+        false,
+        null)
+on conflict (id) do update set
+  storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
+  title = excluded.title, narration = excluded.narration,
+  trigger_kind = excluded.trigger_kind,
+  trigger_lock_id = excluded.trigger_lock_id,
+  opens_accusation = excluded.opens_accusation,
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
+-- Slide 14: The door  [draft]
+insert into public.storyline_beats
+  (id, storyline_id, sort_order, title, narration, trigger_kind,
+   trigger_minutes, trigger_lock_id, opens_accusation,
+   advances_interview_round, grants_interviews)
+values ($t$0c2a0007-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 14,
+        $t$The door$t$,
+        $t$The door opens before anybody knocks.
+
+A man in a coat is standing in it with a watering can in his hand.
+
+Nobody in the building has met him. Everybody in the car knows the face.
+
+"You're late," says Richard Hale. "Come in. It's cold."$t$,
+        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid,
+        false,
+        false,
+        null)
+on conflict (id) do update set
+  storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
+  title = excluded.title, narration = excluded.narration,
+  trigger_kind = excluded.trigger_kind,
+  trigger_lock_id = excluded.trigger_lock_id,
+  opens_accusation = excluded.opens_accusation,
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
+-- Slide 15: That was the point  [draft]
+insert into public.storyline_beats
+  (id, storyline_id, sort_order, title, narration, trigger_kind,
+   trigger_minutes, trigger_lock_id, opens_accusation,
+   advances_interview_round, grants_interviews)
+values ($t$0c2a0007-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 15,
+        $t$That was the point$t$,
+        $t$He makes coffee. He lets you finish before he says anything.
+
+"You found me. That was the point."
+
+"I left a house with the heating on and three things on a table. Three days, and the people who came looking were the two of you."
+
+"So. You pass."$t$,
+        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid,
+        false,
+        false,
+        null)
+on conflict (id) do update set
+  storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
+  title = excluded.title, narration = excluded.narration,
+  trigger_kind = excluded.trigger_kind,
+  trigger_lock_id = excluded.trigger_lock_id,
+  opens_accusation = excluded.opens_accusation,
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
+-- Slide 16: The part he did not arrange  [draft]
+insert into public.storyline_beats
+  (id, storyline_id, sort_order, title, narration, trigger_kind,
+   trigger_minutes, trigger_lock_id, opens_accusation,
+   advances_interview_round, grants_interviews)
+values ($t$0c2a0007-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 16,
+        $t$The part he did not arrange$t$,
+        $t$"Now the part I did not arrange."
+
+"Somebody put a round through my window while I was two hundred miles from it. That one isn't mine."
+
+"For two years, things that exist in one building at a time have been turning up on the other side of the world."
+
+"There is somebody in my Agency who is not mine. You have forty-eight hours."$t$,
+        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid,
+        false,
+        false,
+        null)
+on conflict (id) do update set
+  storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
+  title = excluded.title, narration = excluded.narration,
+  trigger_kind = excluded.trigger_kind,
+  trigger_lock_id = excluded.trigger_lock_id,
+  opens_accusation = excluded.opens_accusation,
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
+-- Slide 17: The cuttings  [draft]
+insert into public.storyline_beats
+  (id, storyline_id, sort_order, title, narration, trigger_kind,
+   trigger_minutes, trigger_lock_id, opens_accusation,
+   advances_interview_round, grants_interviews)
+values ($t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 17,
+        $t$The cuttings$t$,
+        $t$He goes out of the room and comes back with a folder, and tips it onto the table.
+
+Newspaper. Six of them, cut out and kept, one of them older than you are.
+
+"I have been collecting those since the spring."
+
+"Start there."$t$,
+        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid,
+        false,
+        false,
+        null)
+on conflict (id) do update set
+  storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
+  title = excluded.title, narration = excluded.narration,
+  trigger_kind = excluded.trigger_kind,
+  trigger_lock_id = excluded.trigger_lock_id,
+  opens_accusation = excluded.opens_accusation,
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
+-- Slide 18: Not an address  [draft]
+insert into public.storyline_beats
+  (id, storyline_id, sort_order, title, narration, trigger_kind,
+   trigger_minutes, trigger_lock_id, opens_accusation,
+   advances_interview_round, grants_interviews)
+values ($t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 18,
+        $t$Not an address$t$,
+        $t$The number is real. The page around it is not.
+
+Nothing was ever held at that berth, and the day it names is not the day that date fell on.
+
+Somebody wrote a whole page of newspaper to carry three digits.
+
+It is not an address.$t$,
+        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000008$t$::uuid,
+        false,
+        true,
+        1)
+on conflict (id) do update set
+  storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
+  title = excluded.title, narration = excluded.narration,
+  trigger_kind = excluded.trigger_kind,
+  trigger_lock_id = excluded.trigger_lock_id,
+  opens_accusation = excluded.opens_accusation,
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
+-- Slide 19: Forty hours  [draft]
+insert into public.storyline_beats
+  (id, storyline_id, sort_order, title, narration, trigger_kind,
+   trigger_minutes, trigger_lock_id, opens_accusation,
+   advances_interview_round, grants_interviews)
+values ($t$0c2a0007-0000-4000-8000-000000000019$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 19,
+        $t$Forty hours$t$,
+        $t$Back at the Agency, and nobody asks where you have been.
+
+The Head of Investigation has stopped asking what you are doing. He signs what you put in front of him and goes back to his office.
+
+Forty hours.
+
+[ ANYTHING YOU WANT SEEN, ASK FOR IT ]$t$,
+        'ready', null, null,
+        false,
+        false,
+        null)
+on conflict (id) do update set
+  storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
+  title = excluded.title, narration = excluded.narration,
+  trigger_kind = excluded.trigger_kind,
+  trigger_lock_id = excluded.trigger_lock_id,
+  opens_accusation = excluded.opens_accusation,
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
+-- Slide 20: A name  [draft]
+insert into public.storyline_beats
+  (id, storyline_id, sort_order, title, narration, trigger_kind,
+   trigger_minutes, trigger_lock_id, opens_accusation,
+   advances_interview_round, grants_interviews)
+values ($t$0c2a0007-0000-4000-8000-000000000020$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 20,
+        $t$A name$t$,
+        $t$The second night.
+
+The Head of Investigation comes in without knocking and stays standing.
+
+"Whatever you have is what you have."
+
+"Give me a name."$t$,
+        'ready', null, null,
+        true,
         false,
         null)
 on conflict (id) do update set
@@ -2446,12 +2690,12 @@ on conflict (id) do update set
 
 -- Slides that have been cut from the deck.
 delete from public.storyline_beats
- where storyline_id = $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid and id not in ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid);
+ where storyline_id = $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid and id not in ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000019$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000020$t$::uuid);
 
 -- 7. What each slide releases ----------------------------------------
-delete from public.beat_folder_releases where beat_id in ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid);
-delete from public.beat_lock_releases   where beat_id in ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid);
-delete from public.beat_device_releases where beat_id in ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid);
+delete from public.beat_folder_releases where beat_id in ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000019$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000020$t$::uuid);
+delete from public.beat_lock_releases   where beat_id in ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000019$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000020$t$::uuid);
+delete from public.beat_device_releases where beat_id in ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000019$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000020$t$::uuid);
 insert into public.beat_folder_releases (beat_id, folder_id)
 values ($t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000001$t$::uuid);
 insert into public.beat_lock_releases (beat_id, lock_id)
@@ -2490,10 +2734,12 @@ insert into public.beat_lock_releases (beat_id, lock_id)
 values ($t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000006$t$::uuid);
 insert into public.beat_lock_releases (beat_id, lock_id)
 values ($t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000007$t$::uuid);
+insert into public.beat_lock_releases (beat_id, lock_id)
+values ($t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000008$t$::uuid);
 -- 8. The request desk ------------------------------------------------
 -- Requests cut from the menu.
 delete from public.storyline_requests
- where storyline_id = $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid and id not in ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000015$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000016$t$::uuid);
+ where storyline_id = $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid and id not in ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000015$t$::uuid);
 
 -- Ask what Director Cole was suspended for  [granted · draft]
 insert into public.storyline_requests
@@ -2845,29 +3091,13 @@ on conflict (id) do update set
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
   sort_order = excluded.sort_order;
--- <label>` starts one. The label is exactly what the dropdown  [denied · draft]
-insert into public.storyline_requests
-  (id, storyline_id, label, is_granted, response,
-   available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
-values ($t$0c2a000a-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
-        $t$<label>` starts one. The label is exactly what the dropdown$t$, false,
-        $t$$t$,
-        null, null, null, 16)
-on conflict (id) do update set
-  storyline_id = excluded.storyline_id, label = excluded.label,
-  is_granted = excluded.is_granted, response = excluded.response,
-  available_from_beat_id = excluded.available_from_beat_id,
-  requires_request_id = excluded.requires_request_id,
-  interview_folder_id = excluded.interview_folder_id,
-  sort_order = excluded.sort_order;
-delete from public.request_folder_releases where request_id in ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000015$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000016$t$::uuid);
-delete from public.request_lock_releases   where request_id in ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000015$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000016$t$::uuid);
-delete from public.request_device_releases where request_id in ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000015$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000016$t$::uuid);
+delete from public.request_folder_releases where request_id in ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000015$t$::uuid);
+delete from public.request_lock_releases   where request_id in ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000015$t$::uuid);
+delete from public.request_device_releases where request_id in ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000015$t$::uuid);
 insert into public.request_folder_releases (request_id, folder_id)
 values ($t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid);
 insert into public.request_lock_releases (request_id, lock_id)
-values ($t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000008$t$::uuid);
+values ($t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid);
 
 
 commit;

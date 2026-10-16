@@ -111,15 +111,50 @@ export default function CyberCiaLanding({
     film.addEventListener("canplay", slow);
     film.addEventListener("play", slow);
 
-    // Autoplay can still be refused — a data-saver profile, iOS low power.
-    // Nothing breaks when it is: the poster frame stays as the backdrop and
-    // the entrance is fully usable, so the rejection is swallowed.
-    void film.play().catch(() => {});
+    /**
+     * Autoplay is refused far more often than it looks, and the refusal is
+     * silent: the promise rejects, the element sits at readyState 0, and the
+     * entrance shows a black rectangle where the corridor should be.
+     *
+     * An earlier version swallowed that rejection on the grounds that the
+     * poster frame would stand in for it. There is no poster frame — the
+     * element has no `poster`, so a refused autoplay renders nothing at all.
+     * The comment was describing a fallback that did not exist.
+     *
+     * So the refusal is recovered from instead of ignored. The browser will
+     * allow playback once the visitor has interacted with the page, so the
+     * first thing they do is taken as that permission. The listeners are
+     * one-shot in effect: once a play() resolves, `started` latches and every
+     * later gesture is a no-op.
+     */
+    let started = false;
+
+    const start = () => {
+      if (started) return;
+      void film
+        .play()
+        .then(() => {
+          started = true;
+          slow();
+        })
+        .catch(() => {
+          // Still refused. A gesture will come, or it will not.
+          if (film.readyState === 0 && film.networkState !== 2) film.load();
+        });
+    };
+
+    start();
+
+    const gestures = ["pointerdown", "keydown", "touchstart", "scroll"] as const;
+    gestures.forEach((g) =>
+      window.addEventListener(g, start, { passive: true }),
+    );
 
     return () => {
       film.removeEventListener("loadedmetadata", slow);
       film.removeEventListener("canplay", slow);
       film.removeEventListener("play", slow);
+      gestures.forEach((g) => window.removeEventListener(g, start));
     };
   }, []);
 

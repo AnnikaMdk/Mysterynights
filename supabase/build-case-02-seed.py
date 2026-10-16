@@ -269,6 +269,19 @@ LOCKS = [
                         "signed by the same hand.",
     },
     {
+        # Arc six into seven. The forgery is the only cutting that survives no
+        # search, and the only thing it carries that is worth carrying is a
+        # three-digit number. The number is a personnel code, which is on the
+        # first page of five files the team has had since arc five — but the
+        # lock does not say so, and neither does the slide that follows it.
+        "title": "The cuttings",
+        "solution": "162",
+        "max_attempts": 3,
+        "prompt": "Five of these happened. One did not.\n\n"
+                  "The one that did not carries a number. What is it?",
+        "success_text": "It is not an address.",
+    },
+    {
         # Arc six. The answer is one line of the C-06 window log, and which
         # line it is comes from the medical record: the sedative took hold
         # around 21:30, so everything logged after that was somebody else at
@@ -292,7 +305,7 @@ CULPRIT = "Carter, Daniel"
 
 SLIDE = re.compile(r"^## Slide (\d+)\s*—\s*(.+?)\s*$", re.MULTILINE)
 FIELD = re.compile(
-    r"^- \*\*(Fires|Releases|Status|Turns the round|Interviews):\*\*\s*(.+)$",
+    r"^- \*\*(Fires|Releases|Status|Turns the round|Interviews|Opens the accusation):\*\*\s*(.+)$",
     re.MULTILINE,
 )
 
@@ -355,6 +368,10 @@ def parse_slides():
             # How many interviews the arc this slide opens is worth. Absent
             # means the storyline's own number.
             "interviews": int(fields["interviews"]) if "interviews" in fields else None,
+            # The slide that calls for a name. advance_session() opens the
+            # accusation when this beat fires; nothing else does.
+            "opens_accusation":
+                fields.get("opens the accusation", "no").lower().startswith("y"),
             "narration": narration.strip(),
         })
     return slides
@@ -877,7 +894,8 @@ def main() -> None:
         w(f"values ({q(bid)}::uuid, {q(STORYLINE_ID)}::uuid, {s['n']},")
         w(f"        {q(s['title'])},")
         w(f"        {q(s['narration'])},")
-        w(f"        '{kind}', null, {lock_ref}, false,")
+        w(f"        '{kind}', null, {lock_ref},")
+        w(f"        {'true' if s['opens_accusation'] else 'false'},")
         w(f"        {'true' if s['turns_round'] else 'false'},")
         w(f"        {s['interviews'] if s['interviews'] is not None else 'null'})")
         w("on conflict (id) do update set")
