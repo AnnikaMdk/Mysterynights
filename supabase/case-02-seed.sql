@@ -2479,20 +2479,18 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 13: Two hundred miles  [draft]
+-- Slide 13: Two Hundred Miles  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 13,
-        $t$Two hundred miles$t$,
-        $t$North out of the city, and then north of that.
+        $t$Two Hundred Miles$t$,
+        $t$The city dissolves into highway, and the highway shrinks to two lanes of cracked asphalt.
 
-The road runs out of towns before it runs out of road.
+Blackpine Road is a mile of loose gravel marked by four rusted mailboxes. The last one has no name.
 
-Blackpine Road is a mile of gravel with four mailboxes on it. The last one has no name on it.
-
-There is a light on.$t$,
+At the end of the track sits a dark wood cabin. A warm yellow light glows through the front window.$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid,
         false,
         false,
@@ -2505,20 +2503,18 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 14: The door  [draft]
+-- Slide 14: The Door  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 14,
-        $t$The door$t$,
-        $t$The door opens before anybody knocks.
+        $t$The Door$t$,
+        $t$The heavy timber door swings open before anyone reaches the porch.
 
-A man in a coat is standing in it with a watering can in his hand.
+A man in a worn coat stands in the frame, holding a galvanized watering can. No one on the team has ever met him in person, but every agent recognizes the face instantly.
 
-Nobody in the building has met him. Everybody in the car knows the face.
-
-"You're late," says Richard Hale. "Come in. It's cold."$t$,
+“You’re late,” Richard Hale says. “Come in. It’s cold.”$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid,
         false,
         false,
@@ -2531,20 +2527,18 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 15: That was the point  [draft]
+-- Slide 15: That Was the Point  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 15,
-        $t$That was the point$t$,
-        $t$He makes coffee. He lets you finish before he says anything.
+        $t$That Was the Point$t$,
+        $t$He fills three mugs with black coffee and waits until the last drop is gone before speaking.
 
-"You found me. That was the point."
+“You found me. That was the point.”
 
-"I left a house with the heating on and three things on a table. Three days, and the people who came looking were the two of you."
-
-"So. You pass."$t$,
+He sets the pot back on the stove. “I left a house with the heat running and three items on a table. Three days, and you're the only two who showed up. So. You pass.”$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid,
         false,
         false,
@@ -2557,20 +2551,18 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 16: The part he did not arrange  [draft]
+-- Slide 16: The Unscripted Line  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 16,
-        $t$The part he did not arrange$t$,
-        $t$"Now the part I did not arrange."
+        $t$The Unscripted Line$t$,
+        $t$Hale leans against the counter, his smile fading.
 
-"Somebody put a round through my window while I was two hundred miles from it. That one isn't mine."
+“Now for the part I didn’t arrange. Someone put a bullet through my window while I was two hundred miles away. That wasn't in the script.”
 
-"For two years, things that exist in one building at a time have been turning up on the other side of the world."
-
-"There is somebody in my Agency who is not mine. You have forty-eight hours."$t$,
+He steps closer to the table. “For two years, classified files that exist in only one room at HQ have been turning up on the other side of the world. There is a breach inside my Agency. You have forty-eight hours.”$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid,
         false,
         false,
@@ -2583,20 +2575,18 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 17: The cuttings  [draft]
+-- Slide 17: The Cuttings  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 17,
-        $t$The cuttings$t$,
-        $t$He goes out of the room and comes back with a folder, and tips it onto the table.
+        $t$The Cuttings$t$,
+        $t$He leaves the room, returning with a faded paper folder, and spills its contents across the table.
 
-Newspaper. Six of them, cut out and kept, one of them older than you are.
+Six yellowed newspaper clippings scatter over the wood—one dated before you were born.
 
-"I have been collecting those since the spring."
-
-"Start there."$t$,
+“I’ve been collecting these since the spring,” Hale says. “Start there.”$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid,
         false,
         false,
@@ -2609,20 +2599,18 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 18: Not an address  [draft]
+-- Slide 18: Not an Address  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 18,
-        $t$Not an address$t$,
-        $t$The number is real. The page around it is not.
+        $t$Not an Address$t$,
+        $t$The serial number is real, but the newsprint surrounding it is a fabrication.
 
-Nothing was ever held at that berth, and the day it names is not the day that date fell on.
+No cargo was ever logged at that shipping berth, and the date printed on the masthead never fell on that day of the week. Someone fabricated an entire front page just to conceal three digits.
 
-Somebody wrote a whole page of newspaper to carry three digits.
-
-It is not an address.$t$,
+It isn't an address. It's a code.$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000008$t$::uuid,
         false,
         true,
@@ -2635,20 +2623,20 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 19: Forty hours  [draft]
+-- Slide 19: Forty Hours  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000019$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 19,
-        $t$Forty hours$t$,
-        $t$Back at the Agency, and nobody asks where you have been.
+        $t$Forty Hours$t$,
+        $t$Back inside HQ, the halls are silent. Nobody asks where you’ve been.
 
-The Head of Investigation has stopped asking what you are doing. He signs what you put in front of him and goes back to his office.
+The Head of Investigation stops demanding daily updates; he simply signs every warrant placed in front of him and retreats to his office.
 
-Forty hours.
+Forty hours remain on the clock.
 
-[ ANYTHING YOU WANT SEEN, ASK FOR IT ]$t$,
+[ ACCESS GRANTED: REQUEST ANY FILE OR PERSONNEL ]$t$,
         'ready', null, null,
         false,
         false,
@@ -2661,20 +2649,18 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 20: A name  [draft]
+-- Slide 20: A Name  [approved]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000020$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 20,
-        $t$A name$t$,
-        $t$The second night.
+        $t$A Name$t$,
+        $t$Late on the second night, the Head of Investigation enters your workspace without knocking. He leaves the door open behind him.
 
-The Head of Investigation comes in without knocking and stays standing.
+“Whatever you have right now is all you're going to get,” he says, holding your gaze.
 
-"Whatever you have is what you have."
-
-"Give me a name."$t$,
+“Give me a name.”$t$,
         'ready', null, null,
         true,
         false,

@@ -218,126 +218,112 @@ Behind him, a clerk from the medical wing sets a sealed case on your desk.
 
 Five files, released to the investigation team by order.
 
-## Slide 13 — Two hundred miles
+## Slide 13 — Two Hundred Miles
 
 - **Fires:** lock: The cabin
-- **Status:** draft
+- **Status:** approved
 
 ---
 
-North out of the city, and then north of that.
+The city dissolves into highway, and the highway shrinks to two lanes of cracked asphalt.
 
-The road runs out of towns before it runs out of road.
+Blackpine Road is a mile of loose gravel marked by four rusted mailboxes. The last one has no name.
 
-Blackpine Road is a mile of gravel with four mailboxes on it. The last one has no name on it.
+At the end of the track sits a dark wood cabin. A warm yellow light glows through the front window.
 
-There is a light on.
-
-## Slide 14 — The door
+## Slide 14 — The Door
 
 - **Fires:** lock: The cabin
-- **Status:** draft
+- **Status:** approved
 
 ---
 
-The door opens before anybody knocks.
+The heavy timber door swings open before anyone reaches the porch.
 
-A man in a coat is standing in it with a watering can in his hand.
+A man in a worn coat stands in the frame, holding a galvanized watering can. No one on the team has ever met him in person, but every agent recognizes the face instantly.
 
-Nobody in the building has met him. Everybody in the car knows the face.
+“You’re late,” Richard Hale says. “Come in. It’s cold.”
 
-"You're late," says Richard Hale. "Come in. It's cold."
-
-## Slide 15 — That was the point
+## Slide 15 — That Was the Point
 
 - **Fires:** lock: The cabin
-- **Status:** draft
+- **Status:** approved
 
 ---
 
-He makes coffee. He lets you finish before he says anything.
+He fills three mugs with black coffee and waits until the last drop is gone before speaking.
 
-"You found me. That was the point."
+“You found me. That was the point.”
 
-"I left a house with the heating on and three things on a table. Three days, and the people who came looking were the two of you."
+He sets the pot back on the stove. “I left a house with the heat running and three items on a table. Three days, and you're the only two who showed up. So. You pass.”
 
-"So. You pass."
-
-## Slide 16 — The part he did not arrange
+## Slide 16 — The Unscripted Line
 
 - **Fires:** lock: The cabin
-- **Status:** draft
+- **Status:** approved
 
 ---
 
-"Now the part I did not arrange."
+Hale leans against the counter, his smile fading.
 
-"Somebody put a round through my window while I was two hundred miles from it. That one isn't mine."
+“Now for the part I didn’t arrange. Someone put a bullet through my window while I was two hundred miles away. That wasn't in the script.”
 
-"For two years, things that exist in one building at a time have been turning up on the other side of the world."
+He steps closer to the table. “For two years, classified files that exist in only one room at HQ have been turning up on the other side of the world. There is a breach inside my Agency. You have forty-eight hours.”
 
-"There is somebody in my Agency who is not mine. You have forty-eight hours."
-
-## Slide 17 — The cuttings
+## Slide 17 — The Cuttings
 
 - **Fires:** lock: The cabin
 - **Releases:** The cuttings
-- **Status:** draft
+- **Status:** approved
 
 ---
 
-He goes out of the room and comes back with a folder, and tips it onto the table.
+He leaves the room, returning with a faded paper folder, and spills its contents across the table.
 
-Newspaper. Six of them, cut out and kept, one of them older than you are.
+Six yellowed newspaper clippings scatter over the wood—one dated before you were born.
 
-"I have been collecting those since the spring."
+“I’ve been collecting these since the spring,” Hale says. “Start there.”
 
-"Start there."
-
-## Slide 18 — Not an address
+## Slide 18 — Not an Address
 
 - **Fires:** lock: The cuttings
 - **Turns the round:** yes
 - **Interviews:** 1
-- **Status:** draft
+- **Status:** approved
 
 ---
 
-The number is real. The page around it is not.
+The serial number is real, but the newsprint surrounding it is a fabrication.
 
-Nothing was ever held at that berth, and the day it names is not the day that date fell on.
+No cargo was ever logged at that shipping berth, and the date printed on the masthead never fell on that day of the week. Someone fabricated an entire front page just to conceal three digits.
 
-Somebody wrote a whole page of newspaper to carry three digits.
+It isn't an address. It's a code.
 
-It is not an address.
-
-## Slide 19 — Forty hours
+## Slide 19 — Forty Hours
 
 - **Fires:** ready
-- **Status:** draft
+- **Status:** approved
 
 ---
 
-Back at the Agency, and nobody asks where you have been.
+Back inside HQ, the halls are silent. Nobody asks where you’ve been.
 
-The Head of Investigation has stopped asking what you are doing. He signs what you put in front of him and goes back to his office.
+The Head of Investigation stops demanding daily updates; he simply signs every warrant placed in front of him and retreats to his office.
 
-Forty hours.
+Forty hours remain on the clock.
 
-[ ANYTHING YOU WANT SEEN, ASK FOR IT ]
+[ ACCESS GRANTED: REQUEST ANY FILE OR PERSONNEL ]
 
-## Slide 20 — A name
+## Slide 20 — A Name
 
 - **Fires:** ready
 - **Opens the accusation:** yes
-- **Status:** draft
+- **Status:** approved
 
 ---
 
-The second night.
+Late on the second night, the Head of Investigation enters your workspace without knocking. He leaves the door open behind him.
 
-The Head of Investigation comes in without knocking and stays standing.
+“Whatever you have right now is all you're going to get,” he says, holding your gaze.
 
-"Whatever you have is what you have."
-
-"Give me a name."
+“Give me a name.”
