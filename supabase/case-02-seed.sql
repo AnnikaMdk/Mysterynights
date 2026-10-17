@@ -2155,21 +2155,17 @@ insert into public.device_emails
 values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$Kwame Osei, MD$t$, $t$osei.k@cia.gov$t$, $t$hale.r@cia.gov$t$, $t$C-06 — Wednesday night$t$,
         $t$Richard,
 
-The screen came back positive. I have not put it in his file and I will not until you tell me to.
+The toxicology screen came back positive. I have not entered it into his official record, and I won't until you tell me to.
 
-He is asking what he was tested for and I have not answered him. He does not seem to be pretending, for whatever that is worth from me.
+He keeps asking what he was tested for. I haven't answered. He doesn't seem to be acting, for whatever my opinion is worth.
 
-What do you want done?
-
-Kwame$t$, $t$Thu 07:46$t$, true, 1);
+How do you want to handle this?$t$, $t$Thu 07:46$t$, true, 1);
 insert into public.device_emails
   (device_id, from_name, from_addr, to_addr, subject, body, sent_label, unread, sort_order)
 values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$Richard Hale$t$, $t$hale.r@cia.gov$t$, $t$osei.k@cia.gov$t$, $t$Re: C-06 — Wednesday night$t$,
-        $t$Nothing goes in the file. Suspend him today and keep the reason with me.
+        $t$Nothing goes on his record. Suspend him effective today and tell him the cause remains classified with my office.
 
-If he asks again, tell him it is under review.
-
-R$t$, $t$Thu 09:58$t$, true, 2);
+If he pushes, tell him the file is under internal review.$t$, $t$Thu 09:58$t$, true, 2);
 insert into public.device_emails
   (device_id, from_name, from_addr, to_addr, subject, body, sent_label, unread, sort_order)
 values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$Richard Hale$t$, $t$hale.r@cia.gov$t$, $t$legal-private@cia.gov$t$, $t$the envelope$t$,
