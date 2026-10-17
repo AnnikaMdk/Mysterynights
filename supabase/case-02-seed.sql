@@ -2434,7 +2434,11 @@ The room is cold, and there is nobody in it.
 
 The chair facing the glass is empty. Behind it, in the plaster, a hole.
 
-On the table: his wallet, his phone, and a laptop with the lid down.$t$,
+On the table: his wallet, his phone, and a laptop with the lid down.
+
+Go through all of it before you leave. Nothing in this room leaves it, and you are not coming back.
+
+[ EXAMINE THE WALLET, THE PHONE AND THE LAPTOP ]$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000002$t$::uuid,
         false,
         false,

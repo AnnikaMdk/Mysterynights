@@ -166,6 +166,10 @@ The chair facing the glass is empty. Behind it, in the plaster, a hole.
 
 On the table: his wallet, his phone, and a laptop with the lid down.
 
+Go through all of it before you leave. Nothing in this room leaves it, and you are not coming back.
+
+[ EXAMINE THE WALLET, THE PHONE AND THE LAPTOP ]
+
 ## Slide 11 — One of four
 
 - **Fires:** ready

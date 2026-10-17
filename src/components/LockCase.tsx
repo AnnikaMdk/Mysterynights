@@ -202,6 +202,15 @@ export default function LockCase({
           >
             {solved ? (reward ?? message) : message}
           </p>
+
+          {/* A solved lock usually fires a slide, and a player who stays on
+              this screen never learns that. The deck opens itself when one
+              lands, but only on a screen that is listening — so say it. */}
+          {solved && (
+            <p className="typewriter mt-3 text-[10px] leading-relaxed tracking-[0.16em] text-[var(--th-ok-lit)]">
+              THE CASE HAS MOVED ON. OPEN THE BRIEFING TO CONTINUE.
+            </p>
+          )}
         </div>
       )}
 
