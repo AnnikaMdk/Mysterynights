@@ -2152,6 +2152,26 @@ insert into public.device_calls
 values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$Duty Desk$t$, $t$Extension 1$t$, $t$out$t$, $t$1 min 12 sec$t$, $t$Mon 07:02$t$, 6);
 insert into public.device_emails
   (device_id, from_name, from_addr, to_addr, subject, body, sent_label, unread, sort_order)
+values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$Kwame Osei, MD$t$, $t$osei.k@cia.gov$t$, $t$hale.r@cia.gov$t$, $t$C-06 — Wednesday night$t$,
+        $t$Richard,
+
+The screen came back positive. I have not put it in his file and I will not until you tell me to.
+
+He is asking what he was tested for and I have not answered him. He does not seem to be pretending, for whatever that is worth from me.
+
+What do you want done?
+
+Kwame$t$, $t$Thu 07:46$t$, true, 1);
+insert into public.device_emails
+  (device_id, from_name, from_addr, to_addr, subject, body, sent_label, unread, sort_order)
+values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$Richard Hale$t$, $t$hale.r@cia.gov$t$, $t$osei.k@cia.gov$t$, $t$Re: C-06 — Wednesday night$t$,
+        $t$Nothing goes in the file. Suspend him today and keep the reason with me.
+
+If he asks again, tell him it is under review.
+
+R$t$, $t$Thu 09:58$t$, true, 2);
+insert into public.device_emails
+  (device_id, from_name, from_addr, to_addr, subject, body, sent_label, unread, sort_order)
 values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$Richard Hale$t$, $t$hale.r@cia.gov$t$, $t$legal-private@cia.gov$t$, $t$the envelope$t$,
         $t$Jean,
 
@@ -2159,7 +2179,7 @@ Don't pass the attached around, and don't tuck it away anywhere clever. Nothing 
 
 Open it the day after I'm gone. Not a moment before.
 
-R$t$, $t$23:41$t$, true, 1);
+R$t$, $t$23:41$t$, true, 3);
 insert into public.device_emails
   (device_id, from_name, from_addr, to_addr, subject, body, sent_label, unread, sort_order)
 values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$Daniel Carter$t$, $t$carter.d@cia.gov$t$, $t$hale.r@cia.gov$t$, $t$Re: your travel$t$,
@@ -2169,7 +2189,7 @@ There's nothing I'd put in writing, and nothing that can't wait until Thursday.
 
 I know exactly how it looks. We haven't had an embassy there in six years, which is the exact reason someone needs to keep talking to them.
 
-Dan$t$, $t$Tue 17:30$t$, true, 2);
+Dan$t$, $t$Tue 17:30$t$, true, 4);
 insert into public.device_emails
   (device_id, from_name, from_addr, to_addr, subject, body, sent_label, unread, sort_order)
 values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$Executive Office$t$, $t$exec-office@cia.gov$t$, $t$all-directors@cia.gov$t$, $t$Friday 9am — room change$t$,
@@ -2177,7 +2197,7 @@ values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$Executive Office$t$
 
 The usual room is being recarpeted, of all things. Sorry for the runaround.
 
-Priya$t$, $t$Tue 11:45$t$, false, 3);
+Priya$t$, $t$Tue 11:45$t$, false, 5);
 insert into public.device_emails
   (device_id, from_name, from_addr, to_addr, subject, body, sent_label, unread, sort_order)
 values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$Security Training$t$, $t$no-reply@training.cia.gov$t$, $t$hale.r@cia.gov$t$, $t$Reminder: annual refresher overdue (3rd notice)$t$,
@@ -2185,7 +2205,7 @@ values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$Security Training$t
 
 The module takes about 40 minutes and can be completed at any workstation. Please complete it by the end of the month.
 
-If you believe you have received this message in error, reply to this email.$t$, $t$Mon 06:00$t$, false, 4);
+If you believe you have received this message in error, reply to this email.$t$, $t$Mon 06:00$t$, false, 6);
 insert into public.device_emails
   (device_id, from_name, from_addr, to_addr, subject, body, sent_label, unread, sort_order)
 values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$Victoria Morgan$t$, $t$morgan.v@cia.gov$t$, $t$hale.r@cia.gov$t$, $t$eastern desk$t$,
@@ -2193,7 +2213,7 @@ values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$Victoria Morgan$t$,
 
 If Daniel has been sitting in a room with these people, I need to know what was said. Asking strictly from an Ops standpoint.
 
-V$t$, $t$Tue 09:12$t$, false, 5);
+V$t$, $t$Tue 09:12$t$, false, 7);
 insert into public.device_emails
   (device_id, from_name, from_addr, to_addr, subject, body, sent_label, unread, sort_order)
 values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$Tactical Operations$t$, $t$no-reply@tacops.cia.gov$t$, $t$hale.r@cia.gov$t$, $t$Q4 reconciliation closed$t$,
@@ -2203,7 +2223,7 @@ Just a reminder: Tier III equipment stays with the teams and cannot leave withou
 
 No action required on your end.
 
-— TacOps Automated Systems$t$, $t$Mon 08:02$t$, false, 6);
+— TacOps Automated Systems$t$, $t$Mon 08:02$t$, false, 8);
 insert into public.device_emails
   (device_id, from_name, from_addr, to_addr, subject, body, sent_label, unread, sort_order)
 values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$Dolores Ntim$t$, $t$ntim.d@cia.gov$t$, $t$floor-4-all@cia.gov$t$, $t$Marjorie's last day!!$t$,
@@ -2213,7 +2233,7 @@ Cake in the 4th floor kitchen Friday at 3. Card is going around with me — come
 
 No gifts, she was very firm about that, but she also said that twice, so.
 
-Dee$t$, $t$Wed 15:08$t$, false, 7);
+Dee$t$, $t$Wed 15:08$t$, false, 9);
 insert into public.device_emails
   (device_id, from_name, from_addr, to_addr, subject, body, sent_label, unread, sort_order)
 values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$Facilities$t$, $t$no-reply@facilities.cia.gov$t$, $t$all-directors@cia.gov$t$, $t$Residence cover Thursday night$t$,
@@ -2223,7 +2243,7 @@ Security coverage at the residence will drop between 22:00 Thursday and 04:00 Fr
 
 No visitors are scheduled.
 
-Facilities$t$, $t$Mon 16:20$t$, false, 8);
+Facilities$t$, $t$Mon 16:20$t$, false, 10);
 insert into public.device_files
   (device_id, folder, name, kind, body, image_url, size_label, sort_order)
 values ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$Photographs$t$, $t$AB-2009-langley.jpg$t$, $t$image$t$, null,

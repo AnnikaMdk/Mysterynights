@@ -515,6 +515,23 @@ NOTES = [
 
 # (from_name, from_addr, to_addr, subject, body, sent_label, unread)
 EMAILS = [
+    # The lead on Cole. Without this there is nothing pointing a team at his
+    # suspension, and the request that opens arc five has no reason to be
+    # asked. It says a result exists and is being kept off the file; it does
+    # not say what the result was.
+    ("Kwame Osei, MD", "osei.k@cia.gov", "hale.r@cia.gov",
+     "C-06 — Wednesday night",
+     "Richard,\n\nThe screen came back positive. I have not put it in his "
+     "file and I will not until you tell me to.\n\nHe is asking what he was "
+     "tested for and I have not answered him. He does not seem to be "
+     "pretending, for whatever that is worth from me.\n\nWhat do you want "
+     "done?\n\nKwame",
+     "Thu 07:46", True),
+    ("Richard Hale", "hale.r@cia.gov", "osei.k@cia.gov",
+     "Re: C-06 — Wednesday night",
+     "Nothing goes in the file. Suspend him today and keep the reason with "
+     "me.\n\nIf he asks again, tell him it is under review.\n\nR",
+     "Thu 09:58", True),
     ("Richard Hale", "hale.r@cia.gov", "legal-private@cia.gov",
      "the envelope",
      "Jean,\n\nDon't pass the attached around, and don't tuck it away anywhere "
