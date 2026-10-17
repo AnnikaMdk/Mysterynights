@@ -166,25 +166,6 @@ The chair facing the glass is empty. Behind it, in the plaster, a hole.
 
 On the table: his wallet, his phone, and a laptop with the lid down.
 
-## Slide 10 — Nothing leaves this room
-
-- **Fires:** lock: The door
-- **Status:** draft
-
----
-
-The Head of Investigation puts out an announcement across the Agency.
-
-"The President is alive. He was taken into critical care this morning, and he is not taking calls."
-
-He is not. Nobody knows where he is.
-
-Then he turns to you.
-
-"Somebody fired at that chair. Whoever it was believes he was sitting in it."
-
-"Nothing that is in this room leaves it."
-
 ## Slide 11 — One of four
 
 - **Fires:** ready
