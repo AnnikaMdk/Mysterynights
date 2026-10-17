@@ -185,7 +185,9 @@ The four heads have been pulled out of their work. They are in the building and 
 
 Nobody is brought to you. You ask for them, and the desk decides.
 
-[ ASK FOR AN INTERVIEW AT THE REQUEST DESK ]
+Personnel will pull a file for anybody you name. They will not put you in a room with somebody whose file you have not read.
+
+[ ASK FOR A FILE FIRST. THEN ASK FOR THE PERSON ]
 
 ## Slide 12 — What was left on the console
 

@@ -82,6 +82,7 @@ answers itself.
 
 - **Answer:** denied
 - **Available from:** Slide 12
+- **After:** Request the personnel file on Marcus Reed
 - **Status:** draft
 
 ---
@@ -97,6 +98,7 @@ with his name on it. Bring us something first.
 
 - **Answer:** denied
 - **Available from:** Slide 12
+- **After:** Request the personnel file on Daniel Carter
 - **Status:** draft
 
 ---

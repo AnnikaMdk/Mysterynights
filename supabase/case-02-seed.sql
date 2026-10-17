@@ -2535,7 +2535,9 @@ The four heads have been pulled out of their work. They are in the building and 
 
 Nobody is brought to you. You ask for them, and the desk decides.
 
-[ ASK FOR AN INTERVIEW AT THE REQUEST DESK ]$t$,
+Personnel will pull a file for anybody you name. They will not put you in a room with somebody whose file you have not read.
+
+[ ASK FOR A FILE FIRST. THEN ASK FOR THE PERSON ]$t$,
         'ready', null, null,
         false,
         true,
@@ -2887,7 +2889,7 @@ Refused. The armory was audited on Monday and the count balanced.
 
 A second search would be a statement about a serving Director, in writing,
 with his name on it. Bring us something first.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null, 4)
+        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, null, 4)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -2908,7 +2910,7 @@ The clearance you hold covers the destination and the dates. It does not cover
 who was met, and it is not going to.
 
 The file stays where it is. If you want more of it, ask him.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null, 5)
+        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, null, 5)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,

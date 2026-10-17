@@ -84,6 +84,14 @@ export default function RequestDesk({
             SUBMIT A REQUEST
           </label>
 
+          {/* The chain is not guessable from a dropdown: an interview only
+              joins the list once that person's file has been pulled, so a
+              team looking for a name they cannot see needs telling why. */}
+          <p className="mt-1.5 text-xs leading-relaxed text-[var(--th-text-dim)]">
+            An interview can only be arranged with somebody whose personnel
+            file you have already requested.
+          </p>
+
           <select
             id="request"
             value={choice}
