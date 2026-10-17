@@ -153,7 +153,7 @@ Nobody answers it. There is a keypad beside it, and the light on it is live.
 ## Slide 9 — The room
 
 - **Fires:** lock: The door
-- **Releases:** The wallet · Hale — phone · Hale — laptop
+- **Releases:** The room · The wallet · Hale — phone · Hale — laptop
 - **Status:** draft
 
 ---

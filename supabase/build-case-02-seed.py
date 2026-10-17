@@ -398,6 +398,21 @@ def parse_slides():
 INTERVIEW_GROUPS = {"heads": 2, "staff": 3}
 
 
+# Photographs, which hang in the evidence drawer rather than on a page: at
+# thumbnail size they are a smudge, and the whole point of them is what is
+# there when you enlarge one. Attached to a folder, so they arrive and are
+# withheld with it.
+# (folder title, title, body, image, kind)
+EVIDENCE = [
+    ("The room", "West glass, from inside",
+     "One hole, chest height. The cracks run from it, not towards it.",
+     "/scene/window-shots.webp", "photo"),
+    ("The room", "Recovered from the plaster",
+     "The round, out of the north wall. The headstamp is legible.",
+     "/scene/cartridge.png", "photo"),
+]
+
+
 # Shown on the fourth go of five, by open_device(). It names no number. It
 # says only that the number is somewhere they have already been, and that it
 # is in two places: written down in his notes and typed out in his messages.
@@ -640,6 +655,29 @@ def emit_devices(w) -> dict[str, str]:
 # Emit
 # ---------------------------------------------------------------------------
 
+def emit_evidence(w, folder_ids) -> None:
+    """Photographs in the evidence drawer, hung off the folder they belong to."""
+    w("-- 4b. Evidence --------------------------------------------------------")
+    ids = [uid("000b", n) for n, _ in enumerate(EVIDENCE, start=1)]
+    all_ids = ", ".join(f"{q(i)}::uuid" for i in ids) or "null"
+    w("-- Evidence cut from the case.")
+    w(f"delete from public.evidence where id not in ({all_ids})")
+    w(f"  and folder_id in (select id from public.folders where id in (")
+    w("    " + ", ".join(f"{q(folder_ids[t])}::uuid"
+                         for t in sorted({e[0] for e in EVIDENCE})) + "));")
+    for n, (folder, title, body, image, kind) in enumerate(EVIDENCE, start=1):
+        if folder not in folder_ids:
+            sys.exit(f"Evidence {title!r} hangs off {folder!r}, which is no folder.")
+        w("insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)")
+        w(f"values ({q(uid('000b', n))}::uuid, {q(folder_ids[folder])}::uuid,")
+        w(f"        {q(title)}, {q(body)}, {q(image)}, {q(kind)}, {n})")
+        w("on conflict (id) do update set")
+        w("  folder_id = excluded.folder_id, title = excluded.title,")
+        w("  body = excluded.body, image_url = excluded.image_url,")
+        w("  kind = excluded.kind, sort_order = excluded.sort_order;")
+    w("")
+
+
 def emit_requests(w, requests, folder_ids, lock_ids, device_ids, slide_ns,
                   warnings) -> None:
     """The request desk: what may be asked, and what the Agency says back."""
@@ -839,6 +877,9 @@ def main() -> None:
         w("")
 
     used = {f["interview_group"] for _, f, _ in parsed if f["interview_group"]}
+    # v28 counted interviews per arc instead of per group, and v30 moved the
+    # asking to the request desk. Nothing reads storyline_interview_groups any
+    # more. The names stay in the folder files as a label for the author.
     unknown = used - INTERVIEW_GROUPS.keys()
     if unknown:
         sys.exit(f"Folders use interview groups with no quota: {sorted(unknown)}")
@@ -883,6 +924,7 @@ def main() -> None:
         w("")
 
     device_ids = emit_devices(w)
+    emit_evidence(w, folder_ids)
 
     # The answer ---------------------------------------------------------------
     w("-- 5. Who did it. Admin-only; settle_case() reads it. -------------------")
@@ -980,7 +1022,7 @@ def main() -> None:
     print(f"  {n_q} interview questions, {n_r} replies")
     print(f"  {len(parsed)} folders, {sum(len(p) for _, _, p in parsed)} pages, "
           f"{len(LOCKS)} locks, 2 devices, {len(slides)} slides, "
-          f"{len(parse_requests())} requests")
+          f"{len(parse_requests())} requests, {len(EVIDENCE)} evidence")
     if warnings:
         print("\nwarnings:")
         for x in warnings:

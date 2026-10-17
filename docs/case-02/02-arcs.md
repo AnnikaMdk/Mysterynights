@@ -32,7 +32,8 @@ slides 7–8.
 
 ## Arc 3 — The house
 
-9. **Lock — the door.**
+9. **Lock — the door.** Answer `190372`, from the Facilities notice in the
+   traffic file.
 10. Inside: the cartridge, loose notes, the phone, the laptop.
 11. The phone is open. They have it.
 12. The laptop is locked, and has to be opened.
@@ -56,7 +57,7 @@ worth two.
 
 ## Arc 5 — The files, and the request
 
-16. The heads' own files are released.
+16. The heads' own files are asked for at the desk, one name at a time.
 17. In the medical records, a team notices Ethan Cole's suspension.
 18. They **put in a request** to look into it.
 19. The request comes back: he was drugged. They ask for the log files, and
