@@ -143,6 +143,49 @@ section that holds them, and we will do the work in an afternoon.
 
 ---
 
+# The armory
+
+Arc seven. The cuttings give 162, 162 is a personnel code, and the code is
+Reed's. Reed runs the armory, so the armory is what a team asks for next.
+
+Both are granted. The second only appears once the first has been asked, so a
+team reads the rack before they read the book.
+
+## Request — Request the Tier III inventory from the armory
+
+- **Answer:** granted
+- **Available from:** Slide 18
+- **Releases:** Tier III inventory
+- **Status:** draft
+
+---
+
+Armory, to the investigation team.
+
+Physical check carried out this afternoon by the quartermaster, against the
+rack and not against the paperwork, which is what you asked for.
+
+Five of six present.
+
+## Request — Request the armory book
+
+- **Answer:** granted
+- **Available from:** Slide 18
+- **After:** Request the Tier III inventory from the armory
+- **Releases:** The armory book
+- **Status:** draft
+
+---
+
+Armory, to the investigation team.
+
+The sign-out ledger for the restricted rack, first to eleventh of December,
+and the standing authority note that goes with it.
+
+The quartermaster asks us to pass on that he has raised the outstanding
+weapon at every weekly count since the first of December and has the
+countersignatures to show it.
+
 # The personnel files
 
 Since the desk opened, a file is asked for rather than handed over. Slides 11

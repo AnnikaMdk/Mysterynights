@@ -98,6 +98,8 @@ Granted and refused are both written in advance. A refusal costs them nothing an
 | Request Director Carter's travel file in full | refused | after slide 12, after *Request the personnel file on Daniel Carter* |
 | Ask for road or gate footage from the President's house | refused | after slide 12 |
 | Ask Forensics to match the round against armory stock | refused | after slide 12 |
+| Request the Tier III inventory from the armory | granted | after slide 18 |
+| Request the armory book | granted | after slide 18, after *Request the Tier III inventory from the armory* |
 | Request the personnel file on Victoria Morgan | granted | after slide 11 |
 | Request the personnel file on Marcus Reed | granted | after slide 11 |
 | Request the personnel file on Daniel Carter | granted | after slide 11 |

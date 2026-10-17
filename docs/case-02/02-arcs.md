@@ -99,12 +99,20 @@ a number, and the number is a personnel code.
     this points at, and he is the loud wrong one, exactly as he has been since
     arc two.
 
-**Not built:** any of it. Needs the lock, the armory folder, the logs, the
-requests that release them, and the closing slides.
+**Built:** the lock on the cuttings (answer `162`), slides 18 to 20, and
+both armory requests — *Tier III inventory* (five of six present, T3-0419 out
+since 1 December) and *The armory book*, which only appears once the inventory
+has been asked for.
 
-> Open: why the gun left the armory under Carter's absence rather than his
-> presence — whether Carter timed it so the record would read as an alibi, or
-> whether Reed's signature is simply the only one on the book that night.
+**The date does two things.** First reading it clears Carter: the tasking was
+raised on 2 December and his travel is 1–8, so he was six thousand miles away.
+Second reading it is the point — a standing authority does not raise itself,
+anybody on his liaison desk can raise against it, and the Director is never
+notified. Reed falsified nothing about this gun. He never knew it was gone.
+
+Settled: he timed it. The record was built to read as an alibi, which is
+why the entry was amended the next morning to move the tasking date a day
+later — onto a date he could prove he was not in the country for.
 
 ---
 
