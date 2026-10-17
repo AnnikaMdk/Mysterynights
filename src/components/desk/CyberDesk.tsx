@@ -291,7 +291,7 @@ export default function CyberDesk({
               <div className="w-full max-w-xl rounded border border-[var(--th-accent)] bg-[var(--th-surface)] p-6 text-left shadow-[0_0_24px_var(--th-glow)] sm:p-8">
                 <div className="flex items-center justify-between border-b border-[var(--th-line)] pb-2 text-[9px] tracking-widest text-[var(--th-text-dim)]">
                   <span className="text-[var(--th-accent)]">
-                    PRIORITY CHANNEL // BRIEFING
+                    PRIORITY CHANNEL // SLIDES
                   </span>
                   <span>
                     {briefingUnread} UNREAD
@@ -300,7 +300,7 @@ export default function CyberDesk({
 
                 <div className="mt-4">
                   <h2 className="text-sm font-bold tracking-wider text-[var(--th-text-bright)]">
-                    THE TERMINAL IS HELD UNTIL YOU HAVE READ THE BRIEFING
+                    THE TERMINAL IS HELD UNTIL YOU HAVE READ THE SLIDES
                   </h2>
                   <p className="mt-2 text-xs leading-relaxed text-[var(--th-text-dim)]">
                     {briefingUnread === 1
@@ -311,7 +311,7 @@ export default function CyberDesk({
                     end.
                   </p>
                   <p className="mt-4 text-[11px] text-[var(--th-accent-soft)]">
-                    OPEN THE DECK AT THE FOOT OF THIS SCREEN…{" "}
+                    OPEN THE SLIDES AT THE FOOT OF THIS SCREEN…{" "}
                     <span className="cyber-cursor-blink">█</span>
                   </p>
                 </div>
