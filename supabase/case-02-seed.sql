@@ -216,6 +216,9 @@ Two divisions still holding at the line. Nothing has changed since Friday.
 THU 10 DEC · 06:20 · FAX · TACTICAL OPERATIONS · via 198.51.100.12
 Tasking TAC-1210-03 is live, raised on liaison information from International Affairs. Director Reed has it. For your information only.
 
+THU 10 DEC · 06:34 · NOTICE · FACILITIES · via 198.51.100.13
+Work order WO-4471-190372 closed at the residence. Keypad reset by the engineer on site. As always, the new code is the last six digits of the order.
+
 THU 10 DEC · 12:00 · NOTICE · FACILITIES · via 198.51.100.14
 Residence detail drops to reduced cover from 22:00 Thursday until 04:00 Friday, as circulated.$t$)
 on conflict (id) do update set
@@ -1680,12 +1683,34 @@ on conflict (id) do update set
   failure_text = excluded.failure_text, hint_text = excluded.hint_text,
   max_attempts = excluded.max_attempts, sort_order = excluded.sort_order;
 
--- Lock 2: Console C-06  (answer: w11)
+-- Lock 2: The door  (answer: 190372)
 insert into public.locks
   (id, storyline_id, title, prompt, kind, code_length, solution,
    case_sensitive, success_text, failure_text, hint_text,
    max_attempts, sort_order)
 values ($t$0c2a0006-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+        $t$The door$t$,
+        $t$Six digits on the keypad beside the door.$t$,
+        'text', 6,
+        $t$190372$t$, false,
+        $t$The door opens.$t$,
+        $t$Nothing moves.$t$, null,
+        999, 2)
+on conflict (id) do update set
+  storyline_id = excluded.storyline_id, title = excluded.title,
+  prompt = excluded.prompt, kind = excluded.kind,
+  code_length = excluded.code_length, solution = excluded.solution,
+  case_sensitive = excluded.case_sensitive,
+  success_text = excluded.success_text,
+  failure_text = excluded.failure_text, hint_text = excluded.hint_text,
+  max_attempts = excluded.max_attempts, sort_order = excluded.sort_order;
+
+-- Lock 3: Console C-06  (answer: w11)
+insert into public.locks
+  (id, storyline_id, title, prompt, kind, code_length, solution,
+   case_sensitive, success_text, failure_text, hint_text,
+   max_attempts, sort_order)
+values ($t$0c2a0006-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Console C-06$t$,
         $t$Console C-06 · E. Cole · window journal · Wed 09 Dec 2026 · recovered
 
@@ -1741,7 +1766,7 @@ w06 · docs · restored   [beneath w11]
   I've been telling myself for a year I should say something.
   I'm not going to. Let it go.$t$,
         $t$Nothing moves.$t$, null,
-        5, 2)
+        5, 3)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   prompt = excluded.prompt, kind = excluded.kind,
@@ -1751,12 +1776,12 @@ on conflict (id) do update set
   failure_text = excluded.failure_text, hint_text = excluded.hint_text,
   max_attempts = excluded.max_attempts, sort_order = excluded.sort_order;
 
--- Lock 3: Medical — Carter  (answer: Veskara)
+-- Lock 4: Medical — Carter  (answer: Veskara)
 insert into public.locks
   (id, storyline_id, title, prompt, kind, code_length, solution,
    case_sensitive, success_text, failure_text, hint_text,
    max_attempts, sort_order)
-values ($t$0c2a0006-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a0006-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Medical — Carter$t$,
         $t$CARTER, Daniel · Director of International Affairs
 
@@ -1769,7 +1794,7 @@ Destination of most recent foreign travel:$t$,
 
 Cleared to travel December 1-8.$t$,
         $t$Nothing moves.$t$, null,
-        5, 3)
+        5, 4)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   prompt = excluded.prompt, kind = excluded.kind,
@@ -1779,12 +1804,12 @@ on conflict (id) do update set
   failure_text = excluded.failure_text, hint_text = excluded.hint_text,
   max_attempts = excluded.max_attempts, sort_order = excluded.sort_order;
 
--- Lock 4: Medical — Reed  (answer: 12/10/2026)
+-- Lock 5: Medical — Reed  (answer: 12/10/2026)
 insert into public.locks
   (id, storyline_id, title, prompt, kind, code_length, solution,
    case_sensitive, success_text, failure_text, hint_text,
    max_attempts, sort_order)
-values ($t$0c2a0006-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a0006-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Medical — Reed$t$,
         $t$REED, Marcus · Director of Tactical Operations
 
@@ -1797,7 +1822,7 @@ Date of most recent deployment (MM/DD/YYYY):$t$,
 
 Cleared for deployment.$t$,
         $t$Nothing moves.$t$, null,
-        5, 4)
+        5, 5)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   prompt = excluded.prompt, kind = excluded.kind,
@@ -1807,12 +1832,12 @@ on conflict (id) do update set
   failure_text = excluded.failure_text, hint_text = excluded.hint_text,
   max_attempts = excluded.max_attempts, sort_order = excluded.sort_order;
 
--- Lock 5: Medical — Cole  (answer: C-06)
+-- Lock 6: Medical — Cole  (answer: C-06)
 insert into public.locks
   (id, storyline_id, title, prompt, kind, code_length, solution,
    case_sensitive, success_text, failure_text, hint_text,
    max_attempts, sort_order)
-values ($t$0c2a0006-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a0006-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Medical — Cole$t$,
         $t$COLE, Ethan · Director of Cyber Operations
 
@@ -1827,7 +1852,7 @@ Tox screen, sample taken Thursday morning: positive for a sedative. Not prescrib
 
 Suspended pending review, Thursday, December 10.$t$,
         $t$Nothing moves.$t$, null,
-        5, 5)
+        5, 6)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   prompt = excluded.prompt, kind = excluded.kind,
@@ -1837,12 +1862,12 @@ on conflict (id) do update set
   failure_text = excluded.failure_text, hint_text = excluded.hint_text,
   max_attempts = excluded.max_attempts, sort_order = excluded.sort_order;
 
--- Lock 6: Medical — Morgan  (answer: 19:38)
+-- Lock 7: Medical — Morgan  (answer: 19:38)
 insert into public.locks
   (id, storyline_id, title, prompt, kind, code_length, solution,
    case_sensitive, success_text, failure_text, hint_text,
    max_attempts, sort_order)
-values ($t$0c2a0006-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a0006-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Medical — Morgan$t$,
         $t$MORGAN, Victoria · Head of Operations
 
@@ -1855,7 +1880,7 @@ Time of last call with the President (HH:MM):$t$,
 
 Annual physical up to date. Nothing on file.$t$,
         $t$Nothing moves.$t$, null,
-        5, 6)
+        5, 7)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   prompt = excluded.prompt, kind = excluded.kind,
@@ -1865,12 +1890,12 @@ on conflict (id) do update set
   failure_text = excluded.failure_text, hint_text = excluded.hint_text,
   max_attempts = excluded.max_attempts, sort_order = excluded.sort_order;
 
--- Lock 7: Medical — Blake  (answer: HS-40117)
+-- Lock 8: Medical — Blake  (answer: HS-40117)
 insert into public.locks
   (id, storyline_id, title, prompt, kind, code_length, solution,
    case_sensitive, success_text, failure_text, hint_text,
    max_attempts, sort_order)
-values ($t$0c2a0006-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a0006-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Medical — Blake$t$,
         $t$BLAKE, Adrian · Head of Home Security
 
@@ -1885,7 +1910,7 @@ Seen by Samuel Price, MD — private practice, not one of ours.
 
 Every annual since 2003 signed by the same hand.$t$,
         $t$Nothing moves.$t$, null,
-        5, 7)
+        5, 8)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   prompt = excluded.prompt, kind = excluded.kind,
@@ -1895,12 +1920,12 @@ on conflict (id) do update set
   failure_text = excluded.failure_text, hint_text = excluded.hint_text,
   max_attempts = excluded.max_attempts, sort_order = excluded.sort_order;
 
--- Lock 8: The cuttings  (answer: 162)
+-- Lock 9: The cuttings  (answer: 162)
 insert into public.locks
   (id, storyline_id, title, prompt, kind, code_length, solution,
    case_sensitive, success_text, failure_text, hint_text,
    max_attempts, sort_order)
-values ($t$0c2a0006-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a0006-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$The cuttings$t$,
         $t$Five of these happened. One did not.
 
@@ -1909,7 +1934,7 @@ The one that did not carries a number. What is it?$t$,
         $t$162$t$, false,
         $t$It is not an address.$t$,
         $t$Nothing moves.$t$, null,
-        3, 8)
+        3, 9)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   prompt = excluded.prompt, kind = excluded.kind,
@@ -1919,12 +1944,12 @@ on conflict (id) do update set
   failure_text = excluded.failure_text, hint_text = excluded.hint_text,
   max_attempts = excluded.max_attempts, sort_order = excluded.sort_order;
 
--- Lock 9: The cabin  (answer: Lone Pine)
+-- Lock 10: The cabin  (answer: Lone Pine)
 insert into public.locks
   (id, storyline_id, title, prompt, kind, code_length, solution,
    case_sensitive, success_text, failure_text, hint_text,
    max_attempts, sort_order)
-values ($t$0c2a0006-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
+values ($t$0c2a0006-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$The cabin$t$,
         $t$Somebody went looking for him on a machine that was not theirs.
 
@@ -1933,7 +1958,7 @@ Where?$t$,
         $t$Lone Pine$t$, false,
         $t$2 Blackpine Road, Lone Pine. Two hundred miles north, in a name that is not his.$t$,
         $t$Nothing moves.$t$, null,
-        5, 9)
+        5, 10)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   prompt = excluded.prompt, kind = excluded.kind,
@@ -2368,7 +2393,7 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 8: The ridge  [approved]
+-- Slide 8: The ridge  [draft]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
@@ -2383,7 +2408,7 @@ It is noon, and every light inside is burning.
 
 The gate stands open. The door does not.
 
-Nobody answers it.$t$,
+Nobody answers it. There is a keypad beside it, and the light on it is live.$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid,
         false,
         false,
@@ -2396,23 +2421,21 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 9: The room  [approved]
+-- Slide 9: The room  [draft]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 9,
         $t$The room$t$,
-        $t$The lock gives on the third try.
-
-The far wall is glass from the floor to the ceiling, and there is a hole in it at chest height, no wider than a coin.
+        $t$The far wall is glass from the floor to the ceiling, and there is a hole in it at chest height, no wider than a coin.
 
 The room is cold, and there is nobody in it.
 
 The chair facing the glass is empty. Behind it, in the plaster, a hole.
 
 On the table: his wallet, his phone, and a laptop with the lid down.$t$,
-        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid,
+        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000002$t$::uuid,
         false,
         false,
         null)
@@ -2424,7 +2447,7 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 10: Nothing leaves this room  [approved]
+-- Slide 10: Nothing leaves this room  [draft]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
@@ -2442,7 +2465,7 @@ Then he turns to you.
 "Somebody fired at that chair. Whoever it was believes he was sitting in it."
 
 "Nothing that is in this room leaves it."$t$,
-        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid,
+        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000002$t$::uuid,
         false,
         false,
         null)
@@ -2522,7 +2545,7 @@ values ($t$0c2a0007-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0001-0000-4000-
 Blackpine Road is a mile of loose gravel marked by four rusted mailboxes. The last one has no name.
 
 At the end of the track sits a dark wood cabin. A warm yellow light glows through the front window.$t$,
-        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid,
+        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000010$t$::uuid,
         false,
         false,
         null)
@@ -2546,7 +2569,7 @@ values ($t$0c2a0007-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0001-0000-4000-
 A man in a worn coat stands in the frame, holding a galvanized watering can. No one on the team has ever met him in person, but every agent recognizes the face instantly.
 
 “You’re late,” Richard Hale says. “Come in. It’s cold.”$t$,
-        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid,
+        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000010$t$::uuid,
         false,
         false,
         null)
@@ -2570,7 +2593,7 @@ values ($t$0c2a0007-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0001-0000-4000-
 “You found me. That was the point.”
 
 He sets the pot back on the stove. “I left a house with the heat running and three items on a table. Three days, and you're the only two who showed up. So. You pass.”$t$,
-        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid,
+        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000010$t$::uuid,
         false,
         false,
         null)
@@ -2594,7 +2617,7 @@ values ($t$0c2a0007-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0001-0000-4000-
 “Now for the part I didn’t arrange. Someone put a bullet through my window while I was two hundred miles away. That wasn't in the script.”
 
 He steps closer to the table. “For two years, classified files that exist in only one room at HQ have been turning up on the other side of the world. There is a breach inside my Agency. You have forty-eight hours.”$t$,
-        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid,
+        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000010$t$::uuid,
         false,
         false,
         null)
@@ -2618,7 +2641,7 @@ values ($t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0001-0000-4000-
 Six yellowed newspaper clippings scatter over the wood—one dated before you were born.
 
 “I’ve been collecting these since the spring,” Hale says. “Start there.”$t$,
-        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid,
+        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000010$t$::uuid,
         false,
         false,
         null)
@@ -2642,7 +2665,7 @@ values ($t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, $t$0c2a0001-0000-4000-
 No cargo was ever logged at that shipping berth, and the date printed on the masthead never fell on that day of the week. Someone fabricated an entire front page just to conceal three digits.
 
 It isn't an address. It's a code.$t$,
-        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000008$t$::uuid,
+        'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid,
         false,
         true,
         1)
@@ -2717,6 +2740,8 @@ insert into public.beat_folder_releases (beat_id, folder_id)
 values ($t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000001$t$::uuid);
 insert into public.beat_lock_releases (beat_id, lock_id)
 values ($t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid);
+insert into public.beat_lock_releases (beat_id, lock_id)
+values ($t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000002$t$::uuid);
 insert into public.beat_folder_releases (beat_id, folder_id)
 values ($t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000002$t$::uuid);
 insert into public.beat_device_releases (beat_id, device_id)
@@ -2724,9 +2749,9 @@ values ($t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0008-0000-4000-
 insert into public.beat_device_releases (beat_id, device_id)
 values ($t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000002$t$::uuid);
 insert into public.beat_lock_releases (beat_id, lock_id)
-values ($t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000002$t$::uuid);
+values ($t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000003$t$::uuid);
 insert into public.beat_lock_releases (beat_id, lock_id)
-values ($t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000008$t$::uuid);
+values ($t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid);
 -- 8. The request desk ------------------------------------------------
 -- Requests cut from the menu.
 delete from public.storyline_requests
@@ -3262,27 +3287,27 @@ delete from public.request_device_releases where request_id in ($t$0c2a000a-0000
 insert into public.request_folder_releases (request_id, folder_id)
 values ($t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid);
 insert into public.request_lock_releases (request_id, lock_id)
-values ($t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid);
+values ($t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000010$t$::uuid);
 insert into public.request_folder_releases (request_id, folder_id)
 values ($t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000003$t$::uuid);
 insert into public.request_lock_releases (request_id, lock_id)
-values ($t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000006$t$::uuid);
+values ($t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000007$t$::uuid);
 insert into public.request_folder_releases (request_id, folder_id)
 values ($t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid);
 insert into public.request_lock_releases (request_id, lock_id)
-values ($t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000004$t$::uuid);
+values ($t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000005$t$::uuid);
 insert into public.request_folder_releases (request_id, folder_id)
 values ($t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid);
 insert into public.request_lock_releases (request_id, lock_id)
-values ($t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000003$t$::uuid);
+values ($t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000004$t$::uuid);
 insert into public.request_folder_releases (request_id, folder_id)
 values ($t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid);
 insert into public.request_lock_releases (request_id, lock_id)
-values ($t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000005$t$::uuid);
+values ($t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000006$t$::uuid);
 insert into public.request_folder_releases (request_id, folder_id)
 values ($t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid);
 insert into public.request_lock_releases (request_id, lock_id)
-values ($t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000007$t$::uuid);
+values ($t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000008$t$::uuid);
 insert into public.request_folder_releases (request_id, folder_id)
 values ($t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid);
 insert into public.request_folder_releases (request_id, folder_id)

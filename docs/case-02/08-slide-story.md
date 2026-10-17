@@ -135,7 +135,8 @@ The Head of Investigation reads it twice.
 ## Slide 8 — The ridge
 
 - **Fires:** lock: The trace
-- **Status:** approved
+- **Releases:** The door
+- **Status:** draft
 
 ---
 
@@ -147,17 +148,15 @@ It is noon, and every light inside is burning.
 
 The gate stands open. The door does not.
 
-Nobody answers it.
+Nobody answers it. There is a keypad beside it, and the light on it is live.
 
 ## Slide 9 — The room
 
-- **Fires:** lock: The trace
+- **Fires:** lock: The door
 - **Releases:** The wallet · Hale — phone · Hale — laptop
-- **Status:** approved
+- **Status:** draft
 
 ---
-
-The lock gives on the third try.
 
 The far wall is glass from the floor to the ceiling, and there is a hole in it at chest height, no wider than a coin.
 
@@ -169,8 +168,8 @@ On the table: his wallet, his phone, and a laptop with the lid down.
 
 ## Slide 10 — Nothing leaves this room
 
-- **Fires:** lock: The trace
-- **Status:** approved
+- **Fires:** lock: The door
+- **Status:** draft
 
 ---
 

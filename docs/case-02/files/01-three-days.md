@@ -182,6 +182,9 @@ Two divisions still holding at the line. Nothing has changed since Friday.
 THU 10 DEC · 06:20 · FAX · TACTICAL OPERATIONS · via 198.51.100.12
 Tasking TAC-1210-03 is live, raised on liaison information from International Affairs. Director Reed has it. For your information only.
 
+THU 10 DEC · 06:34 · NOTICE · FACILITIES · via 198.51.100.13
+Work order WO-4471-190372 closed at the residence. Keypad reset by the engineer on site. As always, the new code is the last six digits of the order.
+
 THU 10 DEC · 12:00 · NOTICE · FACILITIES · via 198.51.100.14
 Residence detail drops to reduced cover from 22:00 Thursday until 04:00 Friday, as circulated.
 

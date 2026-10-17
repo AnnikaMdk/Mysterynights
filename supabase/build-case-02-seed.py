@@ -206,6 +206,18 @@ LOCKS = [
         "success_text": "11 Halloran Ridge Road. The Hollywood Hills, off Mulholland.",
     },
     {
+        # Arc three. The keypad on the door. Facilities closed a work order at
+        # the residence that morning and reset the code to its last six
+        # digits, and the notice saying so is in the traffic file they have
+        # had since the badge. The note in his phone — "gate 190372" — is the
+        # same number, which they only see afterwards.
+        "title": "The door",
+        "solution": "190372",
+        "max_attempts": 999,
+        "prompt": "Six digits on the keypad beside the door.",
+        "success_text": "The door opens.",
+    },
+    {
         "title": "Console C-06",
         "solution": "w11",
         "max_attempts": 5,
