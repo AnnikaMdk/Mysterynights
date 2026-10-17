@@ -127,6 +127,7 @@ export default function DevicePage() {
               label={device.label}
               ownerName={device.owner_name}
               lockHint={device.lock_hint}
+              lateHint={device.late_hint ?? null}
               locked={device.locked}
               attemptsLeft={device.attempts_left}
               emails={device.emails ?? []}

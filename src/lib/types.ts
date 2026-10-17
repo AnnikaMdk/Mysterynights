@@ -454,6 +454,12 @@ export type DevicePayload = {
   label: string;
   owner_name: string | null;
   lock_hint: string | null;
+  /**
+   * A second hint. open_device() withholds it until a player is within two
+   * attempts of the limit, so it is absent from the payload rather than
+   * hidden inside it — same rule as the password.
+   */
+  late_hint?: string | null;
   locked: boolean;
   attempts_left: number;
   success_text: string | null;

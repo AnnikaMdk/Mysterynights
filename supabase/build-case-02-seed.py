@@ -398,13 +398,22 @@ def parse_slides():
 INTERVIEW_GROUPS = {"heads": 2, "staff": 3}
 
 
+# Shown on the fourth go of five, by open_device(). It names no number. It
+# says only that the number is somewhere they have already been, and that it
+# is in two places: written down in his notes and typed out in his messages.
+LAPTOP_LATE_HINT = (
+    "It is in the phone twice. He wrote it down once, and he typed it out "
+    "once."
+)
+
+
 # Ported from src/app/preview/device/page.tsx, where this content was written.
 # (contact, meta, [(is_them, body, sent_label)])
 THREADS = [
     ("Adrian Blake", "+1 703 555 0119", [
         (False, "Happy birthday, Adrian.", "00:02"),
         (True, "you remembered", "00:04"),
-        (False, "12.11.84. I've never forgotten it.", "00:05"),
+        (False, "13.11.84. I've never forgotten it.", "00:05"),
         (True, "go to bed sir", "00:06"),
         (False, "Soon. Just need to get something down in writing first.", "00:11"),
     ]),
@@ -578,18 +587,20 @@ def emit_devices(w) -> dict[str, str]:
     w("-- 4. Hale's phone and laptop -------------------------------------------")
     w("insert into public.devices")
     w("  (id, storyline_id, kind, label, owner_name, lock_hint, password,")
-    w("   case_sensitive, max_attempts, sort_order)")
+    w("   case_sensitive, max_attempts, sort_order, late_hint)")
     w("values")
     w(f"  ({q(phone)}::uuid, {q(STORYLINE_ID)}::uuid, 'phone', {q('Hale — phone')},")
-    w(f"   {q('Richard Hale')}, null, null, false, 5, 20),")
+    w(f"   {q('Richard Hale')}, null, null, false, 5, 20, null),")
     w(f"  ({q(laptop)}::uuid, {q(STORYLINE_ID)}::uuid, 'laptop', {q('Hale — laptop')},")
-    w(f"   {q('Richard Hale')}, {q('Six digits.')}, {q('131184')}, false, 5, 21)")
+    w(f"   {q('Richard Hale')}, {q('Six digits. He wrote his down.')},")
+    w(f"   {q('131184')}, false, 5, 21, {q(LAPTOP_LATE_HINT)})")
     w("on conflict (id) do update set")
     w("  storyline_id = excluded.storyline_id, kind = excluded.kind,")
     w("  label = excluded.label, owner_name = excluded.owner_name,")
     w("  lock_hint = excluded.lock_hint, password = excluded.password,")
     w("  case_sensitive = excluded.case_sensitive,")
-    w("  max_attempts = excluded.max_attempts, sort_order = excluded.sort_order;")
+    w("  max_attempts = excluded.max_attempts, sort_order = excluded.sort_order,")
+    w("  late_hint = excluded.late_hint;")
     w("")
     # Contents are replaced wholesale: they are text, and nothing keys off them.
     w(f"delete from public.device_threads where device_id = {q(phone)}::uuid;")

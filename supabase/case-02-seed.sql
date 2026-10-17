@@ -1971,18 +1971,20 @@ on conflict (id) do update set
 -- 4. Hale's phone and laptop -------------------------------------------
 insert into public.devices
   (id, storyline_id, kind, label, owner_name, lock_hint, password,
-   case_sensitive, max_attempts, sort_order)
+   case_sensitive, max_attempts, sort_order, late_hint)
 values
   ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 'phone', $t$Hale — phone$t$,
-   $t$Richard Hale$t$, null, null, false, 5, 20),
+   $t$Richard Hale$t$, null, null, false, 5, 20, null),
   ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 'laptop', $t$Hale — laptop$t$,
-   $t$Richard Hale$t$, $t$Six digits.$t$, $t$131184$t$, false, 5, 21)
+   $t$Richard Hale$t$, $t$Six digits. He wrote his down.$t$,
+   $t$131184$t$, false, 5, 21, $t$It is in the phone twice. He wrote it down once, and he typed it out once.$t$)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, kind = excluded.kind,
   label = excluded.label, owner_name = excluded.owner_name,
   lock_hint = excluded.lock_hint, password = excluded.password,
   case_sensitive = excluded.case_sensitive,
-  max_attempts = excluded.max_attempts, sort_order = excluded.sort_order;
+  max_attempts = excluded.max_attempts, sort_order = excluded.sort_order,
+  late_hint = excluded.late_hint;
 
 delete from public.device_threads where device_id = $t$0c2a0008-0000-4000-8000-000000000001$t$::uuid;
 delete from public.device_calls   where device_id = $t$0c2a0008-0000-4000-8000-000000000001$t$::uuid;
@@ -1996,7 +1998,7 @@ values ($t$0c2a0009-0000-4000-8000-000000000001$t$::uuid, false, $t$Happy birthd
 insert into public.device_messages (thread_id, is_them, body, sent_label, sort_order)
 values ($t$0c2a0009-0000-4000-8000-000000000001$t$::uuid, true, $t$you remembered$t$, $t$00:04$t$, 2);
 insert into public.device_messages (thread_id, is_them, body, sent_label, sort_order)
-values ($t$0c2a0009-0000-4000-8000-000000000001$t$::uuid, false, $t$12.11.84. I've never forgotten it.$t$, $t$00:05$t$, 3);
+values ($t$0c2a0009-0000-4000-8000-000000000001$t$::uuid, false, $t$13.11.84. I've never forgotten it.$t$, $t$00:05$t$, 3);
 insert into public.device_messages (thread_id, is_them, body, sent_label, sort_order)
 values ($t$0c2a0009-0000-4000-8000-000000000001$t$::uuid, true, $t$go to bed sir$t$, $t$00:06$t$, 4);
 insert into public.device_messages (thread_id, is_them, body, sent_label, sort_order)

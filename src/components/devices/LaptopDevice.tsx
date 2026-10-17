@@ -32,6 +32,7 @@ export default function LaptopDevice({
   ownerName,
   label,
   lockHint,
+  lateHint,
   locked,
   attemptsLeft,
   emails,
@@ -41,6 +42,8 @@ export default function LaptopDevice({
   ownerName: string | null;
   label: string;
   lockHint: string | null;
+  /** Held back by open_device() until the goes are nearly spent. */
+  lateHint?: string | null;
   locked: boolean;
   attemptsLeft: number;
   emails: DeviceEmail[];
@@ -114,6 +117,7 @@ export default function LaptopDevice({
                 </span>
                 <p className="laptop-user-name">{ownerName ?? label}</p>
                 {lockHint && <p className="laptop-hint">{lockHint}</p>}
+                {lateHint && <p className="laptop-hint">{lateHint}</p>}
 
                 <form onSubmit={submit} className="laptop-form">
                   <label className="laptop-sr" htmlFor="laptop-password">
