@@ -60,58 +60,56 @@ export default function HouseRules({ playerId, sessionId }: HouseRulesProps) {
           BEFORE YOU BEGIN
         </p>
         <h1 className="mt-1 font-mono text-xl font-extrabold tracking-[0.14em] text-[var(--th-text-bright)] sm:text-2xl">
-          HOW THIS CASE WORKS
+          HOW TO PLAY
         </h1>
 
         <ol className="mt-5 space-y-3.5 text-sm leading-relaxed text-[var(--th-text)]">
           <li>
             <strong className="text-[var(--th-text-bright)]">
-              1. Read the slides first.
+              1. Read the Slides First
             </strong>{" "}
-            The terminal stays shut while a slide you have not read is waiting.
-            Everything the case gives you arrives with one.
+            Your terminal remains locked as long as an unread slide is waiting. Every piece of evidence and new development arrives attached to a slide.
           </li>
           <li>
             <strong className="text-[var(--th-text-bright)]">
-              2. Interviews are requested at the desk.
+              2. Schedule Interviews
             </strong>{" "}
-            You may question one person per stage of the case, and two in the
-            stage where the heads are brought in. Nobody can be questioned
-            twice, so choose the person, not the order.
+            Submit interview requests at your request desk. You can question one person per phase, except during the final phase, where you may question two. No subject can be interviewed twice—choose your targets carefully.
           </li>
           <li>
             <strong className="text-[var(--th-text-bright)]">
-              3. In the room, ask in your own words.
+              3. Interrogate Directly
             </strong>{" "}
-            Type the question you actually want to put to them. They answer
-            what they are willing to answer and nothing more.
+            When in the room, type your questions in your own words. Witnesses answer strictly what they are willing to reveal and nothing more.
           </li>
           <li>
             <strong className="text-[var(--th-text-bright)]">
-              4. Personnel files are requested the same way.
+              4. Request Personnel Files
             </strong>{" "}
-            Nothing is sent down unasked. Asking for paper costs you nothing.
+            Personnel records are retrieved upon request through the desk. Asking for physical files carries no point penalty.
           </li>
           <li>
             <strong className="text-[var(--th-text-bright)]">
-              5. Medical records are locked.
+              5. Decrypt Medical Records
             </strong>{" "}
-            Each one asks for something that is written down somewhere else in
-            the case. If you cannot answer it, you have not read far enough.
+            Medical files are locked behind security prompts. Every passcode is hidden within the evidence you've already collected. If you're stuck, you missed a detail.
           </li>
           <li>
             <strong className="text-[var(--th-text-bright)]">
-              6. A lock is worth more the sooner you open it.
+              6. Earn Lock Points
             </strong>{" "}
-            Ten points on the first attempt, down to five on the last one it
-            allows, and nothing for a lock you never open.
+            The faster you crack a lock, the higher your score:
+            <ul className="mt-2 ml-4 space-y-1 text-[var(--th-text-dim)]">
+              <li>First Attempt: 10 points</li>
+              <li>Final Attempt: 5 points</li>
+              <li>Unopened / Failed: 0 points</li>
+            </ul>
           </li>
           <li>
             <strong className="text-[var(--th-text-bright)]">
-              7. Two of you, one case.
+              7. Shared Intelligence
             </strong>{" "}
-            Everything either of you unlocks, requests or is told belongs to
-            both of you.
+            You operate as a two-person team on a single case. All unlocked leads, requested files, and witness testimonies are automatically shared between both agents.
           </li>
         </ol>
 
