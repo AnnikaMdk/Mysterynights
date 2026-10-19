@@ -114,10 +114,10 @@ function Band({
       <div aria-hidden className="briefing-band-grade absolute inset-0" />
 
       <div className="relative flex h-full flex-col items-center justify-center px-6 text-center">
-        <p className="font-mono text-[9px] tracking-[0.42em] text-[var(--th-accent)] sm:text-[10px]">
+        <p className="font-mono text-[12px] tracking-[0.2em] text-[var(--th-accent)] sm:text-[13px]">
           {eyebrow}
         </p>
-        <h2 className="mt-3 font-mono text-[clamp(1.4rem,5vw,2.4rem)] font-extrabold tracking-[0.18em] text-[var(--th-text-bright)] [text-shadow:0_2px_24px_rgba(0,0,0,0.9)]">
+        <h2 className="mt-3 font-mono text-[clamp(1.4rem,5vw,2.4rem)] font-extrabold tracking-[0.1em] text-[var(--th-text-bright)] [text-shadow:0_2px_24px_rgba(0,0,0,0.9)]">
           {heading}
         </h2>
       </div>
@@ -144,17 +144,17 @@ export default function CyberBriefing({ onEnter }: { onEnter: () => void }) {
               className="flex flex-col bg-[var(--th-night)] p-6 transition-colors hover:bg-[var(--th-night-soft)]"
             >
               <div className="flex items-baseline justify-between gap-3">
-                <span className="font-mono text-[10px] font-bold tracking-[0.24em] text-[var(--th-accent)]">
+                <span className="font-mono text-[12px] font-bold tracking-[0.14em] text-[var(--th-accent)]">
                   {r.kicker}
                 </span>
-                <span className="font-mono text-[10px] text-[var(--th-text-faint)]">
+                <span className="font-mono text-[12px] text-[var(--th-text-faint)]">
                   {r.n}
                 </span>
               </div>
-              <h3 className="mt-3 font-mono text-[15px] font-bold tracking-[0.06em] text-[var(--th-text-bright)]">
+              <h3 className="mt-3 font-mono text-[18px] font-bold tracking-[0.01em] text-[var(--th-text-bright)]">
                 {r.title}
               </h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-[var(--th-text-dim)]">
+              <p className="mt-2 text-[16px] leading-relaxed text-[var(--th-text-dim)]">
                 {r.body}
               </p>
             </li>
@@ -163,12 +163,12 @@ export default function CyberBriefing({ onEnter }: { onEnter: () => void }) {
           {/* Fills the sixth cell of the grid rather than leaving a hole, and
               is the one place on this page that says what the case is. */}
           <li className="flex flex-col justify-center bg-[var(--th-night-soft)] p-6">
-            <p className="text-[13px] leading-relaxed text-[var(--th-text-dim)]">
+            <p className="text-[16px] leading-relaxed text-[var(--th-text-dim)]">
               Assassination, five suspects and a report with full confidence,
               good writing, and{" "}
               <span className="text-[var(--th-accent)]">completely wrong</span>.
             </p>
-            <p className="mt-3 font-mono text-[10px] tracking-[0.2em] text-[var(--th-text-faint)]">
+            <p className="mt-3 font-mono text-[12px] tracking-[0.12em] text-[var(--th-text-faint)]">
               THREE HOURS · TEAMS OF TWO
             </p>
           </li>
@@ -200,7 +200,7 @@ export default function CyberBriefing({ onEnter }: { onEnter: () => void }) {
                   />
                 ) : (
                   <>
-                    <span className="font-mono text-[9px] tracking-[0.24em] text-[var(--th-text-faint)]">
+                    <span className="font-mono text-[12px] tracking-[0.14em] text-[var(--th-text-faint)]">
                       {p.n}
                     </span>
                     <span
@@ -211,10 +211,10 @@ export default function CyberBriefing({ onEnter }: { onEnter: () => void }) {
                 )}
               </div>
               <figcaption className="mt-3">
-                <h3 className="font-mono text-[13px] font-bold tracking-[0.08em] text-[var(--th-text-bright)]">
+                <h3 className="font-mono text-[17px] font-bold tracking-[0.01em] text-[var(--th-text-bright)]">
                   {p.title}
                 </h3>
-                <p className="mt-1 text-[12px] leading-relaxed text-[var(--th-text-dim)]">
+                <p className="mt-1.5 text-[15px] leading-relaxed text-[var(--th-text-dim)]">
                   {p.body}
                 </p>
               </figcaption>
@@ -222,7 +222,7 @@ export default function CyberBriefing({ onEnter }: { onEnter: () => void }) {
           ))}
         </div>
 
-        <p className="mt-10 text-center font-mono text-[10px] tracking-[0.28em] text-[var(--th-text-faint)]">
+        <p className="mt-10 text-center font-mono text-[12px] tracking-[0.16em] text-[var(--th-text-faint)]">
           TWO PEOPLE · ONE BOARD · THREE HOURS
         </p>
       </section>
@@ -240,13 +240,13 @@ export default function CyberBriefing({ onEnter }: { onEnter: () => void }) {
         <div aria-hidden className="briefing-band-grade absolute inset-0" />
 
         <div className="relative flex h-full flex-col items-center justify-center gap-6 px-6 text-center">
-          <p className="max-w-md font-mono text-[11px] leading-relaxed tracking-[0.2em] text-[var(--th-text-dim)]">
+          <p className="max-w-lg font-mono text-[15px] leading-relaxed tracking-[0.08em] text-[var(--th-text-dim)]">
             SOMEBODY IS ALWAYS COMPROMISED.
           </p>
           <button
             type="button"
             onClick={onEnter}
-            className="flex min-w-[15rem] items-center justify-center gap-2.5 border border-[var(--th-accent)] bg-[var(--th-accent)]/10 px-6 py-3.5 font-mono text-[11px] font-bold tracking-[0.24em] text-[var(--th-accent)] shadow-[0_0_24px_var(--th-glow)] transition duration-300 hover:-translate-y-0.5 hover:bg-[var(--th-accent)] hover:text-[var(--th-night)] hover:shadow-[0_0_40px_var(--th-glow-strong)]"
+            className="flex min-w-[15rem] items-center justify-center gap-2.5 border border-[var(--th-accent)] bg-[var(--th-accent)]/10 px-6 py-3.5 font-mono text-[14px] font-bold tracking-[0.12em] text-[var(--th-accent)] shadow-[0_0_24px_var(--th-glow)] transition duration-300 hover:-translate-y-0.5 hover:bg-[var(--th-accent)] hover:text-[var(--th-night)] hover:shadow-[0_0_40px_var(--th-glow-strong)]"
           >
             INITIALISE UPLINK
           </button>

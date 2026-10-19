@@ -379,13 +379,13 @@ export default function CyberCiaLanding({
           <div className="title-scrim absolute inset-0" />
 
           <div className="relative z-10 px-6 text-center">
-            <p className="font-mono text-[9px] tracking-[0.42em] text-[var(--th-danger)] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-[10px]">
+            <p className="font-mono text-[12px] font-semibold tracking-[0.22em] text-[var(--th-danger)] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-[13px]">
               TOP SECRET // SCI // EYES ONLY
             </p>
-            <h1 className="mt-4 font-mono text-[clamp(1.6rem,7vw,3rem)] font-extrabold tracking-[0.22em] text-[var(--th-text-bright)] drop-shadow-[0_0_26px_var(--th-glow-signal)] [text-shadow:0_2px_24px_rgba(0,0,0,0.95)]">
+            <h1 className="mt-4 font-mono text-[clamp(1.6rem,7vw,3rem)] font-extrabold tracking-[0.14em] text-[var(--th-text-bright)] drop-shadow-[0_0_26px_var(--th-glow-signal)] [text-shadow:0_2px_24px_rgba(0,0,0,0.95)]">
               THE FALLING STAR
             </h1>
-            <p className="mt-3 font-mono text-[10px] tracking-[0.3em] text-[var(--th-text-dim)] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
+            <p className="mt-3 font-mono text-[12px] tracking-[0.18em] text-[var(--th-text-dim)] sm:text-[13px] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
               CENTRAL INTELLIGENCE AGENCY
             </p>
           </div>
@@ -406,7 +406,7 @@ export default function CyberCiaLanding({
         {/* Keep going. */}
         <div
           aria-hidden
-          className="approach-cue pointer-events-none absolute inset-x-0 bottom-6 z-50 text-center font-mono text-[9px] tracking-[0.34em] text-[var(--th-text-dim)]"
+          className="approach-cue pointer-events-none absolute inset-x-0 bottom-6 z-50 text-center font-mono text-[12px] tracking-[0.2em] text-[var(--th-text-dim)]"
         >
           SCROLL TO ENTER
           <div className="mx-auto mt-2 h-6 w-px animate-pulse bg-[var(--th-accent)]" />
@@ -431,7 +431,7 @@ export default function CyberCiaLanding({
 
           {/* ---- Chrome ------------------------------------------------ */}
 
-          <header className="hud-rail relative z-30 flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2 font-mono text-[10px] tracking-[0.2em] text-[var(--th-text-dim)] sm:px-8">
+          <header className="hud-rail relative z-30 flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2 font-mono text-[12px] tracking-[0.1em] text-[var(--th-text-dim)] sm:px-8">
             <div className="flex items-center gap-3">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--th-accent)] shadow-[0_0_10px_var(--th-glow-strong)]" />
               <span className="font-semibold text-[var(--th-accent)]">
@@ -451,7 +451,7 @@ export default function CyberCiaLanding({
               </span>
               <span className="flex items-center gap-1.5 text-[var(--th-danger)]">
                 <span className="rec-pulse inline-block h-1.5 w-1.5 rounded-full bg-[var(--th-danger)]" />
-                <span className="text-[9px] font-bold tracking-[0.2em]">REC</span>
+                <span className="text-[11px] font-bold tracking-[0.1em]">REC</span>
               </span>
             </div>
           </header>
@@ -496,11 +496,11 @@ export default function CyberCiaLanding({
                   </div>
                 </div>
 
-                <p className="font-mono text-[9px] tracking-[0.42em] text-[var(--th-accent)] sm:text-[10px]">
+                <p className="font-mono text-[12px] tracking-[0.2em] text-[var(--th-accent)] sm:text-[13px]">
                   CENTRAL INTELLIGENCE AGENCY · SPECIAL OPERATIONS
                 </p>
 
-                <h1 className="decode-in mt-3 font-mono text-[clamp(1.7rem,6vw,3rem)] font-extrabold tracking-[0.25em] text-[var(--th-text-bright)] drop-shadow-[0_0_26px_var(--th-glow-signal)]">
+                <h1 className="decode-in mt-3 font-mono text-[clamp(1.7rem,6vw,3rem)] font-extrabold tracking-[0.14em] text-[var(--th-text-bright)] drop-shadow-[0_0_26px_var(--th-glow-signal)]">
                   THE FALLING STAR
                 </h1>
 
@@ -509,7 +509,7 @@ export default function CyberCiaLanding({
                   className="mt-4 h-px w-40 bg-gradient-to-r from-transparent via-[var(--th-accent)] to-transparent opacity-60"
                 />
 
-                <p className="mt-4 max-w-md font-mono text-[10px] leading-relaxed tracking-[0.18em] text-[var(--th-text-dim)] sm:text-[11px]">
+                <p className="mt-4 max-w-lg font-mono text-[14px] leading-relaxed tracking-[0.06em] text-[var(--th-text-dim)] sm:text-[15px]">
                   SOMEBODY IS ALWAYS COMPROMISED. DECRYPT THE SIGNAL. RECOVER THE ARCHIVE.
                 </p>
 
@@ -518,9 +518,9 @@ export default function CyberCiaLanding({
                   <button
                     type="button"
                     onClick={onEnter}
-                    className="flex min-w-[15rem] items-center justify-center gap-2.5 border border-[var(--th-accent)] bg-[var(--th-accent)]/10 px-6 py-3.5 font-mono text-[11px] font-bold tracking-[0.24em] text-[var(--th-accent)] shadow-[0_0_24px_var(--th-glow)] backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:bg-[var(--th-accent)] hover:text-[var(--th-night)] hover:shadow-[0_0_40px_var(--th-glow-strong)]"
+                    className="flex min-w-[15rem] items-center justify-center gap-2.5 border border-[var(--th-accent)] bg-[var(--th-accent)]/10 px-6 py-3.5 font-mono text-[14px] font-bold tracking-[0.12em] text-[var(--th-accent)] shadow-[0_0_24px_var(--th-glow)] backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:bg-[var(--th-accent)] hover:text-[var(--th-night)] hover:shadow-[0_0_40px_var(--th-glow-strong)]"
                   >
-                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-none stroke-current" strokeWidth="2">
+                    <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2">
                       <polygon points="5,3 19,12 5,21" />
                     </svg>
                     {user ? (session ? "RESUME OPERATION" : "ACCESS TERMINAL") : "INITIALISE UPLINK"}
@@ -529,9 +529,9 @@ export default function CyberCiaLanding({
                   <button
                     type="button"
                     onClick={onQuit}
-                    className="flex min-w-[13rem] items-center justify-center gap-2.5 border border-[var(--th-danger)]/40 bg-[var(--th-danger)]/5 px-6 py-3.5 font-mono text-[11px] tracking-[0.24em] text-[var(--th-danger)] backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:border-[var(--th-danger)] hover:bg-[var(--th-danger)]/20 hover:shadow-[0_0_24px_var(--th-glow-danger)]"
+                    className="flex min-w-[13rem] items-center justify-center gap-2.5 border border-[var(--th-danger)]/40 bg-[var(--th-danger)]/5 px-6 py-3.5 font-mono text-[14px] tracking-[0.12em] text-[var(--th-danger)] backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:border-[var(--th-danger)] hover:bg-[var(--th-danger)]/20 hover:shadow-[0_0_24px_var(--th-glow-danger)]"
                   >
-                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-none stroke-current" strokeWidth="2">
+                    <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2">
                       <circle cx="12" cy="12" r="10" />
                       <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
                     </svg>
@@ -541,7 +541,7 @@ export default function CyberCiaLanding({
 
                 {/* Fixed height: this readout changes as auth resolves, and
                     the buttons above it should not move when it does. */}
-                <div className="mt-8 flex h-5 items-center justify-center font-mono text-[9px] tracking-[0.22em]">
+                <div className="mt-8 flex h-5 items-center justify-center font-mono text-[12px] tracking-[0.1em]">
                   {loading ? (
                     <span className="animate-pulse text-[var(--th-text-faint)]">
                       AUTHENTICATING TERMINAL TOKEN…
@@ -562,7 +562,7 @@ export default function CyberCiaLanding({
             </section>
 
             {/* ---- Telemetry rail --------------------------------------- */}
-            <footer className="hud-rail grid grid-cols-1 gap-2 border-t px-3 py-3 font-mono text-[9px] tracking-[0.16em] text-[var(--th-text-faint)] sm:grid-cols-3 sm:px-4">
+            <footer className="hud-rail grid grid-cols-1 gap-2 border-t px-3 py-3 font-mono text-[11px] tracking-[0.08em] text-[var(--th-text-faint)] sm:grid-cols-3 sm:px-4">
               <span className="flex items-center gap-2 truncate">
                 <span className="text-[var(--th-thread)]">DATASTREAM</span>
                 <span className="truncate text-[var(--th-accent)]">{hexStream}</span>
