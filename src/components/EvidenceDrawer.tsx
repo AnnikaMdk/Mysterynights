@@ -99,10 +99,10 @@ export default function EvidenceDrawer({
       <aside className="fixed inset-y-0 right-0 z-[66] flex w-full max-w-md translate-x-0 flex-col border-l border-[var(--th-line)] bg-[var(--th-night-soft)] shadow-[-20px_0_60px_rgba(0,0,0,.8)] duration-300 animate-[riseIn_.3s_ease-out]">
         <header className="flex items-center justify-between gap-3 border-b border-[var(--th-brass)]/30 px-5 py-4">
           <div>
-            <p className="typewriter text-[10px] tracking-[0.28em] text-[var(--th-mute-warm)]">
+            <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-mute-warm)]">
               EVIDENCE RELEASED TO YOU
             </p>
-            <h2 className="typewriter mt-0.5 text-lg tracking-[0.14em] text-[var(--th-text-bright)]">
+            <h2 className="typewriter mt-0.5 text-lg tracking-[0.1em] text-[var(--th-text-bright)]">
               THE DRAWER
             </h2>
           </div>
@@ -118,11 +118,11 @@ export default function EvidenceDrawer({
 
         <div className="min-h-0 flex-1 overflow-y-auto p-5">
           {loading ? (
-            <p className="typewriter mt-10 text-center text-xs tracking-[0.3em] text-[var(--th-mute)]">
+            <p className="typewriter mt-10 text-center text-xs tracking-[0.18em] text-[var(--th-mute)]">
               CHECKING THE DRAWER…
             </p>
           ) : items.length === 0 ? (
-            <p className="typewriter mt-10 text-center text-[11px] leading-relaxed tracking-[0.16em] text-[var(--th-mute)]">
+            <p className="typewriter mt-10 text-center text-[13px] leading-relaxed tracking-[0.1em] text-[var(--th-mute)]">
               NOTHING IN HERE YET.
               <br />
               <br />
@@ -155,20 +155,20 @@ export default function EvidenceDrawer({
                             alt=""
                             className="h-full w-full object-cover grayscale transition duration-300 group-hover:grayscale-0"
                           />
-                          <span className="typewriter absolute inset-x-0 bottom-0 bg-[var(--th-night)]/75 py-0.5 text-center text-[7px] tracking-[0.14em] text-[var(--th-text)] opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
+                          <span className="typewriter absolute inset-x-0 bottom-0 bg-[var(--th-night)]/75 py-0.5 text-center text-[10px] tracking-[0.1em] text-[var(--th-text)] opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
                             ENLARGE
                           </span>
                         </button>
                       )}
                       <div className="min-w-0 flex-1">
-                        <p className="typewriter text-[9px] tracking-[0.16em] text-[var(--th-label)]">
+                        <p className="typewriter text-[12px] tracking-[0.1em] text-[var(--th-label)]">
                           {folder ? folder.cover_label ?? folder.title : "GENERAL"}
                         </p>
-                        <p className="typewriter mt-0.5 text-[13px] leading-tight text-[var(--th-ink)]">
+                        <p className="typewriter mt-0.5 text-[15px] leading-tight text-[var(--th-ink)]">
                           {item.title}
                         </p>
                         {item.body && (
-                          <p className="dossier-body mt-1 line-clamp-3 text-[10px]">
+                          <p className="dossier-body mt-1 line-clamp-3 text-[12px]">
                             {item.body}
                           </p>
                         )}

@@ -84,7 +84,7 @@ export default function CyberDesk({
       <div className="relative z-30 mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         {/* Terminal Top Rail & Telemetry Bar */}
         <header className="border-b border-[var(--th-line)] pb-5 font-mono">
-          <div className="flex flex-wrap items-center justify-between gap-3 text-[9px] tracking-[0.22em] text-[var(--th-text-dim)]">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-[12px] tracking-[0.12em] text-[var(--th-text-dim)]">
             <div className="flex items-center gap-2.5">
               <span
                 aria-hidden
@@ -111,7 +111,7 @@ export default function CyberDesk({
               <span className="text-[var(--th-thread)]">
                 {utcTime || "SYNCHRONIZING CLOCK..."}
               </span>
-              <span className="rounded border border-[var(--th-line)] bg-[var(--th-night-soft)] px-1.5 py-0.5 text-[8px] tracking-widest text-[var(--th-accent-soft)]">
+              <span className="rounded border border-[var(--th-line)] bg-[var(--th-night-soft)] px-1.5 py-0.5 text-[11px] tracking-widest text-[var(--th-accent-soft)]">
                 DEFCON 4
               </span>
             </div>
@@ -119,17 +119,17 @@ export default function CyberDesk({
 
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[10px] tracking-[0.3em] text-[var(--th-thread)]">
+              <p className="text-[12px] tracking-[0.18em] text-[var(--th-thread)]">
                 {session
                   ? `OPERATION // ${session.name.toUpperCase()} [CODE: ${session.join_code}]`
                   : "DIRECTIVE TERMINAL // STANDBY"}
               </p>
-              <h1 className="mt-1 text-xl font-extrabold tracking-[0.16em] text-[var(--th-text-bright)] sm:text-3xl">
+              <h1 className="mt-1 text-xl font-extrabold tracking-[0.1em] text-[var(--th-text-bright)] sm:text-3xl">
                 {player
                   ? `ANALYST: ${player.name.toUpperCase()}`
                   : "ANALYST CONSOLE"}
               </h1>
-              <p className="mt-1 text-[11px] text-[var(--th-text-dim)]">
+              <p className="mt-1 text-[13px] text-[var(--th-text-dim)]">
                 {player?.badge_no
                   ? `CLEARANCE: ${player.badge_no} · STATION: ${player.station ?? "LANGLEY"}`
                   : "TERMINAL OPERATIVE · CLASSIFIED DESK"}
@@ -184,7 +184,7 @@ export default function CyberDesk({
             <p className="font-bold tracking-wider">
               TRANSMISSION ERROR: {error}
             </p>
-            <p className="mt-1 text-[11px] text-[var(--th-text-dim)]">
+            <p className="mt-1 text-[13px] text-[var(--th-text-dim)]">
               Diagnostic instruction: verify all migrations in supabase/ have
               been executed in order.
             </p>
@@ -217,7 +217,7 @@ export default function CyberDesk({
 
                 <div>
                   <p
-                    className={`text-[10px] font-bold tracking-[0.25em] ${
+                    className={`text-[12px] font-bold tracking-[0.12em] ${
                       loudAccusation
                         ? "text-[var(--th-danger)]"
                         : "text-[var(--th-thread)]"
@@ -273,10 +273,10 @@ export default function CyberDesk({
                 aria-hidden
                 className="h-10 w-10 rounded border-2 border-[var(--th-thread)] border-t-transparent animate-spin"
               />
-              <p className="mt-5 text-xs tracking-[0.3em] text-[var(--th-accent)]">
+              <p className="mt-5 text-xs tracking-[0.18em] text-[var(--th-accent)]">
                 INITIALIZING TERMINAL MANIFEST…
               </p>
-              <p className="mt-1 text-[10px] tracking-widest text-[var(--th-text-dim)]">
+              <p className="mt-1 text-[12px] tracking-widest text-[var(--th-text-dim)]">
                 QUERYING ARCHIVE DIRECTORIES OVER SECURE WIRE
               </p>
             </div>
@@ -289,7 +289,7 @@ export default function CyberDesk({
                has been read to the end. */
             <div className="flex flex-col items-center justify-center py-12">
               <div className="w-full max-w-xl rounded border border-[var(--th-accent)] bg-[var(--th-surface)] p-6 text-left shadow-[0_0_24px_var(--th-glow)] sm:p-8">
-                <div className="flex items-center justify-between border-b border-[var(--th-line)] pb-2 text-[9px] tracking-widest text-[var(--th-text-dim)]">
+                <div className="flex items-center justify-between border-b border-[var(--th-line)] pb-2 text-[12px] tracking-widest text-[var(--th-text-dim)]">
                   <span className="text-[var(--th-accent)]">
                     PRIORITY CHANNEL // SLIDES
                   </span>
@@ -310,7 +310,7 @@ export default function CyberDesk({
                     and will be listed here the moment you have read to the
                     end.
                   </p>
-                  <p className="mt-4 text-[11px] text-[var(--th-accent-soft)]">
+                  <p className="mt-4 text-[13px] text-[var(--th-accent-soft)]">
                     OPEN THE SLIDES AT THE FOOT OF THIS SCREEN…{" "}
                     <span className="cyber-cursor-blink">█</span>
                   </p>
@@ -319,7 +319,7 @@ export default function CyberDesk({
 
               {/* The scratchpad is theirs, and is not part of the case. */}
               <div className="mt-10 w-full max-w-sm">
-                <p className="mb-2 text-center text-[10px] tracking-widest text-[var(--th-text-dim)]">
+                <p className="mb-2 text-center text-[12px] tracking-widest text-[var(--th-text-dim)]">
                   ANALYST HARDWARE BUFFER
                 </p>
                 <CyberNotepad index={0} />
@@ -329,7 +329,7 @@ export default function CyberDesk({
             /* Empty Manifest State — Notepad is always shown! */
             <div className="flex flex-col items-center justify-center py-12">
               <div className="w-full max-w-xl rounded border border-[var(--th-line)] bg-[var(--th-surface)] p-6 text-left shadow-[0_0_24px_var(--th-scan)] sm:p-8">
-                <div className="flex items-center justify-between border-b border-[var(--th-line)] pb-2 text-[9px] tracking-widest text-[var(--th-text-dim)]">
+                <div className="flex items-center justify-between border-b border-[var(--th-line)] pb-2 text-[12px] tracking-widest text-[var(--th-text-dim)]">
                   <span className="text-[var(--th-thread)]">
                     CHANNEL MONITOR // 0x77
                   </span>
@@ -346,7 +346,7 @@ export default function CyberDesk({
                     Incoming intercepts will populate this manifest automatically
                     via live uplink without requiring a page refresh.
                   </p>
-                  <p className="mt-4 text-[11px] text-[var(--th-accent-soft)]">
+                  <p className="mt-4 text-[13px] text-[var(--th-accent-soft)]">
                     LISTENING ON SECURE WIRE…{" "}
                     <span className="cyber-cursor-blink">█</span>
                   </p>
@@ -355,7 +355,7 @@ export default function CyberDesk({
 
               {/* Private Analyst Scratchpad is always available */}
               <div className="mt-10 w-full max-w-sm">
-                <p className="mb-2 text-center text-[10px] tracking-widest text-[var(--th-text-dim)]">
+                <p className="mb-2 text-center text-[12px] tracking-widest text-[var(--th-text-dim)]">
                   ANALYST HARDWARE BUFFER
                 </p>
                 <CyberNotepad index={0} />
@@ -365,7 +365,7 @@ export default function CyberDesk({
             /* Active Manifest Grid */
             <div>
               {/* Manifest Telemetry Header */}
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--th-line)] pb-2 text-[10px] tracking-wider text-[var(--th-text-dim)]">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--th-line)] pb-2 text-[12px] tracking-wider text-[var(--th-text-dim)]">
                 <div className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 bg-[var(--th-accent)]" />
                   <span className="font-bold text-[var(--th-text-bright)]">
@@ -374,7 +374,7 @@ export default function CyberDesk({
                   </span>
                 </div>
 
-                <div className="flex items-center gap-3 text-[9px]">
+                <div className="flex items-center gap-3 text-[12px]">
                   <span>DOSSIERS: {folderCount}</span>
                   <span className="text-[var(--th-text-faint)]">/</span>
                   <span>SCHEMATICS: {planCount}</span>
@@ -424,10 +424,10 @@ export default function CyberDesk({
                   .map((group) => (
                     <section key={group.key}>
                       <div className="mb-3 flex flex-wrap items-baseline gap-x-3 border-b border-[var(--th-line)] pb-2">
-                        <h3 className="font-mono text-[11px] font-bold tracking-[0.24em] text-[var(--th-accent)]">
+                        <h3 className="font-mono text-[13px] font-bold tracking-[0.12em] text-[var(--th-accent)]">
                           {group.heading}
                         </h3>
-                        <span className="font-mono text-[9px] tracking-[0.16em] text-[var(--th-text-faint)]">
+                        <span className="font-mono text-[12px] tracking-[0.1em] text-[var(--th-text-faint)]">
                           {group.note} · {group.of.length}
                         </span>
                       </div>
@@ -472,10 +472,10 @@ export default function CyberDesk({
 
                 <section>
                   <div className="mb-3 flex flex-wrap items-baseline gap-x-3 border-b border-[var(--th-line)] pb-2">
-                    <h3 className="font-mono text-[11px] font-bold tracking-[0.24em] text-[var(--th-accent)]">
+                    <h3 className="font-mono text-[13px] font-bold tracking-[0.12em] text-[var(--th-accent)]">
                       LOCAL
                     </h3>
-                    <span className="font-mono text-[9px] tracking-[0.16em] text-[var(--th-text-faint)]">
+                    <span className="font-mono text-[12px] tracking-[0.1em] text-[var(--th-text-faint)]">
                       THIS MACHINE ONLY
                     </span>
                   </div>
@@ -494,7 +494,7 @@ export default function CyberDesk({
         <EvidenceDrawer open={drawer} onClose={() => setDrawer(false)} />
 
         {/* Terminal Bottom Rail */}
-        <footer className="mt-12 border-t border-[var(--th-line)] pt-4 font-mono text-[9px] tracking-widest text-[var(--th-text-faint)]">
+        <footer className="mt-12 border-t border-[var(--th-line)] pt-4 font-mono text-[12px] tracking-widest text-[var(--th-text-faint)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span>CIA SPECIAL OPERATIONS · CYBER DETECTIVE DESK</span>
             <span>SECURE ENCLAVE · SHA-512 ENCRYPTED</span>

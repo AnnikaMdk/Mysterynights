@@ -51,7 +51,7 @@ export default function CyberCipher({
 
       {/* Header rail */}
       <div>
-        <div className="flex items-center justify-between gap-2 border-b border-[var(--th-line)] pb-2 text-[9px] tracking-wider text-[var(--th-text-dim)]">
+        <div className="flex items-center justify-between gap-2 border-b border-[var(--th-line)] pb-2 text-[12px] tracking-wider text-[var(--th-text-dim)]">
           <span className="flex items-center gap-1.5 font-bold text-[var(--th-thread)]">
             <span
               aria-hidden
@@ -71,7 +71,7 @@ export default function CyberCipher({
           <div className="flex items-center justify-between gap-2">
             {/* Explicit text and icon distinction — not colour alone */}
             <span
-              className={`flex items-center gap-1 rounded border px-1.5 py-0.5 text-[8px] font-bold tracking-widest ${
+              className={`flex items-center gap-1 rounded border px-1.5 py-0.5 text-[11px] font-bold tracking-widest ${
                 solved
                   ? "border-[var(--th-accent)] bg-[var(--th-glow)] text-[var(--th-accent)]"
                   : "border-[var(--th-danger)] bg-[var(--th-glow-danger)] text-[var(--th-danger)]"
@@ -80,7 +80,7 @@ export default function CyberCipher({
               <span aria-hidden>{solved ? "✓" : "🔒"}</span>
               <span>{solved ? "ACCESS GRANTED" : "ENCRYPTED / LOCKED"}</span>
             </span>
-            <span className="text-[8px] text-[var(--th-text-faint)]">
+            <span className="text-[11px] text-[var(--th-text-faint)]">
               KEY-{String(index + 1).padStart(2, "0")}
             </span>
           </div>
@@ -89,7 +89,7 @@ export default function CyberCipher({
             {lock.title}
           </h3>
 
-          <p className="mt-1 line-clamp-2 text-[11px] text-[var(--th-text-dim)]">
+          <p className="mt-1 line-clamp-2 text-[13px] text-[var(--th-text-dim)]">
             {lock.prompt ??
               (isKeypad
                 ? `${lock.code_length}-digit combination code required.`
@@ -100,7 +100,7 @@ export default function CyberCipher({
         {/* Tactical Keypad / Cipher telemetry graphic */}
         <div
           aria-hidden
-          className="mt-3 flex h-10 w-full items-center justify-between rounded border border-[var(--th-line)] bg-[var(--th-night)] px-3 text-[9px] opacity-75 transition-opacity group-hover:opacity-100"
+          className="mt-3 flex h-10 w-full items-center justify-between rounded border border-[var(--th-line)] bg-[var(--th-night)] px-3 text-[12px] opacity-75 transition-opacity group-hover:opacity-100"
         >
           <div className="flex items-center gap-2">
             <span className="text-[var(--th-text-faint)]">PARAM:</span>
@@ -119,7 +119,7 @@ export default function CyberCipher({
 
       {/* Footer telemetry */}
       <div className="mt-4 border-t border-[var(--th-line)] pt-2.5">
-        <div className="flex items-center justify-between text-[9px] text-[var(--th-text-dim)]">
+        <div className="flex items-center justify-between text-[12px] text-[var(--th-text-dim)]">
           <span
             className={
               solved

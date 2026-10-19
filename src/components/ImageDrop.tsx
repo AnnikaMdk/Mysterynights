@@ -42,7 +42,7 @@ export default function ImageDrop({
 
   return (
     <div className={className}>
-      <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">{label}</p>
+      <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">{label}</p>
 
       <div
         onDragOver={(e) => {
@@ -67,7 +67,7 @@ export default function ImageDrop({
             <img src={value} alt="" className="h-full w-full object-cover" />
           ) : (
             <div className="grid h-full w-full place-items-center">
-              <span className="typewriter text-[7px] tracking-[0.14em] text-[var(--th-label)]">
+              <span className="typewriter text-[10px] tracking-[0.1em] text-[var(--th-label)]">
                 NONE
               </span>
             </div>
@@ -79,7 +79,7 @@ export default function ImageDrop({
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            className="typewriter border border-[var(--th-label)] px-2 py-1 text-[9px] tracking-[0.14em] text-[var(--th-ink)] transition hover:bg-[var(--th-panel-dark)] hover:text-[var(--th-text-bright)] disabled:opacity-40"
+            className="typewriter border border-[var(--th-label)] px-2 py-1 text-[12px] tracking-[0.1em] text-[var(--th-ink)] transition hover:bg-[var(--th-panel-dark)] hover:text-[var(--th-text-bright)] disabled:opacity-40"
           >
             {busy ? "UPLOADING…" : value ? "REPLACE" : "CHOOSE FILE"}
           </button>
@@ -87,12 +87,12 @@ export default function ImageDrop({
             <button
               type="button"
               onClick={() => onChange(null)}
-              className="typewriter ml-2 text-[9px] tracking-[0.14em] text-[var(--th-danger)] underline"
+              className="typewriter ml-2 text-[12px] tracking-[0.1em] text-[var(--th-danger)] underline"
             >
               REMOVE
             </button>
           )}
-          <p className="typewriter mt-1 text-[8px] leading-tight text-[var(--th-label)]">
+          <p className="typewriter mt-1 text-[11px] leading-tight text-[var(--th-label)]">
             OR DROP ONE HERE · MAX 8 MB
           </p>
         </div>
@@ -110,7 +110,7 @@ export default function ImageDrop({
       </div>
 
       {error && (
-        <p className="mt-1 font-mono text-[10px] text-[var(--th-danger)]">{error}</p>
+        <p className="mt-1 font-mono text-[12px] text-[var(--th-danger)]">{error}</p>
       )}
     </div>
   );

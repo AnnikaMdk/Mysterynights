@@ -113,7 +113,7 @@ export default function RequestsPreviewPage() {
 
   return (
     <>
-      <p className="bg-[var(--th-night)] px-4 pt-8 text-center font-mono text-[10px] tracking-[0.3em] text-[var(--th-text-faint)] sm:px-6">
+      <p className="bg-[var(--th-night)] px-4 pt-8 text-center font-mono text-[12px] tracking-[0.18em] text-[var(--th-text-faint)] sm:px-6">
         REQUEST DESK PREVIEW — NOT A REAL CASE
       </p>
       <RequestDesk

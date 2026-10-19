@@ -51,7 +51,7 @@ function FigurePlaceholder({ name }: { name: string }) {
       </svg>
 
       {/* Surveillance stamp */}
-      <div className="absolute inset-x-0 bottom-2 text-center font-mono text-[8px] tracking-[0.24em] text-[var(--th-text-faint)]">
+      <div className="absolute inset-x-0 bottom-2 text-center font-mono text-[11px] tracking-[0.12em] text-[var(--th-text-faint)]">
         BIOMETRIC SCAN // ARCHIVE PENDING
       </div>
     </div>
@@ -81,7 +81,7 @@ export default function InterviewGrid({
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Header telemetry and back navigation */}
         <header className="border-b border-[var(--th-line)] pb-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 text-[9px] tracking-[0.24em] text-[var(--th-text-dim)]">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-[12px] tracking-[0.12em] text-[var(--th-text-dim)]">
             <div className="flex items-center gap-2.5">
               <span
                 aria-hidden="true"
@@ -98,7 +98,7 @@ export default function InterviewGrid({
               type="button"
               onClick={onBack}
               aria-label="Return to case desk"
-              className="inline-flex items-center gap-2 rounded border border-[var(--th-brass)] bg-[var(--th-night-soft)] px-3 py-1.5 text-[10px] font-bold tracking-[0.2em] text-[var(--th-brass-lit)] transition duration-200 hover:border-[var(--th-brass-lit)] hover:bg-[var(--th-surface)] hover:text-[var(--th-text-bright)] focus:outline-none focus:ring-1 focus:ring-[var(--th-brass-lit)]"
+              className="inline-flex items-center gap-2 rounded border border-[var(--th-brass)] bg-[var(--th-night-soft)] px-3 py-1.5 text-[12px] font-bold tracking-[0.12em] text-[var(--th-brass-lit)] transition duration-200 hover:border-[var(--th-brass-lit)] hover:bg-[var(--th-surface)] hover:text-[var(--th-text-bright)] focus:outline-none focus:ring-1 focus:ring-[var(--th-brass-lit)]"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -115,10 +115,10 @@ export default function InterviewGrid({
 
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[10px] tracking-[0.3em] text-[var(--th-thread)]">
+              <p className="text-[12px] tracking-[0.18em] text-[var(--th-thread)]">
                 AVAILABLE SUBJECTS // DIRECT TESTIMONY
               </p>
-              <h1 className="mt-1 text-2xl font-extrabold tracking-[0.18em] text-[var(--th-text-bright)] sm:text-3xl">
+              <h1 className="mt-1 text-2xl font-extrabold tracking-[0.1em] text-[var(--th-text-bright)] sm:text-3xl">
                 INTERVIEW DIRECTORY
               </h1>
               <p className="mt-1 text-xs text-[var(--th-text-dim)]">
@@ -137,7 +137,7 @@ export default function InterviewGrid({
             </div>
 
             {/* Counts readout */}
-            <div className="flex items-center gap-4 rounded border border-[var(--th-line)] bg-[var(--th-surface)] px-3.5 py-2 text-[10px] tracking-widest text-[var(--th-text-dim)]">
+            <div className="flex items-center gap-4 rounded border border-[var(--th-line)] bg-[var(--th-surface)] px-3.5 py-2 text-[12px] tracking-widest text-[var(--th-text-dim)]">
               <span>CLEARED: <strong className="text-[var(--th-text-bright)]">{people.length}</strong></span>
               <span className="text-[var(--th-text-faint)]">/</span>
               <span>SUSPECTS: <strong className="text-[var(--th-danger)]">{suspectCount}</strong></span>
@@ -154,7 +154,7 @@ export default function InterviewGrid({
             <p className="font-bold tracking-wider">
               COMMUNICATION FAULT // INTERROGATION LOG ENTRY FAILED
             </p>
-            <p className="mt-1 text-[11px] text-[var(--th-text-dim)]">{error}</p>
+            <p className="mt-1 text-[13px] text-[var(--th-text-dim)]">{error}</p>
           </div>
         )}
 
@@ -167,10 +167,10 @@ export default function InterviewGrid({
                 aria-hidden="true"
                 className="h-10 w-10 animate-spin rounded border-2 border-[var(--th-thread)] border-t-transparent shadow-[0_0_16px_var(--th-glow-signal)]"
               />
-              <p className="mt-5 text-xs tracking-[0.3em] text-[var(--th-accent)]">
+              <p className="mt-5 text-xs tracking-[0.18em] text-[var(--th-accent)]">
                 RETRIEVING DETENTION DOSSIERS…
               </p>
-              <p className="mt-1 text-[10px] tracking-widest text-[var(--th-text-dim)]">
+              <p className="mt-1 text-[12px] tracking-widest text-[var(--th-text-dim)]">
                 QUERYING DETENTION CHAMBER AVAILABILITY OVER SECURE BUS
               </p>
             </div>
@@ -178,7 +178,7 @@ export default function InterviewGrid({
             /* Empty state */
             <div className="flex flex-col items-center justify-center py-16 text-center">
               <div className="w-full max-w-lg rounded border border-[var(--th-line)] bg-[var(--th-surface)] p-8 text-left shadow-[0_0_24px_var(--th-scan)] sm:p-10">
-                <div className="flex items-center justify-between border-b border-[var(--th-line)] pb-2 text-[9px] tracking-widest text-[var(--th-text-dim)]">
+                <div className="flex items-center justify-between border-b border-[var(--th-line)] pb-2 text-[12px] tracking-widest text-[var(--th-text-dim)]">
                   <span className="text-[var(--th-thread)]">DETENTION LOG // 0x00</span>
                   <span>STATUS: EMPTY</span>
                 </div>
@@ -253,7 +253,7 @@ export default function InterviewGrid({
 
                     <div>
                       {/* Card meta header */}
-                      <div className="flex items-center justify-between border-b border-[var(--th-line)] pb-2 text-[9px] tracking-wider text-[var(--th-text-dim)]">
+                      <div className="flex items-center justify-between border-b border-[var(--th-line)] pb-2 text-[12px] tracking-wider text-[var(--th-text-dim)]">
                         <span className="flex items-center gap-1.5 font-bold text-[var(--th-thread)]">
                           <span
                             aria-hidden="true"
@@ -288,7 +288,7 @@ export default function InterviewGrid({
                       <div className="mt-3">
                         <div className="flex items-center justify-between gap-2">
                           <span
-                            className={`rounded border px-1.5 py-0.5 text-[8px] font-bold tracking-widest ${
+                            className={`rounded border px-1.5 py-0.5 text-[11px] font-bold tracking-widest ${
                               isSuspect
                                 ? "border-[var(--th-danger)] bg-[var(--th-night-soft)] text-[var(--th-danger)]"
                                 : "border-[var(--th-accent-soft)] bg-[var(--th-night-soft)] text-[var(--th-accent)]"
@@ -296,7 +296,7 @@ export default function InterviewGrid({
                           >
                             {isSuspect ? "PRIORITY SUSPECT" : "PERSON OF INTEREST"}
                           </span>
-                          <span className="text-[8px] text-[var(--th-text-faint)]">
+                          <span className="text-[11px] text-[var(--th-text-faint)]">
                             ROOM WAITING
                           </span>
                         </div>
@@ -314,7 +314,7 @@ export default function InterviewGrid({
                     </div>
 
                     {/* Card CTA footer */}
-                    <div className="mt-4 flex items-center justify-between border-t border-[var(--th-line)] pt-2 text-[10px] text-[var(--th-text-dim)]">
+                    <div className="mt-4 flex items-center justify-between border-t border-[var(--th-line)] pt-2 text-[12px] text-[var(--th-text-dim)]">
                       <span className="text-[var(--th-text-faint)]">STAGE: ADMISSIBLE</span>
                       <span className="font-bold text-[var(--th-accent)] transition-transform duration-150 group-hover:translate-x-1">
                         {state === "open"
@@ -334,7 +334,7 @@ export default function InterviewGrid({
         </section>
 
         {/* Footer telemetry */}
-        <footer className="mt-12 border-t border-[var(--th-line)] pt-4 text-[9px] tracking-widest text-[var(--th-text-faint)]">
+        <footer className="mt-12 border-t border-[var(--th-line)] pt-4 text-[12px] tracking-widest text-[var(--th-text-faint)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span>MYSTERY NIGHTS DETENTION FACILITY // RECORDING SYSTEM ACTIVE</span>
             <span>EVIDENCE ADMISSIBLE UNDER MARTIAL JURISDICTION</span>

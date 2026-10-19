@@ -34,7 +34,7 @@ export default function BadgePreviewPage() {
   return (
     <main className="relative min-h-screen bg-[var(--th-night)] px-4 py-10">
       <div className="mx-auto max-w-2xl">
-        <p className="typewriter text-[10px] tracking-[0.3em] text-[var(--th-label)]">
+        <p className="typewriter text-[12px] tracking-[0.18em] text-[var(--th-label)]">
           BADGE PREVIEW — NOBODY REAL
         </p>
         <p className="dossier-body mt-2 text-[var(--th-text-dim)]">

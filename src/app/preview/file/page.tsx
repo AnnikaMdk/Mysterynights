@@ -90,7 +90,7 @@ export default function FilePreviewPage() {
   return (
     <main className="min-h-screen bg-[var(--th-night)] px-4 py-10">
       <div className="mx-auto max-w-2xl">
-        <p className="typewriter text-[10px] tracking-[0.28em] text-[var(--th-label)]">
+        <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
           FILE PREVIEW · NOT A REAL CASE
         </p>
         <h1 className="typewriter mt-1 text-xl tracking-[0.1em] text-[var(--th-text-bright)]">

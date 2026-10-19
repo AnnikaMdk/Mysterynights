@@ -51,7 +51,7 @@ export default function DeskFolder({
         <div className="paper relative h-[9.75rem] rounded-sm border-t border-[#e0c88f]/40 shadow-[0_10px_30px_rgba(0,0,0,.7)] transition-shadow duration-300 group-hover:shadow-[0_18px_44px_rgba(0,0,0,.8)]">
           <div className="relative z-10 flex h-full flex-col justify-between p-4">
             <div>
-              <p className="typewriter text-[9px] tracking-[0.22em] text-[var(--th-label)]">
+              <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
                 {folder.kind === "person" ? "SUBJECT FILE" : "CASE FILE"}
               </p>
               <p className="typewriter mt-1 line-clamp-2 text-[15px] leading-tight tracking-[0.06em] text-[var(--th-ink)]">
@@ -60,10 +60,10 @@ export default function DeskFolder({
             </div>
 
             <div className="flex items-end justify-between gap-2">
-              <span className="font-mono text-[9px] text-[var(--th-label)]">
+              <span className="font-mono text-[12px] text-[var(--th-label)]">
                 REF/{folder.id.slice(0, 6).toUpperCase()}
               </span>
-              <span className="stamp rotate-[-8deg] text-[8px]">
+              <span className="stamp rotate-[-8deg] text-[11px]">
                 {folder.kind === "person" ? "Classified" : "Sealed"}
               </span>
             </div>

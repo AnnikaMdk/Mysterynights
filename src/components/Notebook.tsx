@@ -152,7 +152,7 @@ export default function Notebook({
                 }}
               >
                 <div className="absolute inset-x-10 top-14 rotate-[-0.8deg] border border-[var(--th-note-edge)]/50 bg-[var(--th-note)] px-4 py-3 shadow-[0_2px_6px_rgba(0,0,0,.5)]">
-                  <p className="typewriter text-[9px] tracking-[0.24em] text-[var(--th-label)]">
+                  <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
                     YOURS ALONE
                   </p>
                   <p className="typewriter mt-0.5 text-xl leading-tight text-[var(--th-ink)]">
@@ -181,10 +181,10 @@ export default function Notebook({
             >
               <header className="flex items-start justify-between gap-3 px-5 pt-6 pb-2">
                 <div>
-                  <p className="typewriter text-[9px] tracking-[0.24em] text-[var(--th-label)]">
+                  <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
                     KEPT ON THIS DEVICE ONLY
                   </p>
-                  <h2 className="typewriter mt-0.5 text-lg tracking-[0.14em] text-[var(--th-ink)]">
+                  <h2 className="typewriter mt-0.5 text-lg tracking-[0.1em] text-[var(--th-ink)]">
                     YOUR NOTEPAD
                   </h2>
                 </div>
@@ -205,7 +205,7 @@ export default function Notebook({
                     key={p.id}
                     type="button"
                     onClick={() => setActiveId(p.id)}
-                    className={`typewriter max-w-[9rem] truncate border px-2.5 py-1 text-[10px] tracking-[0.1em] transition ${
+                    className={`typewriter max-w-[9rem] truncate border px-2.5 py-1 text-[12px] tracking-[0.1em] transition ${
                       active?.id === p.id
                         ? "border-[var(--th-danger)] bg-[var(--th-danger)]/10 text-[var(--th-ink)]"
                         : "border-[var(--th-label)]/40 text-[var(--th-label)] hover:border-[var(--th-label)]"
@@ -217,7 +217,7 @@ export default function Notebook({
                 <button
                   type="button"
                   onClick={addPage}
-                  className="typewriter border border-dashed border-[var(--th-label)]/60 px-2.5 py-1 text-[10px] tracking-[0.1em] text-[var(--th-label)] transition hover:border-[var(--th-danger)] hover:text-[var(--th-danger)]"
+                  className="typewriter border border-dashed border-[var(--th-label)]/60 px-2.5 py-1 text-[12px] tracking-[0.1em] text-[var(--th-label)] transition hover:border-[var(--th-danger)] hover:text-[var(--th-danger)]"
                 >
                   + LEAF
                 </button>
@@ -231,12 +231,12 @@ export default function Notebook({
                       onChange={(e) => edit({ title: e.target.value })}
                       maxLength={40}
                       aria-label="What this leaf is about"
-                      className="typewriter min-w-0 flex-1 border-0 border-b border-dashed border-[var(--th-label)]/60 bg-transparent pb-1 text-[13px] tracking-[0.1em] text-[var(--th-ink)] focus:border-[var(--th-danger)] focus:outline-none"
+                      className="typewriter min-w-0 flex-1 border-0 border-b border-dashed border-[var(--th-label)]/60 bg-transparent pb-1 text-[15px] tracking-[0.1em] text-[var(--th-ink)] focus:border-[var(--th-danger)] focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => removePage(active.id)}
-                      className="typewriter shrink-0 text-[9px] tracking-[0.14em] text-[var(--th-danger)] underline underline-offset-4 hover:text-[var(--th-thread)]"
+                      className="typewriter shrink-0 text-[12px] tracking-[0.1em] text-[var(--th-danger)] underline underline-offset-4 hover:text-[var(--th-thread)]"
                     >
                       TEAR OUT
                     </button>
@@ -271,7 +271,7 @@ export default function Notebook({
                       placeholder={
                         "NIYQQ LTUQJ FCUBH QUEC\nMERID IANME RIDIA NMER"
                       }
-                      className="absolute inset-0 h-full w-full resize-none overflow-auto border-0 bg-transparent pr-5 pb-5 text-[13px] text-[var(--th-ink)] placeholder:text-[var(--th-ink)]/25 focus:outline-none"
+                      className="absolute inset-0 h-full w-full resize-none overflow-auto border-0 bg-transparent pr-5 pb-5 text-[15px] text-[var(--th-ink)] placeholder:text-[var(--th-ink)]/25 focus:outline-none"
                       style={{
                         fontFamily:
                           "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
@@ -284,7 +284,7 @@ export default function Notebook({
                 </>
               ) : (
                 <div className="flex flex-1 flex-col items-center justify-center px-8 py-16 text-center">
-                  <p className="typewriter text-[11px] leading-relaxed tracking-[0.16em] text-[var(--th-label)]">
+                  <p className="typewriter text-[13px] leading-relaxed tracking-[0.1em] text-[var(--th-label)]">
                     NOTHING WRITTEN DOWN YET.
                   </p>
                   <button
@@ -294,7 +294,7 @@ export default function Notebook({
                   >
                     START A LEAF
                   </button>
-                  <p className="typewriter mt-6 max-w-xs text-[9px] leading-relaxed tracking-[0.12em] text-[var(--th-label)]">
+                  <p className="typewriter mt-6 max-w-xs text-[12px] leading-relaxed tracking-[0.12em] text-[var(--th-label)]">
                     THIS STAYS IN THIS BROWSER. THE OTHERS CAN&apos;T SEE IT,
                     AND IT WON&apos;T FOLLOW YOU TO ANOTHER DEVICE.
                   </p>

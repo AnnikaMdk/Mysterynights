@@ -56,10 +56,10 @@ export default function HouseRules({ playerId, sessionId }: HouseRulesProps) {
   return (
     <div className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-[var(--th-night)]/95 px-4 py-10 sm:px-6">
       <div className="w-full max-w-2xl rounded border border-[var(--th-accent)] bg-[var(--th-surface)] p-6 shadow-[0_0_28px_var(--th-glow)] sm:p-8">
-        <p className="font-mono text-[10px] tracking-[0.28em] text-[var(--th-accent)]">
+        <p className="font-mono text-[12px] tracking-[0.12em] text-[var(--th-accent)]">
           BEFORE YOU BEGIN
         </p>
-        <h1 className="mt-1 font-mono text-xl font-extrabold tracking-[0.14em] text-[var(--th-text-bright)] sm:text-2xl">
+        <h1 className="mt-1 font-mono text-xl font-extrabold tracking-[0.1em] text-[var(--th-text-bright)] sm:text-2xl">
           HOW TO PLAY
         </h1>
 
@@ -86,7 +86,7 @@ export default function HouseRules({ playerId, sessionId }: HouseRulesProps) {
             <strong className="text-[var(--th-text-bright)]">
               4. Request Personnel Files
             </strong>{" "}
-            Personnel records are retrieved upon request through the desk. Asking for physical files carries no point penalty.
+            Personnel records are retrieved upon request through the desk. You may pull one file per phase, so choose whose.
           </li>
           <li>
             <strong className="text-[var(--th-text-bright)]">
@@ -116,7 +116,7 @@ export default function HouseRules({ playerId, sessionId }: HouseRulesProps) {
         <button
           type="button"
           onClick={dismiss}
-          className="mt-7 w-full rounded border border-[var(--th-accent)] bg-[var(--th-glow)] px-5 py-2.5 font-mono text-xs font-bold tracking-[0.16em] text-[var(--th-accent)] transition hover:bg-[var(--th-accent)] hover:text-[var(--th-night)]"
+          className="mt-7 w-full rounded border border-[var(--th-accent)] bg-[var(--th-glow)] px-5 py-2.5 font-mono text-xs font-bold tracking-[0.1em] text-[var(--th-accent)] transition hover:bg-[var(--th-accent)] hover:text-[var(--th-night)]"
         >
           UNDERSTOOD — OPEN THE TERMINAL ›
         </button>

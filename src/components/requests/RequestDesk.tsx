@@ -47,17 +47,17 @@ export default function RequestDesk({
         {backHref && (
           <Link
             href={backHref}
-            className="font-mono text-[10px] tracking-[0.2em] text-[var(--th-text-dim)] transition hover:text-[var(--th-accent)]"
+            className="font-mono text-[12px] tracking-[0.12em] text-[var(--th-text-dim)] transition hover:text-[var(--th-accent)]"
           >
             ‹ BACK TO THE DESK
           </Link>
         )}
 
         <header className="mt-6 border-b border-[var(--th-line)] pb-5">
-          <p className="font-mono text-[10px] tracking-[0.28em] text-[var(--th-accent)]">
+          <p className="font-mono text-[12px] tracking-[0.12em] text-[var(--th-accent)]">
             AGENCY · INTERNAL
           </p>
-          <h1 className="mt-1 font-mono text-2xl font-extrabold tracking-[0.16em] text-[var(--th-text-bright)] sm:text-3xl">
+          <h1 className="mt-1 font-mono text-2xl font-extrabold tracking-[0.1em] text-[var(--th-text-bright)] sm:text-3xl">
             REQUEST DESK
           </h1>
           <p className="mt-2 max-w-xl text-sm text-[var(--th-text-dim)]">
@@ -79,7 +79,7 @@ export default function RequestDesk({
         <section className="mt-7 rounded border border-[var(--th-line)] bg-[var(--th-surface)] p-5">
           <label
             htmlFor="request"
-            className="font-mono text-[10px] tracking-[0.22em] text-[var(--th-text-dim)]"
+            className="font-mono text-[12px] tracking-[0.12em] text-[var(--th-text-dim)]"
           >
             SUBMIT A REQUEST
           </label>
@@ -87,8 +87,8 @@ export default function RequestDesk({
           {/* The cost is the thing worth saying, since nothing else on
               this screen says it. */}
           <p className="mt-1.5 text-xs leading-relaxed text-[var(--th-text-dim)]">
-            Asking for a file costs you nothing. Asking for a person spends
-            your interview for this stage of the case, and cannot be undone.
+            One personnel file and one interview per stage of the case.
+            Neither can be undone, and the rest of the desk is free.
           </p>
 
           <select
@@ -114,7 +114,7 @@ export default function RequestDesk({
             type="button"
             onClick={onSubmit}
             disabled={!choice || busy}
-            className="mt-4 rounded border border-[var(--th-accent)] bg-[var(--th-glow)] px-5 py-2 font-mono text-xs font-bold tracking-[0.16em] text-[var(--th-accent)] transition hover:bg-[var(--th-accent)] hover:text-[var(--th-night)] disabled:cursor-not-allowed disabled:opacity-40"
+            className="mt-4 rounded border border-[var(--th-accent)] bg-[var(--th-glow)] px-5 py-2 font-mono text-xs font-bold tracking-[0.1em] text-[var(--th-accent)] transition hover:bg-[var(--th-accent)] hover:text-[var(--th-night)] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {busy ? "SENDING…" : "SEND TO THE DESK ›"}
           </button>
@@ -122,7 +122,7 @@ export default function RequestDesk({
 
         {answered.length > 0 && (
           <section className="mt-9">
-            <h2 className="font-mono text-[10px] tracking-[0.22em] text-[var(--th-text-dim)]">
+            <h2 className="font-mono text-[12px] tracking-[0.12em] text-[var(--th-text-dim)]">
               ON YOUR CASE FILE
             </h2>
             <ul className="mt-3 space-y-3">
@@ -140,7 +140,7 @@ export default function RequestDesk({
                       {m.label}
                     </p>
                     <span
-                      className={`font-mono text-[10px] tracking-[0.2em] ${
+                      className={`font-mono text-[12px] tracking-[0.12em] ${
                         m.granted
                           ? "text-[var(--th-accent)]"
                           : "text-[var(--th-danger)]"

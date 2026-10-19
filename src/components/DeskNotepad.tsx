@@ -80,13 +80,13 @@ export default function DeskNotepad({
 
           {/* Pasted label */}
           <div className="absolute inset-x-6 top-9 rotate-[-0.8deg] border border-[#b9a684]/50 bg-[#efe6cf] px-3 py-2.5 shadow-[0_2px_6px_rgba(0,0,0,.5)]">
-            <p className="typewriter text-[8px] tracking-[0.24em] text-[var(--th-label)]">
+            <p className="typewriter text-[11px] tracking-[0.12em] text-[var(--th-label)]">
               YOURS ALONE
             </p>
             <p className="typewriter mt-0.5 text-[15px] leading-tight text-[var(--th-ink)]">
               Notepad
             </p>
-            <p className="typewriter mt-1.5 border-t border-dashed border-[var(--th-label)]/40 pt-1 text-[8px] tracking-[0.14em] text-[var(--th-label)]">
+            <p className="typewriter mt-1.5 border-t border-dashed border-[var(--th-label)]/40 pt-1 text-[11px] tracking-[0.1em] text-[var(--th-label)]">
               {written === 0
                 ? "NOT OPENED YET"
                 : `${written} LEAF${written === 1 ? "" : "S"} WRITTEN ON`}

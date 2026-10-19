@@ -100,14 +100,14 @@ Granted and refused are both written in advance. A refusal costs them nothing an
 | Ask Forensics to match the round against armory stock | refused | after slide 12 |
 | Request the Tier III inventory from the armory | granted | after slide 18 |
 | Request the armory book | granted | after slide 18, after *Request the Tier III inventory from the armory* |
-| Request the personnel file on Victoria Morgan | granted | after slide 11 |
-| Request the personnel file on Marcus Reed | granted | after slide 11 |
-| Request the personnel file on Daniel Carter | granted | after slide 11 |
-| Request the personnel file on Ethan Cole | granted | after slide 11 |
-| Request the personnel file on Adrian Blake | granted | after slide 12 |
-| Request the personnel file on Naomi Ward | granted | after slide 12 |
-| Request the personnel file on Ravi Menon | granted | after slide 12 |
-| Request the personnel file on Hector Ruiz | granted | after slide 12 |
+| Request the personnel file on Victoria Morgan | granted | after slide 7 |
+| Request the personnel file on Marcus Reed | granted | after slide 7 |
+| Request the personnel file on Daniel Carter | granted | after slide 7 |
+| Request the personnel file on Ethan Cole | granted | after slide 7 |
+| Request the personnel file on Adrian Blake | granted | after slide 7 |
+| Request the personnel file on Naomi Ward | granted | after slide 7 |
+| Request the personnel file on Ravi Menon | granted | after slide 7 |
+| Request the personnel file on Hector Ruiz | granted | after slide 7 |
 | Request an interview with Head of Operations Morgan | granted | after slide 7, once **Morgan, Victoria**'s file is pulled |
 | Request an interview with Director Reed | granted | after slide 7, once **Reed, Marcus**'s file is pulled |
 | Request an interview with Director Carter | granted | after slide 7, once **Carter, Daniel**'s file is pulled |

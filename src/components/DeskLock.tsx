@@ -69,7 +69,7 @@ export default function DeskLock({
 
           <div className="relative z-10 flex h-full flex-col justify-between p-4 pr-12">
             <div>
-              <p className="typewriter text-[9px] tracking-[0.22em] text-[var(--th-accent)]">
+              <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-accent)]">
                 {solved ? "OPENED" : "LOCKED"}
               </p>
               <p className="typewriter mt-1 line-clamp-2 text-[15px] leading-tight tracking-[0.06em] text-[var(--th-text-bright)]">
@@ -78,10 +78,10 @@ export default function DeskLock({
             </div>
 
             <div className="flex items-end justify-between gap-2">
-              <span className="font-mono text-[9px] text-[var(--th-mute-warm)]">
+              <span className="font-mono text-[12px] text-[var(--th-mute-warm)]">
                 REF/{lock.id.slice(0, 6).toUpperCase()}
               </span>
-              <span className="border border-[var(--th-accent)]/60 px-1.5 py-0.5 font-mono text-[7px] tracking-[0.16em] text-[var(--th-accent)]">
+              <span className="border border-[var(--th-accent)]/60 px-1.5 py-0.5 font-mono text-[10px] tracking-[0.1em] text-[var(--th-accent)]">
                 {lock.kind === "text" ? "CIPHER" : `${lock.code_length} DIGITS`}
               </span>
             </div>

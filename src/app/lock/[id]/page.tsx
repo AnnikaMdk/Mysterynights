@@ -117,12 +117,12 @@ export default function LockPage() {
         <header className="flex flex-wrap items-center justify-between gap-3 pr-14 sm:pr-16">
           <Link
             href="/table"
-            className="typewriter text-[11px] tracking-[0.2em] text-[var(--th-mute-warm)] transition hover:text-[var(--th-brass-lit)]"
+            className="typewriter text-[13px] tracking-[0.12em] text-[var(--th-mute-warm)] transition hover:text-[var(--th-brass-lit)]"
           >
             ‹ BACK TO THE TABLE
           </Link>
           {lock && (
-            <h1 className="typewriter text-[11px] tracking-[0.14em] text-[var(--th-text-bright)] sm:text-base sm:tracking-[0.16em]">
+            <h1 className="typewriter text-[13px] tracking-[0.1em] text-[var(--th-text-bright)] sm:text-base sm:tracking-[0.1em]">
               {lock.title}
             </h1>
           )}
@@ -130,13 +130,13 @@ export default function LockPage() {
 
         <div className="flex flex-1 items-center justify-center py-8 sm:py-10">
           {(state === "loading" || sessionLoading) && (
-            <p className="typewriter text-xs tracking-[0.3em] text-[var(--th-mute)]">
+            <p className="typewriter text-xs tracking-[0.18em] text-[var(--th-mute)]">
               TURNING IT OVER…
             </p>
           )}
 
           {state === "missing" && (
-            <p className="typewriter text-xs tracking-[0.24em] text-[var(--th-thread)]">
+            <p className="typewriter text-xs tracking-[0.12em] text-[var(--th-thread)]">
               NO SUCH LOCK.
             </p>
           )}
@@ -144,7 +144,7 @@ export default function LockPage() {
           {state === "denied" && (
             <div className="paper grain animate-[riseIn_.5s_ease-out] max-w-sm rotate-[-1deg] p-8 text-center shadow-[0_20px_50px_rgba(0,0,0,.8)]">
               <div className="relative z-10">
-                <span className="stamp inline-block rotate-[-6deg] text-[10px]">
+                <span className="stamp inline-block rotate-[-6deg] text-[12px]">
                   Access denied
                 </span>
                 <p className="dossier-body mt-5">

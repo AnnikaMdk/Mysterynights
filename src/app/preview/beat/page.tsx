@@ -71,7 +71,7 @@ export default function BeatPreviewPage() {
 
   return (
     <main className="min-h-screen bg-[var(--th-night)] p-6 text-[var(--th-text)]">
-      <p className="relative z-[80] typewriter text-[10px] tracking-[0.3em] text-[var(--th-label)]">
+      <p className="relative z-[80] typewriter text-[12px] tracking-[0.18em] text-[var(--th-label)]">
         BEAT PREVIEW — NOT A REAL CASE
       </p>
 

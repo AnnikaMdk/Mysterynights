@@ -89,7 +89,7 @@ export default function LockCase({
       {lock.prompt && (
         <div className="paper grain w-full rotate-[-0.5deg] p-5 shadow-[0_18px_44px_rgba(0,0,0,.8)] sm:p-6">
           <div className="relative z-10">
-            <p className="typewriter text-[9px] tracking-[0.24em] text-[var(--th-label)]">
+            <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
               INSCRIPTION
             </p>
             <p className="dossier-body mt-2">{lock.prompt}</p>
@@ -110,7 +110,7 @@ export default function LockCase({
         {/* Readout */}
         <div className="rounded-sm border border-[#6d5122] bg-[var(--th-night)] px-4 py-3 text-center">
           <p
-            className={`font-mono text-2xl tracking-[0.5em] ${
+            className={`font-mono text-2xl tracking-[0.18em] ${
               solved ? "text-[var(--th-ok-lit)]" : "text-[var(--th-brass-lit)]"
             }`}
           >
@@ -122,7 +122,7 @@ export default function LockCase({
         </div>
 
         {/* Attempts */}
-        <p className="typewriter mt-3 text-center text-[10px] tracking-[0.18em] text-[var(--th-mute-warm)]">
+        <p className="typewriter mt-3 text-center text-[12px] tracking-[0.1em] text-[var(--th-mute-warm)]">
           {solved
             ? "OPEN"
             : spent
@@ -207,7 +207,7 @@ export default function LockCase({
               this screen never learns that. The deck opens itself when one
               lands, but only on a screen that is listening — so say it. */}
           {solved && (
-            <p className="typewriter mt-3 text-[10px] leading-relaxed tracking-[0.16em] text-[var(--th-ok-lit)]">
+            <p className="typewriter mt-3 text-[12px] leading-relaxed tracking-[0.1em] text-[var(--th-ok-lit)]">
               THE CASE HAS MOVED ON. OPEN THE SLIDES TO CONTINUE.
             </p>
           )}
@@ -215,7 +215,7 @@ export default function LockCase({
       )}
 
       {spent && !solved && (
-        <p className="typewriter mt-4 text-center text-[10px] leading-relaxed tracking-[0.14em] text-[var(--th-mute)]">
+        <p className="typewriter mt-4 text-center text-[12px] leading-relaxed tracking-[0.1em] text-[var(--th-mute)]">
           THE GAME MANAGER CAN GIVE YOU ANOTHER GO.
         </p>
       )}

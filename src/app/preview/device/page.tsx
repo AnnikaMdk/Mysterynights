@@ -240,7 +240,7 @@ export default function DevicePreviewPage() {
     <main className="min-h-screen bg-[var(--th-night)] px-5 py-10 text-[var(--th-text)] sm:px-8">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-12">
         <header className="flex flex-col gap-2">
-          <p className="font-mono text-[10px] tracking-[0.32em] text-[var(--th-accent)]">
+          <p className="font-mono text-[12px] tracking-[0.18em] text-[var(--th-accent)]">
             PREVIEW · DEVICES
           </p>
           <h1 className="font-mono text-2xl font-bold tracking-[0.12em] text-[var(--th-text-bright)]">
@@ -259,7 +259,7 @@ export default function DevicePreviewPage() {
         </header>
 
         <section className="flex flex-col gap-5">
-          <h2 className="font-mono text-[11px] tracking-[0.3em] text-[var(--th-text-dim)]">
+          <h2 className="font-mono text-[13px] tracking-[0.18em] text-[var(--th-text-dim)]">
             HANDSET · R. HALE
           </h2>
           <PhoneDevice ownerName="Richard Hale" threads={THREADS} calls={CALLS} notes={NOTES} />
@@ -267,7 +267,7 @@ export default function DevicePreviewPage() {
 
         <section className="flex flex-col gap-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-mono text-[11px] tracking-[0.3em] text-[var(--th-text-dim)]">
+            <h2 className="font-mono text-[13px] tracking-[0.18em] text-[var(--th-text-dim)]">
               LAPTOP · R. HALE
             </h2>
             {!locked && (
@@ -277,7 +277,7 @@ export default function DevicePreviewPage() {
                   setLocked(true);
                   setAttemptsLeft(5);
                 }}
-                className="border border-[var(--th-line)] px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-[var(--th-text-dim)] transition hover:border-[var(--th-accent)] hover:text-[var(--th-accent)]"
+                className="border border-[var(--th-line)] px-3 py-1.5 font-mono text-[12px] tracking-[0.12em] text-[var(--th-text-dim)] transition hover:border-[var(--th-accent)] hover:text-[var(--th-accent)]"
               >
                 LOCK IT AGAIN
               </button>

@@ -104,7 +104,7 @@ export default function CyberBeatCard({
               : "border-[var(--th-line)] bg-[var(--th-night-soft)]/80"
           }`}
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[9px] tracking-[0.26em]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] tracking-[0.12em]">
             <div className="flex items-center gap-2">
               <span
                 aria-hidden="true"
@@ -144,7 +144,7 @@ export default function CyberBeatCard({
 
           <div className="mt-3">
             <p
-              className={`text-[10px] font-bold tracking-[0.28em] ${
+              className={`text-[12px] font-bold tracking-[0.12em] ${
                 isAccusation ? "text-[var(--th-danger)]" : "text-[var(--th-thread)]"
               }`}
             >
@@ -154,7 +154,7 @@ export default function CyberBeatCard({
             </p>
             <h2
               id="cyber-beat-title"
-              className="mt-1 text-lg font-extrabold tracking-[0.14em] text-[var(--th-text-bright)] drop-shadow-[0_0_16px_var(--th-glow-signal)] sm:text-2xl"
+              className="mt-1 text-lg font-extrabold tracking-[0.1em] text-[var(--th-text-bright)] drop-shadow-[0_0_16px_var(--th-glow-signal)] sm:text-2xl"
             >
               {beat.title}
             </h2>
@@ -174,15 +174,15 @@ export default function CyberBeatCard({
 
             {/* Accusation Turning Point Callout */}
             {isAccusation && (
-              <div className="mt-5 rounded border border-[var(--th-danger)]/50 bg-[var(--th-night-soft)] p-3.5 text-[11px] text-[var(--th-danger)] shadow-[0_0_20px_var(--th-glow-danger)]">
-                <div className="flex items-center gap-2 font-bold tracking-widest text-[9px]">
+              <div className="mt-5 rounded border border-[var(--th-danger)]/50 bg-[var(--th-night-soft)] p-3.5 text-[13px] text-[var(--th-danger)] shadow-[0_0_20px_var(--th-glow-danger)]">
+                <div className="flex items-center gap-2 font-bold tracking-widest text-[12px]">
                   <span
                     aria-hidden="true"
                     className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--th-danger)]"
                   />
                   DIRECTIVE MANDATE: PRIMARY SUSPECT FILING NOW OPEN
                 </div>
-                <p className="mt-1 text-[11px] leading-normal text-[var(--th-text-dim)]">
+                <p className="mt-1 text-[13px] leading-normal text-[var(--th-text-dim)]">
                   Every operative on this frequency must name one suspect and transmit one tactical motive.
                   The final outcome locks upon resolution.
                 </p>
@@ -194,7 +194,7 @@ export default function CyberBeatCard({
         {/* Pinned action footer with dismiss button */}
         <footer className="relative z-20 shrink-0 border-t border-[var(--th-line)] bg-[var(--th-night-soft)]/90 px-5 py-4 sm:px-7 sm:py-5">
           {nothingYet && (
-            <p className="mb-3 text-[10px] leading-relaxed tracking-[0.18em] text-[var(--th-text-dim)]">
+            <p className="mb-3 text-[12px] leading-relaxed tracking-[0.1em] text-[var(--th-text-dim)]">
               THERE ARE NO FURTHER SLIDES AT PRESENT; THE NEXT ONE WILL OPEN BY
               ITSELF WHEN IT ARRIVES.
             </p>
@@ -204,7 +204,7 @@ export default function CyberBeatCard({
               type="button"
               onClick={onBack}
               disabled={!onBack}
-              className="inline-flex items-center justify-center rounded border border-[var(--th-line)] px-4 py-2.5 text-xs font-bold tracking-[0.2em] text-[var(--th-text-dim)] transition hover:border-[var(--th-thread)] hover:text-[var(--th-thread)] disabled:cursor-default disabled:opacity-30 disabled:hover:border-[var(--th-line)] disabled:hover:text-[var(--th-text-dim)]"
+              className="inline-flex items-center justify-center rounded border border-[var(--th-line)] px-4 py-2.5 text-xs font-bold tracking-[0.12em] text-[var(--th-text-dim)] transition hover:border-[var(--th-thread)] hover:text-[var(--th-thread)] disabled:cursor-default disabled:opacity-30 disabled:hover:border-[var(--th-line)] disabled:hover:text-[var(--th-text-dim)]"
             >
               ‹ BACK
             </button>
@@ -214,7 +214,7 @@ export default function CyberBeatCard({
               type="button"
               onClick={nothingYet ? onClose : onNext}
               disabled={busy}
-              className={`inline-flex items-center justify-center gap-2 rounded border px-5 py-2.5 text-xs font-bold tracking-[0.2em] transition duration-200 focus:outline-none focus:ring-1 disabled:opacity-50 ${
+              className={`inline-flex items-center justify-center gap-2 rounded border px-5 py-2.5 text-xs font-bold tracking-[0.12em] transition duration-200 focus:outline-none focus:ring-1 disabled:opacity-50 ${
                 isAccusation
                   ? "border-[var(--th-danger)] bg-[var(--th-danger)] text-[var(--th-night)] shadow-[0_0_20px_var(--th-glow-danger)] hover:bg-[var(--th-night)] hover:text-[var(--th-danger)] focus:ring-[var(--th-danger)]"
                   : "border-[var(--th-accent)] bg-[var(--th-accent)]/10 text-[var(--th-accent)] shadow-[0_0_16px_var(--th-glow)] hover:bg-[var(--th-accent)] hover:text-[var(--th-night)] focus:ring-[var(--th-accent)]"

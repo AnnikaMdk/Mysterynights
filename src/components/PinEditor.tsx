@@ -47,7 +47,7 @@ export default function PinEditor({
       <div className="paper grain animate-[riseIn_.3s_ease-out] w-full max-w-md rotate-[-0.4deg] p-5 shadow-[0_24px_60px_rgba(0,0,0,.9)] sm:p-7">
         <div className="relative z-10">
           <div className="flex items-start justify-between gap-3 border-b border-[var(--th-label)]/50 pb-2">
-            <h2 className="typewriter text-sm tracking-[0.22em] text-[var(--th-ink)]">
+            <h2 className="typewriter text-sm tracking-[0.12em] text-[var(--th-ink)]">
               {fromEvidence ? "EVIDENCE" : "YOUR NOTE"}
             </h2>
             <button
@@ -61,7 +61,7 @@ export default function PinEditor({
           </div>
 
           {fromEvidence && (
-            <p className="typewriter mt-3 text-[9px] leading-relaxed tracking-[0.14em] text-[var(--th-label)]">
+            <p className="typewriter mt-3 text-[12px] leading-relaxed tracking-[0.1em] text-[var(--th-label)]">
               THIS CAME FROM THE CASE FILE. ANYTHING YOU CHANGE HERE IS YOUR
               COPY — THE ORIGINAL STAYS AS IT WAS.
             </p>
@@ -70,7 +70,7 @@ export default function PinEditor({
           <div className="mt-4">
             <label
               htmlFor="pin-label"
-              className="typewriter block text-[9px] tracking-[0.2em] text-[var(--th-label)]"
+              className="typewriter block text-[12px] tracking-[0.12em] text-[var(--th-label)]"
             >
               TITLE
             </label>
@@ -86,7 +86,7 @@ export default function PinEditor({
           <div className="mt-4">
             <label
               htmlFor="pin-body"
-              className="typewriter block text-[9px] tracking-[0.2em] text-[var(--th-label)]"
+              className="typewriter block text-[12px] tracking-[0.12em] text-[var(--th-label)]"
             >
               WHAT YOU MAKE OF IT
             </label>
@@ -100,7 +100,7 @@ export default function PinEditor({
           </div>
 
           <div className="mt-4">
-            <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-label)]">
+            <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
               LOOKS LIKE
             </p>
             <div className="mt-1 flex gap-2">
@@ -109,7 +109,7 @@ export default function PinEditor({
                   key={k.value}
                   type="button"
                   onClick={() => setKind(k.value)}
-                  className={`typewriter border px-3 py-1.5 text-[10px] tracking-[0.14em] transition ${
+                  className={`typewriter border px-3 py-1.5 text-[12px] tracking-[0.1em] transition ${
                     kind === k.value
                       ? "border-[var(--th-danger)] bg-[var(--th-danger)] text-[var(--th-text-bright)]"
                       : "border-[var(--th-label)]/60 text-[var(--th-ink)] hover:border-[var(--th-danger)]"

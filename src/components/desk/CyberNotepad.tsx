@@ -49,7 +49,7 @@ export default function CyberNotepad({
 
       {/* Header rail */}
       <div>
-        <div className="flex items-center justify-between gap-2 border-b border-[var(--th-line)] pb-2 text-[9px] tracking-wider text-[var(--th-text-dim)]">
+        <div className="flex items-center justify-between gap-2 border-b border-[var(--th-line)] pb-2 text-[12px] tracking-wider text-[var(--th-text-dim)]">
           <span className="flex items-center gap-1.5 font-bold text-[var(--th-accent)]">
             <span
               aria-hidden
@@ -63,10 +63,10 @@ export default function CyberNotepad({
         {/* Scratchpad title & brief */}
         <div className="mt-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="rounded border border-[var(--th-accent-soft)] bg-[var(--th-glow)] px-1.5 py-0.5 text-[8px] font-bold tracking-widest text-[var(--th-accent)]">
+            <span className="rounded border border-[var(--th-accent-soft)] bg-[var(--th-glow)] px-1.5 py-0.5 text-[11px] font-bold tracking-widest text-[var(--th-accent)]">
               EYES ONLY · PRIVATE
             </span>
-            <span className="text-[8px] text-[var(--th-text-faint)]">
+            <span className="text-[11px] text-[var(--th-text-faint)]">
               SLOT-{String(index + 1).padStart(2, "0")}
             </span>
           </div>
@@ -75,7 +75,7 @@ export default function CyberNotepad({
             ANALYST SCRATCHPAD
           </h3>
 
-          <p className="mt-1 text-[11px] text-[var(--th-text-dim)]">
+          <p className="mt-1 text-[13px] text-[var(--th-text-dim)]">
             {written === 0
               ? "Terminal scratchpad empty. Click to record working deductions."
               : `${written} classified working note${written === 1 ? "" : "s"} cached.`}
@@ -85,7 +85,7 @@ export default function CyberNotepad({
         {/* Terminal buffer telemetry graphic */}
         <div
           aria-hidden
-          className="mt-3 flex h-10 w-full items-center justify-between rounded border border-[var(--th-line)] bg-[var(--th-night)] px-3 text-[9px] opacity-75 transition-opacity group-hover:opacity-100"
+          className="mt-3 flex h-10 w-full items-center justify-between rounded border border-[var(--th-line)] bg-[var(--th-night)] px-3 text-[12px] opacity-75 transition-opacity group-hover:opacity-100"
         >
           <div className="flex items-center gap-1.5 text-[var(--th-text-dim)]">
             <span className="text-[var(--th-accent)]">›</span>
@@ -100,7 +100,7 @@ export default function CyberNotepad({
 
       {/* Footer telemetry */}
       <div className="mt-4 border-t border-[var(--th-line)] pt-2.5">
-        <div className="flex items-center justify-between text-[9px] text-[var(--th-text-dim)]">
+        <div className="flex items-center justify-between text-[12px] text-[var(--th-text-dim)]">
           <span className="flex items-center gap-1 text-[var(--th-accent)]">
             <span aria-hidden>≡</span> HARDWARE ENCLAVE
           </span>

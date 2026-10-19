@@ -174,7 +174,7 @@ function CutoutPlaceholder({ name }: { name: string }) {
         <circle cx="50" cy="32" r="16" strokeWidth="1.4" />
         <path d="M22 96 C22 66 38 60 50 60 C62 60 78 66 78 96" strokeWidth="1.4" />
       </svg>
-      <span className="mt-3 font-mono text-[8px] tracking-[0.24em] text-[var(--th-text-faint)]">
+      <span className="mt-3 font-mono text-[11px] tracking-[0.12em] text-[var(--th-text-faint)]">
         DOSSIER SILHOUETTE
       </span>
     </div>
@@ -312,7 +312,7 @@ export default function InterviewRoom({
             type="button"
             onClick={onBack}
             aria-label="Back to interview subject roster"
-            className="inline-flex items-center gap-1.5 rounded border border-[var(--th-brass)] bg-[var(--th-night)] px-2.5 py-1 text-[10px] font-bold tracking-[0.18em] text-[var(--th-brass-lit)] transition hover:border-[var(--th-brass-lit)] hover:bg-[var(--th-surface)] hover:text-[var(--th-text-bright)] focus:outline-none focus:ring-1 focus:ring-[var(--th-brass-lit)]"
+            className="inline-flex items-center gap-1.5 rounded border border-[var(--th-brass)] bg-[var(--th-night)] px-2.5 py-1 text-[12px] font-bold tracking-[0.1em] text-[var(--th-brass-lit)] transition hover:border-[var(--th-brass-lit)] hover:bg-[var(--th-surface)] hover:text-[var(--th-text-bright)] focus:outline-none focus:ring-1 focus:ring-[var(--th-brass-lit)]"
           >
             <svg
               viewBox="0 0 24 24"
@@ -334,7 +334,7 @@ export default function InterviewRoom({
                 {person.title}
               </span>
               <span
-                className={`rounded border px-1 py-0.2 text-[8px] font-bold tracking-widest ${
+                className={`rounded border px-1 py-0.2 text-[11px] font-bold tracking-widest ${
                   person.is_suspect
                     ? "border-[var(--th-danger)] text-[var(--th-danger)]"
                     : "border-[var(--th-accent-soft)] text-[var(--th-accent)]"
@@ -344,14 +344,14 @@ export default function InterviewRoom({
               </span>
             </div>
             {person.subject && (
-              <p className="text-[10px] text-[var(--th-text-dim)]">
+              <p className="text-[12px] text-[var(--th-text-dim)]">
                 {person.subject}
               </p>
             )}
           </div>
         </div>
 
-        <div className="flex items-center gap-4 text-[9px] tracking-[0.2em]">
+        <div className="flex items-center gap-4 text-[12px] tracking-[0.12em]">
           {busy && (
             <span className="flex items-center gap-1.5 text-[var(--th-accent)]">
               <span
@@ -415,7 +415,7 @@ export default function InterviewRoom({
             className="interview-mirror pointer-events-none absolute inset-x-8 top-12 z-0 h-[52%] max-w-4xl mx-auto rounded opacity-45"
           >
             <div className="absolute inset-2 border border-[var(--th-line)] opacity-35" />
-            <div className="absolute top-3 left-4 font-mono text-[8px] tracking-[0.3em] text-[var(--th-text-faint)]">
+            <div className="absolute top-3 left-4 font-mono text-[11px] tracking-[0.18em] text-[var(--th-text-faint)]">
               OBSERVATION PANE // POLARIZED 2-WAY MIRROR
             </div>
           </div>
@@ -462,7 +462,7 @@ export default function InterviewRoom({
         >
           {/* Rail header telemetry */}
           <div className="border-b border-[var(--th-line)] p-4 sm:p-5">
-            <div className="flex items-center justify-between text-[9px] tracking-[0.24em] text-[var(--th-text-dim)]">
+            <div className="flex items-center justify-between text-[12px] tracking-[0.12em] text-[var(--th-text-dim)]">
               <span className="font-bold text-[var(--th-thread)]">
                 INTERROGATION LINES
               </span>
@@ -476,7 +476,7 @@ export default function InterviewRoom({
             </h2>
 
             {/* Overall status badge */}
-            <div className="mt-2.5 flex items-center justify-between rounded border border-[var(--th-line)] bg-[var(--th-night)] px-3 py-1.5 text-[9px] tracking-wider">
+            <div className="mt-2.5 flex items-center justify-between rounded border border-[var(--th-line)] bg-[var(--th-night)] px-3 py-1.5 text-[12px] tracking-wider">
               <span className="text-[var(--th-text-dim)]">TESTIMONY RECORD</span>
               {allAsked ? (
                 <span className="font-bold text-[var(--th-accent)]">
@@ -500,7 +500,7 @@ export default function InterviewRoom({
           <div className="border-b border-[var(--th-line)] p-4 sm:p-5">
             <label
               htmlFor="ask"
-              className="text-[9px] font-bold tracking-[0.24em] text-[var(--th-thread)]"
+              className="text-[12px] font-bold tracking-[0.12em] text-[var(--th-thread)]"
             >
               PUT A QUESTION
             </label>
@@ -526,7 +526,7 @@ export default function InterviewRoom({
                   void onType(draft.trim());
                   setDraft("");
                 }}
-                className="rounded border border-[var(--th-accent)] bg-[var(--th-glow)] px-3 py-2 text-[10px] font-bold tracking-[0.14em] text-[var(--th-accent)] transition hover:bg-[var(--th-accent)] hover:text-[var(--th-night)] disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded border border-[var(--th-accent)] bg-[var(--th-glow)] px-3 py-2 text-[12px] font-bold tracking-[0.1em] text-[var(--th-accent)] transition hover:bg-[var(--th-accent)] hover:text-[var(--th-night)] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 ASK
               </button>
@@ -534,11 +534,11 @@ export default function InterviewRoom({
 
             {askResult && (
               <div className="mt-3 rounded border border-[var(--th-line)] bg-[var(--th-surface)] p-3">
-                <p className="text-[10px] italic text-[var(--th-text-faint)]">
+                <p className="text-[12px] italic text-[var(--th-text-faint)]">
                   You said: {askResult.asked}
                 </p>
                 {askResult.result.matched && askResult.result.question && (
-                  <p className="mt-1 text-[9px] tracking-[0.18em] text-[var(--th-text-dim)]">
+                  <p className="mt-1 text-[12px] tracking-[0.1em] text-[var(--th-text-dim)]">
                     TAKEN AS: {askResult.result.question.toUpperCase()}
                   </p>
                 )}
@@ -546,7 +546,7 @@ export default function InterviewRoom({
                   {askResult.result.answer}
                 </p>
                 {askResult.result.tell && (
-                  <p className="mt-2 text-[11px] italic text-[var(--th-thread)]">
+                  <p className="mt-2 text-[13px] italic text-[var(--th-thread)]">
                     {askResult.result.tell}
                   </p>
                 )}
@@ -591,13 +591,13 @@ export default function InterviewRoom({
                       }`}
                     >
                       {/* Top meta tags */}
-                      <div className="flex items-center justify-between text-[9px] tracking-wider">
+                      <div className="flex items-center justify-between text-[12px] tracking-wider">
                         <span className="font-bold text-[var(--th-thread)]">
                           LINE 0{index + 1}
                         </span>
 
                         <span
-                          className={`rounded px-1.5 py-0.5 text-[8px] font-bold tracking-widest ${
+                          className={`rounded px-1.5 py-0.5 text-[11px] font-bold tracking-widest ${
                             isAsked
                               ? "bg-[var(--th-night-soft)] text-[var(--th-accent)]"
                               : "bg-[var(--th-night-soft)] text-[var(--th-text-faint)] group-hover:text-[var(--th-accent)]"
@@ -619,7 +619,7 @@ export default function InterviewRoom({
                       </p>
 
                       {/* Bottom action prompt */}
-                      <div className="mt-3 flex items-center justify-between border-t border-[var(--th-line)] pt-2 text-[9px]">
+                      <div className="mt-3 flex items-center justify-between border-t border-[var(--th-line)] pt-2 text-[12px]">
                         <span className="text-[var(--th-text-faint)]">
                           {isAsked ? "STATEMENT ON FILE" : "SUBJECT UNDER OATH"}
                         </span>
@@ -686,7 +686,7 @@ export default function InterviewRoom({
               {/* Card header */}
               <div className="flex items-start justify-between border-b border-[var(--th-line)] pb-3">
                 <div>
-                  <p className="text-[9px] font-bold tracking-[0.26em] text-[var(--th-thread)]">
+                  <p className="text-[12px] font-bold tracking-[0.12em] text-[var(--th-thread)]">
                     RECORDED TESTIMONY // {person.title.toUpperCase()}
                   </p>
                   <h3
@@ -748,7 +748,7 @@ export default function InterviewRoom({
                     a player to click through the answer without reading it. */}
                 {typed.done && replies.length > 0 && (
                   <div className="mt-5 border-t border-[var(--th-line)] pt-4">
-                    <p className="font-mono text-[9px] font-bold tracking-[0.22em] text-[var(--th-accent)]">
+                    <p className="font-mono text-[12px] font-bold tracking-[0.12em] text-[var(--th-accent)]">
                       {chosen ? "YOU SAID" : "WHAT DO YOU SAY?"}
                     </p>
 
@@ -787,7 +787,7 @@ export default function InterviewRoom({
                                   key={r.id}
                                   type="button"
                                   onClick={() => onReply(r)}
-                                  className="border border-[var(--th-line)] px-3 py-1.5 text-left font-mono text-[10px] tracking-[0.1em] text-[var(--th-text-dim)] transition hover:border-[var(--th-accent)] hover:text-[var(--th-accent)]"
+                                  className="border border-[var(--th-line)] px-3 py-1.5 text-left font-mono text-[12px] tracking-[0.1em] text-[var(--th-text-dim)] transition hover:border-[var(--th-accent)] hover:text-[var(--th-accent)]"
                                 >
                                   {heard.has(r.id) ? "◦ " : "› "}
                                   {r.reply}
@@ -805,14 +805,14 @@ export default function InterviewRoom({
                               onClick={() => onReply(r)}
                               className="flex w-full items-baseline gap-2.5 border border-[var(--th-line)] px-3 py-2.5 text-left transition hover:border-[var(--th-accent)] hover:bg-[var(--th-glow)]"
                             >
-                              <span className="font-mono text-[10px] text-[var(--th-accent)]">
+                              <span className="font-mono text-[12px] text-[var(--th-accent)]">
                                 {i + 1}
                               </span>
-                              <span className="dossier-body text-[13px] text-[var(--th-ink)]">
+                              <span className="dossier-body text-[15px] text-[var(--th-ink)]">
                                 {r.reply}
                               </span>
                               {heard.has(r.id) && (
-                                <span className="ml-auto shrink-0 font-mono text-[8px] tracking-[0.16em] text-[var(--th-text-faint)]">
+                                <span className="ml-auto shrink-0 font-mono text-[11px] tracking-[0.1em] text-[var(--th-text-faint)]">
                                   HEARD
                                 </span>
                               )}
@@ -828,7 +828,7 @@ export default function InterviewRoom({
 
               {/* Card footer */}
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--th-line)] pt-4">
-                <span className="text-[9px] tracking-wider text-[var(--th-text-faint)]">
+                <span className="text-[12px] tracking-wider text-[var(--th-text-faint)]">
                   TESTIMONY ENTERED INTO CASE REGISTER
                 </span>
 

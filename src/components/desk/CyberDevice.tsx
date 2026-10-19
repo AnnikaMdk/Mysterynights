@@ -46,7 +46,7 @@ export default function CyberDevice({
       />
 
       <div>
-        <div className="flex items-center justify-between gap-2 border-b border-[var(--th-line)] pb-2 text-[9px] tracking-wider text-[var(--th-text-dim)]">
+        <div className="flex items-center justify-between gap-2 border-b border-[var(--th-line)] pb-2 text-[12px] tracking-wider text-[var(--th-text-dim)]">
           <span className="flex items-center gap-1.5 font-bold text-[var(--th-thread)]">
             <span
               aria-hidden
@@ -59,7 +59,7 @@ export default function CyberDevice({
 
         <div className="mt-3 flex items-center justify-between gap-2">
           <span
-            className={`rounded border bg-[var(--th-night-soft)] px-1.5 py-0.5 text-[8px] font-bold tracking-widest ${
+            className={`rounded border bg-[var(--th-night-soft)] px-1.5 py-0.5 text-[11px] font-bold tracking-widest ${
               locked
                 ? "border-[var(--th-danger)] text-[var(--th-danger)]"
                 : "border-[var(--th-accent)] text-[var(--th-accent)]"
@@ -67,7 +67,7 @@ export default function CyberDevice({
           >
             {locked ? "PASSWORD REQUIRED" : "ACCESS GRANTED"}
           </span>
-          <span className="text-[8px] text-[var(--th-text-faint)]">
+          <span className="text-[11px] text-[var(--th-text-faint)]">
             ITEM-{String(index + 1).padStart(2, "0")}
           </span>
         </div>
@@ -76,14 +76,14 @@ export default function CyberDevice({
           {device.label}
         </h3>
         {device.owner_name && (
-          <p className="mt-1 line-clamp-1 text-[11px] text-[var(--th-text-dim)]">
+          <p className="mt-1 line-clamp-1 text-[13px] text-[var(--th-text-dim)]">
             {device.owner_name}
           </p>
         )}
       </div>
 
       <div className="mt-4 border-t border-[var(--th-line)] pt-2.5">
-        <div className="flex items-center justify-end text-[9px]">
+        <div className="flex items-center justify-end text-[12px]">
           <span className="font-bold text-[var(--th-text-bright)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--th-accent)]">
             {locked ? "ATTEMPT ACCESS ›" : "OPEN DEVICE ›"}
           </span>

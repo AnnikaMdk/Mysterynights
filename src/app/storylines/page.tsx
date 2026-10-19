@@ -163,7 +163,7 @@ export default function StorylinesPage() {
         <div className="relative z-10 mx-auto max-w-md">
           <div className="paper grain animate-[riseIn_.5s_ease-out] rotate-[-0.5deg] p-7 text-center shadow-[0_22px_54px_rgba(0,0,0,.85)]">
             <div className="relative z-10">
-              <span className="stamp inline-block rotate-[-5deg] text-[9px]">
+              <span className="stamp inline-block rotate-[-5deg] text-[12px]">
                 {justJoined ? "Assigned to you" : "Assigned"}
               </span>
               <h1 className="typewriter mt-4 text-lg leading-tight tracking-[0.1em] text-[var(--th-ink)]">
@@ -175,11 +175,11 @@ export default function StorylinesPage() {
                   ? "Everyone working this case shares one board, so pins and\nthreads show up for the others as you make them.\n\nYou can only work one case at a time. To take a different\none, quit this case from the front door first — nothing on\nthe board is lost, and the code below walks you back in."
                   : "You can only work one case at a time. To take a different\none, quit this case from the front door first — your board\nkeeps everything on it, and the code below walks you\nstraight back in."}
               </p>
-              <p className="typewriter mt-4 text-[11px] tracking-[0.2em] text-[var(--th-label)]">
+              <p className="typewriter mt-4 text-[13px] tracking-[0.12em] text-[var(--th-label)]">
                 CODE {session.join_code}
               </p>
               {justJoined && (
-                <p className="typewriter mt-1 text-[9px] leading-relaxed tracking-[0.12em] text-[var(--th-label)]">
+                <p className="typewriter mt-1 text-[12px] leading-relaxed tracking-[0.12em] text-[var(--th-label)]">
                   SEND IT TO ANYONE ELSE WHO SHOULD BE ON THIS BOARD.
                 </p>
               )}
@@ -188,7 +188,7 @@ export default function StorylinesPage() {
                   further down is off screen from here. A button that fails
                   needs to say so where the finger is. */}
               {error && (
-                <p className="mt-4 border border-[var(--th-danger)]/50 bg-[var(--th-danger)]/10 p-2 font-mono text-[11px] leading-relaxed text-[var(--th-danger)]">
+                <p className="mt-4 border border-[var(--th-danger)]/50 bg-[var(--th-danger)]/10 p-2 font-mono text-[13px] leading-relaxed text-[var(--th-danger)]">
                   {error}
                 </p>
               )}
@@ -221,13 +221,13 @@ export default function StorylinesPage() {
         }`}
       >
         <header className="text-center">
-          <p className="typewriter text-[10px] tracking-[0.4em] text-[var(--th-label)]">
+          <p className="typewriter text-[12px] tracking-[0.18em] text-[var(--th-label)]">
             CASE SELECTION
           </p>
-          <h1 className="typewriter mt-2 text-[clamp(1.3rem,5vw,2.2rem)] tracking-[0.18em] text-[var(--th-text-bright)]">
+          <h1 className="typewriter mt-2 text-[clamp(1.3rem,5vw,2.2rem)] tracking-[0.1em] text-[var(--th-text-bright)]">
             WHICH ONE ARE YOU TAKING?
           </h1>
-          <p className="mx-auto mt-3 max-w-md text-[11px] leading-relaxed tracking-[0.12em] text-[#8d7f66]">
+          <p className="mx-auto mt-3 max-w-md text-[13px] leading-relaxed tracking-[0.12em] text-[#8d7f66]">
             {player ? `${player.name.toUpperCase()} — ` : ""}
             PICK A CASE TO OPEN A NEW BOARD, OR JOIN ONE ALREADY IN PROGRESS
             WITH ITS CODE. YOU CAN&apos;T CHANGE IT AFTERWARDS.
@@ -235,7 +235,7 @@ export default function StorylinesPage() {
         </header>
 
         {error && (
-          <p className="mx-auto mt-6 max-w-md border border-[var(--th-danger)]/60 bg-[var(--th-danger)]/10 p-3 text-center font-mono text-[11px] text-[var(--th-err)]">
+          <p className="mx-auto mt-6 max-w-md border border-[var(--th-danger)]/60 bg-[var(--th-danger)]/10 p-3 text-center font-mono text-[13px] text-[var(--th-err)]">
             {error}
           </p>
         )}
@@ -248,7 +248,7 @@ export default function StorylinesPage() {
           <div className="min-w-0 flex-1">
             <label
               htmlFor="code"
-              className="typewriter block text-[11px] tracking-[0.2em] text-[var(--th-brass-lit)]"
+              className="typewriter block text-[13px] tracking-[0.12em] text-[var(--th-brass-lit)]"
             >
               SOMEONE ALREADY STARTED? ENTER THEIR CASE CODE
             </label>
@@ -259,7 +259,7 @@ export default function StorylinesPage() {
               maxLength={6}
               placeholder="XXXXXX"
               autoComplete="off"
-              className="typewriter mt-1 w-full border-0 border-b-2 border-dashed border-[var(--th-label)]/70 bg-transparent pb-1 text-center text-xl tracking-[0.4em] text-[var(--th-text-bright)] placeholder:text-[var(--th-panel)] focus:border-[var(--th-brass-lit)] focus:outline-none"
+              className="typewriter mt-1 w-full border-0 border-b-2 border-dashed border-[var(--th-label)]/70 bg-transparent pb-1 text-center text-xl tracking-[0.18em] text-[var(--th-text-bright)] placeholder:text-[var(--th-panel)] focus:border-[var(--th-brass-lit)] focus:outline-none"
             />
           </div>
           <button
@@ -273,7 +273,7 @@ export default function StorylinesPage() {
 
         <div className="mx-auto my-9 flex max-w-md items-center gap-3">
           <span className="h-px flex-1 bg-[var(--th-label)]/30" />
-          <span className="typewriter text-[9px] tracking-[0.24em] text-[var(--th-label)]">
+          <span className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
             OR START A NEW ONE
           </span>
           <span className="h-px flex-1 bg-[var(--th-label)]/30" />
@@ -281,11 +281,11 @@ export default function StorylinesPage() {
 
         {/* Pick a storyline */}
         {loading ? (
-          <p className="typewriter text-center text-xs tracking-[0.3em] text-[var(--th-mute)]">
+          <p className="typewriter text-center text-xs tracking-[0.18em] text-[var(--th-mute)]">
             READING THE CASE LIST…
           </p>
         ) : storylines.length === 0 ? (
-          <p className="typewriter text-center text-[11px] leading-relaxed tracking-[0.16em] text-[var(--th-mute)]">
+          <p className="typewriter text-center text-[13px] leading-relaxed tracking-[0.1em] text-[var(--th-mute)]">
             NO CASES HAVE BEEN PUBLISHED YET.
             <br />
             THE GAME MANAGER WRITES THEM IN THE CONTROL ROOM.
@@ -310,11 +310,11 @@ export default function StorylinesPage() {
                 >
                   <div className="relative z-10">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="typewriter text-[9px] tracking-[0.24em] text-[var(--th-label)]">
+                      <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
                         CASE FILE {String(i + 1).padStart(2, "0")}
                       </p>
                       {!s.is_published && (
-                        <span className="stamp rotate-[-6deg] text-[7px]">
+                        <span className="stamp rotate-[-6deg] text-[10px]">
                           Draft
                         </span>
                       )}
@@ -323,7 +323,7 @@ export default function StorylinesPage() {
                       {s.title}
                     </h2>
                     {s.blurb && (
-                      <p className="dossier-body mt-2 line-clamp-4 text-[11px]">
+                      <p className="dossier-body mt-2 line-clamp-4 text-[13px]">
                         {s.blurb}
                       </p>
                     )}
@@ -340,18 +340,18 @@ export default function StorylinesPage() {
         <div className="fixed inset-0 z-[80] grid place-items-center bg-black/75 p-4 backdrop-blur-sm">
           <div className="paper grain animate-[riseIn_.3s_ease-out] w-full max-w-sm rotate-[-0.5deg] p-6 shadow-[0_24px_60px_rgba(0,0,0,.9)]">
             <div className="relative z-10">
-              <p className="typewriter text-[9px] tracking-[0.24em] text-[var(--th-label)]">
+              <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
                 CONFIRM ASSIGNMENT
               </p>
               <h2 className="typewriter mt-1 text-lg leading-tight text-[var(--th-ink)]">
                 {chosen.title}
               </h2>
-              <p className="dossier-body mt-3 text-[11px]">
+              <p className="dossier-body mt-3 text-[13px]">
                 {
                   "This opens a fresh board and gives you a code to share with\nthe others. Once you're on a case you can't switch — only the\ngame manager can move you."
                 }
               </p>
-              <p className="typewriter mt-3 border-t border-[var(--th-label)]/40 pt-3 text-[9px] leading-relaxed tracking-[0.12em] text-[var(--th-label)]">
+              <p className="typewriter mt-3 border-t border-[var(--th-label)]/40 pt-3 text-[12px] leading-relaxed tracking-[0.12em] text-[var(--th-label)]">
                 THE CASE DOES ITSELF — THE FILES COME TO YOU AS YOU PROCEED,
                 AND NONE OF IT IS SCHEDULED.
               </p>
@@ -368,7 +368,7 @@ export default function StorylinesPage() {
                   type="button"
                   onClick={() => setChosen(null)}
                   disabled={busy}
-                  className="typewriter text-[11px] tracking-[0.16em] text-[var(--th-label)] underline underline-offset-4"
+                  className="typewriter text-[13px] tracking-[0.1em] text-[var(--th-label)] underline underline-offset-4"
                 >
                   NOT YET
                 </button>

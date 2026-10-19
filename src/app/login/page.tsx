@@ -114,10 +114,10 @@ function LoginForm() {
 
       <div className="paper grain animate-[riseIn_.7s_ease-out] relative z-10 w-full max-w-sm rotate-[-0.5deg] p-7 shadow-[0_26px_70px_rgba(0,0,0,.9)] sm:p-9">
         <div className="relative z-10">
-          <p className="typewriter text-[10px] tracking-[0.3em] text-[var(--th-label)]">
+          <p className="typewriter text-[12px] tracking-[0.18em] text-[var(--th-label)]">
             PERSONNEL INTAKE
           </p>
-          <h1 className="typewriter mt-2 text-2xl leading-tight tracking-[0.14em] text-[var(--th-ink)]">
+          <h1 className="typewriter mt-2 text-2xl leading-tight tracking-[0.1em] text-[var(--th-ink)]">
             {mode === "signin" ? "SIGN IN" : "REGISTER"}
           </h1>
           <div className="mt-3 h-px w-full bg-[var(--th-label)]/45" />
@@ -126,7 +126,7 @@ function LoginForm() {
             <div>
               <label
                 htmlFor="email"
-                className="typewriter block text-[10px] tracking-[0.2em] text-[var(--th-label)]"
+                className="typewriter block text-[12px] tracking-[0.12em] text-[var(--th-label)]"
               >
                 EMAIL
               </label>
@@ -144,7 +144,7 @@ function LoginForm() {
             <div>
               <label
                 htmlFor="password"
-                className="typewriter block text-[10px] tracking-[0.2em] text-[var(--th-label)]"
+                className="typewriter block text-[12px] tracking-[0.12em] text-[var(--th-label)]"
               >
                 PASSWORD
               </label>
@@ -170,12 +170,12 @@ function LoginForm() {
           </form>
 
           {error && (
-            <p className="mt-4 font-mono text-[11px] leading-relaxed text-[var(--th-danger)]">
+            <p className="mt-4 font-mono text-[13px] leading-relaxed text-[var(--th-danger)]">
               {error}
             </p>
           )}
           {notice && (
-            <p className="mt-4 font-mono text-[11px] leading-relaxed text-[#4a6b2f]">
+            <p className="mt-4 font-mono text-[13px] leading-relaxed text-[#4a6b2f]">
               {notice}
             </p>
           )}
@@ -187,7 +187,7 @@ function LoginForm() {
               setError(null);
               setNotice(null);
             }}
-            className="typewriter mt-6 text-[11px] tracking-[0.14em] text-[var(--th-label)] underline underline-offset-4 hover:text-[var(--th-danger)]"
+            className="typewriter mt-6 text-[13px] tracking-[0.1em] text-[var(--th-label)] underline underline-offset-4 hover:text-[var(--th-danger)]"
           >
             {mode === "signin"
               ? "NO FILE ON RECORD? REGISTER"
@@ -196,7 +196,7 @@ function LoginForm() {
 
           <Link
             href="/"
-            className="typewriter mt-5 block text-[10px] tracking-[0.2em] text-[var(--th-label)] hover:text-[var(--th-danger)]"
+            className="typewriter mt-5 block text-[12px] tracking-[0.12em] text-[var(--th-label)] hover:text-[var(--th-danger)]"
           >
             ‹ BACK TO THE DOOR
           </Link>
@@ -211,7 +211,7 @@ export default function LoginPage() {
     <Suspense
       fallback={
         <main className="grid min-h-screen place-items-center bg-[var(--th-night)]">
-          <p className="typewriter text-xs tracking-[0.3em] text-[var(--th-mute)]">
+          <p className="typewriter text-xs tracking-[0.18em] text-[var(--th-mute)]">
             OPENING THE DOOR…
           </p>
         </main>

@@ -73,10 +73,10 @@ export default function ImageLightbox({
 
         <div className="flex items-start justify-between gap-4 px-4 pt-3">
           <div className="min-w-0">
-            <p className="typewriter truncate text-[9px] tracking-[0.24em] text-[var(--th-label)]">
+            <p className="typewriter truncate text-[12px] tracking-[0.12em] text-[var(--th-label)]">
               {label ? label.toUpperCase() : "EVIDENCE"} · ENLARGED
             </p>
-            <p className="typewriter mt-0.5 truncate text-[13px] tracking-[0.1em] text-[var(--th-text-bright)]">
+            <p className="typewriter mt-0.5 truncate text-[15px] tracking-[0.1em] text-[var(--th-text-bright)]">
               {caption}
             </p>
           </div>
@@ -103,7 +103,7 @@ export default function ImageLightbox({
           <span aria-hidden className="lightbox-scan pointer-events-none absolute inset-4" />
         </div>
 
-        <figcaption className="typewriter px-4 pb-3 text-center text-[9px] tracking-[0.2em] text-[var(--th-mute)]">
+        <figcaption className="typewriter px-4 pb-3 text-center text-[12px] tracking-[0.12em] text-[var(--th-mute)]">
           CLICK OUTSIDE, OR PRESS ESC, TO PUT IT BACK
         </figcaption>
       </figure>

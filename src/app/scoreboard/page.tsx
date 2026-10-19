@@ -71,10 +71,10 @@ export default function ScoreboardPage() {
       <div className="relative z-10 mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-14">
         <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--th-brass)]/30 pb-4">
           <div>
-            <p className="typewriter text-[10px] tracking-[0.32em] text-[var(--th-mute-warm)]">
+            <p className="typewriter text-[12px] tracking-[0.18em] text-[var(--th-mute-warm)]">
               EVERY ROOM ON THIS CASE
             </p>
-            <h1 className="typewriter mt-1 text-xl leading-tight tracking-[0.14em] text-[var(--th-text-bright)] sm:text-3xl">
+            <h1 className="typewriter mt-1 text-xl leading-tight tracking-[0.1em] text-[var(--th-text-bright)] sm:text-3xl">
               STANDINGS
             </h1>
           </div>
@@ -84,11 +84,11 @@ export default function ScoreboardPage() {
         </header>
 
         {error && (
-          <p className="mt-6 font-mono text-[11px] text-[var(--th-err)]">{error}</p>
+          <p className="mt-6 font-mono text-[13px] text-[var(--th-err)]">{error}</p>
         )}
 
         {busy ? (
-          <p className="typewriter mt-20 text-center text-xs tracking-[0.3em] text-[var(--th-mute)]">
+          <p className="typewriter mt-20 text-center text-xs tracking-[0.18em] text-[var(--th-mute)]">
             COUNTING…
           </p>
         ) : rows.length === 0 ? (
@@ -106,22 +106,22 @@ export default function ScoreboardPage() {
                     : "border-[var(--th-brass)]/25"
                 }`}
               >
-                <span className="typewriter w-7 shrink-0 text-[13px] tracking-[0.1em] text-[var(--th-label)]">
+                <span className="typewriter w-7 shrink-0 text-[15px] tracking-[0.1em] text-[var(--th-label)]">
                   {i + 1}
                 </span>
 
                 <span className="min-w-0 flex-1">
-                  <span className="typewriter block truncate text-[13px] tracking-[0.1em] text-[var(--th-text-bright)]">
+                  <span className="typewriter block truncate text-[15px] tracking-[0.1em] text-[var(--th-text-bright)]">
                     {r.room.toUpperCase()}
                     {r.is_mine && (
-                      <span className="ml-2 text-[9px] text-[var(--th-danger)]">
+                      <span className="ml-2 text-[12px] text-[var(--th-danger)]">
                         (YOURS)
                       </span>
                     )}
                   </span>
                   {/* How they got there, in the roughest terms. Never which
                       lock, which scene, or who said what. */}
-                  <span className="typewriter mt-0.5 block text-[9px] tracking-[0.14em] text-[var(--th-mute)]">
+                  <span className="typewriter mt-0.5 block text-[12px] tracking-[0.1em] text-[var(--th-mute)]">
                     {r.locks_opened} OPENED · {r.scenes_found} FOUND
                     {r.named_right > 0 && ` · ${r.named_right} NAMED THEM`}
                   </span>
@@ -135,14 +135,14 @@ export default function ScoreboardPage() {
           </ol>
         )}
 
-        <p className="typewriter mt-8 text-center text-[9px] leading-relaxed tracking-[0.18em] text-[var(--th-mute)]">
+        <p className="typewriter mt-8 text-center text-[12px] leading-relaxed tracking-[0.1em] text-[var(--th-mute)]">
           A LOCK OPENED IS 10 · SOMETHING FOUND IN A SCENE IS 5
           <br />
           NAMING THEM IS 25, AND ONLY COUNTS ONCE THE CASE IS SETTLED
         </p>
 
         {!session && !busy && (
-          <p className="dossier-body mt-6 text-center text-[11px]">
+          <p className="dossier-body mt-6 text-center text-[13px]">
             You are not on a case, so there is nothing highlighted as yours.
           </p>
         )}

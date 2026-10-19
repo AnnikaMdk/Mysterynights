@@ -119,11 +119,11 @@ export default function WaitingRoom({ session }: { session: Session }) {
       <SettingsMenu />
 
       <div className="relative z-10 mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center px-4 py-14 text-center sm:px-6">
-        <p className="typewriter text-[10px] tracking-[0.34em] text-[var(--th-label)] sm:text-xs">
+        <p className="typewriter text-[12px] tracking-[0.18em] text-[var(--th-label)] sm:text-xs">
           {paused ? "THE CASE IS HELD" : "THE ROOM IS FILLING"}
         </p>
 
-        <h1 className="typewriter mt-3 text-2xl leading-tight tracking-[0.14em] text-[var(--th-text-bright)] sm:text-4xl">
+        <h1 className="typewriter mt-3 text-2xl leading-tight tracking-[0.1em] text-[var(--th-text-bright)] sm:text-4xl">
           {session.name.toUpperCase()}
         </h1>
 
@@ -135,10 +135,10 @@ export default function WaitingRoom({ session }: { session: Session }) {
 
         {!paused && (
           <>
-            <p className="typewriter mt-8 text-[11px] tracking-[0.24em] text-[var(--th-label)]">
+            <p className="typewriter mt-8 text-[13px] tracking-[0.12em] text-[var(--th-label)]">
               CODE {session.join_code}
             </p>
-            <p className="typewriter mt-1 text-[9px] tracking-[0.16em] text-[var(--th-mute)]">
+            <p className="typewriter mt-1 text-[12px] tracking-[0.1em] text-[var(--th-mute)]">
               ANYONE ELSE AT THIS TABLE JOINS WITH THAT
             </p>
           </>
@@ -148,7 +148,7 @@ export default function WaitingRoom({ session }: { session: Session }) {
             people arrive one at a time. */}
         <ul className="mt-8 flex w-full max-w-sm flex-col gap-1.5">
           {seats.length === 0 && (
-            <li className="typewriter text-[11px] tracking-[0.16em] text-[var(--th-mute)]">
+            <li className="typewriter text-[13px] tracking-[0.1em] text-[var(--th-mute)]">
               NOBODY HERE YET
             </li>
           )}
@@ -157,16 +157,16 @@ export default function WaitingRoom({ session }: { session: Session }) {
               key={p.id}
               className="flex items-center justify-between gap-3 border-b border-[var(--th-brass)]/20 px-1 py-2"
             >
-              <span className="typewriter truncate text-[12px] tracking-[0.12em] text-[var(--th-text)]">
+              <span className="typewriter truncate text-[14px] tracking-[0.12em] text-[var(--th-text)]">
                 {p.name.toUpperCase()}
                 {p.id === player?.id && (
-                  <span className="ml-2 text-[9px] text-[var(--th-mute)]">
+                  <span className="ml-2 text-[12px] text-[var(--th-mute)]">
                     (YOU)
                   </span>
                 )}
               </span>
               <span
-                className={`typewriter shrink-0 text-[9px] tracking-[0.2em] ${
+                className={`typewriter shrink-0 text-[12px] tracking-[0.12em] ${
                   seated ? "text-[var(--th-ok)]" : "text-[var(--th-mute)]"
                 }`}
               >
@@ -177,7 +177,7 @@ export default function WaitingRoom({ session }: { session: Session }) {
         </ul>
 
         {error && (
-          <p className="mt-4 font-mono text-[11px] text-[var(--th-err)]">{error}</p>
+          <p className="mt-4 font-mono text-[13px] text-[var(--th-err)]">{error}</p>
         )}
 
         {!paused && (
@@ -191,7 +191,7 @@ export default function WaitingRoom({ session }: { session: Session }) {
               {busy ? "…" : me?.seated ? "NOT YET" : "READY"}
             </button>
 
-            <p className="typewriter mt-6 text-[9px] tracking-[0.2em] text-[var(--th-mute)]">
+            <p className="typewriter mt-6 text-[12px] tracking-[0.12em] text-[var(--th-mute)]">
               {seatedCount} OF {seats.length} READY · WAITING ON THE GAME
               MANAGER TO OPEN THE CASE
             </p>

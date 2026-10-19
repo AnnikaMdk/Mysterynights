@@ -84,7 +84,7 @@ export default function FloorPlanScene({
     // inner max-w-2xl is what actually caps the width.
     <div className="flex w-full flex-col items-center">
       {found && (
-        <p className="typewriter mb-4 border border-[var(--th-ok)]/60 bg-[var(--th-ok)]/15 px-4 py-2 text-center text-[11px] tracking-[0.16em] text-[var(--th-ok-lit)]">
+        <p className="typewriter mb-4 border border-[var(--th-ok)]/60 bg-[var(--th-ok)]/15 px-4 py-2 text-center text-[13px] tracking-[0.1em] text-[var(--th-ok-lit)]">
           FOUND IT. THE GAME MANAGER HAS BEEN NOTIFIED — WAIT FOR THEM TO
           FOLLOW UP.
         </p>
@@ -119,7 +119,7 @@ export default function FloorPlanScene({
         <div aria-hidden className="grain pointer-events-none absolute inset-0 opacity-40" />
 
         {!plan.image_url && (
-          <p className="typewriter pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-[10px] tracking-[0.2em] text-[#5c7d94]">
+          <p className="typewriter pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-[12px] tracking-[0.12em] text-[#5c7d94]">
             PLACEHOLDER BLUEPRINT — REAL ART TO COME
           </p>
         )}
@@ -145,7 +145,7 @@ export default function FloorPlanScene({
                   : "border-[var(--th-info)]/0 bg-[var(--th-info)]/0 hover:border-[var(--th-info)]/70 hover:bg-[var(--th-info)]/10"
               }`}
             >
-              <span className="typewriter pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded-sm bg-black/80 px-2 py-0.5 text-[8px] tracking-[0.14em] text-[var(--th-info)] opacity-0 transition-opacity group-hover:opacity-100">
+              <span className="typewriter pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap rounded-sm bg-black/80 px-2 py-0.5 text-[11px] tracking-[0.1em] text-[var(--th-info)] opacity-0 transition-opacity group-hover:opacity-100">
                 {spot.label}
               </span>
               {tried && (
@@ -159,7 +159,7 @@ export default function FloorPlanScene({
         })}
       </div>
 
-      <p className="typewriter mt-4 text-[9px] tracking-[0.18em] text-[var(--th-mute)]">
+      <p className="typewriter mt-4 text-[12px] tracking-[0.1em] text-[var(--th-mute)]">
         CLICK A PART OF THE ROOM TO SEARCH IT
       </p>
 
@@ -169,7 +169,7 @@ export default function FloorPlanScene({
           <div className="paper grain animate-[riseIn_.3s_ease-out] w-full max-w-sm rotate-[-0.5deg] p-6 shadow-[0_24px_60px_rgba(0,0,0,.9)]">
             <div className="relative z-10">
               <div className="flex items-start justify-between gap-3 border-b border-[var(--th-label)]/50 pb-2">
-                <h2 className="typewriter text-sm tracking-[0.18em] text-[var(--th-ink)]">
+                <h2 className="typewriter text-sm tracking-[0.1em] text-[var(--th-ink)]">
                   {reveal.label.toUpperCase()}
                 </h2>
                 <button
@@ -184,13 +184,13 @@ export default function FloorPlanScene({
 
               <div className="mt-4">
                 {reveal.loading ? (
-                  <p className="typewriter text-[11px] tracking-[0.2em] text-[var(--th-label)]">
+                  <p className="typewriter text-[13px] tracking-[0.12em] text-[var(--th-label)]">
                     SEARCHING…
                   </p>
                 ) : (
                   <>
                     {reveal.correct && (
-                      <span className="stamp mb-3 inline-block rotate-[-6deg] text-[10px]">
+                      <span className="stamp mb-3 inline-block rotate-[-6deg] text-[12px]">
                         Found it
                       </span>
                     )}

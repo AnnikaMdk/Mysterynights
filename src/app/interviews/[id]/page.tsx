@@ -211,19 +211,19 @@ export default function InterviewPage() {
           <button
             type="button"
             onClick={() => router.push("/interviews")}
-            className="font-mono text-[10px] tracking-[0.2em] text-[var(--th-text-dim)] transition hover:text-[var(--th-accent)]"
+            className="font-mono text-[12px] tracking-[0.12em] text-[var(--th-text-dim)] transition hover:text-[var(--th-accent)]"
           >
             ‹ BACK TO THE ROSTER
           </button>
 
-          <p className="mt-8 font-mono text-[10px] tracking-[0.28em] text-[var(--th-accent)]">
+          <p className="mt-8 font-mono text-[12px] tracking-[0.12em] text-[var(--th-accent)]">
             INTERVIEW CLOSED
           </p>
           <h1 className="mt-2 font-mono text-xl font-bold tracking-[0.12em] text-[var(--th-text-bright)]">
             {person?.title ?? "SUBJECT"}
           </h1>
           {person?.subject && (
-            <p className="mt-1 font-mono text-[11px] text-[var(--th-text-dim)]">
+            <p className="mt-1 font-mono text-[13px] text-[var(--th-text-dim)]">
               {person.subject}
             </p>
           )}
@@ -234,7 +234,7 @@ export default function InterviewPage() {
             </p>
           </div>
 
-          <p className="mt-6 font-mono text-[10px] leading-relaxed tracking-[0.14em] text-[var(--th-text-faint)]">
+          <p className="mt-6 font-mono text-[12px] leading-relaxed tracking-[0.1em] text-[var(--th-text-faint)]">
             YOU QUESTIONED THEM EARLIER IN THE CASE. WHAT THEY SAID IS YOURS TO
             REMEMBER; THE ROOM IS SHUT.
           </p>

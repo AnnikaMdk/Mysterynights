@@ -424,7 +424,7 @@ FIELD = re.compile(
 
 REQUEST = re.compile(r"^## Request\s*—\s*(.+?)\s*$", re.MULTILINE)
 RFIELD = re.compile(
-    r"^- \*\*(Answer|Available from|After|Releases|Interview|Status):\*\*\s*(.+)$",
+    r"^- \*\*(Answer|Available from|After|Releases|Interview|Counts as|Status):\*\*\s*(.+)$",
     re.MULTILINE,
 )
 
@@ -454,6 +454,9 @@ def parse_requests():
             "releases": [r.strip() for r in fields.get("releases", "").split("·") if r.strip()],
             # Set when the request IS an interview: the person asked for.
             "interview": fields.get("interview"),
+            # A kind that is rationed per arc. "file" is the personnel
+            # records: one at a time, so pulling a file is a choice.
+            "counts_as": fields.get("counts as"),
             "status": fields.get("status", "draft"),
             "response": response.strip(),
         })
@@ -858,7 +861,7 @@ def emit_requests(w, requests, folder_ids, lock_ids, device_ids, slide_ns,
         w("insert into public.storyline_requests")
         w("  (id, storyline_id, label, is_granted, response,")
         w("   available_from_beat_id, requires_request_id, interview_folder_id,")
-        w("   sort_order)")
+        w("   counts_as, sort_order)")
         w(f"values ({q(rid)}::uuid, {q(STORYLINE_ID)}::uuid,")
         w(f"        {q(r['label'])}, {'true' if r['granted'] else 'false'},")
         w(f"        {q(r['response'])},")
@@ -867,13 +870,15 @@ def emit_requests(w, requests, folder_ids, lock_ids, device_ids, slide_ns,
             if r["interview"] not in folder_ids:
                 sys.exit(f"Request {r['label']!r} interviews {r['interview']!r}, who is no folder.")
             person_ref = f"{q(folder_ids[r['interview']])}::uuid"
-        w(f"        {beat_ref}, {after_ref}, {person_ref}, {r['n']})")
+        w(f"        {beat_ref}, {after_ref}, {person_ref},")
+        w(f"        {q(r['counts_as'])}, {r['n']})")
         w("on conflict (id) do update set")
         w("  storyline_id = excluded.storyline_id, label = excluded.label,")
         w("  is_granted = excluded.is_granted, response = excluded.response,")
         w("  available_from_beat_id = excluded.available_from_beat_id,")
         w("  requires_request_id = excluded.requires_request_id,")
         w("  interview_folder_id = excluded.interview_folder_id,")
+        w("  counts_as = excluded.counts_as,")
         w("  sort_order = excluded.sort_order;")
         if r["status"] != "approved":
             warnings.append(f"request '{r['label']}' is still a {r['status']}")
@@ -1029,16 +1034,18 @@ def main() -> None:
     # Storyline ------------------------------------------------------------
     w("-- 1. The storyline ---------------------------------------------------")
     w("insert into public.storylines")
-    w("  (id, title, blurb, is_published, sort_order, theme, interview_picks_per_round)")
+    w("  (id, title, blurb, is_published, sort_order, theme,")
+    w("   interview_picks_per_round, file_picks_per_round)")
     w(f"values ({q(STORYLINE_ID)}::uuid,")
     w(f"        {q('Falling Star')},")
     w(f"        {q('The President of the Agency is a man nobody has met. This morning he stopped answering.')},")
-    w("        false, 2, 'cyber_cia', 1)")
+    w("        false, 2, 'cyber_cia', 1, 1)")
     w("on conflict (id) do update set")
     w("  title = excluded.title, blurb = excluded.blurb,")
     w("  is_published = excluded.is_published, sort_order = excluded.sort_order,")
     w("  theme = excluded.theme,")
-    w("  interview_picks_per_round = excluded.interview_picks_per_round;")
+    w("  interview_picks_per_round = excluded.interview_picks_per_round,")
+    w("  file_picks_per_round = excluded.file_picks_per_round;")
     w("")
 
     # Folders ----------------------------------------------------------------

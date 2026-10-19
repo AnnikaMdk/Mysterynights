@@ -47,7 +47,7 @@ export default function CyberRecord({
 
       {/* Header rail */}
       <div>
-        <div className="flex items-center justify-between gap-2 border-b border-[var(--th-line)] pb-2 text-[9px] tracking-wider text-[var(--th-text-dim)]">
+        <div className="flex items-center justify-between gap-2 border-b border-[var(--th-line)] pb-2 text-[12px] tracking-wider text-[var(--th-text-dim)]">
           <span className="flex items-center gap-1.5 font-bold text-[var(--th-thread)]">
             <span
               aria-hidden
@@ -62,7 +62,7 @@ export default function CyberRecord({
         <div className="mt-3">
           <div className="flex items-center justify-between gap-2">
             <span
-              className={`rounded border px-1.5 py-0.5 text-[8px] font-bold tracking-widest ${
+              className={`rounded border px-1.5 py-0.5 text-[11px] font-bold tracking-widest ${
                 folder.is_suspect
                   ? "border-[var(--th-danger)] bg-[var(--th-glow-danger)] text-[var(--th-danger)]"
                   : isPerson
@@ -76,7 +76,7 @@ export default function CyberRecord({
                   ? "PERSON OF INTEREST"
                   : "INTELLIGENCE LOG"}
             </span>
-            <span className="text-[8px] text-[var(--th-text-faint)]">
+            <span className="text-[11px] text-[var(--th-text-faint)]">
               ORD-{String(index + 1).padStart(2, "0")}
             </span>
           </div>
@@ -86,7 +86,7 @@ export default function CyberRecord({
           </h3>
 
           {folder.subject && (
-            <p className="mt-1 line-clamp-1 text-[11px] text-[var(--th-text-dim)]">
+            <p className="mt-1 line-clamp-1 text-[13px] text-[var(--th-text-dim)]">
               {folder.subject}
             </p>
           )}
@@ -95,7 +95,7 @@ export default function CyberRecord({
 
       {/* Footer telemetry */}
       <div className="mt-5 border-t border-[var(--th-line)] pt-2.5">
-        <div className="flex items-center justify-between text-[9px] text-[var(--th-text-dim)]">
+        <div className="flex items-center justify-between text-[12px] text-[var(--th-text-dim)]">
           <span className="flex items-center gap-1 text-[var(--th-accent-soft)]">
             <span aria-hidden>⌁</span> STATUS: DECRYPTED
           </span>

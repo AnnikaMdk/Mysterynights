@@ -75,16 +75,16 @@ export default function NoirDesk({
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-12 pr-16 sm:px-6 sm:py-14 sm:pr-20">
         <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--th-brass)]/30 pb-4">
           <div>
-            <p className="typewriter text-[10px] tracking-[0.32em] text-[var(--th-mute-warm)]">
+            <p className="typewriter text-[12px] tracking-[0.18em] text-[var(--th-mute-warm)]">
               THE TABLE{session ? ` · ${session.name.toUpperCase()}` : ""}
             </p>
-            <h1 className="typewriter mt-1 text-xl leading-tight tracking-[0.14em] text-[var(--th-text-bright)] sm:text-3xl sm:tracking-[0.16em]">
+            <h1 className="typewriter mt-1 text-xl leading-tight tracking-[0.1em] text-[var(--th-text-bright)] sm:text-3xl sm:tracking-[0.1em]">
               {player ? `EVENING, ${player.name.toUpperCase()}` : "…"}
             </h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <span className="flex items-center gap-2 font-mono text-[10px] text-[var(--th-mute-warm)]">
+            <span className="flex items-center gap-2 font-mono text-[12px] text-[var(--th-mute-warm)]">
               <span
                 className={`inline-block h-2 w-2 rounded-full ${
                   live ? "animate-pulse bg-[var(--th-ok)]" : "bg-[var(--th-danger)]"
@@ -124,14 +124,14 @@ export default function NoirDesk({
         )}
 
         {busy ? (
-          <p className="typewriter mt-24 text-center text-xs tracking-[0.3em] text-[var(--th-mute)]">
+          <p className="typewriter mt-24 text-center text-xs tracking-[0.18em] text-[var(--th-mute)]">
             SEARCHING THE DRAWER…
           </p>
         ) : items.length === 0 ? (
           <div className="mt-20 flex flex-col items-center text-center">
             <div className="paper grain animate-[riseIn_.6s_ease-out] w-full max-w-md rotate-[-1deg] p-7 shadow-[0_20px_50px_rgba(0,0,0,.8)] sm:p-8">
               <div className="relative z-10">
-                <p className="typewriter text-[10px] tracking-[0.26em] text-[var(--th-label)]">
+                <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
                   NOTE, LEFT ON THE DESK
                 </p>
                 <p className="dossier-body mt-4">
@@ -139,7 +139,7 @@ export default function NoirDesk({
                     "Nothing has been released to you yet.\n\nThe table stays as it is until the manager opens a\ndrawer. When they do, it will appear here — you\nwon't need to do anything."
                   }
                 </p>
-                <p className="typewriter mt-6 text-[10px] tracking-[0.2em] text-[var(--th-danger)]">
+                <p className="typewriter mt-6 text-[12px] tracking-[0.12em] text-[var(--th-danger)]">
                   — THE HOUSE
                 </p>
               </div>
@@ -156,9 +156,9 @@ export default function NoirDesk({
               .filter((g) => g.of.length > 0)
               .map((group) => (
                 <section key={group.key}>
-                  <p className="typewriter flex items-baseline gap-3 border-b border-[var(--th-brass)]/20 pb-2 text-[10px] tracking-[0.28em] text-[var(--th-label)]">
+                  <p className="typewriter flex items-baseline gap-3 border-b border-[var(--th-brass)]/20 pb-2 text-[12px] tracking-[0.12em] text-[var(--th-label)]">
                     {group.heading}
-                    <span className="text-[9px] tracking-[0.18em] text-[var(--th-mute)]">
+                    <span className="text-[12px] tracking-[0.1em] text-[var(--th-mute)]">
                       {group.note} · {group.of.length}
                     </span>
                   </p>
@@ -203,7 +203,7 @@ export default function NoirDesk({
 
             {/* Yours, not theirs, and so not in any of the groups above. */}
             <section>
-              <p className="typewriter border-b border-[var(--th-brass)]/20 pb-2 text-[10px] tracking-[0.28em] text-[var(--th-label)]">
+              <p className="typewriter border-b border-[var(--th-brass)]/20 pb-2 text-[12px] tracking-[0.12em] text-[var(--th-label)]">
                 YOUR OWN
               </p>
               <div className="mt-8 flex flex-wrap items-start justify-center gap-x-10 sm:justify-start">

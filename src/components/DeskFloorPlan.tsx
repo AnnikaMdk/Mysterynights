@@ -59,7 +59,7 @@ export default function DeskFloorPlan({
         >
           <div className="relative z-10 flex h-full flex-col justify-between p-4">
             <div>
-              <p className="typewriter text-[9px] tracking-[0.22em] text-[var(--th-info)]">
+              <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-info)]">
                 FLOOR PLAN
               </p>
               <p className="typewriter mt-1 line-clamp-2 text-[15px] leading-tight tracking-[0.06em] text-[#eaf2f8]">
@@ -68,10 +68,10 @@ export default function DeskFloorPlan({
             </div>
 
             <div className="flex items-end justify-between gap-2">
-              <span className="font-mono text-[9px] text-[#7ea3bd]">
+              <span className="font-mono text-[12px] text-[#7ea3bd]">
                 REF/{plan.id.slice(0, 6).toUpperCase()}
               </span>
-              <span className="border border-[var(--th-info)]/60 px-1.5 py-0.5 font-mono text-[7px] tracking-[0.16em] text-[var(--th-info)]">
+              <span className="border border-[var(--th-info)]/60 px-1.5 py-0.5 font-mono text-[10px] tracking-[0.1em] text-[var(--th-info)]">
                 BLUEPRINT
               </span>
             </div>

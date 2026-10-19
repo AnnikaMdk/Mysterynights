@@ -51,10 +51,10 @@ export default function EvidencePreviewPage() {
       <div aria-hidden className="vignette pointer-events-none absolute inset-0" />
 
       <div className="relative z-10 mx-auto max-w-3xl px-4 py-12 sm:px-6">
-        <p className="typewriter text-[10px] tracking-[0.3em] text-[var(--th-label)]">
+        <p className="typewriter text-[12px] tracking-[0.18em] text-[var(--th-label)]">
           EVIDENCE PREVIEW — NOT A REAL CASE
         </p>
-        <h1 className="typewriter mt-2 text-2xl tracking-[0.14em] text-[var(--th-text-bright)]">
+        <h1 className="typewriter mt-2 text-2xl tracking-[0.1em] text-[var(--th-text-bright)]">
           CLICK A PHOTOGRAPH
         </h1>
         <p className="dossier-body mt-2 text-[var(--th-text-dim)]">
@@ -77,19 +77,19 @@ export default function EvidencePreviewPage() {
                     alt=""
                     className="h-full w-full object-cover grayscale transition duration-300 group-hover:grayscale-0"
                   />
-                  <span className="typewriter absolute inset-x-0 bottom-0 bg-[var(--th-night)]/75 py-0.5 text-center text-[7px] tracking-[0.14em] text-[var(--th-text)] opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <span className="typewriter absolute inset-x-0 bottom-0 bg-[var(--th-night)]/75 py-0.5 text-center text-[10px] tracking-[0.1em] text-[var(--th-text)] opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100">
                     ENLARGE
                   </span>
                 </button>
 
                 <div className="min-w-0 flex-1">
-                  <p className="typewriter text-[9px] tracking-[0.16em] text-[var(--th-label)]">
+                  <p className="typewriter text-[12px] tracking-[0.1em] text-[var(--th-label)]">
                     {item.label}
                   </p>
-                  <p className="typewriter mt-0.5 text-[13px] leading-tight text-[var(--th-ink)]">
+                  <p className="typewriter mt-0.5 text-[15px] leading-tight text-[var(--th-ink)]">
                     {item.title}
                   </p>
-                  <p className="dossier-body mt-1 text-[10px]">{item.body}</p>
+                  <p className="dossier-body mt-1 text-[12px]">{item.body}</p>
                 </div>
               </div>
             </li>

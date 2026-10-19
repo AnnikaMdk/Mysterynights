@@ -12,16 +12,18 @@ begin;
 
 -- 1. The storyline ---------------------------------------------------
 insert into public.storylines
-  (id, title, blurb, is_published, sort_order, theme, interview_picks_per_round)
+  (id, title, blurb, is_published, sort_order, theme,
+   interview_picks_per_round, file_picks_per_round)
 values ($t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Falling Star$t$,
         $t$The President of the Agency is a man nobody has met. This morning he stopped answering.$t$,
-        false, 2, 'cyber_cia', 1)
+        false, 2, 'cyber_cia', 1, 1)
 on conflict (id) do update set
   title = excluded.title, blurb = excluded.blurb,
   is_published = excluded.is_published, sort_order = excluded.sort_order,
   theme = excluded.theme,
-  interview_picks_per_round = excluded.interview_picks_per_round;
+  interview_picks_per_round = excluded.interview_picks_per_round,
+  file_picks_per_round = excluded.file_picks_per_round;
 
 -- 2. Folders and their pages -----------------------------------------
 -- Three days of the President  (files/01-three-days.md, 4 pages)
@@ -3853,7 +3855,7 @@ delete from public.storyline_requests
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Ask what Director Cole was suspended for$t$, true,
         $t$Medical, to the investigation team.
@@ -3866,19 +3868,21 @@ with onset around 21:30, and he holds no prescription for it and never has.
 
 The review is closed. Nobody asked us what he had been given, or when, and we
 did not volunteer it.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null, 1)
+        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null,
+        null, 1)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Ask for the console logs from the night Director Cole was suspended  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Ask for the console logs from the night Director Cole was suspended$t$, true,
         $t$Information Technology, to the investigation team.
@@ -3889,19 +3893,21 @@ cleared. Everything opened, everything closed, and the times.
 Dr. Menon has sent it up without comment, except to say you should read it the
 way the machine would, and that the part worth your evening is not in the part
 Director Cole was awake for.$t$,
-        null, $t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, null, 2)
+        null, $t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, null,
+        null, 2)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Ask the Directorate to name the President's successor  [denied · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Ask the Directorate to name the President's successor$t$, false,
         $t$Office of the Directorate.
@@ -3911,19 +3917,21 @@ an investigation team.
 
 If there is a name, you are not cleared for it. If there is not, the question
 answers itself.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null, 3)
+        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null,
+        null, 3)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request a search of the tactical armory  [denied · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request a search of the tactical armory$t$, false,
         $t$Office of the Directorate.
@@ -3932,19 +3940,21 @@ Refused. The armory was audited on Monday and the count balanced.
 
 A second search would be a statement about a serving Director, in writing,
 with his name on it. Bring us something first.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, null, 4)
+        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, null,
+        null, 4)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request Director Carter's travel file in full  [denied · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request Director Carter's travel file in full$t$, false,
         $t$International Affairs.
@@ -3953,19 +3963,21 @@ The clearance you hold covers the destination and the dates. It does not cover
 who was met, and it is not going to.
 
 The file stays where it is. If you want more of it, ask him.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, null, 5)
+        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, null,
+        null, 5)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Ask for road or gate footage from the President's house  [denied · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Ask for road or gate footage from the President's house$t$, false,
         $t$Home Security.
@@ -3975,19 +3987,21 @@ why he bought on it.
 
 The house protocol logs presence and nothing else. You already have what it
 recorded, and what it stopped recording.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null, 6)
+        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null,
+        null, 6)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Ask Forensics to match the round against armory stock  [denied · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Ask Forensics to match the round against armory stock$t$, false,
         $t$Forensics, to the investigation team.
@@ -4006,19 +4020,21 @@ Reed's. Reed runs the armory, so the armory is what a team asks for next.
 
 Both are granted. The second only appears once the first has been asked, so a
 team reads the rack before they read the book.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null, 7)
+        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null,
+        null, 7)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request the Tier III inventory from the armory  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request the Tier III inventory from the armory$t$, true,
         $t$Armory, to the investigation team.
@@ -4027,19 +4043,21 @@ Physical check carried out this afternoon by the quartermaster, against the
 rack and not against the paperwork, which is what you asked for.
 
 Five of six present.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, null, null, 8)
+        $t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, null, null,
+        null, 8)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request the armory book  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request the armory book$t$, true,
         $t$Armory, to the investigation team.
@@ -4064,19 +4082,21 @@ on the menu once that person's file has been pulled.
 Their own medical record comes with the file, still behind its lock. The
 cover sheet says when the exam was and who signed it; the findings are the
 lock, and the lock is the whole of arc five.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, null, 9)
+        $t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, null,
+        null, 9)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request the personnel file on Victoria Morgan  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request the personnel file on Victoria Morgan$t$, true,
         $t$Personnel, to the investigation team.
@@ -4084,19 +4104,21 @@ values ($t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0001-0000-4000-
 MORGAN, Victoria Anne. Head of Operations. Twenty-six years, nine of them in the chair she has now.
 
 Service record and the cover sheet from her last medical. The findings are on the terminal, behind her own details, as they are for everybody.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, null, null, 10)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, null,
+        $t$file$t$, 10)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request the personnel file on Marcus Reed  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request the personnel file on Marcus Reed$t$, true,
         $t$Personnel, to the investigation team.
@@ -4104,19 +4126,21 @@ values ($t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0001-0000-4000-
 REED, Marcus James. Director of Tactical Operations. Fourteen years in uniform before this.
 
 Service record, the cover sheet from his last medical, and the tasking order he filed for Thursday night, which is in the file because he put it there himself.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, null, null, 11)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, null,
+        $t$file$t$, 11)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request the personnel file on Daniel Carter  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request the personnel file on Daniel Carter$t$, true,
         $t$Personnel, to the investigation team.
@@ -4124,19 +4148,21 @@ values ($t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0001-0000-4000-
 CARTER, Daniel Reid. Director of International Affairs. Eleven years, five languages, three commendations.
 
 Service record and the cover sheet from his last medical. His travel clearance is named in the record and is not in it.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, null, null, 12)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, null,
+        $t$file$t$, 12)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request the personnel file on Ethan Cole  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request the personnel file on Ethan Cole$t$, true,
         $t$Personnel, to the investigation team.
@@ -4144,19 +4170,21 @@ values ($t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0001-0000-4000-
 COLE, Ethan Marsh. Director of Cyber Operations. Suspended the tenth of December, review pending.
 
 Service record and the cover sheet from his last medical. The reason for the suspension is withheld by order of the President's office, and we are not the office that can lift it.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, null, null, 13)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, null,
+        $t$file$t$, 13)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request the personnel file on Adrian Blake  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request the personnel file on Adrian Blake$t$, true,
         $t$Personnel, to the investigation team.
@@ -4164,19 +4192,21 @@ values ($t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0001-0000-4000-
 BLAKE, Adrian. Head of Home Security. Joined 2003. Six postings, all domestic.
 
 Service record and the cover sheet from his last medical. The approving officer on his postings is withheld, which is unusual at his grade and is not an error.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null, 14)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, null,
+        $t$file$t$, 14)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request the personnel file on Naomi Ward  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request the personnel file on Naomi Ward$t$, true,
         $t$Personnel, to the investigation team.
@@ -4184,19 +4214,21 @@ values ($t$0c2a000a-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0001-0000-4000-
 WARD, Naomi. Senior forensic examiner, attached to this investigation by order on Friday.
 
 Staff record. She is one of ours and she is inside the case, which is why there is nothing in here you could not have asked her yourself.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null, 15)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, null,
+        $t$file$t$, 15)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request the personnel file on Ravi Menon  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request the personnel file on Ravi Menon$t$, true,
         $t$Personnel, to the investigation team.
@@ -4204,19 +4236,21 @@ values ($t$0c2a000a-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0001-0000-4000-
 MENON, Ravi. Chief Scientist, Information Technology. Runs the Agency's own machines.
 
 Staff record. He recovered console C-06 on Friday and logged it the same hour, which is in here and is the only thing in here.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null, 16)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, null,
+        $t$file$t$, 16)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request the personnel file on Hector Ruiz  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request the personnel file on Hector Ruiz$t$, true,
         $t$Personnel, to the investigation team.
@@ -4238,19 +4272,21 @@ Three rules the mechanism enforces, so none of these have to say it:
   of notes.
 - A team with nothing left is told so and keeps the name on their menu. It is
   not written to their file, because they never got an answer.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null, 17)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, null,
+        $t$file$t$, 17)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request an interview with Head of Operations Morgan  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000018$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request an interview with Head of Operations Morgan$t$, true,
         $t$Scheduling, to the investigation team.
@@ -4260,19 +4296,21 @@ She is in the building until six and has asked that this not run long.
 Room 4.
 
 Please proceed to the interview desk.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 18)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid,
+        null, 18)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request an interview with Director Reed  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000019$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request an interview with Director Reed$t$, true,
         $t$Scheduling, to the investigation team.
@@ -4283,19 +4321,21 @@ about and has not been told.
 Room 2.
 
 Please proceed to the interview desk.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 19)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid,
+        null, 19)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request an interview with Director Carter  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000020$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request an interview with Director Carter$t$, true,
         $t$Scheduling, to the investigation team.
@@ -4305,19 +4345,21 @@ He has moved two things to make room for you and wanted that passed on.
 Room 4.
 
 Please proceed to the interview desk.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 20)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid,
+        null, 20)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request an interview with Director Cole  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000021$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request an interview with Director Cole$t$, true,
         $t$Scheduling, to the investigation team.
@@ -4328,19 +4370,21 @@ badge, and somebody walks him to the door afterwards.
 Room 2.
 
 Please proceed to the interview desk.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 21)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid,
+        null, 21)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request an interview with Adrian Blake  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000022$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request an interview with Adrian Blake$t$, true,
         $t$Scheduling, to the investigation team.
@@ -4350,19 +4394,21 @@ He was already waiting when we called down. He says he has the afternoon.
 Room 1.
 
 Please proceed to the interview desk.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 22)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid,
+        null, 22)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request an interview with the forensic examiner  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000023$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request an interview with the forensic examiner$t$, true,
         $t$Forensics, to the investigation team.
@@ -4372,19 +4418,21 @@ She will come up, and she will bring the report rather than talk around it.
 Room 1.
 
 Please proceed to the interview desk.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 23)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid,
+        null, 23)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request an interview with the chief scientist, IT  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000024$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request an interview with the chief scientist, IT$t$, true,
         $t$Information Technology, to the investigation team.
@@ -4394,19 +4442,21 @@ He has fifteen minutes between two things and says that is plenty.
 Room 3.
 
 Please proceed to the interview desk.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 24)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid,
+        null, 24)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 -- Request an interview with the armory sergeant  [granted · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
    available_from_beat_id, requires_request_id, interview_folder_id,
-   sort_order)
+   counts_as, sort_order)
 values ($t$0c2a000a-0000-4000-8000-000000000025$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Request an interview with the armory sergeant$t$, true,
         $t$Scheduling, to the investigation team.
@@ -4417,13 +4467,15 @@ true.
 Room 3.
 
 Please proceed to the interview desk.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, 25)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid,
+        null, 25)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
   available_from_beat_id = excluded.available_from_beat_id,
   requires_request_id = excluded.requires_request_id,
   interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
 delete from public.request_folder_releases where request_id in ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000015$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000016$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000017$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000018$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000019$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000020$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000021$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000022$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000023$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000024$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000025$t$::uuid);
 delete from public.request_lock_releases   where request_id in ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000015$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000016$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000017$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000018$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000019$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000020$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000021$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000022$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000023$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000024$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000025$t$::uuid);

@@ -46,7 +46,7 @@ export default function CyberScene({
 
       {/* Header rail */}
       <div>
-        <div className="flex items-center justify-between gap-2 border-b border-[var(--th-line)] pb-2 text-[9px] tracking-wider text-[var(--th-text-dim)]">
+        <div className="flex items-center justify-between gap-2 border-b border-[var(--th-line)] pb-2 text-[12px] tracking-wider text-[var(--th-text-dim)]">
           <span className="flex items-center gap-1.5 font-bold text-[var(--th-thread)]">
             <span
               aria-hidden
@@ -60,10 +60,10 @@ export default function CyberScene({
         {/* Blueprint preview wireframe */}
         <div className="mt-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="rounded border border-[var(--th-thread)] bg-[var(--th-night-soft)] px-1.5 py-0.5 text-[8px] font-bold tracking-widest text-[var(--th-thread)]">
+            <span className="rounded border border-[var(--th-thread)] bg-[var(--th-night-soft)] px-1.5 py-0.5 text-[11px] font-bold tracking-widest text-[var(--th-thread)]">
               RECON OVERLAY
             </span>
-            <span className="text-[8px] text-[var(--th-text-faint)]">
+            <span className="text-[11px] text-[var(--th-text-faint)]">
               SECTOR-{String(index + 1).padStart(2, "0")}
             </span>
           </div>
@@ -72,7 +72,7 @@ export default function CyberScene({
             {plan.title}
           </h3>
 
-          <p className="mt-1 line-clamp-2 text-[11px] text-[var(--th-text-dim)]">
+          <p className="mt-1 line-clamp-2 text-[13px] text-[var(--th-text-dim)]">
             {plan.description ?? "Searchable architectural layout and sector hotspots."}
           </p>
         </div>
@@ -97,7 +97,7 @@ export default function CyberScene({
 
       {/* Footer telemetry */}
       <div className="mt-4 border-t border-[var(--th-line)] pt-2.5">
-        <div className="flex items-center justify-between text-[9px] text-[var(--th-text-dim)]">
+        <div className="flex items-center justify-between text-[12px] text-[var(--th-text-dim)]">
           <span className="flex items-center gap-1 text-[var(--th-thread)]">
             <span aria-hidden>⊕</span> HOTSPOTS ACTIVE
           </span>

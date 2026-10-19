@@ -123,15 +123,15 @@ export default function BadgeCard({
           {/* Header band */}
           <header className="relative z-10 flex items-center justify-between gap-3 border-b-4 border-[var(--th-brass)] bg-[var(--th-card-ink)] px-4 py-3 sm:px-5">
             <div className="min-w-0">
-              <p className="typewriter text-[8px] leading-none tracking-[0.28em] text-[var(--th-mute-warm)] sm:text-[9px]">
+              <p className="typewriter text-[11px] leading-none tracking-[0.12em] text-[var(--th-mute-warm)] sm:text-[12px]">
                 {copy.issuer}
               </p>
-              <h2 className="typewriter mt-1 text-sm leading-none tracking-[0.16em] text-[var(--th-text-bright)] sm:text-base">
+              <h2 className="typewriter mt-1 text-sm leading-none tracking-[0.1em] text-[var(--th-text-bright)] sm:text-base">
                 {copy.org}
               </h2>
             </div>
             <span
-              className={`typewriter shrink-0 border px-2 py-1 text-[8px] tracking-[0.18em] ${
+              className={`typewriter shrink-0 border px-2 py-1 text-[11px] tracking-[0.1em] ${
                 signed
                   ? "border-[var(--th-ok)] text-[var(--th-ok-lit)]"
                   : "border-[var(--th-danger)] text-[var(--th-thread)]"
@@ -187,7 +187,7 @@ export default function BadgeCard({
                         : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
                     }`}
                   >
-                    <span className="typewriter text-[8px] leading-tight tracking-[0.12em] text-[var(--th-text-bright)]">
+                    <span className="typewriter text-[11px] leading-tight tracking-[0.12em] text-[var(--th-text-bright)]">
                       {uploading ? "DEVELOPING…" : photo ? "REPLACE" : "ADD PHOTO"}
                     </span>
                   </span>
@@ -205,7 +205,7 @@ export default function BadgeCard({
                 }}
               />
 
-              <figcaption className="typewriter mt-1 text-center text-[8px] tracking-[0.16em] text-[var(--th-card-dim)]">
+              <figcaption className="typewriter mt-1 text-center text-[11px] tracking-[0.1em] text-[var(--th-card-dim)]">
                 {player.badge_no ?? "—"}
               </figcaption>
             </figure>
@@ -213,35 +213,35 @@ export default function BadgeCard({
             {/* Already filled in before they ever saw it */}
             <dl className="grid min-w-0 flex-1 grid-cols-2 gap-x-3 gap-y-2.5 self-start">
               <div className="col-span-2">
-                <dt className="typewriter text-[8px] tracking-[0.2em] text-[var(--th-card-edge)]">
+                <dt className="typewriter text-[11px] tracking-[0.12em] text-[var(--th-card-edge)]">
                   POSITION
                 </dt>
-                <dd className="typewriter text-[13px] leading-tight text-[var(--th-card)]">
+                <dd className="typewriter text-[15px] leading-tight text-[var(--th-card)]">
                   {player.rank}
                 </dd>
               </div>
               <div>
-                <dt className="typewriter text-[8px] tracking-[0.2em] text-[var(--th-card-edge)]">
+                <dt className="typewriter text-[11px] tracking-[0.12em] text-[var(--th-card-edge)]">
                   STATION
                 </dt>
-                <dd className="typewriter text-[12px] leading-tight text-[var(--th-card)]">
+                <dd className="typewriter text-[14px] leading-tight text-[var(--th-card)]">
                   {player.station ?? "—"}
                 </dd>
               </div>
               <div>
-                <dt className="typewriter text-[8px] tracking-[0.2em] text-[var(--th-card-edge)]">
+                <dt className="typewriter text-[11px] tracking-[0.12em] text-[var(--th-card-edge)]">
                   ISSUED
                 </dt>
-                <dd className="font-mono text-[11px] leading-tight text-[var(--th-card)]">
+                <dd className="font-mono text-[13px] leading-tight text-[var(--th-card)]">
                   {issued}
                 </dd>
               </div>
               {email && (
                 <div className="col-span-2">
-                  <dt className="typewriter text-[8px] tracking-[0.2em] text-[var(--th-card-edge)]">
+                  <dt className="typewriter text-[11px] tracking-[0.12em] text-[var(--th-card-edge)]">
                     ON RECORD
                   </dt>
-                  <dd className="font-mono text-[10px] leading-tight break-all text-[var(--th-card)]">
+                  <dd className="font-mono text-[12px] leading-tight break-all text-[var(--th-card)]">
                     {email}
                   </dd>
                 </div>
@@ -256,7 +256,7 @@ export default function BadgeCard({
           >
             <label
               htmlFor="badge-name"
-              className="typewriter block text-[9px] tracking-[0.22em] text-[var(--th-card-edge)]"
+              className="typewriter block text-[12px] tracking-[0.12em] text-[var(--th-card-edge)]"
             >
               {copy.signLabel}
             </label>
@@ -272,7 +272,7 @@ export default function BadgeCard({
             />
 
             {error && (
-              <p className="mt-3 font-mono text-[11px] text-[var(--th-danger)]">{error}</p>
+              <p className="mt-3 font-mono text-[13px] text-[var(--th-danger)]">{error}</p>
             )}
 
             <button
@@ -289,10 +289,10 @@ export default function BadgeCard({
                 sentence unreadable, and it sprawled the full width of the
                 card to say very little. */}
             <div className="mt-3 max-w-[30ch]">
-              <p className="typewriter text-[9px] tracking-[0.2em] text-[var(--th-card-edge)]">
+              <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-card-edge)]">
                 {copy.footnoteA}
               </p>
-              <p className="dossier-body mt-1 text-[11px] leading-snug text-[var(--th-card-edge)]">
+              <p className="dossier-body mt-1 text-[13px] leading-snug text-[var(--th-card-edge)]">
                 {copy.footnoteB}
               </p>
             </div>

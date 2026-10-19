@@ -76,13 +76,13 @@ export default function DeskAccusation({
         </span>
         <div className="min-w-0">
           <p
-            className={`typewriter text-[10px] tracking-[0.26em] ${
+            className={`typewriter text-[12px] tracking-[0.12em] ${
               loud ? "text-[var(--th-err-lit)]" : "text-[var(--th-brass-lit)]"
             }`}
           >
             {copy.eyebrow}
           </p>
-          <p className="typewriter mt-1 text-[11px] leading-snug tracking-[0.06em] text-[#a1917a]">
+          <p className="typewriter mt-1 text-[13px] leading-snug tracking-[0.06em] text-[#a1917a]">
             {copy.line}
           </p>
         </div>

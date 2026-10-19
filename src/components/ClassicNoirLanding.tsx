@@ -44,7 +44,7 @@ export default function ClassicNoirLanding({
       )}
 
       <div className="relative z-20 flex min-h-screen flex-col items-center justify-center px-5 py-16 sm:px-6">
-        <p className="typewriter mb-6 text-center text-[9px] tracking-[0.4em] text-[var(--th-label)] sm:text-xs sm:tracking-[0.55em]">
+        <p className="typewriter mb-6 text-center text-[12px] tracking-[0.18em] text-[var(--th-label)] sm:text-xs sm:tracking-[0.18em]">
           CONFIDENTIAL · DO NOT REMOVE FROM PREMISES
         </p>
 
@@ -52,10 +52,10 @@ export default function ClassicNoirLanding({
           <OldClock className="h-[clamp(180px,44vmin,340px)] w-[clamp(180px,44vmin,340px)] drop-shadow-[0_18px_50px_rgba(0,0,0,0.9)]" />
         </div>
 
-        <h1 className="typewriter mt-8 text-center text-[clamp(1.6rem,7vw,3rem)] leading-tight tracking-[0.22em] text-[#d9cbb0] drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)] sm:tracking-[0.3em]">
+        <h1 className="typewriter mt-8 text-center text-[clamp(1.6rem,7vw,3rem)] leading-tight tracking-[0.12em] text-[#d9cbb0] drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)] sm:tracking-[0.18em]">
           MYSTERY NIGHTS
         </h1>
-        <p className="mt-3 max-w-md text-center text-[10px] leading-relaxed tracking-[0.16em] text-[#8d7f66] sm:text-xs sm:tracking-[0.18em]">
+        <p className="mt-3 max-w-md text-center text-[12px] leading-relaxed tracking-[0.1em] text-[#8d7f66] sm:text-xs sm:tracking-[0.1em]">
           SOMEBODY IS ALWAYS LYING. EVERYTHING ELSE FOLLOWS FROM THAT.
         </p>
 
@@ -63,7 +63,7 @@ export default function ClassicNoirLanding({
           <button
             type="button"
             onClick={onEnter}
-            className="btn btn-primary min-w-[13rem] py-4 text-sm tracking-[0.24em] transition-transform duration-300 hover:-translate-y-0.5 sm:py-3"
+            className="btn btn-primary min-w-[13rem] py-4 text-sm tracking-[0.12em] transition-transform duration-300 hover:-translate-y-0.5 sm:py-3"
           >
             {user ? (session ? "RESUME CASE" : "ENTER TABLE") : "ENTER GAME"}
           </button>
@@ -71,13 +71,13 @@ export default function ClassicNoirLanding({
           <button
             type="button"
             onClick={onQuit}
-            className="btn btn-ghost min-w-[13rem] py-4 text-sm tracking-[0.24em] transition-transform duration-300 hover:-translate-y-0.5 sm:py-3"
+            className="btn btn-ghost min-w-[13rem] py-4 text-sm tracking-[0.12em] transition-transform duration-300 hover:-translate-y-0.5 sm:py-3"
           >
             QUIT
           </button>
         </div>
 
-        <p className="typewriter mt-10 h-4 text-center text-[9px] tracking-[0.22em] text-[var(--th-hairline)] sm:text-[10px] sm:tracking-[0.25em]">
+        <p className="typewriter mt-10 h-4 text-center text-[12px] tracking-[0.12em] text-[var(--th-hairline)] sm:text-[12px] sm:tracking-[0.12em]">
           {loading
             ? ""
             : player

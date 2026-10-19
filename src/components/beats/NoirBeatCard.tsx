@@ -46,7 +46,7 @@ export default function NoirBeatCard({
       >
         <div className="relative z-10 flex min-h-0 flex-1 flex-col">
           {/* Eyebrow */}
-          <p className="typewriter shrink-0 text-[9px] tracking-[0.3em] text-[var(--th-label)]">
+          <p className="typewriter shrink-0 text-[12px] tracking-[0.18em] text-[var(--th-label)]">
             {beat.opens_accusation ? "THE ROOM IS ASKED" : "THE CASE MOVES"}
             {" · "}
             {position} OF {total}
@@ -85,7 +85,7 @@ export default function NoirBeatCard({
               {busy ? "…" : nothingYet ? "TO THE DESK" : "GO ON"}
             </button>
             {nothingYet && (
-              <span className="typewriter text-[9px] tracking-[0.14em] text-[var(--th-label)]">
+              <span className="typewriter text-[12px] tracking-[0.1em] text-[var(--th-label)]">
                 NOTHING MORE YET
               </span>
             )}

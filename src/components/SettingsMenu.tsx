@@ -69,13 +69,13 @@ export default function SettingsMenu() {
 
           <div className="paper grain animate-[riseIn_.35s_ease-out] fixed top-[4.5rem] right-4 z-[60] max-h-[calc(100vh-6rem)] w-[19rem] max-w-[calc(100vw-2rem)] rotate-[-0.4deg] overflow-y-auto p-5 shadow-[0_18px_50px_rgba(0,0,0,.8)] sm:right-5">
             <div className="relative z-10">
-              <h2 className="typewriter border-b border-[var(--th-label)]/50 pb-2 text-sm tracking-[0.28em] text-[var(--th-ink)]">
+              <h2 className="typewriter border-b border-[var(--th-label)]/50 pb-2 text-sm tracking-[0.12em] text-[var(--th-ink)]">
                 FIELD KIT
               </h2>
 
               {/* Profile */}
               <section className="mt-4">
-                <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-label)]">
+                <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
                   OPERATIVE
                 </p>
                 {player ? (
@@ -83,11 +83,11 @@ export default function SettingsMenu() {
                     <p className="typewriter mt-1 text-lg leading-tight text-[var(--th-ink)]">
                       {player.name}
                     </p>
-                    <p className="font-mono text-[10px] break-all text-[var(--th-label)]">
+                    <p className="font-mono text-[12px] break-all text-[var(--th-label)]">
                       {user?.email}
                     </p>
                     {isAdmin && (
-                      <span className="stamp mt-2 inline-block rotate-[-3deg] text-[8px]">
+                      <span className="stamp mt-2 inline-block rotate-[-3deg] text-[11px]">
                         Game manager
                       </span>
                     )}
@@ -99,7 +99,7 @@ export default function SettingsMenu() {
                         router.push("/");
                         router.refresh();
                       }}
-                      className="typewriter mt-3 block text-[11px] tracking-widest text-[var(--th-danger)] underline underline-offset-4 hover:text-[var(--th-thread)]"
+                      className="typewriter mt-3 block text-[13px] tracking-widest text-[var(--th-danger)] underline underline-offset-4 hover:text-[var(--th-thread)]"
                     >
                       SIGN OUT
                     </button>
@@ -117,10 +117,10 @@ export default function SettingsMenu() {
               {/* The case, and the code that gets other people onto it */}
               {session && (
                 <section className="mt-5">
-                  <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-label)]">
+                  <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
                     YOUR CASE
                   </p>
-                  <p className="typewriter mt-1 text-[13px] leading-tight text-[var(--th-ink)]">
+                  <p className="typewriter mt-1 text-[15px] leading-tight text-[var(--th-ink)]">
                     {session.name}
                   </p>
                   <button
@@ -136,14 +136,14 @@ export default function SettingsMenu() {
                     }}
                     className="typewriter mt-2 flex w-full items-center justify-between border border-dashed border-[var(--th-label)]/70 px-3 py-2 text-left transition hover:border-[var(--th-danger)]"
                   >
-                    <span className="text-lg tracking-[0.3em] text-[var(--th-ink)]">
+                    <span className="text-lg tracking-[0.18em] text-[var(--th-ink)]">
                       {session.join_code}
                     </span>
-                    <span className="text-[9px] tracking-[0.14em] text-[var(--th-danger)]">
+                    <span className="text-[12px] tracking-[0.1em] text-[var(--th-danger)]">
                       {copied ? "COPIED" : "COPY"}
                     </span>
                   </button>
-                  <p className="typewriter mt-1 text-[9px] leading-relaxed tracking-[0.1em] text-[var(--th-label)]">
+                  <p className="typewriter mt-1 text-[12px] leading-relaxed tracking-[0.1em] text-[var(--th-label)]">
                     SEND THIS TO THE OTHERS. THEY SIGN UP, THEN ENTER IT TO JOIN
                     YOUR BOARD.
                   </p>
@@ -153,7 +153,7 @@ export default function SettingsMenu() {
               {/* Navigation */}
               {player && (
                 <section className="mt-5">
-                  <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-label)]">
+                  <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
                     GO TO
                   </p>
                   <nav className="mt-2 grid gap-1.5">
@@ -162,7 +162,7 @@ export default function SettingsMenu() {
                         key={l.href}
                         href={l.href}
                         onClick={() => setOpen(false)}
-                        className="typewriter py-0.5 text-[12px] tracking-[0.16em] text-[var(--th-ink)] transition hover:translate-x-1 hover:text-[var(--th-danger)]"
+                        className="typewriter py-0.5 text-[14px] tracking-[0.1em] text-[var(--th-ink)] transition hover:translate-x-1 hover:text-[var(--th-danger)]"
                       >
                         › {l.label}
                       </Link>
@@ -173,7 +173,7 @@ export default function SettingsMenu() {
 
               {/* Settings */}
               <section className="mt-5">
-                <p className="typewriter text-[10px] tracking-[0.2em] text-[var(--th-label)]">
+                <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
                   SETTINGS
                 </p>
                 <div className="mt-2 grid gap-2.5">
@@ -189,7 +189,7 @@ export default function SettingsMenu() {
                   ).map(([key, label]) => (
                     <label
                       key={key}
-                      className="flex cursor-pointer items-center justify-between gap-3 text-[12px] text-[var(--th-ink)]"
+                      className="flex cursor-pointer items-center justify-between gap-3 text-[14px] text-[var(--th-ink)]"
                     >
                       <span>{label}</span>
                       <input
@@ -202,8 +202,8 @@ export default function SettingsMenu() {
                   ))}
 
                   {(settings.music || settings.sfx) && (
-                    <label className="mt-1 block cursor-pointer text-[12px] text-[var(--th-ink)]">
-                      <span className="typewriter flex items-center justify-between text-[10px] tracking-[0.14em] text-[var(--th-label)]">
+                    <label className="mt-1 block cursor-pointer text-[14px] text-[var(--th-ink)]">
+                      <span className="typewriter flex items-center justify-between text-[12px] tracking-[0.1em] text-[var(--th-label)]">
                         VOLUME
                         <span>{Math.round(settings.volume * 100)}%</span>
                       </span>
@@ -224,7 +224,7 @@ export default function SettingsMenu() {
               </section>
 
 
-              <p className="typewriter mt-5 border-t border-[var(--th-label)]/40 pt-2 text-[9px] tracking-[0.18em] text-[var(--th-label)]">
+              <p className="typewriter mt-5 border-t border-[var(--th-label)]/40 pt-2 text-[12px] tracking-[0.1em] text-[var(--th-label)]">
                 MYSTERY NIGHTS · CASE FILE OPEN
               </p>
             </div>

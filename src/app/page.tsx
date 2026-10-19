@@ -88,7 +88,7 @@ export default function StartScreen() {
   if (quit) {
     return (
       <main className="relative flex min-h-screen flex-col items-center justify-center bg-black px-6 font-mono">
-        <p className="animate-pulse text-center text-xs tracking-[0.35em] text-[var(--th-accent-soft)] sm:text-sm">
+        <p className="animate-pulse text-center text-xs tracking-[0.18em] text-[var(--th-accent-soft)] sm:text-sm">
           {activeTheme === "cyber_cia"
             ? "CARRIER LOST. TERMINAL OFFLINE."
             : "THE LIGHT GOES OUT."}
@@ -96,7 +96,7 @@ export default function StartScreen() {
         <button
           type="button"
           onClick={() => setQuit(false)}
-          className="mt-8 text-[11px] tracking-[0.25em] text-[var(--th-text-dim)] transition hover:text-[var(--th-accent)]"
+          className="mt-8 text-[13px] tracking-[0.12em] text-[var(--th-text-dim)] transition hover:text-[var(--th-accent)]"
         >
           {activeTheme === "cyber_cia" ? "[ RECONNECT TO SECURE NODE ]" : "[ COME BACK ]"}
         </button>
@@ -124,13 +124,13 @@ export default function StartScreen() {
             type="button"
             onClick={togglePreview}
             title="Preview the other entrance. Players see the Control Room setting; this is forgotten on reload."
-            className="flex items-center gap-2 border border-[var(--th-line)] bg-[var(--th-night-soft)]/85 px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-[var(--th-text-dim)] shadow-lg backdrop-blur-md transition duration-300 hover:border-[var(--th-accent)] hover:text-[var(--th-accent)]"
+            className="flex items-center gap-2 border border-[var(--th-line)] bg-[var(--th-night-soft)]/85 px-3 py-1.5 font-mono text-[12px] tracking-[0.12em] text-[var(--th-text-dim)] shadow-lg backdrop-blur-md transition duration-300 hover:border-[var(--th-accent)] hover:text-[var(--th-accent)]"
           >
             <span className="opacity-60">PREVIEW</span>
             <span className="font-bold text-[var(--th-text)]">
               {activeTheme === "cyber_cia" ? "CIA TERMINAL" : "1947 NOIR"}
             </span>
-            <span className="text-[9px] opacity-75">⇄</span>
+            <span className="text-[12px] opacity-75">⇄</span>
           </button>
         </div>
       )}
@@ -164,23 +164,23 @@ export default function StartScreen() {
         <div className="fixed inset-0 z-[80] grid place-items-center bg-black/85 p-4 backdrop-blur-sm">
           {activeTheme === "cyber_cia" ? (
             <div className="w-full max-w-sm rounded border border-[#00e5ff]/40 bg-[#06121f] p-6 font-mono shadow-[0_0_40px_rgba(0,0,0,0.95)] sm:p-7">
-              <div className="flex items-center gap-2 text-[9px] tracking-[0.25em] text-[#ff3b30]">
+              <div className="flex items-center gap-2 text-[12px] tracking-[0.12em] text-[#ff3b30]">
                 <span className="rec-pulse h-2 w-2 rounded-full bg-[#ff3b30]" />
                 TERMINATING ACTIVE SESSION
               </div>
               <h2 className="mt-2 text-base font-bold tracking-wider text-[#e3f4f2]">
                 STEP OFF OPERATION {session.name.toUpperCase()}?
               </h2>
-              <p className="mt-3 text-[11px] leading-relaxed text-[#7ea1a6]">
+              <p className="mt-3 text-[13px] leading-relaxed text-[#7ea1a6]">
                 The pinboard and all decrypted evidence remain intact on the secure server.
                 You can re-authenticate with the operation join code at any time.
               </p>
-              <p className="mt-3 text-[11px] tracking-widest text-[#00ff9d]">
+              <p className="mt-3 text-[13px] tracking-widest text-[#00ff9d]">
                 JOIN CODE: {session.join_code}
               </p>
 
               {error && (
-                <p className="mt-3 text-[11px] text-[#ff3b30]">{error}</p>
+                <p className="mt-3 text-[13px] text-[#ff3b30]">{error}</p>
               )}
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -199,7 +199,7 @@ export default function StartScreen() {
                     setError(null);
                   }}
                   disabled={leaving}
-                  className="text-[11px] tracking-wider text-[#6f8f92] hover:text-[#cfe6e2] underline underline-offset-4"
+                  className="text-[13px] tracking-wider text-[#6f8f92] hover:text-[#cfe6e2] underline underline-offset-4"
                 >
                   MAINTAIN CONNECTION
                 </button>
@@ -208,7 +208,7 @@ export default function StartScreen() {
           ) : (
             <div className="paper grain animate-[riseIn_.3s_ease-out] w-full max-w-sm rotate-[-0.5deg] p-6 shadow-[0_24px_60px_rgba(0,0,0,.9)] sm:p-7">
               <div className="relative z-10">
-                <p className="typewriter text-[9px] tracking-[0.24em] text-[var(--th-label)]">
+                <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
                   LEAVING THE CASE
                 </p>
                 <h2 className="typewriter mt-1 text-lg leading-tight text-[var(--th-ink)]">
@@ -219,12 +219,12 @@ export default function StartScreen() {
                     "The board stays exactly as you left it, and so does\neverything you pinned. You can walk back in with the\ncode whenever you want."
                   }
                 </p>
-                <p className="typewriter mt-3 text-[11px] tracking-[0.24em] text-[var(--th-danger)]">
+                <p className="typewriter mt-3 text-[13px] tracking-[0.12em] text-[var(--th-danger)]">
                   CODE {session.join_code}
                 </p>
 
                 {error && (
-                  <p className="mt-3 font-mono text-[11px] text-[var(--th-danger)]">{error}</p>
+                  <p className="mt-3 font-mono text-[13px] text-[var(--th-danger)]">{error}</p>
                 )}
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -243,7 +243,7 @@ export default function StartScreen() {
                       setError(null);
                     }}
                     disabled={leaving}
-                    className="typewriter text-[11px] tracking-[0.16em] text-[var(--th-label)] underline underline-offset-4"
+                    className="typewriter text-[13px] tracking-[0.1em] text-[var(--th-label)] underline underline-offset-4"
                   >
                     STAY ON IT
                   </button>
