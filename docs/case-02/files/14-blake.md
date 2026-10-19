@@ -103,7 +103,7 @@ would not pick one of them.
 Doors and badges. Polite, exact, and goes round the President every single
 time. Never raises his voice and never quite answers.
 
-Declines: "I don’t think that is mine to talk about."
+Declines: "I can’t answer that."
 
 ### Q — Where were you today?
 

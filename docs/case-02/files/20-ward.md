@@ -78,7 +78,7 @@ with her.
 Forensic examiner. Will not say a thing she cannot sign, and says the thing
 she can say first.
 
-Declines: "Outside my remit. Ask me about the round."
+Declines: "That is outside what I can tell you."
 
 ### Q — Where were you today?
 

@@ -63,7 +63,11 @@ META = re.compile(
 PAGE = re.compile(r"^## Page (\d+)\s*—\s*(.+?)\s*$", re.MULTILINE)
 
 
-QUESTION = re.compile(r"^### Q\s*—\s*(.+?)\s*$", re.MULTILINE)
+# "### Q — ..." is listed on screen. "### Q (held) — ..." is not: it is in
+# the bank with the small talk, reachable only by a player who already
+# knows enough to ask it. That is how a question that gives away what it
+# knows stays out of a team's way until they have earned it.
+QUESTION = re.compile(r"^### Q(\s*\(held\))?\s*—\s*(.+?)\s*$", re.MULTILINE)
 
 
 def parse_interview(text: str):
@@ -87,10 +91,10 @@ def parse_interview(text: str):
             else:
                 answer.append(line)
         questions.append({
-            "question": m.group(1).strip(),
+            "question": m.group(2).strip(),
             "answer": "\n".join(answer).strip(),
             "replies": replies,
-            "hidden": False,
+            "hidden": bool(m.group(1)),
         })
     return (intro_m.group(1).strip() if intro_m else None), questions
 

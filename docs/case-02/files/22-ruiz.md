@@ -70,7 +70,7 @@ Quartermaster. Four years signing weapons out and counting them back,
 uncomfortable in a chair, holding his cap. Loyal to the section and unhappy
 about one thing in it.
 
-Declines: "Above my grade, sir."
+Declines: "I couldn’t say, sir."
 
 ### Q — Where were you today?
 

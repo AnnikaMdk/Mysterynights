@@ -79,7 +79,7 @@ a search against the President and got an answer back.
 Chief scientist, talks faster than anyone can write, and enjoys being the
 one who knows. Fond of Cole and will not say so.
 
-Declines: "Not my floor. Ask me about the console."
+Declines: "Can’t help you there."
 
 ### Q — Where were you today?
 

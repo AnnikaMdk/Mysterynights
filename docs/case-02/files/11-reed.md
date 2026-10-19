@@ -82,7 +82,7 @@ Intro: He sits stiffly, like a man who's been ordered to stay put.
 - R: An empty warehouse. How convenient. → "Just say what you're trying to say."
 - R: Who can back up your story? → "Six of my men and a sergeant."
 
-### Q — A Tier III round was recovered. Where are your Tier III weapons right now?
+### Q (held) — A Tier III round was recovered. Where are your Tier III weapons right now?
 "In the armory, all accounted for. We had an audit Monday, and I signed the raid gear back in myself on Thursday night. Every single thing came back."
 - R: You signed it in yourself? Instead of the armorer? → "Ruiz was off the clock. I sent him home at ten because it was getting late, and my signature goes on it either way."
 - R: Every single piece? → "Every single piece."
@@ -112,7 +112,7 @@ He admits he has already counted who would vote for him.
 Nine years of being the loudest man in the room and tired of being asked.
 Answers like a soldier: shortest true sentence, then stop.
 
-Declines: "That is not what I am here for. Ask me something about Thursday."
+Declines: "I can’t answer that."
 
 ### Q — Where were you today?
 

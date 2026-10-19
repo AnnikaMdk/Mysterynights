@@ -76,13 +76,13 @@ Intro: He's in a suit that doesn't fit him this week. He hasn't slept.
 - R: What did you find out? → "Ask the President. He knows I know."
 - R: How did you find it? → "I'm not answering that in a room with a recorder in it."
 
-### Q — What was on your screen Wednesday night?
+### Q (held) — What was on your screen Wednesday night?
 "Work."
 - R: The President's traffic? → "I'd like to stop."
 - R: We've seen the window log. → "Then you know more about that night than I do."
 - R: Was there anything on it worth taking? → "Everything on my screen is worth taking. That's why it locks."
 
-### Q — You texted the President at 1:44 Friday morning.
+### Q (held) — You texted the President at 1:44 Friday morning.
 "From my own phone. They took my work one when they suspended me."
 - R: What did you mean, somebody's been in your machine? → "Exactly what it sounds like. Something was open that I didn't open."
 - R: Why were you up at that hour? → "I'd been sitting in the dark two nights trying to work out who'd been at my desk. I got as far as knowing somebody had."
@@ -107,7 +107,7 @@ machine had been open that he had not opened.
 Has not slept. Ashamed, frightened, and sure nobody believes him. Talks in
 short bursts and then apologises for them.
 
-Declines: "I don’t know. I am sorry — I genuinely don’t know."
+Declines: "I can’t answer that. I’m sorry."
 
 ### Q — Where were you today?
 

@@ -64,7 +64,7 @@ Intro: He stands up when you come in and puts his hand out.
 - R: Why is there no embassy there? → "Because sometimes a door works better than a building."
 - R: Who did you meet with? → "People who'd stop meeting me the second I said their names in a room like this."
 
-### Q — Thursday's raid came out of your office.
+### Q (held) — Thursday's raid came out of your office.
 "A tip came across my desk and I passed it to Tactical. That's what I do. I pass on dozens of them."
 - R: A tip from your trip? → "From a source overseas. I don't grade them. I forward them."
 - R: The warehouse was empty. → "Most of them are."
@@ -101,7 +101,7 @@ He slipped once, on a tense, and corrected it fast.
 Charming, fluent, and never once at a loss. Five languages and a career
 spent making things sound reasonable. The only one who asks questions back.
 
-Declines: "Let’s leave that one. Ask me about the trip; everybody else has."
+Declines: "I can’t help you with that one."
 
 ### Q — Where were you today?
 

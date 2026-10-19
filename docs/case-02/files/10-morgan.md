@@ -62,7 +62,7 @@ Intro: She's already sitting down when you walk in. She doesn't bother getting u
 - R: You just call the President directly? → "When it's important. It usually isn't."
 - R: How did he sound? → "He never lets anything show. That's kind of his whole thing."
 
-### Q — Where was Director Carter traveling?
+### Q (held) — Where was Director Carter traveling?
 "Ask Daniel. It was his trip."
 - R: We're asking you. → "Veskara. We haven't had an embassy there in six years — they shut it down with our people still inside. Daniel calls it 'maintaining contact.'"
 - R: Is his trip a problem? → "It's a country that wants nothing more than to see this Agency come apart. Make of that what you want."
@@ -74,7 +74,7 @@ Intro: She's already sitting down when you walk in. She doesn't bother getting u
 - R: The others seem to want it. → "Two of them want it badly. The third stopped wanting it about a year ago."
 - R: Would you tell us if you knew who it was? → "No."
 
-### Q — How well do you know Adrian Blake?
+### Q (held) — How well do you know Adrian Blake?
 "Well enough. He's Home Security. He locks the doors I leave open."
 - R: The President messaged him at midnight. → "Did he? Then he had a good reason."
 - R: Do you trust him? → "I believe in the kid."
@@ -99,7 +99,7 @@ Twenty-six years in, nine of them running Operations. Does not raise her
 voice and does not fill a silence. Answers the question asked and not the one
 behind it.
 
-Declines: "I am not going to answer that, and you would not either."
+Declines: "I am not going to answer that."
 
 ### Q — Where were you today?
 

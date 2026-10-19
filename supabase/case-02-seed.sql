@@ -413,7 +413,7 @@ She would not say who takes the chair. Only that it was never going to be
 decided by the four of them.
 
 She backs Blake, and would not explain why.$t$,
-        $t$"I am not going to answer that, and you would not either."$t$, 4)
+        $t$"I am not going to answer that."$t$, 4)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -504,7 +504,7 @@ insert into public.interview_questions
   (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000402$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 2,
         $t$Where was Director Carter traveling?$t$,
-        $t$"Ask Daniel. It was his trip."$t$, false)
+        $t$"Ask Daniel. It was his trip."$t$, true)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
   answer = excluded.answer, hidden = excluded.hidden;
@@ -554,7 +554,7 @@ insert into public.interview_questions
   (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000404$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 4,
         $t$How well do you know Adrian Blake?$t$,
-        $t$"Well enough. He's Home Security. He locks the doors I leave open."$t$, false)
+        $t$"Well enough. He's Home Security. He locks the doors I leave open."$t$, true)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
   answer = excluded.answer, hidden = excluded.hidden;
@@ -780,7 +780,7 @@ Weapons went out of the armory and he says every piece came back. He signed
 the returns in himself, and had a reason ready for why.
 
 He admits he has already counted who would vote for him.$t$,
-        $t$"That is not what I am here for. Ask me something about Thursday."$t$, 5)
+        $t$"I can’t answer that."$t$, 5)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -894,7 +894,7 @@ insert into public.interview_questions
   (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000502$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 2,
         $t$A Tier III round was recovered. Where are your Tier III weapons right now?$t$,
-        $t$"In the armory, all accounted for. We had an audit Monday, and I signed the raid gear back in myself on Thursday night. Every single thing came back."$t$, false)
+        $t$"In the armory, all accounted for. We had an audit Monday, and I signed the raid gear back in myself on Thursday night. Every single thing came back."$t$, true)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
   answer = excluded.answer, hidden = excluded.hidden;
@@ -1145,7 +1145,7 @@ He had been to see Cole that week about the succession, and could not keep
 straight which evening it was.
 
 He slipped once, on a tense, and corrected it fast.$t$,
-        $t$"Let’s leave that one. Ask me about the trip; everybody else has."$t$, 6)
+        $t$"I can’t help you with that one."$t$, 6)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -1237,7 +1237,7 @@ insert into public.interview_questions
   (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000602$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 2,
         $t$Thursday's raid came out of your office.$t$,
-        $t$"A tip came across my desk and I passed it to Tactical. That's what I do. I pass on dozens of them."$t$, false)
+        $t$"A tip came across my desk and I passed it to Tactical. That's what I do. I pass on dozens of them."$t$, true)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
   answer = excluded.answer, hidden = excluded.hidden;
@@ -1519,7 +1519,7 @@ how, and would not say it in that room.
 
 He called the President in the middle of the night because something on his
 machine had been open that he had not opened.$t$,
-        $t$"I don’t know. I am sorry — I genuinely don’t know."$t$, 7)
+        $t$"I can’t answer that. I’m sorry."$t$, 7)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -1659,7 +1659,7 @@ insert into public.interview_questions
   (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000704$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 4,
         $t$What was on your screen Wednesday night?$t$,
-        $t$"Work."$t$, false)
+        $t$"Work."$t$, true)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
   answer = excluded.answer, hidden = excluded.hidden;
@@ -1684,7 +1684,7 @@ insert into public.interview_questions
   (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000705$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 5,
         $t$You texted the President at 1:44 Friday morning.$t$,
-        $t$"From my own phone. They took my work one when they suspended me."$t$, false)
+        $t$"From my own phone. They took my work one when they suspended me."$t$, true)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
   answer = excluded.answer, hidden = excluded.hidden;
@@ -1911,7 +1911,7 @@ None of this surprised him.
 
 He counted the people in this building who want what the President has, and
 would not pick one of them.$t$,
-        $t$"I don’t think that is mine to talk about."$t$, 8)
+        $t$"I can’t answer that."$t$, 8)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -2294,7 +2294,7 @@ them.
 
 She gave you a window for when it happened, and said the house itself agrees
 with her.$t$,
-        $t$"Outside my remit. Ask me about the round."$t$, 9)
+        $t$"That is outside what I can tell you."$t$, 9)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -2589,7 +2589,7 @@ grade and no name.
 The copy of the President's traffic you are reading came off Cole's machine,
 and there is something written into it that no relay puts there. Somebody ran
 a search against the President and got an answer back.$t$,
-        $t$"Not my floor. Ask me about the console."$t$, 10)
+        $t$"Can’t help you there."$t$, 10)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -2889,7 +2889,7 @@ home early and the Director signed the returns himself, which had never
 happened before.
 
 The case is sitting in the rack. Nobody has told him to open it.$t$,
-        $t$"Above my grade, sir."$t$, 11)
+        $t$"I couldn’t say, sir."$t$, 11)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
