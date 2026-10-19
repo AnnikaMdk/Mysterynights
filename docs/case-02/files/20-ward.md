@@ -115,3 +115,35 @@ Declines: "Outside my remit. Ask me about the round."
 ### Q — Could it have been from inside the room?
 
 "No. Nine hundred yards, and the glass says which side it came from."
+
+### Q — Hello
+
+"Afternoon. I have the report here, so we can start with it if you like."
+
+### Q — Hi
+
+"Hello."
+
+### Q — How are you?
+
+"Fine. The canyon was cold."
+
+### Q — Who are you?
+
+"Naomi Ward. Senior forensic examiner, attached to your section by order."
+
+### Q — What is your name?
+
+"Ward."
+
+### Q — Do you know why you are here?
+
+"To tell you what the scene says. Not what it means."
+
+### Q — Would you like some water?
+
+"No. Shall we?"
+
+### Q — Thank you for coming in.
+
+"It is the job."

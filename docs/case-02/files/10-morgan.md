@@ -140,3 +140,35 @@ Declines: "I am not going to answer that, and you would not either."
 ### Q — Do you trust the other directors?
 
 "I have worked beside all three for years. That is not the same question and you know it."
+
+### Q — Hello
+
+"Good afternoon. Sit, both of you."
+
+### Q — Hi
+
+"Hello."
+
+### Q — How are you?
+
+"Busy. You are the fourth thing today that was not on my morning."
+
+### Q — Who are you?
+
+"Victoria Morgan. Operations. Twenty-six years."
+
+### Q — What is your name?
+
+"Morgan. Victoria, if we are going to do this properly."
+
+### Q — Do you know why you are here?
+
+"I know what I have been told, which is less than you have."
+
+### Q — Would you like some water?
+
+"No. Thank you."
+
+### Q — Thank you for coming in.
+
+"You did not ask me. But you are welcome."

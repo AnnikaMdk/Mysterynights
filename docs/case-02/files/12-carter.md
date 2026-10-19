@@ -142,3 +142,35 @@ Declines: "Let’s leave that one. Ask me about the trip; everybody else has."
 ### Q — Do you trust the other directors?
 
 "Marcus is exactly what he looks like. Victoria is not. Ethan is a child with a very good memory."
+
+### Q — Hello
+
+"Hello. Daniel Carter — sorry, you know that. Force of habit."
+
+### Q — Hi
+
+"Hello to you."
+
+### Q — How are you?
+
+"Jet-lagged and under-caffeinated, since you ask. Yourselves?"
+
+### Q — Who are you?
+
+"Director of International Affairs. The one who is always abroad, apparently."
+
+### Q — What is your name?
+
+"Carter. Daniel. Everyone here uses the surname; I have given up minding."
+
+### Q — Do you know why you are here?
+
+"Something has happened to the President and I have been out of the country. I can do the arithmetic."
+
+### Q — Would you like some water?
+
+"Coffee, if there is any. No? Water, then. Thank you."
+
+### Q — Thank you for coming in.
+
+"Of course. I moved two things. I wanted that passed on, and now I have passed it on myself."

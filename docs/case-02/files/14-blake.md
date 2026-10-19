@@ -144,3 +144,35 @@ Declines: "I don’t think that is mine to talk about."
 ### Q — Do you trust the other directors?
 
 "They are the four heads of this Agency. It is not my place to have an opinion."
+
+### Q — Hello
+
+"Good morning. I was told eleven; I have been outside since half past ten."
+
+### Q — Hi
+
+"Hello."
+
+### Q — How are you?
+
+"Well, thank you."
+
+### Q — Who are you?
+
+"Adrian Blake. Home Security. Doors and badges."
+
+### Q — What is your name?
+
+"Blake."
+
+### Q — Do you know why you are here?
+
+"Nobody has told me anything. I assumed you would."
+
+### Q — Would you like some water?
+
+"No, thank you. I have the afternoon."
+
+### Q — Thank you for coming in.
+
+"Not at all."

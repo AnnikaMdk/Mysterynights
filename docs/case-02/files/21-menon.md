@@ -116,3 +116,35 @@ Declines: "Not my floor. Ask me about the console."
 ### Q — Do you think Cole did it?
 
 "I think Ethan could not lie about a machine if his job depended on it. Which, as of Thursday, it does."
+
+### Q — Hello
+
+"Hello, hello. Right — what are we doing?"
+
+### Q — Hi
+
+"Hello."
+
+### Q — How are you?
+
+"Underslept and over-interested. The usual."
+
+### Q — Who are you?
+
+"Ravi Menon. Chief Scientist, Information Technology, which means I look after the machines nobody thanks me for."
+
+### Q — What is your name?
+
+"Menon. Doctor, if you are being formal, which nobody here ever is."
+
+### Q — Do you know why you are here?
+
+"You have a console with somebody else’s evening on it and you would like it explained."
+
+### Q — Would you like some water?
+
+"No, I have had three coffees. Can you tell?"
+
+### Q — Thank you for coming in.
+
+"I came at a run. This is the most interesting thing to happen to that floor in nine years."

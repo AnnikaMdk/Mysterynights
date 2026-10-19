@@ -153,3 +153,35 @@ Declines: "That is not what I am here for. Ask me something about Thursday."
 ### Q — Do you trust the other directors?
 
 "I trust Morgan. The rest of us are colleagues."
+
+### Q — Hello
+
+"Director Reed. Sit down, or don’t."
+
+### Q — Hi
+
+"Hm."
+
+### Q — How are you?
+
+"Standing in a room being asked where I was. How do you think."
+
+### Q — Who are you?
+
+"Marcus Reed. Tactical Operations. You knew that before you walked in."
+
+### Q — What is your name?
+
+"Reed. Director Reed, to the two of you, this week."
+
+### Q — Do you know why you are here?
+
+"Somebody shot at a window with one of my rifles. Allegedly."
+
+### Q — Would you like some water?
+
+"No. I would like this to be short."
+
+### Q — Thank you for coming in.
+
+"I was told to. Get on with it."

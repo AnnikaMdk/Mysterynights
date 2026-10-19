@@ -148,3 +148,35 @@ Declines: "I don’t know. I am sorry — I genuinely don’t know."
 ### Q — Do you trust the other directors?
 
 "I did not think about it until last week. Now I think about it constantly."
+
+### Q — Hello
+
+"Hello. Sorry — do I sit?"
+
+### Q — Hi
+
+"Hi."
+
+### Q — How are you?
+
+"I have not slept since Wednesday. Other than that."
+
+### Q — Who are you?
+
+"Ethan Cole. Cyber. Suspended Cyber."
+
+### Q — What is your name?
+
+"Cole. Ethan."
+
+### Q — Do you know why you are here?
+
+"No. Nobody tells me anything now, which is new."
+
+### Q — Would you like some water?
+
+"Please. Thank you."
+
+### Q — Thank you for coming in.
+
+"I did not have anything else on."

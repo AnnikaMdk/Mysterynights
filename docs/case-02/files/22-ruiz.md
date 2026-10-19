@@ -107,3 +107,35 @@ Declines: "Above my grade, sir."
 ### Q — Do you trust Director Reed?
 
 "He has been good to me for four years. I still want to know why he sent me home."
+
+### Q — Hello
+
+"Afternoon, sir. Ma’am."
+
+### Q — Hi
+
+"Sir."
+
+### Q — How are you?
+
+"Fine, sir. A bit out of place in an office."
+
+### Q — Who are you?
+
+"Hector Ruiz, sergeant. Quartermaster of the strike-team armory."
+
+### Q — What is your name?
+
+"Ruiz, sir."
+
+### Q — Do you know why you are here?
+
+"Something about the rack, I would think."
+
+### Q — Would you like some water?
+
+"No, sir. Thank you."
+
+### Q — Thank you for coming in.
+
+"Not at all, sir."
