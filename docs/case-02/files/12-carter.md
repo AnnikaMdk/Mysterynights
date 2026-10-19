@@ -75,6 +75,7 @@ Intro: He stands up when you come in and puts his hand out.
 - R: Would have? → "Would. Will. You know what I meant. It's been a long week."
 - R: You want it. → "I'd be good at it. I don't think that's a secret."
 - R: What if it's none of the four of you? → "Then who? There isn't anybody else."
+- R: And if there is? → "Then somebody has spent a long time arranging that, and the four of us have spent a long time being the audience."
 
 ### Q — When did you last see Director Cole?
 "Last week sometime. I stopped by his office one evening. We talked about what happens next. He wasn't interested — Ethan's never been interested in anything that doesn't have a keyboard attached to it."
@@ -94,3 +95,50 @@ He had been to see Cole that week about the succession, and could not keep
 straight which evening it was.
 
 He slipped once, on a tense, and corrected it fast.
+
+## Small talk
+
+Charming, fluent, and never once at a loss. Five languages and a career
+spent making things sound reasonable. The only one who asks questions back.
+
+Declines: "Let’s leave that one. Ask me about the trip; everybody else has."
+
+### Q — Where were you today?
+
+"Catching up. Eleven days of mail does not read itself. Why — where were you?"
+
+### Q — Who do you think did it?
+
+"If I knew that I would be in a different room, talking to different people."
+
+### Q — Do you want the chair?
+
+"I would be good at it. I don’t think that is a secret, and I don’t think it is a crime."
+
+### Q — How long have you worked here?
+
+"Eleven years in the job. Longer in the building than that."
+
+### Q — What was the President like?
+
+"Formidable. Difficult to lie to, which is a compliment in our line of work."
+
+### Q — Why should we believe you?
+
+"Because nothing I have told you is checkable and untrue. Go and check it."
+
+### Q — Can you prove it?
+
+"My clearance can. Yours cannot read it. That is not me being difficult."
+
+### Q — What happens now?
+
+"The Directorate meets, eventually, and somebody is handed a very tired job."
+
+### Q — Are you lying to us?
+
+"No. I am declining to say some things. They are different."
+
+### Q — Do you trust the other directors?
+
+"Marcus is exactly what he looks like. Victoria is not. Ethan is a child with a very good memory."

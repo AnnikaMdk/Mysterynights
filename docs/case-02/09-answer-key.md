@@ -108,14 +108,14 @@ Granted and refused are both written in advance. A refusal costs them nothing an
 | Request the personnel file on Naomi Ward | granted | after slide 12 |
 | Request the personnel file on Ravi Menon | granted | after slide 12 |
 | Request the personnel file on Hector Ruiz | granted | after slide 12 |
-| Request an interview with Head of Operations Morgan | granted | after slide 11, once **Morgan, Victoria**'s file is pulled |
-| Request an interview with Director Reed | granted | after slide 11, once **Reed, Marcus**'s file is pulled |
-| Request an interview with Director Carter | granted | after slide 11, once **Carter, Daniel**'s file is pulled |
-| Request an interview with Director Cole | granted | after slide 11, once **Cole, Ethan**'s file is pulled |
-| Request an interview with Adrian Blake | granted | after slide 12, once **Blake, Adrian**'s file is pulled |
-| Request an interview with the forensic examiner | granted | after slide 12, once **Ward, Naomi**'s file is pulled |
-| Request an interview with the chief scientist, IT | granted | after slide 12, once **Menon, Ravi**'s file is pulled |
-| Request an interview with the armory sergeant | granted | after slide 12, once **Ruiz, Hector**'s file is pulled |
+| Request an interview with Head of Operations Morgan | granted | after slide 7, once **Morgan, Victoria**'s file is pulled |
+| Request an interview with Director Reed | granted | after slide 7, once **Reed, Marcus**'s file is pulled |
+| Request an interview with Director Carter | granted | after slide 7, once **Carter, Daniel**'s file is pulled |
+| Request an interview with Director Cole | granted | after slide 7, once **Cole, Ethan**'s file is pulled |
+| Request an interview with Adrian Blake | granted | after slide 7, once **Blake, Adrian**'s file is pulled |
+| Request an interview with the forensic examiner | granted | after slide 7, once **Ward, Naomi**'s file is pulled |
+| Request an interview with the chief scientist, IT | granted | after slide 7, once **Menon, Ravi**'s file is pulled |
+| Request an interview with the armory sergeant | granted | after slide 7, once **Ruiz, Hector**'s file is pulled |
 
 ## Rules a team will run into
 

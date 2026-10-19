@@ -8,6 +8,7 @@ import { useTheme } from "@/components/ThemeProvider";
 import NoirDesk from "@/components/desk/NoirDesk";
 import WaitingRoom from "@/components/desk/WaitingRoom";
 import CyberDesk from "@/components/desk/CyberDesk";
+import HouseRules from "@/components/desk/HouseRules";
 import { BEATS_READ_EVENT, countUnread } from "@/lib/beats";
 import type {
   Accusation,
@@ -432,9 +433,17 @@ export default function TablePage() {
     return <WaitingRoom session={session} />;
   }
 
-  return theme === "cyber_cia" ? (
-    <CyberDesk {...deskProps} />
-  ) : (
-    <NoirDesk {...deskProps} />
+  return (
+    <>
+      {/* The house rules, read once before the terminal is any use. */}
+      {player && session && (
+        <HouseRules playerId={player.id} sessionId={session.id} />
+      )}
+      {theme === "cyber_cia" ? (
+        <CyberDesk {...deskProps} />
+      ) : (
+        <NoirDesk {...deskProps} />
+      )}
+    </>
   );
 }

@@ -327,6 +327,8 @@ export default function InterviewPreviewPage() {
         setChosen(r);
         setHeard((prev) => new Set(prev).add(r.id));
       }}
+      onType={async () => {}}
+      askResult={null}
       onAsk={(q) => {
         setOpen(q);
         setChosen(null);

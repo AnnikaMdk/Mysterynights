@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase/client";
 import { useSession } from "@/components/SessionProvider";
 import InterviewRoom from "@/components/interview/InterviewRoom";
 import type {
+  AskResult,
   Folder,
   InterviewQuestion,
   InterviewReply,
@@ -34,6 +35,10 @@ export default function InterviewPage() {
   const [heard, setHeard] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  /** The last thing they typed, and what came back. */
+  const [typed, setTyped] = useState<{ asked: string; result: AskResult } | null>(
+    null,
+  );
   /** Set when this team used their interview on this person in an earlier
    *  round. What is left of it is a few lines, and no way to ask anything. */
   const [summary, setSummary] = useState<string | null>(null);
@@ -238,6 +243,27 @@ export default function InterviewPage() {
     );
   }
 
+  /**
+   * A question in the player's own words.
+   *
+   * ask_interview() does the matching in the database against the questions
+   * written for this person, including the hidden ones that are never listed.
+   * It answers with a row somebody wrote or with this person's own refusal;
+   * nothing is generated. See supabase/schema-v43.sql.
+   */
+  async function askInWords(text: string) {
+    const { data, error: rpcError } = await supabase.rpc("ask_interview", {
+      p_folder_id: params?.id ?? "",
+      p_text: text,
+    });
+    if (rpcError) {
+      setError(rpcError.message);
+      return;
+    }
+    const row = (Array.isArray(data) ? data[0] : data) as AskResult | null;
+    if (row) setTyped({ asked: text, result: row });
+  }
+
   return (
     <InterviewRoom
       person={
@@ -266,6 +292,8 @@ export default function InterviewPage() {
       heard={heard}
       onReply={reply}
       onAsk={ask}
+      onType={askInWords}
+      askResult={typed}
       onClose={() => {
         setOpen(null);
         setChosen(null);

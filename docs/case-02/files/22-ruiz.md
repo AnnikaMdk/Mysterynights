@@ -63,3 +63,47 @@ home early and the Director signed the returns himself, which had never
 happened before.
 
 The case is sitting in the rack. Nobody has told him to open it.
+
+## Small talk
+
+Quartermaster. Four years signing weapons out and counting them back,
+uncomfortable in a chair, holding his cap. Loyal to the section and unhappy
+about one thing in it.
+
+Declines: "Above my grade, sir."
+
+### Q — Where were you today?
+
+"The armory. Weekly count, and then they sent me up here."
+
+### Q — Who do you think did it?
+
+"Not for me to say, sir."
+
+### Q — How long have you worked here?
+
+"Four years in the post. Eleven in the Agency."
+
+### Q — What was the President like?
+
+"Never met him. I would not expect to."
+
+### Q — Why should we believe you?
+
+"Everything I sign, I counted. That is the whole of my job."
+
+### Q — Can you prove it?
+
+"The book is in the rack room. I have never been afraid of the book."
+
+### Q — What happens now?
+
+"Somebody tells me, eventually."
+
+### Q — Are you lying to us?
+
+"No, sir."
+
+### Q — Do you trust Director Reed?
+
+"He has been good to me for four years. I still want to know why he sent me home."

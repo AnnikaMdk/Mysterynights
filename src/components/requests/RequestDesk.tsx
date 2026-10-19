@@ -84,12 +84,11 @@ export default function RequestDesk({
             SUBMIT A REQUEST
           </label>
 
-          {/* The chain is not guessable from a dropdown: an interview only
-              joins the list once that person's file has been pulled, so a
-              team looking for a name they cannot see needs telling why. */}
+          {/* The cost is the thing worth saying, since nothing else on
+              this screen says it. */}
           <p className="mt-1.5 text-xs leading-relaxed text-[var(--th-text-dim)]">
-            An interview can only be arranged with somebody whose personnel
-            file you have already requested.
+            Asking for a file costs you nothing. Asking for a person spends
+            your interview for this stage of the case, and cannot be undone.
           </p>
 
           <select

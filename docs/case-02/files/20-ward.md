@@ -72,3 +72,46 @@ them.
 
 She gave you a window for when it happened, and said the house itself agrees
 with her.
+
+## Small talk
+
+Forensic examiner. Will not say a thing she cannot sign, and says the thing
+she can say first.
+
+Declines: "Outside my remit. Ask me about the round."
+
+### Q — Where were you today?
+
+"The lab, and the ridge across that canyon with a rangefinder."
+
+### Q — Who do you think did it?
+
+"I do not deal in who. I deal in from where, with what, and when."
+
+### Q — How long have you worked here?
+
+"Since 2011."
+
+### Q — What was the President like?
+
+"I have never met the man. I have measured his sitting room."
+
+### Q — Why should we believe you?
+
+"Do not. Read the report and find the error."
+
+### Q — Can you prove it?
+
+"That is the only kind of statement I make."
+
+### Q — What happens now?
+
+"I write it up and sign it. What you do with it is your end."
+
+### Q — Are you lying to us?
+
+"I would lose my ticket. No."
+
+### Q — Could it have been from inside the room?
+
+"No. Nine hundred yards, and the glass says which side it came from."

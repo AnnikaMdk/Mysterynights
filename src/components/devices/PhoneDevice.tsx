@@ -42,12 +42,18 @@ export default function PhoneDevice({
   threads,
   calls,
   notes = [],
+  onUnlockNote,
+  noteError,
 }: {
   ownerName: string | null;
   threads: DeviceThread[];
   calls: DeviceCall[];
   /** Absent on a device with none, and on one nobody has opened. */
   notes?: DeviceNote[];
+  /** Type a password at one locked note. The page reloads the device after. */
+  onUnlockNote?: (noteId: string, guess: string) => Promise<void>;
+  /** What the last wrong guess at a note said. */
+  noteError?: string | null;
 }) {
   const [screen, setScreen] = useState<Screen>("home");
   const [threadId, setThreadId] = useState<string | null>(null);
@@ -68,6 +74,7 @@ export default function PhoneDevice({
 
   const thread = threads.find((t) => t.id === threadId) ?? null;
   const note = notes.find((n) => n.id === noteId) ?? null;
+  const [noteGuess, setNoteGuess] = useState("");
   const unreadish = threads.length;
   const missed = calls.filter((c) => c.direction === "missed").length;
 
@@ -302,9 +309,14 @@ export default function PhoneDevice({
                         <span className="phone-row-name">{n.title}</span>
                         <span className="phone-row-when">{n.edited_label ?? ""}</span>
                       </span>
-                      {/* One line of the note, the way a notes list does it. */}
+                      {/* One line of the note, the way a notes list does
+                          it. A locked one has no body to show — the words
+                          have not been sent. */}
                       <span className="phone-row-preview">
-                        {n.body.split("\n").find((l) => l.trim()) ?? "Empty note"}
+                        {n.locked
+                          ? "— locked —"
+                          : (n.body?.split("\n").find((l) => l.trim()) ??
+                            "Empty note")}
                       </span>
                     </span>
                     <span aria-hidden className="phone-chevron">›</span>
@@ -315,12 +327,49 @@ export default function PhoneDevice({
           )}
 
           {/* ---- One note --------------------------------------------------- */}
-          {screen === "note" && note && (
+          {screen === "note" && note && !note.locked && (
             <div className="phone-note">
               {note.edited_label && (
                 <p className="phone-note-when">Edited {note.edited_label}</p>
               )}
               <p className="phone-note-body">{note.body}</p>
+            </div>
+          )}
+
+          {/* A note with a password of its own. Opening the phone does not
+              open this; the body is not in the payload until it is typed. */}
+          {screen === "note" && note && note.locked && (
+            <div className="phone-note">
+              <p className="phone-note-when">Locked</p>
+              {note.lock_hint && (
+                <p className="phone-note-body">{note.lock_hint}</p>
+              )}
+              <div className="mt-4 flex gap-2">
+                <input
+                  value={noteGuess}
+                  onChange={(e) => setNoteGuess(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && noteGuess.trim()) {
+                      void onUnlockNote?.(note.id, noteGuess.trim());
+                      setNoteGuess("");
+                    }
+                  }}
+                  placeholder="…"
+                  className="phone-note-input"
+                />
+                <button
+                  type="button"
+                  disabled={!noteGuess.trim()}
+                  onClick={() => {
+                    void onUnlockNote?.(note.id, noteGuess.trim());
+                    setNoteGuess("");
+                  }}
+                  className="phone-note-open"
+                >
+                  OPEN
+                </button>
+              </div>
+              {noteError && <p className="phone-note-when">{noteError}</p>}
             </div>
           )}
 

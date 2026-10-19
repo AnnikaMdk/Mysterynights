@@ -106,3 +106,50 @@ Weapons went out of the armory and he says every piece came back. He signed
 the returns in himself, and had a reason ready for why.
 
 He admits he has already counted who would vote for him.
+
+## Small talk
+
+Nine years of being the loudest man in the room and tired of being asked.
+Answers like a soldier: shortest true sentence, then stop.
+
+Declines: "That is not what I am here for. Ask me something about Thursday."
+
+### Q — Where were you today?
+
+"Here. Briefing at seven, the range at ten, and then this."
+
+### Q — Who do you think did it?
+
+"Not my job to think it. You’ll tell me when you know."
+
+### Q — Do you want the chair?
+
+"I’ve never hidden it. Wanting a job is not a motive."
+
+### Q — How long have you worked here?
+
+"Nine years running Tactical. Fourteen in uniform before that."
+
+### Q — What was the President like?
+
+"Fair. Short with people who waste his time. I liked him."
+
+### Q — Why should we believe you?
+
+"Because the book says what I say it says. Go and read it."
+
+### Q — Can you prove it?
+
+"Six men and a sergeant. Ask any of them."
+
+### Q — What happens now?
+
+"You two go away and come back with something, or you don’t."
+
+### Q — Are you lying to us?
+
+"No."
+
+### Q — Do you trust the other directors?
+
+"I trust Morgan. The rest of us are colleagues."

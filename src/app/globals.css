@@ -2399,6 +2399,34 @@
     color: var(--app-ink);
   }
 
+  /* A note with a password of its own. Plain phone furniture: this is a
+     notes app, not the Agency's terminal. */
+  .phone-note-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 15px;
+    color: var(--app-ink);
+    background: #fff;
+  }
+
+  .phone-note-open {
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #fff;
+    background: #1f7ae0;
+  }
+
+  .phone-note-open:disabled {
+    opacity: 0.4;
+  }
+
   .phone-thread {
     display: flex;
     flex: 1;

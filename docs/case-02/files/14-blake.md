@@ -75,6 +75,8 @@ Intro: He's early. He's been waiting outside the door.
 - R: You don't seem surprised. → "I've been told to expect things for a long time."
 - R: Something happened to the President. → "Then whoever did it gets found. I'd do it myself if they'd let me."
 - R: Do you want the chair? → "Nobody's offered me a chair."
+- R: Somebody has been keeping you off every list for twenty years. → "Yes."
+- R: Do you know why? → "I know exactly why. I'm not going to say it to two people I met this morning, and he would not thank me for it."
 
 ### Q — Who in this building would want to hurt him?
 "Four people want what he has. I don't know that any of them would hurt him to get it."
@@ -95,3 +97,50 @@ None of this surprised him.
 
 He counted the people in this building who want what the President has, and
 would not pick one of them.
+
+## Small talk
+
+Doors and badges. Polite, exact, and goes round the President every single
+time. Never raises his voice and never quite answers.
+
+Declines: "I don’t think that is mine to talk about."
+
+### Q — Where were you today?
+
+"In the building from six. Badges, doors, and a lift that has been failing since Tuesday."
+
+### Q — Who do you think did it?
+
+"Four people want what he has. I am not going to turn that into a name for you."
+
+### Q — Do you want the chair?
+
+"Nobody has offered me a chair."
+
+### Q — How long have you worked here?
+
+"Since 2003."
+
+### Q — What was the President like?
+
+"I would not know him well enough to say."
+
+### Q — Why should we believe you?
+
+"Check the door logs. I cannot make them say anything, which is rather the point of them."
+
+### Q — Can you prove it?
+
+"Everything I do leaves a badge record. Pull it."
+
+### Q — What happens now?
+
+"Whoever did it gets found. I would do it myself if they let me."
+
+### Q — Are you lying to us?
+
+"No. I am being careful, which looks the same from where you are sitting."
+
+### Q — Do you trust the other directors?
+
+"They are the four heads of this Agency. It is not my place to have an opinion."

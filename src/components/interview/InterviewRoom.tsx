@@ -5,7 +5,12 @@
    next/image would refuse them at runtime. Plain <img> is deliberate. */
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import type { Folder, InterviewQuestion, InterviewReply } from "@/lib/types";
+import type {
+  AskResult,
+  Folder,
+  InterviewQuestion,
+  InterviewReply,
+} from "@/lib/types";
 
 export type InterviewRoomProps = {
   person: Folder;
@@ -20,6 +25,10 @@ export type InterviewRoomProps = {
   heard: Set<string>;
   onReply: (reply: InterviewReply) => void;
   onAsk: (question: InterviewQuestion) => void;
+  /** Put a question in the player's own words. */
+  onType: (text: string) => Promise<void>;
+  /** The last typed exchange, kept on screen until the next one. */
+  askResult: { asked: string; result: AskResult } | null;
   onClose: () => void;
   onBack: () => void;
   busy: boolean;
@@ -203,11 +212,15 @@ export default function InterviewRoom({
   heard,
   onReply,
   onAsk,
+  onType,
+  askResult,
   onClose,
   onBack,
   busy,
   error,
 }: InterviewRoomProps) {
+  /** What the player is typing, before they put it to the room. */
+  const [draft, setDraft] = useState("");
   // Modal accessibility refs: track last focused element to restore focus on close
   const lastTriggerRef = useRef<HTMLElement | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -475,6 +488,70 @@ export default function InterviewRoom({
                 </span>
               )}
             </div>
+          </div>
+
+          {/* Ask in your own words.
+
+              The answers are the ones written for this person and nothing
+              else: ask_interview() matches what is typed against their own
+              questions, including a hidden bank that is never listed here,
+              and returns their own refusal when nothing fits. Nobody in this
+              building improvises. */}
+          <div className="border-b border-[var(--th-line)] p-4 sm:p-5">
+            <label
+              htmlFor="ask"
+              className="text-[9px] font-bold tracking-[0.24em] text-[var(--th-thread)]"
+            >
+              PUT A QUESTION
+            </label>
+            <div className="mt-2 flex gap-2">
+              <input
+                id="ask"
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && draft.trim() && !busy) {
+                    void onType(draft.trim());
+                    setDraft("");
+                  }
+                }}
+                placeholder="Ask them anything…"
+                disabled={busy}
+                className="min-w-0 flex-1 rounded border border-[var(--th-line)] bg-[var(--th-night)] px-3 py-2 text-xs text-[var(--th-text)] outline-none transition focus:border-[var(--th-accent)] disabled:opacity-50"
+              />
+              <button
+                type="button"
+                disabled={busy || !draft.trim()}
+                onClick={() => {
+                  void onType(draft.trim());
+                  setDraft("");
+                }}
+                className="rounded border border-[var(--th-accent)] bg-[var(--th-glow)] px-3 py-2 text-[10px] font-bold tracking-[0.14em] text-[var(--th-accent)] transition hover:bg-[var(--th-accent)] hover:text-[var(--th-night)] disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                ASK
+              </button>
+            </div>
+
+            {askResult && (
+              <div className="mt-3 rounded border border-[var(--th-line)] bg-[var(--th-surface)] p-3">
+                <p className="text-[10px] italic text-[var(--th-text-faint)]">
+                  You said: {askResult.asked}
+                </p>
+                {askResult.result.matched && askResult.result.question && (
+                  <p className="mt-1 text-[9px] tracking-[0.18em] text-[var(--th-text-dim)]">
+                    TAKEN AS: {askResult.result.question.toUpperCase()}
+                  </p>
+                )}
+                <p className="mt-2 whitespace-pre-wrap text-xs leading-relaxed text-[var(--th-text)]">
+                  {askResult.result.answer}
+                </p>
+                {askResult.result.tell && (
+                  <p className="mt-2 text-[11px] italic text-[var(--th-thread)]">
+                    {askResult.result.tell}
+                  </p>
+                )}
+              </div>
+            )}
           </div>
 
           {/* Questions list */}

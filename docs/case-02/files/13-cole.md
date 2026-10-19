@@ -101,3 +101,50 @@ how, and would not say it in that room.
 
 He called the President in the middle of the night because something on his
 machine had been open that he had not opened.
+
+## Small talk
+
+Has not slept. Ashamed, frightened, and sure nobody believes him. Talks in
+short bursts and then apologises for them.
+
+Declines: "I don’t know. I am sorry — I genuinely don’t know."
+
+### Q — Where were you today?
+
+"At home. I am suspended. I came in because they called me."
+
+### Q — Who do you think did it?
+
+"Somebody who knew what my screen looks like. That is as far as I have got."
+
+### Q — Do you want the chair?
+
+"God, no. I said that to Daniel and I meant it."
+
+### Q — How long have you worked here?
+
+"Eight years. All of it in Cyber."
+
+### Q — What was the President like?
+
+"He answers. Whatever hour it is, he answers. That is why Friday was strange."
+
+### Q — Why should we believe you?
+
+"You have no reason to. I would not, in your chair."
+
+### Q — Can you prove it?
+
+"No. That is the whole problem, isn’t it."
+
+### Q — What happens now?
+
+"Review. Then either a job or no job. Nobody has said which."
+
+### Q — Are you lying to us?
+
+"I have not taken anything in my life. That is the only thing I am sure of today."
+
+### Q — Do you trust the other directors?
+
+"I did not think about it until last week. Now I think about it constantly."

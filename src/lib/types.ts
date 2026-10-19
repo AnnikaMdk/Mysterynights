@@ -422,8 +422,14 @@ export type DeviceCall = {
 export type DeviceNote = {
   id: string;
   title: string;
-  body: string;
+  /**
+   * Null while the note is locked. open_device() leaves the column out
+   * rather than sending the words and hiding them - see schema-v42.sql.
+   */
+  body: string | null;
   edited_label: string | null;
+  locked?: boolean;
+  lock_hint?: string | null;
 };
 
 export type DeviceEmail = {
@@ -502,6 +508,21 @@ export type InterviewRosterRow = {
   picks_left: number;
   /** Only ever set on a closed one. */
   summary: string | null;
+};
+
+/**
+ * What ask_interview() says back when a player types a question.
+ *
+ * `matched` false means nobody wrote an answer to that, and `answer` is this
+ * person's own refusal. Nothing is ever generated: see schema-v43.sql.
+ */
+export type AskResult = {
+  matched: boolean;
+  question_id: string | null;
+  question: string | null;
+  answer: string;
+  tell: string | null;
+  score: number;
 };
 
 /**

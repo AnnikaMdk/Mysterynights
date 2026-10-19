@@ -73,3 +73,46 @@ grade and no name.
 The copy of the President's traffic you are reading came off Cole's machine,
 and there is something written into it that no relay puts there. Somebody ran
 a search against the President and got an answer back.
+
+## Small talk
+
+Chief scientist, talks faster than anyone can write, and enjoys being the
+one who knows. Fond of Cole and will not say so.
+
+Declines: "Not my floor. Ask me about the console."
+
+### Q — Where were you today?
+
+"In a cupboard on the Cyber floor with somebody else’s machine. Happily, since you ask."
+
+### Q — Who do you think did it?
+
+"Machines, I can tell you about. People I am no better at than you."
+
+### Q — How long have you worked here?
+
+"Long enough that the building was a different colour."
+
+### Q — What was the President like?
+
+"I have had four emails from him in nine years. All four were one line long and all four were right."
+
+### Q — Why should we believe you?
+
+"Because everything I have given you has a timestamp on it that I did not write."
+
+### Q — Can you prove it?
+
+"That is what a log is."
+
+### Q — What happens now?
+
+"You read it the way the machine would, and then it will be obvious, and then you will tell me you knew."
+
+### Q — Are you lying to us?
+
+"No, and I would be bad at it."
+
+### Q — Do you think Cole did it?
+
+"I think Ethan could not lie about a machine if his job depended on it. Which, as of Thursday, it does."

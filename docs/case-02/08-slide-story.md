@@ -185,9 +185,7 @@ The four heads have been pulled out of their work. They are in the building and 
 
 Nobody is brought to you. You ask for them, and the desk decides.
 
-Personnel will pull a file for anybody you name. They will not put you in a room with somebody whose file you have not read.
-
-[ ASK FOR A FILE FIRST. THEN ASK FOR THE PERSON ]
+[ THE ROOMS ARE OPEN. TWO OF THEM, AT THIS STAGE ]
 
 ## Slide 12 — What was left on the console
 
@@ -247,6 +245,8 @@ He fills three mugs with black coffee and waits until the last drop is gone befo
 “You found me. That was the point.”
 
 He sets the pot back on the stove. “I left a house with the heat running and three items on a table. Three days, and you're the only two who showed up. So. You pass.”
+
+“Four people have spent a year working out whether the job is theirs. It was never going to be any of them, and one of them has finally understood that.”
 
 ## Slide 16 — The Unscripted Line
 

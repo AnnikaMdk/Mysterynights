@@ -28,13 +28,15 @@ on conflict (id) do update set
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
-   interview_room_url, interview_summary, sort_order)
+   interview_room_url, interview_summary, interview_decline,
+   sort_order)
 values ($t$0c2a0002-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Three days of the President$t$, $t$Traffic, Tue 8 Dec – Thu 10 Dec 2026$t$,
         $t$topic$t$, $t$EYES ONLY · TRAFFIC$t$,
         false,
         null, null,
         null, null,
+        null,
         null, 1)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
@@ -45,6 +47,7 @@ on conflict (id) do update set
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_summary = excluded.interview_summary,
+  interview_decline = excluded.interview_decline,
   sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000000101$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000001$t$::uuid, 1,
@@ -255,17 +258,19 @@ delete from public.folder_pages
 delete from public.interview_questions
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000001$t$::uuid and sort_order > 0;
 
--- The wallet  (files/02-the-wallet.md, 2 pages)
+-- The wallet  (files/02-the-wallet.md, 3 pages)
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
-   interview_room_url, interview_summary, sort_order)
+   interview_room_url, interview_summary, interview_decline,
+   sort_order)
 values ($t$0c2a0002-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
-        $t$The wallet$t$, $t$Recovered from the body$t$,
+        $t$The wallet$t$, $t$Recovered from the table, 11 Halloran Ridge Road$t$,
         $t$topic$t$, $t$EVIDENCE · ITEM 1$t$,
         false,
         null, null,
         null, null,
+        null,
         null, 2)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
@@ -276,6 +281,7 @@ on conflict (id) do update set
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_summary = excluded.interview_summary,
+  interview_decline = excluded.interview_decline,
   sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000000201$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000002$t$::uuid, 1,
@@ -304,8 +310,30 @@ No Agency identification of any kind.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
+insert into public.folder_pages (id, folder_id, page_order, heading, content)
+values ($t$0c2a0003-0000-4000-8000-000000000203$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000002$t$::uuid, 3,
+        $t$In the back$t$,
+        $t$Behind the licence, folded twice:
+
+CASCADE GATE & FENCE · service call · $0.00
+"Gate motor. No charge, under warranty. Second visit."
+Dated 10 Dec. Engineer's initials only.
+
+A supermarket receipt, 7 Dec, $31.40. Milk, coffee, batteries, bread.
+Paid cash.
+
+A library card, Los Angeles Public Library, expired 2019.
+
+A photograph, not recent. Two men on a dock, neither of them looking at the
+camera. One is him, twenty years younger. The other has his back half turned.
+Nothing written on it.
+
+A key, brass, worn smooth. Not a house key. No tag.$t$)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, page_order = excluded.page_order,
+  heading = excluded.heading, content = excluded.content;
 delete from public.folder_pages
- where folder_id = $t$0c2a0002-0000-4000-8000-000000000002$t$::uuid and page_order > 2;
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000002$t$::uuid and page_order > 3;
 delete from public.interview_questions
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000002$t$::uuid and sort_order > 0;
 
@@ -313,13 +341,15 @@ delete from public.interview_questions
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
-   interview_room_url, interview_summary, sort_order)
+   interview_room_url, interview_summary, interview_decline,
+   sort_order)
 values ($t$0c2a0002-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$The room$t$, $t$11 Halloran Ridge Road, Friday 11 December$t$,
         $t$topic$t$, $t$SCENE · HALLORAN RIDGE$t$,
         false,
         null, null,
         null, null,
+        null,
         null, 3)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
@@ -330,6 +360,7 @@ on conflict (id) do update set
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_summary = excluded.interview_summary,
+  interview_decline = excluded.interview_decline,
   sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000000301$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000003$t$::uuid, 1,
@@ -362,7 +393,8 @@ delete from public.interview_questions
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
-   interview_room_url, interview_summary, sort_order)
+   interview_room_url, interview_summary, interview_decline,
+   sort_order)
 values ($t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Morgan, Victoria$t$, $t$Head of Operations$t$,
         $t$person$t$, $t$PERSONNEL · OPS-01$t$,
@@ -378,7 +410,8 @@ him.
 She would not say who takes the chair. Only that it was never going to be
 decided by the four of them.
 
-She backs Blake, and would not explain why.$t$, 4)
+She backs Blake, and would not explain why.$t$,
+        $t$"I am not going to answer that, and you would not either."$t$, 4)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -388,6 +421,7 @@ on conflict (id) do update set
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_summary = excluded.interview_summary,
+  interview_decline = excluded.interview_decline,
   sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000000401$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 1,
@@ -439,13 +473,14 @@ on conflict (id) do update set
   heading = excluded.heading, content = excluded.content;
 delete from public.folder_pages
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid and page_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000401$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 1,
         $t$When was the last time you talked to the President?$t$,
-        $t$"Tuesday night. Just after seven-thirty. I called him."$t$)
+        $t$"Tuesday night. Just after seven-thirty. I called him."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000004011$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000401$t$::uuid, 1, $t$What was the call about?$t$, $t$"Daniel Carter got back on Tuesday. I wanted the President to hear it from me before Daniel could get to him."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -463,13 +498,14 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000401$t$::uuid and sort_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000402$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 2,
         $t$Where was Director Carter traveling?$t$,
-        $t$"Ask Daniel. It was his trip."$t$)
+        $t$"Ask Daniel. It was his trip."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000004021$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000402$t$::uuid, 1, $t$We're asking you.$t$, $t$"Veskara. We haven't had an embassy there in six years — they shut it down with our people still inside. Daniel calls it 'maintaining contact.'"$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -487,13 +523,14 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000402$t$::uuid and sort_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000403$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 3,
         $t$Who takes over if the President doesn't make it back?$t$,
-        $t$"Not me. I've never wanted the job."$t$)
+        $t$"Not me. I've never wanted the job."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000004031$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000403$t$::uuid, 1, $t$Then who?$t$, $t$"That was never going to be decided by the four of us in a room like this."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -511,13 +548,14 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000403$t$::uuid and sort_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000404$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 4,
         $t$How well do you know Adrian Blake?$t$,
-        $t$"Well enough. He's Home Security. He locks the doors I leave open."$t$)
+        $t$"Well enough. He's Home Security. He locks the doors I leave open."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000004041$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000404$t$::uuid, 1, $t$The President messaged him at midnight.$t$, $t$"Did he? Then he had a good reason."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -535,14 +573,115 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000404$t$::uuid and sort_order > 3;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000405$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 5,
+        $t$Where were you today?$t$,
+        $t$"At my desk, until somebody decided two rookies needed me more than the eastern desk did."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000405$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000406$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 6,
+        $t$Who do you think did it?$t$,
+        $t$"I think you should stop asking people that. You will get an answer and it will be worth nothing."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000406$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000407$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 7,
+        $t$Do you want the chair?$t$,
+        $t$"No. I turned it down twice, in writing, which is more than anyone else in this building can say."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000407$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000408$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 8,
+        $t$How long have you worked here?$t$,
+        $t$"Twenty-six years. Nine in this job."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000408$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000409$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 9,
+        $t$What was the President like?$t$,
+        $t$"Is. He is careful, and he is kind about it, which people mistake for something softer."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000409$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000410$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 10,
+        $t$Why should we believe you?$t$,
+        $t$"You shouldn’t. Check it."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000410$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000411$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 11,
+        $t$Can you prove it?$t$,
+        $t$"The call is on his phone and mine. Start there."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000411$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000412$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 12,
+        $t$What happens now?$t$,
+        $t$"You do the work. Somebody signs something. The building carries on."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000412$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000413$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 13,
+        $t$Are you lying to us?$t$,
+        $t$"Not to you. Not about this."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000413$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000414$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 14,
+        $t$Do you trust the other directors?$t$,
+        $t$"I have worked beside all three for years. That is not the same question and you know it."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000414$t$::uuid and sort_order > 0;
 delete from public.interview_questions
- where folder_id = $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid and sort_order > 4;
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid and sort_order > 14;
 
 -- Reed, Marcus  (files/11-reed.md, 4 pages)
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
-   interview_room_url, interview_summary, sort_order)
+   interview_room_url, interview_summary, interview_decline,
+   sort_order)
 values ($t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Reed, Marcus$t$, $t$Director of Tactical Operations$t$,
         $t$person$t$, $t$PERSONNEL · TAC-01$t$,
@@ -558,7 +697,8 @@ and found an empty building.
 Weapons went out of the armory and he says every piece came back. He signed
 the returns in himself, and had a reason ready for why.
 
-He admits he has already counted who would vote for him.$t$, 5)
+He admits he has already counted who would vote for him.$t$,
+        $t$"That is not what I am here for. Ask me something about Thursday."$t$, 5)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -568,6 +708,7 @@ on conflict (id) do update set
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_summary = excluded.interview_summary,
+  interview_decline = excluded.interview_decline,
   sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000000501$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 1,
@@ -642,13 +783,14 @@ on conflict (id) do update set
   heading = excluded.heading, content = excluded.content;
 delete from public.folder_pages
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid and page_order > 4;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000501$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 1,
         $t$Where were you on Thursday night?$t$,
-        $t$"Running a raid. We hit a warehouse in Van Nuys on a tip from upstairs. Went in at eleven and the place was empty. Had the gear back in the armory before midnight."$t$)
+        $t$"Running a raid. We hit a warehouse in Van Nuys on a tip from upstairs. Went in at eleven and the place was empty. Had the gear back in the armory before midnight."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000005011$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000501$t$::uuid, 1, $t$Whose tip was it?$t$, $t$"International Affairs. Liaison sends us a few of those a month. Most turn out to be duds. That one was a dud."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -666,13 +808,14 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000501$t$::uuid and sort_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000502$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 2,
         $t$A Tier III round was recovered. Where are your Tier III weapons right now?$t$,
-        $t$"In the armory, all accounted for. We had an audit Monday, and I signed the raid gear back in myself on Thursday night. Every single thing came back."$t$)
+        $t$"In the armory, all accounted for. We had an audit Monday, and I signed the raid gear back in myself on Thursday night. Every single thing came back."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000005021$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000502$t$::uuid, 1, $t$You signed it in yourself? Instead of the armorer?$t$, $t$"Ruiz was off the clock. I sent him home at ten because it was getting late, and my signature goes on it either way."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -690,13 +833,14 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000502$t$::uuid and sort_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000503$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 3,
         $t$Who takes over the chair?$t$,
-        $t$"The Directorate decides. There are four of us. Look, I'd be lying if I said I hadn't run the numbers."$t$)
+        $t$"The Directorate decides. There are four of us. Look, I'd be lying if I said I hadn't run the numbers."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000005031$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000503$t$::uuid, 1, $t$What numbers?$t$, $t$"Who'd vote for me. Two, maybe. That's not a crime."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -714,14 +858,115 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000503$t$::uuid and sort_order > 3;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000504$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 4,
+        $t$Where were you today?$t$,
+        $t$"Here. Briefing at seven, the range at ten, and then this."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000504$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000505$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 5,
+        $t$Who do you think did it?$t$,
+        $t$"Not my job to think it. You’ll tell me when you know."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000505$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000506$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 6,
+        $t$Do you want the chair?$t$,
+        $t$"I’ve never hidden it. Wanting a job is not a motive."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000506$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000507$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 7,
+        $t$How long have you worked here?$t$,
+        $t$"Nine years running Tactical. Fourteen in uniform before that."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000507$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000508$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 8,
+        $t$What was the President like?$t$,
+        $t$"Fair. Short with people who waste his time. I liked him."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000508$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000509$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 9,
+        $t$Why should we believe you?$t$,
+        $t$"Because the book says what I say it says. Go and read it."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000509$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000510$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 10,
+        $t$Can you prove it?$t$,
+        $t$"Six men and a sergeant. Ask any of them."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000510$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000511$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 11,
+        $t$What happens now?$t$,
+        $t$"You two go away and come back with something, or you don’t."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000511$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000512$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 12,
+        $t$Are you lying to us?$t$,
+        $t$"No."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000512$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000513$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 13,
+        $t$Do you trust the other directors?$t$,
+        $t$"I trust Morgan. The rest of us are colleagues."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000513$t$::uuid and sort_order > 0;
 delete from public.interview_questions
- where folder_id = $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid and sort_order > 3;
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid and sort_order > 13;
 
 -- Carter, Daniel  (files/12-carter.md, 3 pages)
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
-   interview_room_url, interview_summary, sort_order)
+   interview_room_url, interview_summary, interview_decline,
+   sort_order)
 values ($t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Carter, Daniel$t$, $t$Director of International Affairs$t$,
         $t$person$t$, $t$PERSONNEL · INT-01$t$,
@@ -737,7 +982,8 @@ there.
 He had been to see Cole that week about the succession, and could not keep
 straight which evening it was.
 
-He slipped once, on a tense, and corrected it fast.$t$, 6)
+He slipped once, on a tense, and corrected it fast.$t$,
+        $t$"Let’s leave that one. Ask me about the trip; everybody else has."$t$, 6)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -747,6 +993,7 @@ on conflict (id) do update set
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_summary = excluded.interview_summary,
+  interview_decline = excluded.interview_decline,
   sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000000601$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 1,
@@ -799,13 +1046,14 @@ on conflict (id) do update set
   heading = excluded.heading, content = excluded.content;
 delete from public.folder_pages
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid and page_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000601$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 1,
         $t$Where were you traveling last week?$t$,
-        $t$"Liaison work. Routine. I'm not going to say the country out loud in here. It's on my travel clearance, if you've got the clearance to read it."$t$)
+        $t$"Liaison work. Routine. I'm not going to say the country out loud in here. It's on my travel clearance, if you've got the clearance to read it."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000006011$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000601$t$::uuid, 1, $t$We've read it.$t$, $t$"Then you know why somebody has to keep that channel open. That's the job."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -823,13 +1071,14 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000601$t$::uuid and sort_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000602$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 2,
         $t$Thursday's raid came out of your office.$t$,
-        $t$"A tip came across my desk and I passed it to Tactical. That's what I do. I pass on dozens of them."$t$)
+        $t$"A tip came across my desk and I passed it to Tactical. That's what I do. I pass on dozens of them."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000006021$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000602$t$::uuid, 1, $t$A tip from your trip?$t$, $t$"From a source overseas. I don't grade them. I forward them."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -847,13 +1096,14 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000602$t$::uuid and sort_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000603$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 3,
         $t$Who takes over the chair?$t$,
-        $t$"The Directorate picks one of the four of us. Properly, when there's time for it. It's what he would have wanted."$t$)
+        $t$"The Directorate picks one of the four of us. Properly, when there's time for it. It's what he would have wanted."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000006031$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000603$t$::uuid, 1, $t$Would have?$t$, $t$"Would. Will. You know what I meant. It's been a long week."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -869,15 +1119,21 @@ values ($t$0c2a000e-0000-4000-8000-000000006033$t$::uuid, $t$0c2a000d-0000-4000-
 on conflict (id) do update set question_id = excluded.question_id,
   sort_order = excluded.sort_order, reply = excluded.reply,
   response = excluded.response;
+insert into public.interview_replies (id, question_id, sort_order, reply, response)
+values ($t$0c2a000e-0000-4000-8000-000000006034$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000603$t$::uuid, 4, $t$And if there is?$t$, $t$"Then somebody has spent a long time arranging that, and the four of us have spent a long time being the audience."$t$)
+on conflict (id) do update set question_id = excluded.question_id,
+  sort_order = excluded.sort_order, reply = excluded.reply,
+  response = excluded.response;
 delete from public.interview_replies
- where question_id = $t$0c2a000d-0000-4000-8000-000000000603$t$::uuid and sort_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000603$t$::uuid and sort_order > 4;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000604$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 4,
         $t$When did you last see Director Cole?$t$,
-        $t$"Last week sometime. I stopped by his office one evening. We talked about what happens next. He wasn't interested — Ethan's never been interested in anything that doesn't have a keyboard attached to it."$t$)
+        $t$"Last week sometime. I stopped by his office one evening. We talked about what happens next. He wasn't interested — Ethan's never been interested in anything that doesn't have a keyboard attached to it."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000006041$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000604$t$::uuid, 1, $t$Which evening?$t$, $t$"Tuesday. Wednesday. One of the two."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -895,14 +1151,115 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000604$t$::uuid and sort_order > 3;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000605$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 5,
+        $t$Where were you today?$t$,
+        $t$"Catching up. Eleven days of mail does not read itself. Why — where were you?"$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000605$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000606$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 6,
+        $t$Who do you think did it?$t$,
+        $t$"If I knew that I would be in a different room, talking to different people."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000606$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000607$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 7,
+        $t$Do you want the chair?$t$,
+        $t$"I would be good at it. I don’t think that is a secret, and I don’t think it is a crime."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000607$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000608$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 8,
+        $t$How long have you worked here?$t$,
+        $t$"Eleven years in the job. Longer in the building than that."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000608$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000609$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 9,
+        $t$What was the President like?$t$,
+        $t$"Formidable. Difficult to lie to, which is a compliment in our line of work."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000609$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000610$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 10,
+        $t$Why should we believe you?$t$,
+        $t$"Because nothing I have told you is checkable and untrue. Go and check it."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000610$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000611$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 11,
+        $t$Can you prove it?$t$,
+        $t$"My clearance can. Yours cannot read it. That is not me being difficult."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000611$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000612$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 12,
+        $t$What happens now?$t$,
+        $t$"The Directorate meets, eventually, and somebody is handed a very tired job."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000612$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000613$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 13,
+        $t$Are you lying to us?$t$,
+        $t$"No. I am declining to say some things. They are different."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000613$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000614$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 14,
+        $t$Do you trust the other directors?$t$,
+        $t$"Marcus is exactly what he looks like. Victoria is not. Ethan is a child with a very good memory."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000614$t$::uuid and sort_order > 0;
 delete from public.interview_questions
- where folder_id = $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid and sort_order > 4;
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid and sort_order > 14;
 
 -- Cole, Ethan  (files/13-cole.md, 3 pages)
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
-   interview_room_url, interview_summary, sort_order)
+   interview_room_url, interview_summary, interview_decline,
+   sort_order)
 values ($t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Cole, Ethan$t$, $t$Director of Cyber Operations$t$,
         $t$person$t$, $t$PERSONNEL · CYB-01$t$,
@@ -919,7 +1276,8 @@ He says he found out something he was not supposed to know. He would not say
 how, and would not say it in that room.
 
 He called the President in the middle of the night because something on his
-machine had been open that he had not opened.$t$, 7)
+machine had been open that he had not opened.$t$,
+        $t$"I don’t know. I am sorry — I genuinely don’t know."$t$, 7)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -929,6 +1287,7 @@ on conflict (id) do update set
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_summary = excluded.interview_summary,
+  interview_decline = excluded.interview_decline,
   sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000000701$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 1,
@@ -979,13 +1338,14 @@ on conflict (id) do update set
   heading = excluded.heading, content = excluded.content;
 delete from public.folder_pages
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid and page_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000701$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 1,
         $t$You got suspended on Thursday.$t$,
-        $t$"I failed a test. I sat down at my desk Wednesday around nine and woke up in the medical wing. They're saying I took something. I didn't take anything. I've never taken anything."$t$)
+        $t$"I failed a test. I sat down at my desk Wednesday around nine and woke up in the medical wing. They're saying I took something. I didn't take anything. I've never taken anything."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000007011$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000701$t$::uuid, 1, $t$So how did it get into you?$t$, $t$"That's what I've been asking for two days."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -1003,13 +1363,14 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000701$t$::uuid and sort_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000702$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 2,
         $t$Did anybody come see you last week?$t$,
-        $t$"Daniel Carter stopped by one night. Wanted to talk about the succession. I told him there was nothing to talk about."$t$)
+        $t$"Daniel Carter stopped by one night. Wanted to talk about the succession. I told him there was nothing to talk about."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000007021$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000702$t$::uuid, 1, $t$Nothing to talk about?$t$, $t$"Not for me, there isn't."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -1027,13 +1388,14 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000702$t$::uuid and sort_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000703$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 3,
         $t$Who takes over the chair?$t$,
-        $t$"Not me."$t$)
+        $t$"Not me."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000007031$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000703$t$::uuid, 1, $t$Why not?$t$, $t$"Because I found out something I wasn't supposed to, and it made the whole race look stupid."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -1051,13 +1413,14 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000703$t$::uuid and sort_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000704$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 4,
         $t$What was on your screen Wednesday night?$t$,
-        $t$"Work."$t$)
+        $t$"Work."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000007041$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000704$t$::uuid, 1, $t$The President's traffic?$t$, $t$"I'd like to stop."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -1075,13 +1438,14 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000704$t$::uuid and sort_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000705$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 5,
         $t$You texted the President at 1:44 Friday morning.$t$,
-        $t$"From my own phone. They took my work one when they suspended me."$t$)
+        $t$"From my own phone. They took my work one when they suspended me."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000007051$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000705$t$::uuid, 1, $t$What did you mean, somebody's been in your machine?$t$, $t$"Exactly what it sounds like. Something was open that I didn't open."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -1099,14 +1463,115 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000705$t$::uuid and sort_order > 3;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000706$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 6,
+        $t$Where were you today?$t$,
+        $t$"At home. I am suspended. I came in because they called me."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000706$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000707$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 7,
+        $t$Who do you think did it?$t$,
+        $t$"Somebody who knew what my screen looks like. That is as far as I have got."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000707$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000708$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 8,
+        $t$Do you want the chair?$t$,
+        $t$"God, no. I said that to Daniel and I meant it."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000708$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000709$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 9,
+        $t$How long have you worked here?$t$,
+        $t$"Eight years. All of it in Cyber."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000709$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000710$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 10,
+        $t$What was the President like?$t$,
+        $t$"He answers. Whatever hour it is, he answers. That is why Friday was strange."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000710$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000711$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 11,
+        $t$Why should we believe you?$t$,
+        $t$"You have no reason to. I would not, in your chair."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000711$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000712$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 12,
+        $t$Can you prove it?$t$,
+        $t$"No. That is the whole problem, isn’t it."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000712$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000713$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 13,
+        $t$What happens now?$t$,
+        $t$"Review. Then either a job or no job. Nobody has said which."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000713$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000714$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 14,
+        $t$Are you lying to us?$t$,
+        $t$"I have not taken anything in my life. That is the only thing I am sure of today."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000714$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000715$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 15,
+        $t$Do you trust the other directors?$t$,
+        $t$"I did not think about it until last week. Now I think about it constantly."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000715$t$::uuid and sort_order > 0;
 delete from public.interview_questions
- where folder_id = $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid and sort_order > 5;
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid and sort_order > 15;
 
 -- Blake, Adrian  (files/14-blake.md, 3 pages)
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
-   interview_room_url, interview_summary, sort_order)
+   interview_room_url, interview_summary, interview_decline,
+   sort_order)
 values ($t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Blake, Adrian$t$, $t$Head of Home Security$t$,
         $t$person$t$, $t$PERSONNEL · HS-01$t$,
@@ -1123,7 +1588,8 @@ done.
 None of this surprised him.
 
 He counted the people in this building who want what the President has, and
-would not pick one of them.$t$, 8)
+would not pick one of them.$t$,
+        $t$"I don’t think that is mine to talk about."$t$, 8)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -1133,6 +1599,7 @@ on conflict (id) do update set
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_summary = excluded.interview_summary,
+  interview_decline = excluded.interview_decline,
   sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000000801$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 1,
@@ -1185,13 +1652,14 @@ on conflict (id) do update set
   heading = excluded.heading, content = excluded.content;
 delete from public.folder_pages
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid and page_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000801$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 1,
         $t$How well do you know the President?$t$,
-        $t$"I work Home Security. Doors and badges. I don't imagine the President of this Agency has much reason to know my name."$t$)
+        $t$"I work Home Security. Doors and badges. I don't imagine the President of this Agency has much reason to know my name."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000008011$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000801$t$::uuid, 1, $t$He texted you happy birthday at midnight.$t$, $t$"Is there a question in there?"$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -1209,13 +1677,14 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000801$t$::uuid and sort_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000802$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 2,
         $t$Where were you Thursday night?$t$,
-        $t$"Home. Took a call a little after midnight, then went to bed."$t$)
+        $t$"Home. Took a call a little after midnight, then went to bed."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000008021$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000802$t$::uuid, 1, $t$Who called?$t$, $t$"Somebody I'd rather not name while he can't speak for himself."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -1233,13 +1702,14 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000802$t$::uuid and sort_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000803$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 3,
         $t$Were you expecting this?$t$,
-        $t$"Expecting what? Nobody's told me anything."$t$)
+        $t$"Expecting what? Nobody's told me anything."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000008031$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000803$t$::uuid, 1, $t$You don't seem surprised.$t$, $t$"I've been told to expect things for a long time."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -1255,15 +1725,26 @@ values ($t$0c2a000e-0000-4000-8000-000000008033$t$::uuid, $t$0c2a000d-0000-4000-
 on conflict (id) do update set question_id = excluded.question_id,
   sort_order = excluded.sort_order, reply = excluded.reply,
   response = excluded.response;
+insert into public.interview_replies (id, question_id, sort_order, reply, response)
+values ($t$0c2a000e-0000-4000-8000-000000008034$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000803$t$::uuid, 4, $t$Somebody has been keeping you off every list for twenty years.$t$, $t$"Yes."$t$)
+on conflict (id) do update set question_id = excluded.question_id,
+  sort_order = excluded.sort_order, reply = excluded.reply,
+  response = excluded.response;
+insert into public.interview_replies (id, question_id, sort_order, reply, response)
+values ($t$0c2a000e-0000-4000-8000-000000008035$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000803$t$::uuid, 5, $t$Do you know why?$t$, $t$"I know exactly why. I'm not going to say it to two people I met this morning, and he would not thank me for it."$t$)
+on conflict (id) do update set question_id = excluded.question_id,
+  sort_order = excluded.sort_order, reply = excluded.reply,
+  response = excluded.response;
 delete from public.interview_replies
- where question_id = $t$0c2a000d-0000-4000-8000-000000000803$t$::uuid and sort_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000803$t$::uuid and sort_order > 5;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000804$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 4,
         $t$Who in this building would want to hurt him?$t$,
-        $t$"Four people want what he has. I don't know that any of them would hurt him to get it."$t$)
+        $t$"Four people want what he has. I don't know that any of them would hurt him to get it."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000008041$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000804$t$::uuid, 1, $t$Four?$t$, $t$"Operations. Tactical. International. Cyber. Count them."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -1281,14 +1762,115 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000804$t$::uuid and sort_order > 3;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000805$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 5,
+        $t$Where were you today?$t$,
+        $t$"In the building from six. Badges, doors, and a lift that has been failing since Tuesday."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000805$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000806$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 6,
+        $t$Who do you think did it?$t$,
+        $t$"Four people want what he has. I am not going to turn that into a name for you."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000806$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000807$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 7,
+        $t$Do you want the chair?$t$,
+        $t$"Nobody has offered me a chair."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000807$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000808$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 8,
+        $t$How long have you worked here?$t$,
+        $t$"Since 2003."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000808$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000809$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 9,
+        $t$What was the President like?$t$,
+        $t$"I would not know him well enough to say."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000809$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000810$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 10,
+        $t$Why should we believe you?$t$,
+        $t$"Check the door logs. I cannot make them say anything, which is rather the point of them."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000810$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000811$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 11,
+        $t$Can you prove it?$t$,
+        $t$"Everything I do leaves a badge record. Pull it."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000811$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000812$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 12,
+        $t$What happens now?$t$,
+        $t$"Whoever did it gets found. I would do it myself if they let me."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000812$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000813$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 13,
+        $t$Are you lying to us?$t$,
+        $t$"No. I am being careful, which looks the same from where you are sitting."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000813$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000814$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 14,
+        $t$Do you trust the other directors?$t$,
+        $t$"They are the four heads of this Agency. It is not my place to have an opinion."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000814$t$::uuid and sort_order > 0;
 delete from public.interview_questions
- where folder_id = $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid and sort_order > 4;
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid and sort_order > 14;
 
 -- Ward, Naomi  (files/20-ward.md, 3 pages)
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
-   interview_room_url, interview_summary, sort_order)
+   interview_room_url, interview_summary, interview_decline,
+   sort_order)
 values ($t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Ward, Naomi$t$, $t$Forensics$t$,
         $t$person$t$, $t$STAFF · FOR$t$,
@@ -1309,7 +1891,8 @@ The round is restricted. In this Agency only one part of the building holds
 them.
 
 She gave you a window for when it happened, and said the house itself agrees
-with her.$t$, 9)
+with her.$t$,
+        $t$"Outside my remit. Ask me about the round."$t$, 9)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -1319,6 +1902,7 @@ on conflict (id) do update set
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_summary = excluded.interview_summary,
+  interview_decline = excluded.interview_decline,
   sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000000901$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 1,
@@ -1356,13 +1940,14 @@ on conflict (id) do update set
   heading = excluded.heading, content = excluded.content;
 delete from public.folder_pages
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid and page_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000901$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 1,
         $t$What happened in that room?$t$,
-        $t$"One round, through the west glass, chest height, and into the plaster behind the chair. No blood, no body, nothing to examine but a hole at each end."$t$)
+        $t$"One round, through the west glass, chest height, and into the plaster behind the chair. No blood, no body, nothing to examine but a hole at each end."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000009011$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000901$t$::uuid, 1, $t$So nobody was hit?$t$, $t$"Nobody was in the chair. Somebody went to a great deal of trouble on the assumption that he was."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -1380,22 +1965,24 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000901$t$::uuid and sort_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000902$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 2,
         $t$What kind of weapon?$t$,
-        $t$"The round is Tier III. Restricted. You can't go buy one. In this Agency they sit with the tactical teams and nowhere else."$t$)
+        $t$"The round is Tier III. Restricted. You can't go buy one. In this Agency they sit with the tactical teams and nowhere else."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000902$t$::uuid and sort_order > 0;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000903$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 3,
         $t$When did it happen?$t$,
-        $t$"Between two-thirty and three-fifteen. His house sensor stops at three, and I've got no reason to argue with it."$t$)
+        $t$"Between two-thirty and three-fifteen. His house sensor stops at three, and I've got no reason to argue with it."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000009031$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000903$t$::uuid, 1, $t$So the sensor stopped because of the shot?$t$, $t$"The sensor stopped. That is all it did. I am not going to tell you why, because I do not know."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -1403,14 +1990,105 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000000903$t$::uuid and sort_order > 1;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000904$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 4,
+        $t$Where were you today?$t$,
+        $t$"The lab, and the ridge across that canyon with a rangefinder."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000904$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000905$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 5,
+        $t$Who do you think did it?$t$,
+        $t$"I do not deal in who. I deal in from where, with what, and when."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000905$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000906$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 6,
+        $t$How long have you worked here?$t$,
+        $t$"Since 2011."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000906$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000907$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 7,
+        $t$What was the President like?$t$,
+        $t$"I have never met the man. I have measured his sitting room."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000907$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000908$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 8,
+        $t$Why should we believe you?$t$,
+        $t$"Do not. Read the report and find the error."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000908$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000909$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 9,
+        $t$Can you prove it?$t$,
+        $t$"That is the only kind of statement I make."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000909$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000910$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 10,
+        $t$What happens now?$t$,
+        $t$"I write it up and sign it. What you do with it is your end."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000910$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000911$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 11,
+        $t$Are you lying to us?$t$,
+        $t$"I would lose my ticket. No."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000911$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000000912$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 12,
+        $t$Could it have been from inside the room?$t$,
+        $t$"No. Nine hundred yards, and the glass says which side it came from."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000912$t$::uuid and sort_order > 0;
 delete from public.interview_questions
- where folder_id = $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid and sort_order > 3;
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid and sort_order > 12;
 
 -- Menon, Ravi  (files/21-menon.md, 3 pages)
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
-   interview_room_url, interview_summary, sort_order)
+   interview_room_url, interview_summary, interview_decline,
+   sort_order)
 values ($t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Menon, Ravi$t$, $t$Chief Scientist, IT$t$,
         $t$person$t$, $t$STAFF · IT$t$,
@@ -1428,7 +2106,8 @@ grade and no name.
 
 The copy of the President's traffic you are reading came off Cole's machine,
 and there is something written into it that no relay puts there. Somebody ran
-a search against the President and got an answer back.$t$, 10)
+a search against the President and got an answer back.$t$,
+        $t$"Not my floor. Ask me about the console."$t$, 10)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -1438,6 +2117,7 @@ on conflict (id) do update set
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_summary = excluded.interview_summary,
+  interview_decline = excluded.interview_decline,
   sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000001001$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 1,
@@ -1476,31 +2156,34 @@ on conflict (id) do update set
   heading = excluded.heading, content = excluded.content;
 delete from public.folder_pages
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid and page_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000001001$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 1,
         $t$What did you pull off Director Cole's machine?$t$,
-        $t$"The window log for Wednesday night. Everything he opened, everything he closed, and when. It's on your desk. Read it the way the machine would."$t$)
+        $t$"The window log for Wednesday night. Everything he opened, everything he closed, and when. It's on your desk. Read it the way the machine would."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000001001$t$::uuid and sort_order > 0;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000001002$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 2,
         $t$Who was on the Cyber floor that night?$t$,
-        $t$"Cole badged in at 8:40 and never badged out — they carried him out at ten past eleven. One other badge came through that door at 9:24 and left at 9:52. Directorate level. That door doesn't log a name for a directorate badge. Just the grade."$t$)
+        $t$"Cole badged in at 8:40 and never badged out — they carried him out at ten past eleven. One other badge came through that door at 9:24 and left at 9:52. Directorate level. That door doesn't log a name for a directorate badge. Just the grade."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000001002$t$::uuid and sort_order > 0;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000001003$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 3,
         $t$Where did our copy of the President's traffic come from?$t$,
-        $t$"Off C-06. Cole's machine. We seized it Thursday when they suspended him, and the traffic file you're reading is what was on it."$t$)
+        $t$"Off C-06. Cole's machine. We seized it Thursday when they suspended him, and the traffic file you're reading is what was on it."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 insert into public.interview_replies (id, question_id, sort_order, reply, response)
 values ($t$0c2a000e-0000-4000-8000-000000010031$t$::uuid, $t$0c2a000d-0000-4000-8000-000000001003$t$::uuid, 1, $t$So it isn't the Agency's copy?$t$, $t$"It's a copy of the Agency's copy, with one difference. There's a line in there with a resolved address on it. No relay writes that field. A tracer does."$t$)
 on conflict (id) do update set question_id = excluded.question_id,
@@ -1518,23 +2201,115 @@ on conflict (id) do update set question_id = excluded.question_id,
   response = excluded.response;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000001003$t$::uuid and sort_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000001004$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 4,
         $t$How many people carry a directorate badge?$t$,
-        $t$"Five. The four heads and the President. And the President doesn't come into the building."$t$)
+        $t$"Five. The four heads and the President. And the President doesn't come into the building."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000001004$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000001005$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 5,
+        $t$Where were you today?$t$,
+        $t$"In a cupboard on the Cyber floor with somebody else’s machine. Happily, since you ask."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000001005$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000001006$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 6,
+        $t$Who do you think did it?$t$,
+        $t$"Machines, I can tell you about. People I am no better at than you."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000001006$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000001007$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 7,
+        $t$How long have you worked here?$t$,
+        $t$"Long enough that the building was a different colour."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000001007$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000001008$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 8,
+        $t$What was the President like?$t$,
+        $t$"I have had four emails from him in nine years. All four were one line long and all four were right."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000001008$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000001009$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 9,
+        $t$Why should we believe you?$t$,
+        $t$"Because everything I have given you has a timestamp on it that I did not write."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000001009$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000001010$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 10,
+        $t$Can you prove it?$t$,
+        $t$"That is what a log is."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000001010$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000001011$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 11,
+        $t$What happens now?$t$,
+        $t$"You read it the way the machine would, and then it will be obvious, and then you will tell me you knew."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000001011$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000001012$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 12,
+        $t$Are you lying to us?$t$,
+        $t$"No, and I would be bad at it."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000001012$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000001013$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 13,
+        $t$Do you think Cole did it?$t$,
+        $t$"I think Ethan could not lie about a machine if his job depended on it. Which, as of Thursday, it does."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000001013$t$::uuid and sort_order > 0;
 delete from public.interview_questions
- where folder_id = $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid and sort_order > 4;
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid and sort_order > 13;
 
 -- Ruiz, Hector  (files/22-ruiz.md, 3 pages)
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
-   interview_room_url, interview_summary, sort_order)
+   interview_room_url, interview_summary, interview_decline,
+   sort_order)
 values ($t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Ruiz, Hector$t$, $t$Sergeant · Armory$t$,
         $t$person$t$, $t$STAFF · ARM$t$,
@@ -1551,7 +2326,8 @@ The book says all of it came back. He did not see it come back. He was sent
 home early and the Director signed the returns himself, which had never
 happened before.
 
-The case is sitting in the rack. Nobody has told him to open it.$t$, 11)
+The case is sitting in the rack. Nobody has told him to open it.$t$,
+        $t$"Above my grade, sir."$t$, 11)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   subject = excluded.subject, kind = excluded.kind,
@@ -1561,6 +2337,7 @@ on conflict (id) do update set
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_summary = excluded.interview_summary,
+  interview_decline = excluded.interview_decline,
   sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000001101$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, 1,
@@ -1598,47 +2375,142 @@ on conflict (id) do update set
   heading = excluded.heading, content = excluded.content;
 delete from public.folder_pages
  where folder_id = $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid and page_order > 3;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000001101$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, 1,
         $t$What went out on Thursday's raid?$t$,
-        $t$"Six service rifles and one Tier III long gun. Serial T3-0417. All of it on the Director's signature."$t$)
+        $t$"Six service rifles and one Tier III long gun. Serial T3-0417. All of it on the Director's signature."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000001101$t$::uuid and sort_order > 0;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000001102$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, 2,
         $t$Did it all come back?$t$,
-        $t$"The book says it did. I didn't see it. Director Reed sent me home at ten and signed the returns himself. First time he's done that in the four years I've been here."$t$)
+        $t$"The book says it did. I didn't see it. Director Reed sent me home at ten and signed the returns himself. First time he's done that in the four years I've been here."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000001102$t$::uuid and sort_order > 0;
-insert into public.interview_questions (id, folder_id, sort_order, question, answer)
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000001103$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, 3,
         $t$Is the Tier III in the armory right now?$t$,
-        $t$"There's a case with that number on it sitting in the rack. I haven't opened it. Nobody's told me to."$t$)
+        $t$"There's a case with that number on it sitting in the rack. I haven't opened it. Nobody's told me to."$t$, false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
-  answer = excluded.answer;
+  answer = excluded.answer, hidden = excluded.hidden;
 delete from public.interview_replies
  where question_id = $t$0c2a000d-0000-4000-8000-000000001103$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000001104$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, 4,
+        $t$Where were you today?$t$,
+        $t$"The armory. Weekly count, and then they sent me up here."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000001104$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000001105$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, 5,
+        $t$Who do you think did it?$t$,
+        $t$"Not for me to say, sir."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000001105$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000001106$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, 6,
+        $t$How long have you worked here?$t$,
+        $t$"Four years in the post. Eleven in the Agency."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000001106$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000001107$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, 7,
+        $t$What was the President like?$t$,
+        $t$"Never met him. I would not expect to."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000001107$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000001108$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, 8,
+        $t$Why should we believe you?$t$,
+        $t$"Everything I sign, I counted. That is the whole of my job."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000001108$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000001109$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, 9,
+        $t$Can you prove it?$t$,
+        $t$"The book is in the rack room. I have never been afraid of the book."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000001109$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000001110$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, 10,
+        $t$What happens now?$t$,
+        $t$"Somebody tells me, eventually."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000001110$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000001111$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, 11,
+        $t$Are you lying to us?$t$,
+        $t$"No, sir."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000001111$t$::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ($t$0c2a000d-0000-4000-8000-000000001112$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, 12,
+        $t$Do you trust Director Reed?$t$,
+        $t$"He has been good to me for four years. I still want to know why he sent me home."$t$, true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = $t$0c2a000d-0000-4000-8000-000000001112$t$::uuid and sort_order > 0;
 delete from public.interview_questions
- where folder_id = $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid and sort_order > 3;
+ where folder_id = $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid and sort_order > 12;
 
 -- Disk activity, C-06  (files/30-c06-log.md, 1 pages)
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
-   interview_room_url, interview_summary, sort_order)
+   interview_room_url, interview_summary, interview_decline,
+   sort_order)
 values ($t$0c2a0002-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Disk activity, C-06$t$, $t$Workstation C-06, Wed 9 Dec 2026, 20:02 – 23:08$t$,
         $t$topic$t$, $t$IT RECOVERY · DISK$t$,
         false,
         null, null,
         null, null,
+        null,
         null, 12)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
@@ -1649,6 +2521,7 @@ on conflict (id) do update set
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_summary = excluded.interview_summary,
+  interview_decline = excluded.interview_decline,
   sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000001201$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000012$t$::uuid, 1,
@@ -1705,13 +2578,15 @@ delete from public.interview_questions
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
-   interview_room_url, interview_summary, sort_order)
+   interview_room_url, interview_summary, interview_decline,
+   sort_order)
 values ($t$0c2a0002-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$Tier III inventory$t$, $t$Strike-team armory, restricted rack, as of Friday 11 December$t$,
         $t$topic$t$, $t$ARMORY · RESTRICTED$t$,
         false,
         null, null,
         null, null,
+        null,
         null, 13)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
@@ -1722,6 +2597,7 @@ on conflict (id) do update set
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_summary = excluded.interview_summary,
+  interview_decline = excluded.interview_decline,
   sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000001301$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000013$t$::uuid, 1,
@@ -1755,13 +2631,15 @@ delete from public.interview_questions
 insert into public.folders
   (id, storyline_id, title, subject, kind, cover_label, is_suspect,
    interview_group, interview_intro, interview_figure_url,
-   interview_room_url, interview_summary, sort_order)
+   interview_room_url, interview_summary, interview_decline,
+   sort_order)
 values ($t$0c2a0002-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$The armory book$t$, $t$Sign-out ledger, restricted rack, 1–11 December$t$,
         $t$topic$t$, $t$ARMORY · BOOK$t$,
         false,
         null, null,
         null, null,
+        null,
         null, 14)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
@@ -1772,6 +2650,7 @@ on conflict (id) do update set
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_summary = excluded.interview_summary,
+  interview_decline = excluded.interview_decline,
   sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000001401$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000014$t$::uuid, 1,
@@ -2147,7 +3026,8 @@ insert into public.devices
    case_sensitive, max_attempts, sort_order, late_hint)
 values
   ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 'phone', $t$Hale — phone$t$,
-   $t$Richard Hale$t$, null, null, false, 5, 20, null),
+   $t$Richard Hale$t$, $t$Four digits.$t$, $t$0361$t$,
+   false, 5, 20, null),
   ($t$0c2a0008-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 'laptop', $t$Hale — laptop$t$,
    $t$Richard Hale$t$, $t$Six digits. He wrote his down.$t$,
    $t$131184$t$, false, 5, 21, $t$It is in the phone twice. He wrote it down once, and he typed it out once.$t$)
@@ -2230,7 +3110,12 @@ insert into public.device_messages (thread_id, is_them, body, sent_label, sort_o
 values ($t$0c2a0009-0000-4000-8000-000000000007$t$::uuid, true, $t$Morning! Just confirming Thursday between 8-10am to fix the gate motor?$t$, $t$Mon 11:02$t$, 1);
 insert into public.device_messages (thread_id, is_them, body, sent_label, sort_order)
 values ($t$0c2a0009-0000-4000-8000-000000000007$t$::uuid, false, $t$Thursday works fine.$t$, $t$Mon 11:30$t$, 2);
-insert into public.device_notes (device_id, title, body, edited_label, sort_order)
+insert into public.device_notes
+  (device_id, title, body, edited_label, sort_order, password, lock_hint)
+values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$the thing I keep meaning to write down$t$, $t$⟨OPEN: contents of the locked note⟩$t$, null, 1,
+        $t$HS-40117$t$, $t$Six characters and two digits. You have not met it yet.$t$);
+insert into public.device_notes
+  (device_id, title, body, edited_label, sort_order, password, lock_hint)
 values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$never the day itself$t$, $t$never the day itself
 
 gate      190372
@@ -2238,24 +3123,31 @@ store 4   230917
 safe      260558
 AB        131184
 bike      0184
-car       7742$t$, $t$14 Nov$t$, 1);
-insert into public.device_notes (device_id, title, body, edited_label, sort_order)
+car       7742$t$, $t$14 Nov$t$, 2,
+        null, null);
+insert into public.device_notes
+  (device_id, title, body, edited_label, sort_order, password, lock_hint)
 values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$Thursday$t$, $t$Thursday
 
 gate motor, 8-10
 call Jean back
 flowers — Friday, before 11
-cancel the car$t$, $t$Thu$t$, 2);
-insert into public.device_notes (device_id, title, body, edited_label, sort_order)
+cancel the car$t$, $t$Thu$t$, 3,
+        null, null);
+insert into public.device_notes
+  (device_id, title, body, edited_label, sort_order, password, lock_hint)
 values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$lake house$t$, $t$lake house
 
 gutters
 boat out before the frost
-someone about the road$t$, $t$Nov$t$, 3);
-insert into public.device_notes (device_id, title, body, edited_label, sort_order)
+someone about the road$t$, $t$Nov$t$, 4,
+        null, null);
+insert into public.device_notes
+  (device_id, title, body, edited_label, sort_order, password, lock_hint)
 values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$milk, coffee, batteries (AA)$t$, $t$milk, coffee, batteries (AA)
 bin bags
-the good bread if they have it$t$, $t$Sun$t$, 4);
+the good bread if they have it$t$, $t$Sun$t$, 5,
+        null, null);
 insert into public.device_calls
   (device_id, contact_name, contact_meta, direction, duration_label, called_label, sort_order)
 values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$Adrian Blake$t$, $t$+1 703 555 0119$t$, $t$out$t$, $t$11 min 2 sec$t$, $t$00:14$t$, 1);
@@ -2416,10 +3308,21 @@ on conflict (id) do update set
   kind = excluded.kind, sort_order = excluded.sort_order;
 
 -- 5. Who did it. Admin-only; settle_case() reads it. -------------------
-insert into public.storyline_solutions (storyline_id, culprit_folder_id)
-values ($t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid)
+insert into public.storyline_solutions
+  (storyline_id, culprit_folder_id, closing_text)
+values ($t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid,
+        $t$Daniel Carter.
+
+He flew home on his own passport on the eighth and never said where he had been. The rifle that went through the President's window left the armory on a liaison tasking raised against his own standing authority, and the entry was amended the next morning onto a date he could prove he was out of the country for. That was the point of it.
+
+Marcus Reed signed a false count to cover six men on a different night, and has been the obvious answer since the first morning. He is not the answer.
+
+As for why: the chair was never going to be one of the four. Richard Hale had spent twenty years quietly bringing somebody up and keeping him off every list — no next of kin on file, every posting signed off by Hale himself, and the same private doctor as Hale in the wallet on the table. Ethan Cole found it and decided to say nothing. Daniel Carter found it and decided otherwise.
+
+The President is alive. He was never in the chair.$t$)
 on conflict (storyline_id) do update set
-  culprit_folder_id = excluded.culprit_folder_id;
+  culprit_folder_id = excluded.culprit_folder_id,
+  closing_text = excluded.closing_text;
 
 -- 6. The slide deck, as beats -----------------------------------------
 -- Slide 1: The building  [draft]
@@ -2675,9 +3578,7 @@ The four heads have been pulled out of their work. They are in the building and 
 
 Nobody is brought to you. You ask for them, and the desk decides.
 
-Personnel will pull a file for anybody you name. They will not put you in a room with somebody whose file you have not read.
-
-[ ASK FOR A FILE FIRST. THEN ASK FOR THE PERSON ]$t$,
+[ THE ROOMS ARE OPEN. TWO OF THEM, AT THIS STAGE ]$t$,
         'ready', null, null,
         false,
         true,
@@ -2779,7 +3680,9 @@ values ($t$0c2a0007-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0001-0000-4000-
 
 “You found me. That was the point.”
 
-He sets the pot back on the stove. “I left a house with the heat running and three items on a table. Three days, and you're the only two who showed up. So. You pass.”$t$,
+He sets the pot back on the stove. “I left a house with the heat running and three items on a table. Three days, and you're the only two who showed up. So. You pass.”
+
+“Four people have spent a year working out whether the job is theirs. It was never going to be any of them, and one of them has finally understood that.”$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000010$t$::uuid,
         false,
         false,
@@ -3357,7 +4260,7 @@ She is in the building until six and has asked that this not run long.
 Room 4.
 
 Please proceed to the interview desk.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 18)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 18)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -3380,7 +4283,7 @@ about and has not been told.
 Room 2.
 
 Please proceed to the interview desk.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 19)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000005$t$::uuid, 19)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -3402,7 +4305,7 @@ He has moved two things to make room for you and wanted that passed on.
 Room 4.
 
 Please proceed to the interview desk.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 20)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 20)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -3425,7 +4328,7 @@ badge, and somebody walks him to the door afterwards.
 Room 2.
 
 Please proceed to the interview desk.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 21)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 21)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -3447,7 +4350,7 @@ He was already waiting when we called down. He says he has the afternoon.
 Room 1.
 
 Please proceed to the interview desk.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 22)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 22)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -3469,7 +4372,7 @@ She will come up, and she will bring the report rather than talk around it.
 Room 1.
 
 Please proceed to the interview desk.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 23)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000009$t$::uuid, 23)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -3491,7 +4394,7 @@ He has fifteen minutes between two things and says that is plenty.
 Room 3.
 
 Please proceed to the interview desk.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 24)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000010$t$::uuid, 24)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -3514,7 +4417,7 @@ true.
 Room 3.
 
 Please proceed to the interview desk.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, 25)
+        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, $t$0c2a0002-0000-4000-8000-000000000011$t$::uuid, 25)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,

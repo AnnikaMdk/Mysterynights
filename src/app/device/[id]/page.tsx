@@ -28,6 +28,8 @@ export default function DevicePage() {
 
   const [device, setDevice] = useState<DevicePayload | null>(null);
   const [state, setState] = useState<"loading" | "denied" | "ready">("loading");
+  /** What the last wrong guess at a locked note said. */
+  const [noteError, setNoteError] = useState<string | null>(null);
 
   const open = useCallback(async (): Promise<void> => {
     const { data, error } = await supabase.rpc("open_device", { p_device_id: id });
@@ -48,6 +50,27 @@ export default function DevicePage() {
       active = false;
     };
   }, [sessionLoading, session, player, open]);
+
+  /**
+   * One note on the phone has a password of its own. Its body is not in the
+   * payload until the guess is right, so a correct one means re-opening the
+   * device rather than revealing something already sitting on the page.
+   */
+  async function unlockNote(noteId: string, guess: string) {
+    const { data, error: rpcError } = await supabase.rpc("unlock_note", {
+      p_note_id: noteId,
+      p_guess: guess,
+    });
+    if (rpcError) {
+      setNoteError(rpcError.message);
+      return;
+    }
+    const row = (Array.isArray(data) ? data[0] : data) as
+      | { correct: boolean; message: string }
+      | null;
+    setNoteError(row?.correct ? null : (row?.message ?? "Nothing happens."));
+    if (row?.correct) await open();
+  }
 
   /** The server checks the guess; on a yes, read the device again. */
   async function onUnlock(guess: string) {
@@ -119,6 +142,8 @@ export default function DevicePage() {
               threads={device.threads ?? []}
               calls={device.calls ?? []}
               notes={device.notes ?? []}
+              onUnlockNote={unlockNote}
+              noteError={noteError}
             />
           )}
 

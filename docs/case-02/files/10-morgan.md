@@ -92,3 +92,51 @@ She would not say who takes the chair. Only that it was never going to be
 decided by the four of them.
 
 She backs Blake, and would not explain why.
+
+## Small talk
+
+Twenty-six years in, nine of them running Operations. Does not raise her
+voice and does not fill a silence. Answers the question asked and not the one
+behind it.
+
+Declines: "I am not going to answer that, and you would not either."
+
+### Q — Where were you today?
+
+"At my desk, until somebody decided two rookies needed me more than the eastern desk did."
+
+### Q — Who do you think did it?
+
+"I think you should stop asking people that. You will get an answer and it will be worth nothing."
+
+### Q — Do you want the chair?
+
+"No. I turned it down twice, in writing, which is more than anyone else in this building can say."
+
+### Q — How long have you worked here?
+
+"Twenty-six years. Nine in this job."
+
+### Q — What was the President like?
+
+"Is. He is careful, and he is kind about it, which people mistake for something softer."
+
+### Q — Why should we believe you?
+
+"You shouldn’t. Check it."
+
+### Q — Can you prove it?
+
+"The call is on his phone and mine. Start there."
+
+### Q — What happens now?
+
+"You do the work. Somebody signs something. The building carries on."
+
+### Q — Are you lying to us?
+
+"Not to you. Not about this."
+
+### Q — Do you trust the other directors?
+
+"I have worked beside all three for years. That is not the same question and you know it."

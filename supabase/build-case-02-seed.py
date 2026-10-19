@@ -90,6 +90,7 @@ def parse_interview(text: str):
             "question": m.group(1).strip(),
             "answer": "\n".join(answer).strip(),
             "replies": replies,
+            "hidden": False,
         })
     return (intro_m.group(1).strip() if intro_m else None), questions
 
@@ -97,11 +98,33 @@ def parse_interview(text: str):
 def parse_folder(path: Path):
     text = path.read_text(encoding="utf-8")
     text, _, summary = text.partition("\n## Summary")
+    text, _, small = text.partition("\n## Small talk")
     text, _, interview = text.partition("\n## Interview")
-    if summary and "## Interview" in summary:
-        # The summary section came first in the file; the interview is in it.
-        summary, _, interview = summary.partition("\n## Interview")
+    for name, blob in (("summary", summary), ("small", small)):
+        # Sections can be written in any order; whichever came first swallowed
+        # the ones after it. Split them back out.
+        if blob and "## Interview" in blob:
+            if name == "summary":
+                summary, _, interview = blob.partition("\n## Interview")
+            else:
+                small, _, interview = blob.partition("\n## Interview")
+    if summary and "## Small talk" in summary:
+        summary, _, small = summary.partition("\n## Small talk")
     intro, questions = parse_interview(interview) if interview else (None, [])
+
+    # The hidden bank. Same shape, never listed on screen: these are only
+    # reachable by typing, so that a team who asks an ordinary human question
+    # gets an answer in that person's voice instead of a shrug. The last line
+    # of the section, "Declines: ...", is what they say to anything nobody
+    # wrote an answer for.
+    decline = None
+    if small:
+        d = re.search(r"^Declines:\s*(.+)$", small, re.MULTILINE)
+        decline = d.group(1).strip() if d else None
+        _, hidden = parse_interview(small)
+        for q in hidden:
+            q["hidden"] = True
+        questions = questions + hidden
     meta = {k.lower().replace(" ", "_"): v.strip() for k, v in META.findall(text)}
     folder = {
         "title": meta.get("title", path.stem),
@@ -117,6 +140,7 @@ def parse_folder(path: Path):
         "interview_room_url": meta.get("room_image"),
         "interview_intro": intro,
         "interview_summary": summary.strip() or None,
+        "interview_decline": decline,
         "questions": questions,
     }
     pages = []
@@ -309,6 +333,28 @@ LOCKS = [
 ]
 
 CULPRIT = "Carter, Daniel"
+
+# What a room reads when the case settles. It names the man and it names the
+# reason, because the reason is the part a team has to assemble themselves:
+# the doctor's card in the wallet, the medical record, and Cole's note.
+CLOSING_TEXT = (
+    "Daniel Carter.\n\n"
+    "He flew home on his own passport on the eighth and never said where he "
+    "had been. The rifle that went through the President's window left the "
+    "armory on a liaison tasking raised against his own standing authority, "
+    "and the entry was amended the next morning onto a date he could prove "
+    "he was out of the country for. That was the point of it.\n\n"
+    "Marcus Reed signed a false count to cover six men on a different night, "
+    "and has been the obvious answer since the first morning. He is not the "
+    "answer.\n\n"
+    "As for why: the chair was never going to be one of the four. Richard "
+    "Hale had spent twenty years quietly bringing somebody up and keeping him "
+    "off every list — no next of kin on file, every posting signed off by "
+    "Hale himself, and the same private doctor as Hale in the wallet on the "
+    "table. Ethan Cole found it and decided to say nothing. Daniel Carter "
+    "found it and decided otherwise.\n\n"
+    "The President is alive. He was never in the chair."
+)
 
 # For the answer key: where a team is supposed to find each answer, and what
 # to say to one that is stuck. Keyed by lock title.
@@ -531,13 +577,24 @@ CALLS = [
     ("Duty Desk", "Extension 1", "out", "1 min 12 sec", "Mon 07:02"),
 ]
 
-# Notes on the phone. (title, body, edited_label)
+# Notes on the phone. (title, body, edited_label, password, lock_hint)
+#
+# A note with a password is withheld by open_device() until it is typed: the
+# body is not in the payload, so the words have not reached the browser. It is
+# optional by design and nothing in the case depends on what is in one.
 #
 # A man who keeps his numbers on his phone and never keeps the real one. The
 # rule is checkable without guessing: the gate code in here is one day on from
 # the one he gives Facilities in his own traffic, so a team can prove the
 # habit before spending an attempt on the laptop.
 NOTES = [
+    # ⟨OPEN: the locked note. The mechanism is built and the key is
+    # HS-40117 — Blake's service number, which a team only has once they have
+    # opened Console C-06 two arcs later. Both the title and the contents are
+    # the author's to write.⟩
+    ("the thing I keep meaning to write down",
+     "⟨OPEN: contents of the locked note⟩",
+     None, "HS-40117", "Six characters and two digits. You have not met it yet."),
     ("never the day itself",
      "never the day itself\n\n"
      "gate      190372\n"
@@ -677,7 +734,8 @@ def emit_devices(w) -> dict[str, str]:
     w("   case_sensitive, max_attempts, sort_order, late_hint)")
     w("values")
     w(f"  ({q(phone)}::uuid, {q(STORYLINE_ID)}::uuid, 'phone', {q('Hale — phone')},")
-    w(f"   {q('Richard Hale')}, null, null, false, 5, 20, null),")
+    w(f"   {q('Richard Hale')}, {q('Four digits.')}, {q('0361')},")
+    w(f"   false, 5, 20, null),")
     w(f"  ({q(laptop)}::uuid, {q(STORYLINE_ID)}::uuid, 'laptop', {q('Hale — laptop')},")
     w(f"   {q('Richard Hale')}, {q('Six digits. He wrote his down.')},")
     w(f"   {q('131184')}, false, 5, 21, {q(LAPTOP_LATE_HINT)})")
@@ -702,9 +760,14 @@ def emit_devices(w) -> dict[str, str]:
         for mn, (them, body, when) in enumerate(messages, start=1):
             w("insert into public.device_messages (thread_id, is_them, body, sent_label, sort_order)")
             w(f"values ({q(tid)}::uuid, {'true' if them else 'false'}, {q(body)}, {q(when)}, {mn});")
-    for nn, (title, body, when) in enumerate(NOTES, start=1):
-        w("insert into public.device_notes (device_id, title, body, edited_label, sort_order)")
-        w(f"values ({q(phone)}::uuid, {q(title)}, {q(body)}, {q(when)}, {nn});")
+    for nn, note in enumerate(NOTES, start=1):
+        title, body, when = note[0], note[1], note[2]
+        pw   = note[3] if len(note) > 3 else None
+        hint = note[4] if len(note) > 4 else None
+        w("insert into public.device_notes")
+        w("  (device_id, title, body, edited_label, sort_order, password, lock_hint)")
+        w(f"values ({q(phone)}::uuid, {q(title)}, {q(body)}, {q(when)}, {nn},")
+        w(f"        {q(pw)}, {q(hint)});")
     for cn, (name, meta, direction, duration, when) in enumerate(CALLS, start=1):
         w("insert into public.device_calls")
         w("  (device_id, contact_name, contact_meta, direction, duration_label, called_label, sort_order)")
@@ -988,14 +1051,16 @@ def main() -> None:
         w("insert into public.folders")
         w("  (id, storyline_id, title, subject, kind, cover_label, is_suspect,")
         w("   interview_group, interview_intro, interview_figure_url,")
-        w("   interview_room_url, interview_summary, sort_order)")
+        w("   interview_room_url, interview_summary, interview_decline,")
+        w("   sort_order)")
         w(f"values ({q(fid)}::uuid, {q(STORYLINE_ID)}::uuid,")
         w(f"        {q(folder['title'])}, {q(folder['subject'])},")
         w(f"        {q(folder['kind'])}, {q(folder['cover_label'])},")
         w(f"        {'true' if folder['is_suspect'] else 'false'},")
         w(f"        {q(folder['interview_group'])}, {q(folder['interview_intro'])},")
         w(f"        {q(folder['interview_figure_url'])}, {q(folder['interview_room_url'])},")
-        w(f"        {q(folder['interview_summary'])}, {n})")
+        w(f"        {q(folder['interview_summary'])},")
+        w(f"        {q(folder['interview_decline'])}, {n})")
         w("on conflict (id) do update set")
         w("  storyline_id = excluded.storyline_id, title = excluded.title,")
         w("  subject = excluded.subject, kind = excluded.kind,")
@@ -1005,6 +1070,7 @@ def main() -> None:
         w("  interview_figure_url = excluded.interview_figure_url,")
         w("  interview_room_url = excluded.interview_room_url,")
         w("  interview_summary = excluded.interview_summary,")
+        w("  interview_decline = excluded.interview_decline,")
         w("  sort_order = excluded.sort_order;")
         for p in pages:
             pid = uid("0003", n * 100 + p["page_order"])
@@ -1022,13 +1088,14 @@ def main() -> None:
         # already asked what; only questions beyond the new count go.
         for qn, qu in enumerate(folder["questions"], start=1):
             qid = uid("000d", n * 100 + qn)
-            w("insert into public.interview_questions (id, folder_id, sort_order, question, answer)")
+            w("insert into public.interview_questions")
+            w("  (id, folder_id, sort_order, question, answer, hidden)")
             w(f"values ({q(qid)}::uuid, {q(fid)}::uuid, {qn},")
             w(f"        {q(qu['question'])},")
-            w(f"        {q(qu['answer'])})")
+            w(f"        {q(qu['answer'])}, {str(qu['hidden']).lower()})")
             w("on conflict (id) do update set folder_id = excluded.folder_id,")
             w("  sort_order = excluded.sort_order, question = excluded.question,")
-            w("  answer = excluded.answer;")
+            w("  answer = excluded.answer, hidden = excluded.hidden;")
             for rn, (said, back) in enumerate(qu["replies"], start=1):
                 rid = uid("000e", (n * 100 + qn) * 10 + rn)
                 w("insert into public.interview_replies (id, question_id, sort_order, reply, response)")
@@ -1094,10 +1161,13 @@ def main() -> None:
 
     # The answer ---------------------------------------------------------------
     w("-- 5. Who did it. Admin-only; settle_case() reads it. -------------------")
-    w("insert into public.storyline_solutions (storyline_id, culprit_folder_id)")
-    w(f"values ({q(STORYLINE_ID)}::uuid, {q(folder_ids[CULPRIT])}::uuid)")
+    w("insert into public.storyline_solutions")
+    w("  (storyline_id, culprit_folder_id, closing_text)")
+    w(f"values ({q(STORYLINE_ID)}::uuid, {q(folder_ids[CULPRIT])}::uuid,")
+    w(f"        {q(CLOSING_TEXT)})")
     w("on conflict (storyline_id) do update set")
-    w("  culprit_folder_id = excluded.culprit_folder_id;")
+    w("  culprit_folder_id = excluded.culprit_folder_id,")
+    w("  closing_text = excluded.closing_text;")
     w("")
 
     # Beats ----------------------------------------------------------------------

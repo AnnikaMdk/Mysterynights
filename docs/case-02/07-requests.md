@@ -337,7 +337,7 @@ Three rules the mechanism enforces, so none of these have to say it:
 ## Request — Request an interview with Head of Operations Morgan
 
 - **Answer:** granted
-- **Available from:** Slide 11
+- **Available from:** Slide 7
 - **Interview:** Morgan, Victoria
 - **Status:** draft
 
@@ -354,7 +354,7 @@ Please proceed to the interview desk.
 ## Request — Request an interview with Director Reed
 
 - **Answer:** granted
-- **Available from:** Slide 11
+- **Available from:** Slide 7
 - **Interview:** Reed, Marcus
 - **Status:** draft
 
@@ -372,7 +372,7 @@ Please proceed to the interview desk.
 ## Request — Request an interview with Director Carter
 
 - **Answer:** granted
-- **Available from:** Slide 11
+- **Available from:** Slide 7
 - **Interview:** Carter, Daniel
 - **Status:** draft
 
@@ -389,7 +389,7 @@ Please proceed to the interview desk.
 ## Request — Request an interview with Director Cole
 
 - **Answer:** granted
-- **Available from:** Slide 11
+- **Available from:** Slide 7
 - **Interview:** Cole, Ethan
 - **Status:** draft
 
@@ -407,7 +407,7 @@ Please proceed to the interview desk.
 ## Request — Request an interview with Adrian Blake
 
 - **Answer:** granted
-- **Available from:** Slide 12
+- **Available from:** Slide 7
 - **Interview:** Blake, Adrian
 - **Status:** draft
 
@@ -424,7 +424,7 @@ Please proceed to the interview desk.
 ## Request — Request an interview with the forensic examiner
 
 - **Answer:** granted
-- **Available from:** Slide 12
+- **Available from:** Slide 7
 - **Interview:** Ward, Naomi
 - **Status:** draft
 
@@ -441,7 +441,7 @@ Please proceed to the interview desk.
 ## Request — Request an interview with the chief scientist, IT
 
 - **Answer:** granted
-- **Available from:** Slide 12
+- **Available from:** Slide 7
 - **Interview:** Menon, Ravi
 - **Status:** draft
 
@@ -458,7 +458,7 @@ Please proceed to the interview desk.
 ## Request — Request an interview with the armory sergeant
 
 - **Answer:** granted
-- **Available from:** Slide 12
+- **Available from:** Slide 7
 - **Interview:** Ruiz, Hector
 - **Status:** draft
 
