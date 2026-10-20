@@ -46,8 +46,8 @@ gives on the third try" and opens it for them.
 ## Arc 4 — Back at the Agency
 
 13. What they have found puts a question against every one of the heads.
-14. They come back, and are given time to interview. (The interview rooms have
-    been open all along — what they get now is the time for it.)
+14. They come back, and the interview rooms open. This is the first arc in
+    which a team may ask for anybody; the slide says so in as many words.
 15. **Two interviews this arc.** A team who has already spent one earlier gets
     whatever they have left; when the two are used, the arc moves on.
 
@@ -121,6 +121,9 @@ later — onto a date he could prove he was not in the country for.
 - **Every interview is requested, at the desk.** The roster no longer hands a
   team a room; they ask for one and the Agency answers. The cap is unchanged:
   one person per arc, nobody twice, and the next arc buys a different name.
+- **Nobody can be asked for before arc 4.** The interview requests are off the
+  menu until slide 11 releases them, so arcs 1 to 3 are the case on paper
+  only. The personnel files stay where they are, from slide 7.
 - **Interviews are per arc, and the count varies.** Arc 4 is two; every other
   arc that offers one at all is one. The number belongs on the beat that opens
   the arc, not on the storyline.

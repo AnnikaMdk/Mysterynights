@@ -185,7 +185,7 @@ The four heads have been pulled out of their work. They are in the building and 
 
 Nobody is brought to you. You ask for them, and the desk decides.
 
-[ THE ROOMS ARE OPEN. TWO OF THEM, AT THIS STAGE ]
+[ YOU MAY NOW REQUEST AN INTERVIEW. TWO, AT THIS STAGE ]
 
 ## Slide 12 — What was left on the console
 
