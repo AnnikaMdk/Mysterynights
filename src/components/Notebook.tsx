@@ -192,7 +192,7 @@ export default function Notebook({
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Put it down"
-                  className="typewriter text-xl leading-none text-[var(--th-label)] hover:text-[var(--th-danger)]"
+                  className="typewriter text-xl leading-none text-[var(--th-label)] hover:text-[var(--th-mark)]"
                 >
                   ✕
                 </button>
@@ -207,7 +207,7 @@ export default function Notebook({
                     onClick={() => setActiveId(p.id)}
                     className={`typewriter max-w-[9rem] truncate border px-2.5 py-1 text-[12px] tracking-[0.1em] transition ${
                       active?.id === p.id
-                        ? "border-[var(--th-danger)] bg-[var(--th-danger)]/10 text-[var(--th-ink)]"
+                        ? "border-[var(--th-mark)] bg-[var(--th-mark)]/10 text-[var(--th-ink)]"
                         : "border-[var(--th-label)]/40 text-[var(--th-label)] hover:border-[var(--th-label)]"
                     }`}
                   >
@@ -217,7 +217,7 @@ export default function Notebook({
                 <button
                   type="button"
                   onClick={addPage}
-                  className="typewriter border border-dashed border-[var(--th-label)]/60 px-2.5 py-1 text-[12px] tracking-[0.1em] text-[var(--th-label)] transition hover:border-[var(--th-danger)] hover:text-[var(--th-danger)]"
+                  className="typewriter border border-dashed border-[var(--th-label)]/60 px-2.5 py-1 text-[12px] tracking-[0.1em] text-[var(--th-label)] transition hover:border-[var(--th-mark)] hover:text-[var(--th-mark)]"
                 >
                   + LEAF
                 </button>
@@ -231,12 +231,12 @@ export default function Notebook({
                       onChange={(e) => edit({ title: e.target.value })}
                       maxLength={40}
                       aria-label="What this leaf is about"
-                      className="typewriter min-w-0 flex-1 border-0 border-b border-dashed border-[var(--th-label)]/60 bg-transparent pb-1 text-[15px] tracking-[0.1em] text-[var(--th-ink)] focus:border-[var(--th-danger)] focus:outline-none"
+                      className="typewriter min-w-0 flex-1 border-0 border-b border-dashed border-[var(--th-label)]/60 bg-transparent pb-1 text-[15px] tracking-[0.1em] text-[var(--th-ink)] focus:border-[var(--th-mark)] focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => removePage(active.id)}
-                      className="typewriter shrink-0 text-[12px] tracking-[0.1em] text-[var(--th-danger)] underline underline-offset-4 hover:text-[var(--th-thread)]"
+                      className="typewriter shrink-0 text-[12px] tracking-[0.1em] text-[var(--th-mark)] underline underline-offset-4 hover:text-[var(--th-thread)]"
                     >
                       TEAR OUT
                     </button>

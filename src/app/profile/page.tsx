@@ -204,7 +204,7 @@ export default function ProfilePage() {
                           : "Add an ID photograph"
                       }
                       className={`group relative block w-full cursor-pointer border-[6px] shadow-[0_5px_14px_rgba(0,0,0,.5)] transition ${
-                        dragging ? "border-[var(--th-danger)]" : "border-[#efe6cf]"
+                        dragging ? "border-[var(--th-mark)]" : "border-[#efe6cf]"
                       }`}
                     >
                       {player?.avatar_url ? (
@@ -260,7 +260,7 @@ export default function ProfilePage() {
                             type="button"
                             onClick={clearPhoto}
                             disabled={photoBusy}
-                            className="underline underline-offset-2 hover:text-[var(--th-danger)]"
+                            className="underline underline-offset-2 hover:text-[var(--th-mark)]"
                           >
                             REMOVE
                           </button>
@@ -285,7 +285,7 @@ export default function ProfilePage() {
                           onChange={(e) => setDraft(e.target.value)}
                           maxLength={40}
                           autoComplete="off"
-                          className="typewriter min-w-0 flex-1 border-0 border-b-2 border-dashed border-[var(--th-label)]/70 bg-transparent pb-1 text-lg text-[var(--th-ink)] focus:border-[var(--th-danger)] focus:outline-none sm:text-xl"
+                          className="typewriter min-w-0 flex-1 border-0 border-b-2 border-dashed border-[var(--th-label)]/70 bg-transparent pb-1 text-lg text-[var(--th-ink)] focus:border-[var(--th-mark)] focus:outline-none sm:text-xl"
                         />
                         <button
                           type="submit"

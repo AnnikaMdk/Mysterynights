@@ -227,7 +227,7 @@ export default function StorylinesPage() {
           <h1 className="typewriter mt-2 text-[clamp(1.3rem,5vw,2.2rem)] tracking-[0.1em] text-[var(--th-text-bright)]">
             WHICH ONE ARE YOU TAKING?
           </h1>
-          <p className="mx-auto mt-3 max-w-md text-[13px] leading-relaxed tracking-[0.12em] text-[#8d7f66]">
+          <p className="mx-auto mt-3 max-w-md text-[13px] leading-relaxed tracking-[0.12em] text-[var(--th-mute-warm)]">
             {player ? `${player.name.toUpperCase()} — ` : ""}
             PICK A CASE TO OPEN A NEW BOARD, OR JOIN ONE ALREADY IN PROGRESS
             WITH ITS CODE. YOU CAN&apos;T CHANGE IT AFTERWARDS.
@@ -305,7 +305,7 @@ export default function StorylinesPage() {
                     } as React.CSSProperties
                   }
                   className={`paper grain drift group block w-full p-5 text-left shadow-[0_16px_40px_rgba(0,0,0,.8)] transition-shadow hover:[animation-play-state:paused] hover:shadow-[0_24px_54px_rgba(0,0,0,.9)] ${
-                    chosen?.id === s.id ? "ring-2 ring-[var(--th-danger)]" : ""
+                    chosen?.id === s.id ? "ring-2 ring-[var(--th-mark)]" : ""
                   }`}
                 >
                   <div className="relative z-10">

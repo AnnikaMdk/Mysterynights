@@ -54,7 +54,7 @@ export default function PinEditor({
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="typewriter text-lg leading-none text-[var(--th-label)] hover:text-[var(--th-danger)]"
+              className="typewriter text-lg leading-none text-[var(--th-label)] hover:text-[var(--th-mark)]"
             >
               ✕
             </button>
@@ -79,7 +79,7 @@ export default function PinEditor({
               value={label}
               autoFocus
               onChange={(e) => setLabel(e.target.value)}
-              className="typewriter mt-1 w-full border-0 border-b border-[var(--th-label)]/70 bg-transparent pb-1 text-base text-[var(--th-ink)] focus:border-[var(--th-danger)] focus:outline-none"
+              className="typewriter mt-1 w-full border-0 border-b border-[var(--th-label)]/70 bg-transparent pb-1 text-base text-[var(--th-ink)] focus:border-[var(--th-mark)] focus:outline-none"
             />
           </div>
 
@@ -95,7 +95,7 @@ export default function PinEditor({
               value={body}
               rows={5}
               onChange={(e) => setBody(e.target.value)}
-              className="dossier-body mt-1 w-full resize-y border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 focus:border-[var(--th-danger)] focus:outline-none"
+              className="dossier-body mt-1 w-full resize-y border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 focus:border-[var(--th-mark)] focus:outline-none"
             />
           </div>
 
@@ -111,8 +111,8 @@ export default function PinEditor({
                   onClick={() => setKind(k.value)}
                   className={`typewriter border px-3 py-1.5 text-[12px] tracking-[0.1em] transition ${
                     kind === k.value
-                      ? "border-[var(--th-danger)] bg-[var(--th-danger)] text-[var(--th-text-bright)]"
-                      : "border-[var(--th-label)]/60 text-[var(--th-ink)] hover:border-[var(--th-danger)]"
+                      ? "border-[var(--th-mark)] bg-[var(--th-mark)] text-[var(--th-text-bright)]"
+                      : "border-[var(--th-label)]/60 text-[var(--th-ink)] hover:border-[var(--th-mark)]"
                   }`}
                 >
                   {k.label}

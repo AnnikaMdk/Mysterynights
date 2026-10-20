@@ -32,7 +32,7 @@ export default function CyberDevice({
       aria-label={`${locked ? "Locked" : "Open"} ${kindLabel.toLowerCase()}: ${device.label}`}
       className={`cyber-card group relative flex flex-col justify-between overflow-hidden rounded border bg-[var(--th-surface)] p-4 font-mono transition-all duration-200 focus:outline-none focus:ring-1 ${
         locked
-          ? "border-[var(--th-line)] hover:border-[var(--th-danger)] hover:shadow-[0_0_16px_var(--th-glow-danger)] focus:ring-[var(--th-danger)]"
+          ? "border-[var(--th-line)] hover:border-[var(--th-mark)] hover:shadow-[0_0_16px_var(--th-glow)] focus:ring-[var(--th-mark)]"
           : "border-[var(--th-accent-soft)] hover:border-[var(--th-accent)] hover:shadow-[0_0_16px_var(--th-glow)] focus:ring-[var(--th-accent)]"
       } ${isNew ? "cyber-arrive" : ""}`}
     >
@@ -61,7 +61,7 @@ export default function CyberDevice({
           <span
             className={`rounded border bg-[var(--th-night-soft)] px-1.5 py-0.5 text-[11px] font-bold tracking-widest ${
               locked
-                ? "border-[var(--th-danger)] text-[var(--th-danger)]"
+                ? "border-[var(--th-line)] text-[var(--th-text-dim)]"
                 : "border-[var(--th-accent)] text-[var(--th-accent)]"
             }`}
           >

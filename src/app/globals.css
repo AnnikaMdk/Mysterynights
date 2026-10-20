@@ -73,6 +73,9 @@
     --th-accent: #b08d4f;
     --th-accent-soft: #6b5836;
     --th-danger: #7d1f16;
+    /* Hover, focus, selection and decoration. In noir it is the same oxblood
+       as --th-danger; the terminal splits them so red can mean a warning. */
+    --th-mark: #7d1f16;
     --th-thread: #b4231a;
     --th-line: rgba(176, 141, 79, 0.28);
 
@@ -161,17 +164,21 @@
     --th-text-faint: #658b99;  /* 4.81:1 — the dimmest text may ever go */
     --th-text-on-surface: #cfe6e2;
 
-    /* Marks — phosphor emerald reading as the primary, cyan as the signal. */
-    --th-accent: #00ff9d;
-    --th-accent-soft: #00b874;
+    /* Marks — one accent. A softer emerald than the old #00ff9d neon, which
+       vibrated against the black over a three-hour evening, and the signal
+       colour is a pale mint of the same family rather than a second hue. */
+    --th-accent: #3ddc97;
+    --th-accent-soft: #2a9d6f;
     --th-danger: #ff3b30;
-    --th-thread: #00e5ff;
-    --th-line: rgba(0, 229, 255, 0.22);
+    /* Red is kept for warnings only; everything decorative uses this. */
+    --th-mark: #3ddc97;
+    --th-thread: #8ccfb8;
+    --th-line: rgba(61, 220, 151, 0.2);
 
     /* Light. A terminal glows, so these are used far more heavily. */
-    --th-glow: rgba(0, 255, 157, 0.22);
-    --th-glow-strong: rgba(0, 255, 157, 0.45);
-    --th-glow-signal: rgba(0, 229, 255, 0.22);
+    --th-glow: rgba(61, 220, 151, 0.14);
+    --th-glow-strong: rgba(61, 220, 151, 0.3);
+    --th-glow-signal: rgba(140, 207, 184, 0.14);
     --th-glow-danger: rgba(255, 59, 48, 0.35);
 
     /* The sodium lamps set into the corridor walls. The one warm colour in a
@@ -190,18 +197,18 @@
     --th-ink: #cfe6e2;
     --th-mute: #658b99;        /* 4.81:1 */
     --th-mute-warm: #96aeb0;   /* 7.56:1 */
-    --th-brass: #00b874;
-    --th-brass-lit: #7dffd0;
+    --th-brass: #2a9d6f;
+    --th-brass-lit: #9ee8c4;
     --th-hairline: #21414f;
     --th-panel: #16283d;
     --th-panel-dark: #0d1826;
     --th-field: #08161f;
-    --th-ok: #00c98a;
-    --th-ok-lit: #7dffd0;
+    --th-ok: #34c787;
+    --th-ok-lit: #9ee8c4;
     --th-err: #ff8a83;
     --th-err-lit: #ffb3ae;
     --th-danger-lit: #ff5c52;
-    --th-info: #00e5ff;
+    --th-info: #8ccfb8;
 
     /* A credential, not a screen. The card face stays LIGHT in both worlds
        and the ink stays dark — the first version of these inverted the roles
@@ -221,9 +228,9 @@
     --th-well: #0f2430;
     --th-well-deep: #061019;
     --th-well-lit: #16323f;
-    --th-brass-hi: #7dffd0;
-    --th-torch: rgba(120, 255, 214, 0.34);
-    --th-torch-edge: rgba(0, 229, 255, 0.12);
+    --th-brass-hi: #9ee8c4;
+    --th-torch: rgba(140, 230, 190, 0.3);
+    --th-torch-edge: rgba(61, 220, 151, 0.1);
     --th-scan: rgba(0, 0, 0, 0.45);
 
     --th-font-display: var(--font-dossier);
@@ -424,6 +431,18 @@
   .typewriter {
     font-family: var(--font-typewriter);
     letter-spacing: 0.06em;
+  }
+
+  /* Special Elite is the 1947 typewriter. Shared screens — case selection,
+     sign-in, settings — use this class, so under the terminal it switches to
+     the same mono the terminal screens are set in. Paper inside the terminal
+     (the notebook) keeps the typewriter. */
+  [data-theme="cyber_cia"] .typewriter {
+    font-family: var(--font-mono);
+  }
+
+  [data-theme="cyber_cia"] .paper-noir .typewriter {
+    font-family: var(--font-typewriter);
   }
 
   .dossier-body {
@@ -663,6 +682,16 @@
     animation: fogClear 850ms ease-out forwards;
   }
 
+  /* The fog above is the 1947 room's — warm brown smoke. Between two terminal
+     screens it read as the wrong case flashing past, so the terminal gets the
+     same wipe in its own obsidian and navy. */
+  [data-theme="cyber_cia"] .fog-wipe {
+    background:
+      radial-gradient(ellipse at 30% 40%, rgba(13, 24, 38, 0.95), transparent 62%),
+      radial-gradient(ellipse at 72% 62%, rgba(10, 18, 30, 0.95), transparent 58%),
+      linear-gradient(180deg, rgba(4, 8, 14, 0.96), rgba(2, 5, 9, 0.9));
+  }
+
   .flicker {
     animation: flicker 7s ease-in-out infinite;
   }
@@ -889,10 +918,10 @@
     --th-night-soft: #0b1714;
     --th-surface: #0f1f1b;
     --th-surface-edge: #1c3630;
-    --th-thread: #33e0c4;
+    --th-thread: #8ccfb8;
     --th-line: rgba(90, 220, 190, 0.22);
-    --th-glow-signal: rgba(51, 224, 196, 0.22);
-    --th-torch-edge: rgba(51, 224, 196, 0.12);
+    --th-glow-signal: rgba(140, 207, 184, 0.14);
+    --th-torch-edge: rgba(61, 220, 151, 0.1);
     --th-panel: #1c3630;
   }
 
@@ -1275,6 +1304,9 @@
     --th-accent: #b08d4f;
     --th-accent-soft: #6b5836;
     --th-danger: #7d1f16;
+    /* Hover, focus, selection and decoration. In noir it is the same oxblood
+       as --th-danger; the terminal splits them so red can mean a warning. */
+    --th-mark: #7d1f16;
     --th-thread: #b4231a;
     --th-line: rgba(176, 141, 79, 0.28);
     --th-glow: rgba(176, 141, 79, 0.18);

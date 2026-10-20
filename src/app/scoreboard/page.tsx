@@ -102,7 +102,7 @@ export default function ScoreboardPage() {
                 key={r.session_id}
                 className={`flex items-center gap-3 border px-3 py-2.5 sm:px-4 ${
                   r.is_mine
-                    ? "border-[var(--th-danger)]/70 bg-[var(--th-danger)]/10"
+                    ? "border-[var(--th-mark)]/70 bg-[var(--th-mark)]/10"
                     : "border-[var(--th-brass)]/25"
                 }`}
               >
@@ -114,7 +114,7 @@ export default function ScoreboardPage() {
                   <span className="typewriter block truncate text-[15px] tracking-[0.1em] text-[var(--th-text-bright)]">
                     {r.room.toUpperCase()}
                     {r.is_mine && (
-                      <span className="ml-2 text-[12px] text-[var(--th-danger)]">
+                      <span className="ml-2 text-[12px] text-[var(--th-mark)]">
                         (YOURS)
                       </span>
                     )}

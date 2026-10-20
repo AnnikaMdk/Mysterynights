@@ -57,7 +57,7 @@ export default function ImageDrop({
         }}
         className={`mt-1 flex items-center gap-3 border-2 border-dashed p-2 transition ${
           dragging
-            ? "border-[var(--th-danger)] bg-[var(--th-danger)]/10"
+            ? "border-[var(--th-mark)] bg-[var(--th-mark)]/10"
             : "border-[var(--th-label)]/60 bg-[var(--th-field)]/25"
         }`}
       >
@@ -87,7 +87,7 @@ export default function ImageDrop({
             <button
               type="button"
               onClick={() => onChange(null)}
-              className="typewriter ml-2 text-[12px] tracking-[0.1em] text-[var(--th-danger)] underline"
+              className="typewriter ml-2 text-[12px] tracking-[0.1em] text-[var(--th-mark)] underline"
             >
               REMOVE
             </button>

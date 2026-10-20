@@ -64,7 +64,7 @@ export default function CyberRecord({
             <span
               className={`rounded border px-1.5 py-0.5 text-[11px] font-bold tracking-widest ${
                 folder.is_suspect
-                  ? "border-[var(--th-danger)] bg-[var(--th-glow-danger)] text-[var(--th-danger)]"
+                  ? "border-[var(--th-text-bright)]/70 bg-[var(--th-night-soft)] text-[var(--th-text-bright)]"
                   : isPerson
                     ? "border-[var(--th-accent-soft)] bg-[var(--th-glow)] text-[var(--th-accent)]"
                     : "border-[var(--th-line)] bg-[var(--th-night-soft)] text-[var(--th-text-dim)]"

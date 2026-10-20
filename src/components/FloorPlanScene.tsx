@@ -176,7 +176,7 @@ export default function FloorPlanScene({
                   type="button"
                   onClick={() => setReveal(null)}
                   aria-label="Close"
-                  className="typewriter text-lg leading-none text-[var(--th-label)] hover:text-[var(--th-danger)]"
+                  className="typewriter text-lg leading-none text-[var(--th-label)] hover:text-[var(--th-mark)]"
                 >
                   ✕
                 </button>

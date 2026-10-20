@@ -134,7 +134,7 @@ export default function BadgeCard({
               className={`typewriter shrink-0 border px-2 py-1 text-[11px] tracking-[0.1em] ${
                 signed
                   ? "border-[var(--th-ok)] text-[var(--th-ok-lit)]"
-                  : "border-[var(--th-danger)] text-[var(--th-thread)]"
+                  : "border-[var(--th-mark)] text-[var(--th-thread)]"
               }`}
             >
               {signed ? "ISSUED" : "UNSIGNED"}
@@ -160,7 +160,7 @@ export default function BadgeCard({
                 }}
                 aria-label={photo ? "Replace your photograph" : "Add your photograph"}
                 className={`group relative block w-full border-2 bg-[var(--th-card-mount)] shadow-inner transition disabled:cursor-default ${
-                  dragging ? "border-[var(--th-danger)]" : "border-[var(--th-card-text)]"
+                  dragging ? "border-[var(--th-mark)]" : "border-[var(--th-card-text)]"
                 }`}
               >
                 {photo ? (
@@ -268,7 +268,7 @@ export default function BadgeCard({
               autoComplete="off"
               disabled={signed}
               onChange={(e) => setDraft(e.target.value)}
-              className="typewriter mt-1 w-full border-0 border-b-2 border-dashed border-[var(--th-card-edge)]/70 bg-transparent pb-1 text-xl text-[var(--th-card)] focus:border-[var(--th-danger)] focus:outline-none disabled:opacity-70"
+              className="typewriter mt-1 w-full border-0 border-b-2 border-dashed border-[var(--th-card-edge)]/70 bg-transparent pb-1 text-xl text-[var(--th-card)] focus:border-[var(--th-mark)] focus:outline-none disabled:opacity-70"
             />
 
             {error && (

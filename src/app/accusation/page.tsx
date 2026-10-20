@@ -316,7 +316,7 @@ export default function AccusationPage() {
                           <label
                             className={`flex cursor-pointer items-start gap-2.5 border px-3 py-2 transition ${
                               currentPick === s.id
-                                ? "border-[var(--th-danger)] bg-[var(--th-danger)]/10"
+                                ? "border-[var(--th-mark)] bg-[var(--th-mark)]/10"
                                 : "border-[var(--th-label)]/40 hover:border-[var(--th-label)]"
                             }`}
                           >
@@ -326,7 +326,7 @@ export default function AccusationPage() {
                               value={s.id}
                               checked={currentPick === s.id}
                               onChange={() => setPick(s.id)}
-                              className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--th-danger)]"
+                              className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--th-mark)]"
                             />
                             <span className="min-w-0">
                               <span className="typewriter block text-[15px] leading-tight text-[var(--th-ink)]">
@@ -346,7 +346,7 @@ export default function AccusationPage() {
                         <label
                           className={`flex cursor-pointer items-start gap-2.5 border px-3 py-2 transition ${
                             currentPick === SOMEONE_ELSE
-                              ? "border-[var(--th-danger)] bg-[var(--th-danger)]/10"
+                              ? "border-[var(--th-mark)] bg-[var(--th-mark)]/10"
                               : "border-[var(--th-label)]/40 hover:border-[var(--th-label)]"
                           }`}
                         >
@@ -356,7 +356,7 @@ export default function AccusationPage() {
                             value={SOMEONE_ELSE}
                             checked={currentPick === SOMEONE_ELSE}
                             onChange={() => setPick(SOMEONE_ELSE)}
-                            className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--th-danger)]"
+                            className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--th-mark)]"
                           />
                           <span className="typewriter text-[15px] leading-tight text-[var(--th-ink)]">
                             Somebody else
@@ -373,7 +373,7 @@ export default function AccusationPage() {
                       placeholder="Write the name"
                       maxLength={80}
                       autoComplete="off"
-                      className="typewriter mt-2 w-full border-0 border-b-2 border-dashed border-[var(--th-label)]/70 bg-transparent pb-1 text-[15px] text-[var(--th-ink)] placeholder:text-[var(--th-label)]/60 focus:border-[var(--th-danger)] focus:outline-none"
+                      className="typewriter mt-2 w-full border-0 border-b-2 border-dashed border-[var(--th-label)]/70 bg-transparent pb-1 text-[15px] text-[var(--th-ink)] placeholder:text-[var(--th-label)]/60 focus:border-[var(--th-mark)] focus:outline-none"
                     />
                   )}
 
@@ -386,7 +386,7 @@ export default function AccusationPage() {
                     rows={4}
                     maxLength={600}
                     placeholder="One reason. The one you would say out loud."
-                    className="dossier-body mt-1 w-full resize-y border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 placeholder:text-[var(--th-label)]/60 focus:border-[var(--th-danger)] focus:outline-none"
+                    className="dossier-body mt-1 w-full resize-y border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 placeholder:text-[var(--th-label)]/60 focus:border-[var(--th-mark)] focus:outline-none"
                   />
 
                   <div className="mt-5 flex flex-wrap items-center gap-3">

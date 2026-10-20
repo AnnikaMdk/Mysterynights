@@ -99,7 +99,7 @@ export default function SettingsMenu() {
                         router.push("/");
                         router.refresh();
                       }}
-                      className="typewriter mt-3 block text-[13px] tracking-widest text-[var(--th-danger)] underline underline-offset-4 hover:text-[var(--th-thread)]"
+                      className="typewriter mt-3 block text-[13px] tracking-widest text-[var(--th-mark)] underline underline-offset-4 hover:text-[var(--th-thread)]"
                     >
                       SIGN OUT
                     </button>
@@ -107,7 +107,7 @@ export default function SettingsMenu() {
                 ) : (
                   <Link
                     href="/login"
-                    className="typewriter mt-1 block text-sm text-[var(--th-danger)] underline underline-offset-4"
+                    className="typewriter mt-1 block text-sm text-[var(--th-mark)] underline underline-offset-4"
                   >
                     NOT SIGNED IN — SIGN IN
                   </Link>
@@ -134,12 +134,12 @@ export default function SettingsMenu() {
                         // clipboard blocked — the code is written out below anyway
                       }
                     }}
-                    className="typewriter mt-2 flex w-full items-center justify-between border border-dashed border-[var(--th-label)]/70 px-3 py-2 text-left transition hover:border-[var(--th-danger)]"
+                    className="typewriter mt-2 flex w-full items-center justify-between border border-dashed border-[var(--th-label)]/70 px-3 py-2 text-left transition hover:border-[var(--th-mark)]"
                   >
                     <span className="text-lg tracking-[0.18em] text-[var(--th-ink)]">
                       {session.join_code}
                     </span>
-                    <span className="text-[12px] tracking-[0.1em] text-[var(--th-danger)]">
+                    <span className="text-[12px] tracking-[0.1em] text-[var(--th-mark)]">
                       {copied ? "COPIED" : "COPY"}
                     </span>
                   </button>
@@ -162,7 +162,7 @@ export default function SettingsMenu() {
                         key={l.href}
                         href={l.href}
                         onClick={() => setOpen(false)}
-                        className="typewriter py-0.5 text-[14px] tracking-[0.1em] text-[var(--th-ink)] transition hover:translate-x-1 hover:text-[var(--th-danger)]"
+                        className="typewriter py-0.5 text-[14px] tracking-[0.1em] text-[var(--th-ink)] transition hover:translate-x-1 hover:text-[var(--th-mark)]"
                       >
                         › {l.label}
                       </Link>
@@ -196,7 +196,7 @@ export default function SettingsMenu() {
                         type="checkbox"
                         checked={settings[key]}
                         onChange={(e) => update({ [key]: e.target.checked })}
-                        className="h-4 w-4 accent-[var(--th-danger)]"
+                        className="h-4 w-4 accent-[var(--th-mark)]"
                       />
                     </label>
                   ))}
@@ -216,7 +216,7 @@ export default function SettingsMenu() {
                         onChange={(e) =>
                           update({ volume: Number(e.target.value) })
                         }
-                        className="mt-1 w-full accent-[var(--th-danger)]"
+                        className="mt-1 w-full accent-[var(--th-mark)]"
                       />
                     </label>
                   )}

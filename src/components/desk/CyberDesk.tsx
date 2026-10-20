@@ -141,7 +141,7 @@ export default function CyberDesk({
               {isAdmin && (
                 <Link
                   href="/manager"
-                  className="rounded border border-[var(--th-danger)] bg-[var(--th-glow-danger)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-danger)] transition-all hover:bg-[var(--th-danger)] hover:text-[var(--th-night)]"
+                  className="rounded border border-[var(--th-mark)] bg-[var(--th-glow)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-mark)] transition-all hover:bg-[var(--th-mark)] hover:text-[var(--th-night)]"
                 >
                   CONTROL ROOM ›
                 </Link>

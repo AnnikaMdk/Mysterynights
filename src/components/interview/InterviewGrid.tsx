@@ -140,7 +140,7 @@ export default function InterviewGrid({
             <div className="flex items-center gap-4 rounded border border-[var(--th-line)] bg-[var(--th-surface)] px-3.5 py-2 text-[12px] tracking-widest text-[var(--th-text-dim)]">
               <span>CLEARED: <strong className="text-[var(--th-text-bright)]">{people.length}</strong></span>
               <span className="text-[var(--th-text-faint)]">/</span>
-              <span>SUSPECTS: <strong className="text-[var(--th-danger)]">{suspectCount}</strong></span>
+              <span>SUSPECTS: <strong className="text-[var(--th-text-bright)]">{suspectCount}</strong></span>
             </div>
           </div>
         </header>
@@ -290,7 +290,7 @@ export default function InterviewGrid({
                           <span
                             className={`rounded border px-1.5 py-0.5 text-[11px] font-bold tracking-widest ${
                               isSuspect
-                                ? "border-[var(--th-danger)] bg-[var(--th-night-soft)] text-[var(--th-danger)]"
+                                ? "border-[var(--th-text-bright)]/70 bg-[var(--th-night-soft)] text-[var(--th-text-bright)]"
                                 : "border-[var(--th-accent-soft)] bg-[var(--th-night-soft)] text-[var(--th-accent)]"
                             }`}
                           >

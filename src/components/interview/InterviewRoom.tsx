@@ -336,7 +336,7 @@ export default function InterviewRoom({
               <span
                 className={`rounded border px-1 py-0.2 text-[11px] font-bold tracking-widest ${
                   person.is_suspect
-                    ? "border-[var(--th-danger)] text-[var(--th-danger)]"
+                    ? "border-[var(--th-text-bright)]/70 text-[var(--th-text-bright)]"
                     : "border-[var(--th-accent-soft)] text-[var(--th-accent)]"
                 }`}
               >
@@ -362,10 +362,10 @@ export default function InterviewRoom({
             </span>
           )}
 
-          <div className="flex items-center gap-1.5 text-[var(--th-danger)]">
+          <div className="flex items-center gap-1.5 text-[var(--th-text-dim)]">
             <span
               aria-hidden="true"
-              className="inline-block h-2 w-2 animate-pulse rounded-full bg-[var(--th-danger)] shadow-[0_0_8px_var(--th-glow-danger)]"
+              className="inline-block h-2 w-2 animate-pulse rounded-full bg-[var(--th-text-dim)]"
             />
             <span className="font-bold">REC · LIVE CHAMBER</span>
           </div>

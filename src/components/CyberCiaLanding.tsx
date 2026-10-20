@@ -379,7 +379,7 @@ export default function CyberCiaLanding({
           <div className="title-scrim absolute inset-0" />
 
           <div className="relative z-10 px-6 text-center">
-            <p className="font-mono text-[12px] font-semibold tracking-[0.22em] text-[var(--th-danger)] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-[13px]">
+            <p className="font-mono text-[12px] font-semibold tracking-[0.22em] text-[var(--th-mark)] drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-[13px]">
               TOP SECRET // SCI // EYES ONLY
             </p>
             <h1 className="mt-4 font-mono text-[clamp(1.6rem,7vw,3rem)] font-extrabold tracking-[0.14em] text-[var(--th-text-bright)] drop-shadow-[0_0_26px_var(--th-glow-signal)] [text-shadow:0_2px_24px_rgba(0,0,0,0.95)]">
@@ -449,8 +449,8 @@ export default function CyberCiaLanding({
               <span className="hidden min-w-[15ch] text-right text-[var(--th-thread)] xs:inline sm:inline">
                 {utcTime || "SYNCHRONISING…"}
               </span>
-              <span className="flex items-center gap-1.5 text-[var(--th-danger)]">
-                <span className="rec-pulse inline-block h-1.5 w-1.5 rounded-full bg-[var(--th-danger)]" />
+              <span className="flex items-center gap-1.5 text-[var(--th-text-dim)]">
+                <span className="rec-pulse inline-block h-1.5 w-1.5 rounded-full bg-[var(--th-text-dim)]" />
                 <span className="text-[11px] font-bold tracking-[0.1em]">REC</span>
               </span>
             </div>
@@ -529,7 +529,7 @@ export default function CyberCiaLanding({
                   <button
                     type="button"
                     onClick={onQuit}
-                    className="flex min-w-[13rem] items-center justify-center gap-2.5 border border-[var(--th-danger)]/40 bg-[var(--th-danger)]/5 px-6 py-3.5 font-mono text-[14px] tracking-[0.12em] text-[var(--th-danger)] backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:border-[var(--th-danger)] hover:bg-[var(--th-danger)]/20 hover:shadow-[0_0_24px_var(--th-glow-danger)]"
+                    className="flex min-w-[13rem] items-center justify-center gap-2.5 border border-[var(--th-line)] bg-[var(--th-night)]/40 px-6 py-3.5 font-mono text-[14px] tracking-[0.12em] text-[var(--th-text-dim)] backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 hover:border-[var(--th-text-dim)] hover:text-[var(--th-text)]"
                   >
                     <svg viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2">
                       <circle cx="12" cy="12" r="10" />
@@ -577,7 +577,7 @@ export default function CyberCiaLanding({
 
               <span className="flex items-center gap-2 sm:justify-end">
                 <span className="text-[var(--th-thread)]">DEFCON</span>
-                <span className="font-bold text-[var(--th-danger)]">4 · ACTIVE SURVEILLANCE</span>
+                <span className="font-bold text-[var(--th-text)]">4 · ACTIVE SURVEILLANCE</span>
               </span>
             </footer>
           </div>

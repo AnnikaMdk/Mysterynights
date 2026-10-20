@@ -28,7 +28,7 @@ export default function CyberCipher({
       className={`cyber-card group relative flex flex-col justify-between overflow-hidden rounded border bg-[var(--th-surface)] p-4 font-mono transition-all duration-200 focus:outline-none focus:ring-1 ${
         solved
           ? "border-[var(--th-accent-soft)] hover:border-[var(--th-accent)] hover:shadow-[0_0_16px_var(--th-glow)] focus:ring-[var(--th-accent)]"
-          : "border-[var(--th-line)] hover:border-[var(--th-danger)] hover:shadow-[0_0_16px_var(--th-glow-danger)] focus:ring-[var(--th-danger)]"
+          : "border-[var(--th-line)] hover:border-[var(--th-mark)] hover:shadow-[0_0_16px_var(--th-glow)] focus:ring-[var(--th-mark)]"
       } ${isNew ? "cyber-arrive" : ""}`}
     >
       {/* Corner targeting brackets */}
@@ -58,7 +58,7 @@ export default function CyberCipher({
               className={`inline-block h-1.5 w-1.5 rounded-full ${
                 solved
                   ? "bg-[var(--th-accent)] shadow-[0_0_6px_var(--th-glow)]"
-                  : "bg-[var(--th-danger)] shadow-[0_0_6px_var(--th-glow-danger)]"
+                  : "bg-[var(--th-text-faint)]"
               }`}
             />
             {isKeypad ? "CRYPTO-NODE // PINPAD" : "CRYPTO-NODE // CIPHER"}
@@ -74,7 +74,7 @@ export default function CyberCipher({
               className={`flex items-center gap-1 rounded border px-1.5 py-0.5 text-[11px] font-bold tracking-widest ${
                 solved
                   ? "border-[var(--th-accent)] bg-[var(--th-glow)] text-[var(--th-accent)]"
-                  : "border-[var(--th-danger)] bg-[var(--th-glow-danger)] text-[var(--th-danger)]"
+                  : "border-[var(--th-line)] bg-[var(--th-night-soft)] text-[var(--th-text-dim)]"
               }`}
             >
               <span aria-hidden>{solved ? "✓" : "🔒"}</span>
@@ -124,7 +124,7 @@ export default function CyberCipher({
             className={
               solved
                 ? "flex items-center gap-1 font-bold text-[var(--th-accent)]"
-                : "flex items-center gap-1 font-bold text-[var(--th-danger)]"
+                : "flex items-center gap-1 font-bold text-[var(--th-text-dim)]"
             }
           >
             <span aria-hidden>{solved ? "[UNLOCKED]" : "[ACTIVE LOCK]"}</span>

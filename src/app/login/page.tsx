@@ -137,7 +137,7 @@ function LoginForm() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-1 w-full border-0 border-b border-[var(--th-label)]/70 bg-transparent pb-1 font-mono text-base text-[var(--th-ink)] focus:border-[var(--th-danger)] focus:outline-none"
+                className="mt-1 w-full border-0 border-b border-[var(--th-label)]/70 bg-transparent pb-1 font-mono text-base text-[var(--th-ink)] focus:border-[var(--th-mark)] focus:outline-none"
               />
             </div>
 
@@ -156,7 +156,7 @@ function LoginForm() {
                 autoComplete={mode === "signup" ? "new-password" : "current-password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="mt-1 w-full border-0 border-b border-[var(--th-label)]/70 bg-transparent pb-1 font-mono text-base text-[var(--th-ink)] focus:border-[var(--th-danger)] focus:outline-none"
+                className="mt-1 w-full border-0 border-b border-[var(--th-label)]/70 bg-transparent pb-1 font-mono text-base text-[var(--th-ink)] focus:border-[var(--th-mark)] focus:outline-none"
               />
             </div>
 
@@ -187,7 +187,7 @@ function LoginForm() {
               setError(null);
               setNotice(null);
             }}
-            className="typewriter mt-6 text-[13px] tracking-[0.1em] text-[var(--th-label)] underline underline-offset-4 hover:text-[var(--th-danger)]"
+            className="typewriter mt-6 text-[13px] tracking-[0.1em] text-[var(--th-label)] underline underline-offset-4 hover:text-[var(--th-mark)]"
           >
             {mode === "signin"
               ? "NO FILE ON RECORD? REGISTER"
@@ -196,7 +196,7 @@ function LoginForm() {
 
           <Link
             href="/"
-            className="typewriter mt-5 block text-[12px] tracking-[0.12em] text-[var(--th-label)] hover:text-[var(--th-danger)]"
+            className="typewriter mt-5 block text-[12px] tracking-[0.12em] text-[var(--th-label)] hover:text-[var(--th-mark)]"
           >
             ‹ BACK TO THE DOOR
           </Link>

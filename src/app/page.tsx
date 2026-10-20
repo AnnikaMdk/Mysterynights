@@ -163,7 +163,7 @@ export default function StartScreen() {
       {confirmLeave && session && (
         <div className="fixed inset-0 z-[80] grid place-items-center bg-black/85 p-4 backdrop-blur-sm">
           {activeTheme === "cyber_cia" ? (
-            <div className="w-full max-w-sm rounded border border-[#00e5ff]/40 bg-[#06121f] p-6 font-mono shadow-[0_0_40px_rgba(0,0,0,0.95)] sm:p-7">
+            <div className="w-full max-w-sm rounded border border-[var(--th-thread)]/40 bg-[#06121f] p-6 font-mono shadow-[0_0_40px_rgba(0,0,0,0.95)] sm:p-7">
               <div className="flex items-center gap-2 text-[12px] tracking-[0.12em] text-[#ff3b30]">
                 <span className="rec-pulse h-2 w-2 rounded-full bg-[#ff3b30]" />
                 TERMINATING ACTIVE SESSION
@@ -175,7 +175,7 @@ export default function StartScreen() {
                 The pinboard and all decrypted evidence remain intact on the secure server.
                 You can re-authenticate with the operation join code at any time.
               </p>
-              <p className="mt-3 text-[13px] tracking-widest text-[#00ff9d]">
+              <p className="mt-3 text-[13px] tracking-widest text-[var(--th-accent)]">
                 JOIN CODE: {session.join_code}
               </p>
 
@@ -219,7 +219,7 @@ export default function StartScreen() {
                     "The board stays exactly as you left it, and so does\neverything you pinned. You can walk back in with the\ncode whenever you want."
                   }
                 </p>
-                <p className="typewriter mt-3 text-[13px] tracking-[0.12em] text-[var(--th-danger)]">
+                <p className="typewriter mt-3 text-[13px] tracking-[0.12em] text-[var(--th-mark)]">
                   CODE {session.join_code}
                 </p>
 
