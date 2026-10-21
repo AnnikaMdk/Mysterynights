@@ -30,10 +30,20 @@ export default function DevicePage() {
   const [state, setState] = useState<"loading" | "denied" | "ready">("loading");
   /** What the last wrong guess at a locked note said. */
   const [noteError, setNoteError] = useState<string | null>(null);
+  /**
+   * Why the device would not open, in the server's own words.
+   *
+   * The screen used to say the same sentence for every failure, which reads
+   * as "not released to your case" even when the server said something else
+   * entirely. During a game that is the difference between a one-minute fix
+   * and twenty minutes of guessing.
+   */
+  const [denied, setDenied] = useState<string | null>(null);
 
   const open = useCallback(async (): Promise<void> => {
     const { data, error } = await supabase.rpc("open_device", { p_device_id: id });
     if (error || !data) {
+      setDenied(error?.message ?? "The device sent nothing back.");
       setState("denied");
       return;
     }
@@ -130,7 +140,7 @@ export default function DevicePage() {
                   Access denied
                 </span>
                 <p className="dossier-body mt-5">
-                  {"This device hasn't been released to your case."}
+                  {denied ?? "This device hasn't been released to your case."}
                 </p>
               </div>
             </div>
