@@ -144,6 +144,11 @@ export default function DevicePage() {
               notes={device.notes ?? []}
               onUnlockNote={unlockNote}
               noteError={noteError}
+              locked={device.locked}
+              lockHint={device.lock_hint}
+              lateHint={device.late_hint ?? null}
+              attemptsLeft={device.attempts_left}
+              onUnlock={onUnlock}
             />
           )}
 

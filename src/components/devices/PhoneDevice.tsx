@@ -44,6 +44,11 @@ export default function PhoneDevice({
   notes = [],
   onUnlockNote,
   noteError,
+  locked = false,
+  lockHint,
+  lateHint,
+  attemptsLeft = 0,
+  onUnlock,
 }: {
   ownerName: string | null;
   threads: DeviceThread[];
@@ -54,10 +59,29 @@ export default function PhoneDevice({
   onUnlockNote?: (noteId: string, guess: string) => Promise<void>;
   /** What the last wrong guess at a note said. */
   noteError?: string | null;
+  /**
+   * The handset itself.
+   *
+   * A locked phone arrives with no threads, no calls and no notes —
+   * open_device() leaves them out of the payload rather than sending them
+   * hidden. So without a passcode screen the component renders a working
+   * phone with nothing on it, which reads as a bug rather than a lock. The
+   * laptop has had one of these since it was given a password; the phone
+   * was handed over open and only needed one when it stopped being.
+   */
+  locked?: boolean;
+  lockHint?: string | null;
+  /** Held back by open_device() until they are nearly out of goes. */
+  lateHint?: string | null;
+  attemptsLeft?: number;
+  /** Same contract as the laptop's: the server judges, the page re-reads. */
+  onUnlock?: (guess: string) => Promise<{ correct: boolean; message: string }>;
 }) {
   const [screen, setScreen] = useState<Screen>("home");
   const [threadId, setThreadId] = useState<string | null>(null);
   const [noteId, setNoteId] = useState<string | null>(null);
+  const [code, setCode] = useState("");
+  const [codeError, setCodeError] = useState<string | null>(null);
 
   // Empty first, then filled: a clock rendered during SSR disagrees with the
   // client and React throws the tree away.
@@ -101,6 +125,82 @@ export default function PhoneDevice({
           : screen === "note"
             ? note?.title ?? "Note"
             : thread?.contact_name ?? "";
+
+  async function submitCode() {
+    const guess = code.trim();
+    if (!guess || !onUnlock) return;
+    setCode("");
+    const said = await onUnlock(guess);
+    // A right guess re-reads the device and this screen goes away, so only a
+    // refusal ever gets shown.
+    if (!said.correct) setCodeError(said.message);
+  }
+
+  /* A locked handset: the same hardware, a passcode screen instead of a home
+     screen. Nothing else is rendered because nothing else was sent. */
+  if (locked) {
+    return (
+      <div className="phone" role="group" aria-label="Seized handset, locked">
+        <div className="phone-body">
+          <span aria-hidden className="phone-notch" />
+          <div className="phone-screen on-home">
+            <div className="phone-status" aria-hidden>
+              <span className="phone-status-time">{clock || " "}</span>
+            </div>
+
+            <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
+              <span aria-hidden className="text-2xl opacity-70">
+                ⬤
+              </span>
+              <p className="phone-owner mt-3">{ownerName ?? "Handset"}</p>
+              <p className="phone-owner-sub">Enter passcode</p>
+
+              {lockHint && (
+                <p className="mt-4 text-[13px] text-white/70">{lockHint}</p>
+              )}
+              {lateHint && (
+                <p className="mt-1 text-[13px] text-white/70">{lateHint}</p>
+              )}
+
+              <div className="mt-5 flex w-full max-w-[12rem] gap-2">
+                <label htmlFor="phone-code" className="sr-only">
+                  Passcode
+                </label>
+                <input
+                  id="phone-code"
+                  value={code}
+                  inputMode="numeric"
+                  autoComplete="off"
+                  onChange={(e) => setCode(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") void submitCode();
+                  }}
+                  placeholder="••••"
+                  className="phone-note-input flex-1 text-center"
+                />
+                <button
+                  type="button"
+                  disabled={!code.trim()}
+                  onClick={() => void submitCode()}
+                  className="phone-note-open"
+                >
+                  OK
+                </button>
+              </div>
+
+              {codeError && (
+                <p className="mt-3 text-[13px] text-[#ff9b8a]">{codeError}</p>
+              )}
+              <p className="mt-3 text-[12px] tracking-[0.08em] text-white/45">
+                {attemptsLeft} {attemptsLeft === 1 ? "try" : "tries"} left
+              </p>
+            </div>
+          </div>
+          <span aria-hidden className="phone-home-bar" />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="phone" role="group" aria-label="Seized handset">

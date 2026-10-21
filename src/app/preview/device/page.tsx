@@ -262,7 +262,31 @@ export default function DevicePreviewPage() {
           <h2 className="font-mono text-[13px] tracking-[0.18em] text-[var(--th-text-dim)]">
             HANDSET · R. HALE
           </h2>
-          <PhoneDevice ownerName="Richard Hale" threads={THREADS} calls={CALLS} notes={NOTES} />
+          <div className="flex flex-wrap items-start gap-8">
+            {/* Both states side by side: a locked handset sends no threads,
+                no calls and no notes, so the passcode screen is the only
+                thing there is to draw. */}
+            <PhoneDevice
+              ownerName="Richard Hale"
+              threads={[]}
+              calls={[]}
+              notes={[]}
+              locked
+              lockHint="Four digits."
+              attemptsLeft={5}
+              onUnlock={async (guess) =>
+                guess === "0361"
+                  ? { correct: true, message: "The phone opens." }
+                  : { correct: false, message: "Wrong passcode." }
+              }
+            />
+            <PhoneDevice
+              ownerName="Richard Hale"
+              threads={THREADS}
+              calls={CALLS}
+              notes={NOTES}
+            />
+          </div>
         </section>
 
         <section className="flex flex-col gap-5">
