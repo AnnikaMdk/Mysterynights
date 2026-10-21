@@ -62,27 +62,33 @@ export default function InterviewPage() {
 
       const rows = (questionRes.data ?? []) as InterviewQuestion[];
 
-      // No questions means the policy filtered them out, and there are two
-      // reasons it does that. Ask the roster which one: a person this team
-      // has already used in an earlier round leaves a summary behind, and
-      // anybody else simply has not been released.
-      if (rows.length === 0) {
-        const { data: rosterRows } = await supabase.rpc("interview_roster");
-        const mine = ((rosterRows ?? []) as InterviewRosterRow[]).find(
-          (r) => r.folder_id === folderId,
-        );
+      // An empty question list no longer means anything about access.
+      //
+      // It used to: the policy was the only thing withholding them, so no
+      // rows meant not released. Since schema-v48 the prepared list is off
+      // for every room until the manager hands it over, so the usual case is
+      // a released interview with no questions in it — the team types their
+      // own. The roster is the authority on who may be spoken to, so ask it
+      // every time and let the questions be whatever they are.
+      const { data: rosterRows } = await supabase.rpc("interview_roster");
+      const mine = ((rosterRows ?? []) as InterviewRosterRow[]).find(
+        (r) => r.folder_id === folderId,
+      );
 
-        if (mine?.state === "closed") {
-          setSummary(
-            mine.summary ??
-              "You spoke to them. That round is over and the room is shut.",
-          );
-        } else {
-          setError(
-            "This interview has not been released to your case yet. It will " +
-              "appear on the roster the moment it is.",
-          );
-        }
+      if (mine?.state === "closed") {
+        setSummary(
+          mine.summary ??
+            "You spoke to them. That round is over and the room is shut.",
+        );
+        setLoading(false);
+        return;
+      }
+
+      if (!mine || mine.state === "unavailable") {
+        setError(
+          "This interview has not been released to your case yet. It will " +
+            "appear on the roster the moment it is.",
+        );
         setLoading(false);
         return;
       }
