@@ -1,251 +1,159 @@
-# Rule book — how Mystery Nights works
+# Rule book — Mystery Nights
 
-**For volunteers. Read before the night. You do not need to know any case.**
+**For volunteers. Do every step in order. You do not need to know the case.**
 
-This is the machine, not the evening. It says what every part of the game
-does and what the rules actually are, so that when a team asks "are we allowed
-to…" you can answer without guessing.
-
-The companion to this is [`case-02/10-run-book.md`](case-02/10-run-book.md) —
-what to do on the night, in order, including what to do when something breaks.
-Read that one second.
-
-**The rule under all the others: never say an answer.** Not a code, not a
-name, not who is lying. Every nudge you are allowed to give is written down
-and Annika has it. Ask her for the line rather than inventing one.
+Never say an answer. Not a code, not a name, not who is lying. Every hint you
+are allowed to give is written down and Annika has it.
 
 ---
 
-## 1. The shape of a night
+## Getting a team in
 
-| | |
-| --- | --- |
-| A **team** | Two people. |
-| A **room** | One team's copy of the case. Thirty rooms run side by side and never see each other. |
-| A **board** | What the room shares: every file, lock, interview and note. Both players see the same thing. |
-| A **case** | The story. One case runs all night. |
-| Length | About three hours. |
-| Devices | **One screen each.** Two people on one laptop is half a game. |
+1. Team leader opens the website link.
+2. Press SIGN IN, then CREATE ACCOUNT.
+3. Register the email. **Use a college email.**
+4. Set a password they will remember for three hours.
+5. Press the case — **FALLING STAR**.
+6. Press **TAKE THE CASE**.
+7. The screen now shows a six-character **CODE**. Read it out to the teammate.
+8. Teammate opens the same link on their own laptop and registers their own
+   college email.
+9. Teammate does **not** press the case. They type the code into **ENTER THEIR
+   CASE CODE** instead.
+10. Both screens now show the same code. If the codes are different, they are
+    not together — have the second one join again with the first one's code.
+11. Both press **READY**.
+12. They wait. The case opens when the game manager starts the hall.
+13. **HOW TO PLAY** appears. Make them read it. Then press UNDERSTOOD.
+14. The first slides arrive.
 
-A room is identified by its six-character **code**. That code is how a team
-joins, and how you find them in a list of thirty.
-
----
-
-## 2. Words we use
-
-| Word | What it means |
-| --- | --- |
-| **Slide** | One screen of story. Slides arrive in order and are read on each player's own laptop. |
-| **Arc** (a *phase* on screen) | A stretch of the case between two turning points. Interviews and files are rationed per arc. |
-| **Lock** | A box that wants an answer. Typed, or a keypad. |
-| **Device** | A phone or a laptop found in the case, opened with a password. |
-| **File** | A person's folder: service record, summary, the cover sheet of their medical. |
-| **The desk** | The terminal. Everything a team has lives here. |
-| **The request desk** | Where a team asks the Agency for things. |
-| **Pinboard** | Their own corkboard. Notes and string. |
-| **Standings** | The scoreboard. Every room, live. |
-| **The accusation** | Naming the culprit. Once. |
-| **Control room** | `/manager`, Annika's screen. |
+**One laptop each.** Two people on one screen is half a game.
 
 ---
 
-## 3. The seven rules players are shown
+## How they play
 
-Every player sees **HOW TO PLAY** before the desk opens, and has to dismiss it.
-Make them read it — thirty seconds there saves you ten questions later. In
-short:
+15. Read the slide. Press NEXT. Keep pressing NEXT to the end of what has
+    arrived.
+16. The desk stays locked while a slide is unread. Once they are at the end of
+    the deck, the desk opens.
+17. Work what arrived — files, locks, a phone, a laptop.
+18. Open the lock. The next slides land on their own.
+19. At the end of the deck, press NEXT again (or READY) to move the room on.
+20. Repeat until the case asks for a name.
 
-1. **Read the slides first.** The desk stays locked while an unread slide is
-   waiting. Everything new arrives attached to a slide.
-2. **Interviews are requested**, and not from the start. One person per phase,
-   two in the phase that opens the rooms, and nobody twice.
-3. **Ask in your own words.** They type the question. People answer what they
-   are willing to answer.
-4. **Files are requested too.** One personnel file per phase.
-5. **Medical records are locked.** Every code is somewhere in what they already
-   have.
-6. **A lock is worth more the faster it opens.** Ten down to five.
-7. **Everything is shared** between the two of them, automatically.
+Everything is shared between the two of them automatically. One opens it, both
+see it.
 
 ---
 
-## 4. How the case moves
+## Interviews
 
-The case runs itself. Nobody has to drive it.
-
-**Slides are a deck.** START opens it at the first slide. NEXT and BACK move
-through it, on each player's own screen, at their own pace. Two players can be
-on different slides; that is fine and normal.
-
-**A slide arrives in one of three ways.**
-
-| Trigger | What makes it land |
-| --- | --- |
-| **At the start** | The opening run of slides lands when the case starts. |
-| **On a lock** | Solving a particular lock lands the next run. |
-| **On ready** | It waits for the room. |
-
-**"Ready" means both hands up.** A ready slide fires when every player still
-on the case has pressed READY — or when the player at the end of the deck
-presses NEXT. One press is enough; two people pressing at once moves the room
-one slide, not two.
-
-**RUN NEXT in the control room is the override**, for a room where somebody has
-walked off and their partner is stranded. It is not how the night runs.
+21. The interview rooms are shut at the start. They open at the first lock, and
+    a slide says so.
+22. Go to the **request desk**. Pick the person. Submit.
+23. One person per phase. Two in the phase that opens the rooms.
+24. Nobody twice, ever. Once a phase turns, that person is shut and all that is
+    left is a short summary.
+25. In the room, they **type the question in their own words**.
+26. "I can't answer that" is a real answer, not a bug. Tell them to ask about
+    something specific — a date, a document, a name they have seen written
+    down. Vague questions get brushed off.
+27. Asking for a second person in the same phase is refused and costs nothing.
+    The name stays on their menu.
 
 ---
 
-## 5. Locks
+## Files and requests
 
-A lock asks for a word, a phrase or a number. The answer is always somewhere
-the team already has — the app never asks for something they have not been
-given.
-
-- **Tries are limited** and belong to the **room**, not the player. One of
-  them burning guesses costs them both.
-- **One written hint** per lock, released deliberately. Annika has it.
-- Points slide: **10 on the first try, 5 on the last one allowed, 0 if it
-  never opens.** A lock they skip is not a penalty — it is simply zero.
-- Wrong answers cost nothing but a try. There is no lockout and nothing
-  breaks.
+28. A person's file is asked for at the **request desk**, same as an interview.
+29. One file per phase. That is a real choice about whose paper they want.
+30. Asking for the interview does **not** give the file. Asking for the file
+    does **not** give the interview. Two separate things, bought separately.
+31. Everything else at the desk — logs, books, records — is free.
+32. A **no** is a real answer. It costs nothing and usually means the question
+    was worth asking.
 
 ---
 
-## 6. Devices
+## Locks
 
-A phone or a laptop with a password on it.
-
-- The password is **found in the case**, never guessable from nothing.
-- Each device carries **one hint**, written for somebody who has not tried yet.
-- A **second hint appears late** — once a team is within two attempts of the
-  limit — under the first one. They do not have to ask for it and you do not
-  have to give it.
-- **A note inside a phone can be locked on its own.** Opening the handset does
-  not open everything on it. If a team says a note will not open, that is
-  usually correct and it is not yet their turn.
+33. The answer is always in something they already have. Nothing asks for what
+    they have not been given.
+34. Tries belong to the room, not the player. One of them guessing wildly costs
+    them both.
+35. Wrong answers break nothing. No lockout.
+36. Each lock has **one written hint**. Annika has it. Do not invent one.
+37. **10 points on the first try, down to 5 on the last try allowed, 0 if it
+    never opens.**
 
 ---
 
-## 7. Files
+## Phone and laptop
 
-A person's file is **asked for at the request desk**, and a team may pull
-**one per phase**. That is a real choice about whose paper they want.
-
-Asking for somebody's *interview* does **not** hand over their file, and
-reading their file does not get them a room. The two are bought separately:
-
-> **An interview gets you the person.** Their name, their room, their answers.
-> **A file gets you the paper.** The service record, the medical cover sheet,
-> the personnel code.
-
-Other requests — logs, books, records — are **free**, and so are refusals.
-Only personnel files are rationed.
+38. The password is somewhere in the case.
+39. Each one shows **one hint** from the start.
+40. A **second hint** appears on its own once they are within two tries of the
+    limit. They do not have to ask.
+41. A note inside the phone can be locked separately. If a note will not open,
+    that is correct — it opens later.
 
 ---
 
-## 8. Interviews
-
-The part teams most want, and the part most tightly rationed.
-
-- The rooms **do not open at the start.** They open at the first lock, and a
-  slide says so.
-- Every interview is **requested at the desk**. There is no other door.
-- **One person per phase.** Two in the phase that opens the rooms.
-- **Nobody twice, ever.** When a phase turns, that person is shut and what is
-  left is a short summary of what they said.
-- Asking for a second person in the same phase is **refused and costs nothing**
-  — the name stays on their menu and nothing goes on their record.
-- **They type their questions** in their own words. The answer was written in
-  advance; nothing is invented.
-- **"I can't answer that" is a real answer, not a bug.** A question made of
-  common words with nothing specific in it gets a brush-off. Tell them to ask
-  about something they can point at — a date, a document, a name they have
-  seen written down.
-
----
-
-## 9. The request desk
-
-A dropdown of things a team may ask the Agency for. Everything on it was
-written in advance.
-
-- The answer is **yes or no, decided by the author**, not by you and not by
-  Annika on the night.
-- **A refusal is content.** It is a real answer, it costs nothing, and it often
-  tells them the question was worth asking. A team that gets a no has not made
-  a mistake.
-- An answer is **per team**. One of them asking answers it for both.
-- Asking the same thing twice returns what they were told the first time, free.
-
----
-
-## 10. The pinboard
-
-Their own board: notes they write and string between them. Nothing on it is
-scored and nothing on it is read by the app. It survives everything, including
-a restart. Leave them to it.
-
----
-
-## 11. Scoring
+## Scoring
 
 | What | Points |
 | --- | --- |
-| A lock opened | **10** on the first try, sliding to **5** on the last try allowed |
-| A lock never opened | **0** |
-| Something found in a scene | **5** |
-| Naming the right person at the end | **25** |
-| By hand, from the control room | **±5** |
+| Lock opened | 10 first try, sliding to 5 on the last try allowed |
+| Lock never opened | 0 |
+| Something found in a scene | 5 |
+| Naming the right person | 25 |
+| By hand, from the control room | ±5 |
 
-Two things worth knowing when a team argues:
-
-- **Points are computed, not typed.** Nobody can edit what a team earned.
-- **±5 is for what the app cannot see** — sportsmanship, helping another table,
-  or time lost to Wi-Fi or a crash. If a team loses time to a fault of ours,
-  tell Annika; that is what it is for.
-- The accusation's 25 **only counts once the case is settled**, so standings
-  move at the end.
+42. Points are computed. Nobody can edit what a team earned.
+43. ±5 is for what the app cannot see — sportsmanship, helping another table,
+    time lost to Wi-Fi or a crash. Tell Annika if a team loses time to us.
+44. The 25 only lands once the case is settled, so the standings move at the
+    end.
 
 ---
 
-## 12. The end
+## The end
 
-Late on, the case asks for **a name**.
-
-- It is submitted **once**. Both of them should agree before anybody presses
-  it. Make sure they mean it.
-- **The reason matters.** It is read by a person, not scored by the app. A
-  right name with no reasoning is a worse answer than a right name with the
-  motive.
-- Afterwards the case tells them what actually happened. **Let them read it.**
-  That is the payoff for three hours and it should not be interrupted.
-- Then point them at the standings.
+45. The case asks for **a name**.
+46. It is submitted **once**. Both of them should agree before anybody presses
+    it. Make sure they mean it.
+47. The reason box matters. A person reads it, not the app. A right name with
+    no reasoning is a worse answer than a right name with the motive.
+48. The case then tells them what actually happened. **Let them read it.** Do
+    not interrupt. That is the payoff for three hours.
+49. Point them at the standings.
 
 ---
 
-## 13. What you may say, and what you may not
+## When they say it is broken
 
-**You may:**
+| They say | It is not broken |
+| --- | --- |
+| "The terminal is empty." | A slide is unread. Read the slide first. |
+| "There are no interviews." | They open at the first lock. Not yet. |
+| "The person won't answer." | Ask something specific. |
+| "This note won't open." | It opens later. Nothing depends on it. |
+| "The newspaper is too small." | Pinch to zoom, or Ctrl and +. The small print matters. |
+| "Are we allowed to search the internet?" | Yes. In places it is the puzzle. Say so. |
 
-- Tell them to read the waiting slide first.
-- Tell them a thing opens later and nothing depends on it yet.
-- Tell them to ask a person about something specific they have seen written
-  down.
-- Tell them they are allowed to use the internet. They are, and it is the
-  puzzle in places. Teams often assume phones are cheating and sit there not
-  using the one tool that solves it.
-- Tell them to zoom in. The small print matters.
-- Read out an authored hint, **once Annika has given it to you.**
+---
 
-**You may not:**
+## Never
 
-- Say a code, a password, a name, or who is lying.
-- Invent a hint. A wrong one sends a team somewhere that does not exist.
-- Tell them whether a suspicion is right. Not with words, not with a face.
-- Restart a room, or hold the hall, without asking Annika.
+50. Never say a code, a password, a name, or who is lying.
+51. Never invent a hint. A wrong one sends a team somewhere that does not
+    exist.
+52. Never tell them whether a suspicion is right — not with words, not with
+    your face.
+53. Never restart a room or hold the hall without asking Annika.
 
-**Come and get Annika for:** anybody who cannot sign in or cannot see the case;
-two players on separate boards; a team stuck more than ten minutes; anything
-that looks like an error message rather than part of the story; and every
-single question about what the answer is.
+**Get Annika for:** anybody who cannot sign in or cannot see the case; two
+players stuck on separate boards; a team stuck on one lock more than ten
+minutes; anything that looks like an error message instead of the story; and
+every single question about what the answer is.
