@@ -275,6 +275,8 @@ Six yellowed newspaper clippings scatter over the wood—one dated before you we
 
 “I’ve been collecting these since the spring,” Hale says. “Start there.”
 
+[ THE CUTTINGS ARE ON YOUR DESK ]
+
 ## Slide 18 — Not an Address
 
 - **Fires:** lock: The cuttings

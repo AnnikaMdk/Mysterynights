@@ -26,9 +26,9 @@ Annika does the first three. You should be able to see all six done.
 - [ ] Annika is signed in to **`/manager`** on her own laptop, on the
       **CASES IN PLAY** tab. That screen is the control room. Keep it open all
       night.
-- [ ] The **newspaper cuttings** are printed, six per team, in separate
-      envelopes or paperclipped sets. These are handed over by hand, late in
-      the case. Count them before you start; a missing one breaks that lock.
+- [ ] Open **/cuttings** once on your own laptop and check the six
+      newspaper pages load. They are shown on the players' own screens late in
+      the case — nothing is printed and nothing is handed over.
 - [ ] The link is written somewhere everybody can see it — board, projector,
       or a QR code on the tables.
 - [ ] Wi-Fi works at every table, on a phone, not just on your laptop.
@@ -100,13 +100,17 @@ one — the wrong hint sends a team somewhere that does not exist.
 stopped typing. That is the moment to intervene, not when they ask. Most teams
 will not ask.
 
-**Hand over the newspaper cuttings** when their screen reaches the cuttings —
-Hale spreading six clippings on a table. Six sheets, by hand, no explanation.
-Do not tell them what to do with them. They may sit on the floor, spread them
-out and argue; that is the intended behaviour.
+**The cuttings appear on their own screen.** Late in the case Hale spreads
+six clippings on a table, and a **THE CUTTINGS** button appears on their desk.
+It is not there before that slide, so if they cannot see it they have not got
+there yet. Six newspaper pages, and no explanation from you.
 
-**They want to take the cuttings home.** No — you need them for the next team.
-Collect them when that lock opens.
+**They ask whether they are allowed to search the web for them.** Yes. That is
+the puzzle. Say so — teams often assume phones are cheating and sit there not
+using the one tool that solves it.
+
+**They say the pages are too small to read.** Pinch to zoom on a phone, or
+Ctrl and + on a laptop. Tell them the small print matters.
 
 ---
 
@@ -164,7 +168,7 @@ Late on, the case asks them for **a name**. They type who did it and why.
   the app.
 - After they submit, the case tells them what actually happened. Let them read
   it. This is the payoff for three hours and it should not be interrupted.
-- Then: **collect the newspaper cuttings**, and point them at the scoreboard.
+- Then point them at the scoreboard.
 
 ---
 
@@ -178,5 +182,4 @@ Late on, the case asks them for **a name**. They type who did it and why.
   story.
 - Any question about *what the answer is*. Always. Never guess.
 
-**Do not** restart a room, hold the whole hall, or hand over the cuttings early
-without asking her first.
+**Do not** restart a room or hold the whole hall without asking her first.

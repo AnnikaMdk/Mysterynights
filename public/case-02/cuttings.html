@@ -226,11 +226,31 @@
     .page:last-child { break-after: auto; }
   }
   @page { size: A4; margin: 0; }
+
+  /* ----------------------------------------------------------------
+     On a screen.
+
+     This file is served inside the case at /case-02/cuttings.html and
+     read on a laptop or a phone, so the sheets have to fit a viewport
+     they were never sized for: a page is 210mm, about 794px, and a
+     phone is 375. The script at the foot sets `zoom` on each page,
+     which scales the layout box as well as the ink, so the sheets
+     still stack with their margins instead of overlapping.
+
+     It is a progressive nicety. Where `zoom` is not supported the
+     pages are simply full size and the reader scrolls sideways, which
+     is survivable, and at desktop width the factor is 1 and nothing
+     is touched at all. Printing is unaffected either way.
+     ---------------------------------------------------------------- */
+  @media screen {
+    body { background: #14130f; padding-bottom: 24px; }
+    .sheet-note { text-align: center; color: #8a857a; }
+  }
 </style>
 </head>
 <body>
 
-<p class="sheet-note">Six cuttings · A4, 100%, margins none, background graphics on</p>
+<p class="sheet-note">Six cuttings · five of these happened</p>
 
 <!-- ======================================= 1 · EVENING COMPASS === -->
 <section class="page compass">
@@ -619,5 +639,28 @@
   <div class="pencil ringed">162</div>
 </section>
 
+<script>
+/* Fit the A4 sheets to whatever screen is reading them. See the @media
+   screen note in the stylesheet. Never shrinks below a readable floor and
+   never enlarges past full size. */
+(function () {
+  var SHEET = 794; /* 210mm at 96dpi */
+  var pages = document.querySelectorAll(".page");
+
+  function fit() {
+    var room = Math.min(window.innerWidth - 16, SHEET);
+    var scale = Math.max(room / SHEET, 0.34);
+    for (var i = 0; i < pages.length; i++) {
+      pages[i].style.zoom = scale >= 0.999 ? "" : scale;
+    }
+  }
+
+  fit();
+  window.addEventListener("resize", fit);
+  window.addEventListener("beforeprint", function () {
+    for (var i = 0; i < pages.length; i++) pages[i].style.zoom = "";
+  });
+})();
+</script>
 </body>
 </html>

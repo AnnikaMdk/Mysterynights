@@ -58,6 +58,18 @@ export default function CyberDesk({
 
   const loudAccusation = stage === "open" && !filed;
 
+  /**
+   * Hale's cuttings are six whole newspaper pages rather than a dossier, so
+   * they live on their own screen (src/app/cuttings/page.tsx) and are reached
+   * from here. The link is tied to the lock the case releases alongside them:
+   * before that slide there is nothing to read and no reason to hint that
+   * there will be. Matched by title because the cuttings are the one item on
+   * this desk that is a document and a lock at the same time.
+   */
+  const cuttingsReleased = items.some(
+    (i) => i.kind === "lock" && i.data.title === "The cuttings",
+  );
+
   return (
     <main className="crt-screen crt-scanlines relative min-h-screen overflow-x-hidden bg-[var(--th-night)] text-[var(--th-text)]">
       {/* Background ambient radar glow */}
@@ -171,6 +183,14 @@ export default function CyberDesk({
               >
                 REQUEST DESK ›
               </Link>
+              {cuttingsReleased && (
+                <Link
+                  href="/cuttings"
+                  className="rounded border border-[var(--th-brass-lit)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-brass-lit)] transition-all hover:bg-[var(--th-brass-lit)] hover:text-[var(--th-night)]"
+                >
+                  THE CUTTINGS ›
+                </Link>
+              )}
             </div>
           </div>
         </header>

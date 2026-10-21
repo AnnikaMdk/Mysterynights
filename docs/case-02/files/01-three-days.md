@@ -80,7 +80,7 @@ Nothing's changed. Just hold it.
 Quiet night. Good.
 
 06:11 · via 198.51.100.13 · to FACILITIES
-The engineer comes Thursday morning for the gate motor. Panel code is 180372. Change it after he's gone.
+The engineer comes Thursday morning for the gate motor. Panel code is 180372 until then. He resets it on his way out and Facilities will send the new one.
 
 07:30 · via 198.51.100.13 · to DIR-INT
 Your travel's closed off. I've moved your brief to Thursday, 4pm.

@@ -116,7 +116,7 @@ Nothing's changed. Just hold it.
 Quiet night. Good.
 
 06:11 · via 198.51.100.13 · to FACILITIES
-The engineer comes Thursday morning for the gate motor. Panel code is 180372. Change it after he's gone.
+The engineer comes Thursday morning for the gate motor. Panel code is 180372 until then. He resets it on his way out and Facilities will send the new one.
 
 07:30 · via 198.51.100.13 · to DIR-INT
 Your travel's closed off. I've moved your brief to Thursday, 4pm.
@@ -3389,7 +3389,7 @@ values ($t$0c2a0006-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0001-0000-4000-
         $t$190372$t$, false,
         $t$The door opens.$t$,
         $t$Nothing moves.$t$, null,
-        999, 2)
+        10, 2)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, title = excluded.title,
   prompt = excluded.prompt, kind = excluded.kind,
@@ -3621,7 +3621,9 @@ insert into public.locks
    max_attempts, sort_order)
 values ($t$0c2a0006-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$The cuttings$t$,
-        $t$Five of these happened. One did not.
+        $t$The six cuttings are on your desk, under THE CUTTINGS.
+
+Five of them happened. One did not.
 
 The one that did not carries a number. What is it?$t$,
         'text', 3,
@@ -4386,7 +4388,9 @@ values ($t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0001-0000-4000-
 
 Six yellowed newspaper clippings scatter over the wood—one dated before you were born.
 
-“I’ve been collecting these since the spring,” Hale says. “Start there.”$t$,
+“I’ve been collecting these since the spring,” Hale says. “Start there.”
+
+[ THE CUTTINGS ARE ON YOUR DESK ]$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000010$t$::uuid,
         false,
         false,

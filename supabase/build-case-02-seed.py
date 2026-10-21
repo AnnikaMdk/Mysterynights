@@ -239,9 +239,12 @@ LOCKS = [
         # digits, and the notice saying so is in the traffic file they have
         # had since the badge. The note in his phone — "gate 190372" — is the
         # same number, which they only see afterwards.
+        # Ten tries, not unlimited: the traffic file carries the code he used
+        # BEFORE the engineer came, and a team who types that one without
+        # reading the date should pay for it. Ten is enough to recover from.
         "title": "The door",
         "solution": "190372",
-        "max_attempts": 999,
+        "max_attempts": 10,
         "prompt": "Six digits on the keypad beside the door.",
         "success_text": "The door opens.",
     },
@@ -317,7 +320,8 @@ LOCKS = [
         "title": "The cuttings",
         "solution": "162",
         "max_attempts": 3,
-        "prompt": "Five of these happened. One did not.\n\n"
+        "prompt": "The six cuttings are on your desk, under THE CUTTINGS.\n\n"
+                  "Five of them happened. One did not.\n\n"
                   "The one that did not carries a number. What is it?",
         "success_text": "It is not an address.",
     },
@@ -371,8 +375,12 @@ LOCK_SOURCE = {
     "The door": (
         "Page 2 of *Three days of the President*. Thursday 06:34, a "
         "Facilities notice: work order WO-4471-190372 closed at the "
-        "residence, keypad reset, code is the last six of the order.",
-        "Tell them Facilities were at the house that morning."),
+        "residence, keypad reset, code is the last six of the order.\n"
+        "  **The trap:** Wednesday 06:11, the day before, he tells Facilities "
+        "the panel code is `180372` and to change it once the engineer has "
+        "gone. A team reading the messages and not the notices types that one "
+        "and burns a try. Ten tries, so it is a cost and not a wall.",
+        "Ask them which of the two codes is the later one."),
     "Console C-06": (
         "The journal itself. Each OPEN puts a window on top of the stack and "
         "each CLOSE takes the top one off; w11 is what is left on top at the "
@@ -380,10 +388,11 @@ LOCK_SOURCE = {
         "his service number.",
         "Tell them to track what is on top, not what is open."),
     "The cuttings": (
-        "The six printed cuttings. Five survive a search; the sixth (The "
-        "Harbor Ledger, San Pedro) does not exist anywhere, and its date "
-        "falls on a Friday, not the Thursday it prints. The number on it is "
-        "162.",
+        "**THE CUTTINGS** on their own desk — the link appears there with "
+        "this lock and not before. Five of the six survive a search; the "
+        "sixth (The Harbor Ledger, San Pedro) does not exist anywhere, and "
+        "its date falls on a Friday, not the Thursday it prints. The number "
+        "on it is 162. They are allowed to search the web for these.",
         "Ask them which story they cannot find anywhere else."),
     "The cabin": (
         "*Disk activity, C-06*, released by the second granted request. The "

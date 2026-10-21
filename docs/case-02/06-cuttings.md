@@ -23,15 +23,22 @@ as a hoax rather than a prop.
 Hale's pencil is on every one, in the margin. The notes are his filing, not
 hints — they are there so the forgery looks as handled as the rest.
 
-## The prop
+## Where they live
 
-All six are built: `props/cuttings.html`. Open it in a browser and print.
-Everything travels inside that one file — the photographs are embedded, so it
-can be moved or mailed on its own.
+All six are built, in one self-contained file: `public/case-02/cuttings.html`.
+The photographs are embedded, so it can be moved or mailed on its own.
 
-- **Print setup:** A4, scale 100%, margins **none**, and **background graphics
-  on** — without that last one the dark rail on page one and the panels on the
-  others come out as empty white boxes. One cutting per sheet, six sheets.
+**They are shown on screen, not printed.** The case serves them at
+`/cuttings`, which is a header and a way back wrapped around that same file
+(`src/app/cuttings/page.tsx`). The link appears on the desk — THE CUTTINGS —
+only once the case has released the cuttings lock, so nothing hints at them
+beforehand. A script in the file scales each A4 sheet to whatever screen is
+reading it, so a sheet fits a phone as well as a laptop.
+
+- **It still prints**, unchanged, if a night ever wants paper: A4, scale
+  100%, margins **none**, and **background graphics on** — without that last
+  one the dark rail on page one and the panels on the others come out as empty
+  white boxes. One cutting per sheet, six sheets.
 - **Six different designs**, because six different papers thirty years apart
   would not share a template: a modern broadsheet, a trade weekly, a county
   paper with a condensed nameplate, a science review with one accent colour, a
