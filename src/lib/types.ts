@@ -48,6 +48,14 @@ export type Session = {
   /** The case releases its own beats and needs no game manager. */
   auto_run: boolean;
   /**
+   * Whether this room may see the prepared interview questions.
+   *
+   * Off by default: they type what they want to ask and the matcher
+   * answers. The manager turns it on for a team getting nothing out of
+   * somebody. Enforced in the policy, not here — schema-v48.
+   */
+  show_interview_questions: boolean;
+  /**
    * How many times the manager has pressed RUN NEXT. A 'ready' beat fires on
    * the room's hands, or on a banked press for a stuck room — schema-v36.
    */

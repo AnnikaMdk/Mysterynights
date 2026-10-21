@@ -578,6 +578,32 @@ export default function SessionsPanel() {
     load();
   }
 
+  /**
+   * Hand this room the prepared questions, or take them back.
+   *
+   * The rows are withheld by the policy, so flipping this is what lets them
+   * reach the browser at all. Typing never depended on it.
+   */
+  async function toggleQuestions(session: Session, next: boolean) {
+    setRows((prev) =>
+      prev.map((r) =>
+        r.session.id === session.id
+          ? { ...r, session: { ...r.session, show_interview_questions: next } }
+          : r,
+      ),
+    );
+
+    const { error } = await supabase
+      .from("sessions")
+      .update({ show_interview_questions: next })
+      .eq("id", session.id);
+
+    if (error) {
+      setError(error.message);
+      load();
+    }
+  }
+
   async function runNextBeat(session: Session) {
     const { data, error } = await supabase.rpc("release_next_beat", {
       p_session_id: session.id,
@@ -1043,6 +1069,38 @@ export default function SessionsPanel() {
                       <span
                         className={`block h-4 w-4 rounded-full transition-transform ${
                           session.auto_run
+                            ? "translate-x-[1.6rem] bg-[var(--th-ok-lit)]"
+                            : "translate-x-1 bg-[var(--th-mute)]"
+                        }`}
+                      />
+                    </button>
+                  </label>
+
+                  {/* Handing a stuck team the prepared questions. Off for
+                      everybody until somebody is getting nowhere. */}
+                  <label className="flex items-center gap-2 border border-[var(--th-panel-dark)] px-2.5 py-1.5">
+                    <span className="typewriter text-[9px] leading-tight tracking-[0.14em] text-[var(--th-mute-warm)]">
+                      SHOW
+                      <br />
+                      QUESTIONS
+                    </span>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={session.show_interview_questions}
+                      aria-label={`${session.show_interview_questions ? "Take back" : "Hand over"} the prepared questions for ${session.name}`}
+                      onClick={() =>
+                        toggleQuestions(session, !session.show_interview_questions)
+                      }
+                      className={`h-6 w-12 shrink-0 rounded-full border transition ${
+                        session.show_interview_questions
+                          ? "border-[var(--th-ok)] bg-[var(--th-ok)]/30"
+                          : "border-[var(--th-panel)] bg-black/40"
+                      }`}
+                    >
+                      <span
+                        className={`block h-4 w-4 rounded-full transition-transform ${
+                          session.show_interview_questions
                             ? "translate-x-[1.6rem] bg-[var(--th-ok-lit)]"
                             : "translate-x-1 bg-[var(--th-mute)]"
                         }`}

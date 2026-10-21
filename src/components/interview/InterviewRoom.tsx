@@ -559,11 +559,12 @@ export default function InterviewRoom({
             {questions.length === 0 ? (
               <div className="rounded border border-[var(--th-line)] bg-[var(--th-surface)] p-5 text-left text-xs">
                 <p className="font-bold text-[var(--th-text-bright)]">
-                  NO LINES OF QUESTIONING AUTHORISED
+                  NO PREPARED LINES
                 </p>
                 <p className="mt-2 leading-relaxed text-[var(--th-text-dim)]">
-                  No interrogation questions have been released for {person.title} yet. Additional lines
-                  unlock as evidence and locks are cracked at the desk.
+                  Nothing has been written out for you. Put your own questions
+                  to {person.title} in the box, in your own words. They will
+                  answer what they are willing to answer and no more.
                 </p>
               </div>
             ) : (
