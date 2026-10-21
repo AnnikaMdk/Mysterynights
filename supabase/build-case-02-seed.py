@@ -974,8 +974,15 @@ def write_answer_key(slides, requests) -> None:
     w("### The phone")
     w("")
     w("- **Code:** `0361` (5 tries). His date of birth, on the licence in "
-      "the wallet, which the same slide hands over.")
+      "the wallet, which the same slide hands over: `DOB 03/02/1961`. It is "
+      "the month and the year — the first field and the last — with the day "
+      "dropped.")
     w("- **Hint shown:** Four digits.")
+    w("- **What they will try first:** `0302`, `0203`, `1961`. Nothing tells "
+      "them to drop the day, so most teams spend two or three of their five "
+      "goes before they get there. Watch for a team at two left.")
+    w("- **The nudge:** *\"A Californian licence puts the month first. Read "
+      "the first part and the last part.\"*")
     w("- The notes app is the third icon.")
     w("")
     w("### The locked note in the phone")

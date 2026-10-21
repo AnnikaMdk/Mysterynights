@@ -92,6 +92,11 @@ document, a name they have seen written down. Vague questions get refused.
 much later in the case and nothing depends on it. Tell them to come back to
 it. Guessing costs them nothing.
 
+**The phone will not open.** It takes four digits and they get five goes.
+The number is on something they already have. Do not say which thing — but do
+watch this one: most teams waste two or three guesses here, and Annika has the
+line to give them when they are down to two.
+
 **They are stuck on a lock for more than ten minutes.** Come and get Annika.
 Each lock has one authored nudge; she will give you the line. Do not improvise
 one — the wrong hint sends a team somewhere that does not exist.
