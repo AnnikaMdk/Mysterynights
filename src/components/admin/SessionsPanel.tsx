@@ -542,6 +542,42 @@ export default function SessionsPanel() {
    * A press that lands before the room has reached a waiting slide is banked,
    * not lost, and the next one to come up claims it.
    */
+  /**
+   * Let a room past a lock they cannot open.
+   *
+   * The team earns this away from the screen — a spin of the wheel, a speed
+   * round, whatever the night is running — and this is where it is paid out.
+   * The lock is marked solved for everybody in the room so the slide waiting
+   * on it fires, and marked passed so it scores nothing: they get the story,
+   * not the points. See supabase/schema-v46.sql.
+   */
+  async function passLock(session: Session, lockId: string, lockTitle: string) {
+    if (
+      !window.confirm(
+        `Let this room past "${lockTitle}" without opening it?\n\n` +
+          "The slide waiting on it will fire. The lock scores nothing.",
+      )
+    )
+      return;
+
+    const { data, error } = await supabase.rpc("pass_lock", {
+      p_session_id: session.id,
+      p_lock_id: lockId,
+    });
+
+    if (error) {
+      setError(error.message);
+      return;
+    }
+
+    setNote(
+      (data as number) > 0
+        ? `Let them past "${lockTitle}". The next slide is on their desk.`
+        : `Let them past "${lockTitle}". No slide was waiting on it.`,
+    );
+    load();
+  }
+
   async function runNextBeat(session: Session) {
     const { data, error } = await supabase.rpc("release_next_beat", {
       p_session_id: session.id,
@@ -1439,9 +1475,32 @@ export default function SessionsPanel() {
                       <ul className="mt-2 grid gap-2">
                         {relevantLocks.map((l) => (
                           <li key={l.id} className="border border-[var(--th-panel-dark)] p-3">
-                            <p className="typewriter text-[11px] tracking-[0.08em] text-[var(--th-brass-lit)]">
-                              {l.title}
-                            </p>
+                            <div className="flex flex-wrap items-baseline justify-between gap-2">
+                              <p className="typewriter text-[11px] tracking-[0.08em] text-[var(--th-brass-lit)]">
+                                {l.title}
+                              </p>
+                              {/* Paid out after they have earned it in the
+                                  room. Only offered once somebody is
+                                  actually out of goes. */}
+                              {members.some((m) => {
+                                const g = lockProgress[key(m.id, l.id)];
+                                if (g?.solved) return false;
+                                const left =
+                                  l.max_attempts +
+                                  (g?.extra_attempts ?? 0) -
+                                  (g?.attempts_used ?? 0);
+                                return left <= 0;
+                              }) && (
+                                <button
+                                  type="button"
+                                  onClick={() => passLock(session, l.id, l.title)}
+                                  title="Let the whole room past this lock. The slide waiting on it fires and the lock scores nothing."
+                                  className="typewriter text-[9px] tracking-[0.12em] text-[var(--th-err)] underline hover:text-[var(--th-danger)]"
+                                >
+                                  LET THEM PAST
+                                </button>
+                              )}
+                            </div>
                             <ul className="mt-2 flex flex-wrap gap-2">
                               {members.map((m) => {
                                 const g = lockProgress[key(m.id, l.id)];

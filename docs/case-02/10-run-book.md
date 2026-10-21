@@ -101,6 +101,11 @@ line to give them when they are down to two.
 Each lock has one authored nudge; she will give you the line. Do not improvise
 one — the wrong hint sends a team somewhere that does not exist.
 
+**They have run out of tries.** They can earn their way past it, in the room,
+without being told the answer — see `11-rescue-games.md`, and read that page
+before the night starts. A team out of goes on a story lock is stopped dead,
+not merely behind, so this is the one thing worth knowing cold.
+
 **They are stuck and sinking.** Watch for a table that has gone quiet and
 stopped typing. That is the moment to intervene, not when they ask. Most teams
 will not ask.
