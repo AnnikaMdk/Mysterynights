@@ -20,6 +20,8 @@ by Friday night he knew somebody had been at his desk.
 
 COLE, Ethan Marsh. Director of Cyber Operations.
 
+Operational name: HALFLIGHT.
+
 Personnel code 173.
 
 Eight years in the job. Assigned workstation: C-06.

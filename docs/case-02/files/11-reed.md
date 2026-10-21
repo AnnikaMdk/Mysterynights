@@ -17,6 +17,8 @@ Page 2 carries the date that opens his medical record.
 
 REED, Marcus James. Director of Tactical Operations.
 
+Operational name: NORTHWIND.
+
 Personnel code 162.
 
 Nine years running the Agency's strike teams. Fourteen years in the military

@@ -18,6 +18,8 @@ says "would have".
 
 CARTER, Daniel Reid. Director of International Affairs.
 
+Operational name: BLUEPOINT.
+
 Personnel code 149.
 
 Eleven years in the job. Runs the Agency's liaison channels overseas,

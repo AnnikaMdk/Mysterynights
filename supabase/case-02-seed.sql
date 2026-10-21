@@ -210,22 +210,24 @@ insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000000102$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000001$t$::uuid, 2,
         $t$Notices and fax$t$,
         $t$TUE 08 DEC · 16:58 · FAX · TRAVEL OFFICE · via 198.51.100.13
-Travel closed for D. CARTER (DIR-INT). 1–8 Dec, Veskara, liaison, unscheduled. Returned through IAD, 17:05.
+TVL CLOSED — D. CARTER (DIR-INT) [BLUEPOINT]. 1–8 DEC. VESKARA. LIAISON, UNSCHED. RTN IAD 17:05. 10-4.
 
 TUE 08 DEC · 22:51 · NOTICE · NETWORK OPERATIONS · via 198.51.100.12
-Relay 14 goes down for maintenance tonight, 23:00 to 23:45. Traffic should fail over on its own.
+RELAY 14 10-7 (OUT OF SERVICE) 2300–2345 MAINT. FAILOVER AUTO. NFA (no further action).
 
 WED 09 DEC · 08:40 · CABLE · EASTERN DESK · via 198.51.100.13
-Two divisions still holding at the line. Nothing has changed since Friday.
+TWO DIV HOLDING AT LINE. NC (no change) SINCE FRI. 10-4.
 
 THU 10 DEC · 06:20 · FAX · TACTICAL OPERATIONS · via 198.51.100.12
-Tasking TAC-1210-03 is live, raised on liaison information from International Affairs. Director Reed has it. For your information only.
+TASKING TAC-1210-03 10-8 (IN SERVICE). RAISED ON LIAISON INFO EX INTERNATIONAL AFFAIRS (DIR-INT). DIR REED [NORTHWIND] HAS IT. FYI ONLY.
 
 THU 10 DEC · 06:34 · NOTICE · FACILITIES · via 198.51.100.13
-Work order WO-4471-190372 closed at the residence. Keypad reset by the engineer on site. As always, the new code is the last six digits of the order.
+10-23 (ON SCENE) AT RES-1. W/O WO-4471-190372 CLOSED. KEYPAD RST BY ENGR O/S.
+
+As always, the new code is the last six digits of the order.
 
 THU 10 DEC · 12:00 · NOTICE · FACILITIES · via 198.51.100.14
-Residence detail drops to reduced cover from 22:00 Thursday until 04:00 Friday, as circulated.$t$)
+RES-1 DETAIL TO REDUCED COVER 2200 THU — 0400 FRI, AS CIRC. CODE 4 (no assistance required).$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -429,6 +431,8 @@ insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000000401$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000004$t$::uuid, 1,
         $t$Service record$t$,
         $t$MORGAN, Victoria Anne. Head of Operations.
+
+Operational name: MERIDIAN.
 
 Personnel code 118.
 
@@ -797,6 +801,8 @@ values ($t$0c2a0003-0000-4000-8000-000000000501$t$::uuid, $t$0c2a0002-0000-4000-
         $t$Service record$t$,
         $t$REED, Marcus James. Director of Tactical Operations.
 
+Operational name: NORTHWIND.
+
 Personnel code 162.
 
 Nine years running the Agency's strike teams. Fourteen years in the military
@@ -1161,6 +1167,8 @@ insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000000601$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000006$t$::uuid, 1,
         $t$Service record$t$,
         $t$CARTER, Daniel Reid. Director of International Affairs.
+
+Operational name: BLUEPOINT.
 
 Personnel code 149.
 
@@ -1535,6 +1543,8 @@ insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000000701$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 1,
         $t$Service record$t$,
         $t$COLE, Ethan Marsh. Director of Cyber Operations.
+
+Operational name: HALFLIGHT.
 
 Personnel code 173.
 
@@ -1927,6 +1937,8 @@ insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000000801$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000008$t$::uuid, 1,
         $t$Service record$t$,
         $t$BLAKE, Adrian. Head of Home Security.
+
+Operational name: KEYSTONE.
 
 Personnel code 205.
 

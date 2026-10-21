@@ -18,6 +18,8 @@ around him every time. That dodge is his tell, and it isn't guilt.
 
 BLAKE, Adrian. Head of Home Security.
 
+Operational name: KEYSTONE.
+
 Personnel code 205.
 
 Joined the Agency in 2003.

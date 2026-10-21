@@ -17,6 +17,8 @@ Veskara is.
 
 MORGAN, Victoria Anne. Head of Operations.
 
+Operational name: MERIDIAN.
+
 Personnel code 118.
 
 Twenty-six years in the Agency. Nine of them running Operations.
