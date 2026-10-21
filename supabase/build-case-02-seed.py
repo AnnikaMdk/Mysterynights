@@ -595,13 +595,26 @@ CALLS = [
 # the one he gives Facilities in his own traffic, so a team can prove the
 # habit before spending an attempt on the laptop.
 NOTES = [
-    # ⟨OPEN: the locked note. The mechanism is built and the key is
-    # HS-40117 — Blake's service number, which a team only has once they have
-    # opened Console C-06 two arcs later. Both the title and the contents are
-    # the author's to write.⟩
-    ("the thing I keep meaning to write down",
-     "⟨OPEN: contents of the locked note⟩",
-     None, "HS-40117", "Six characters and two digits. You have not met it yet."),
+    # Keyed on HS-40117 — Blake's service number, which is also the answer to
+    # his medical record. A team has it from Cole's notes on Console C-06, two
+    # arcs after they pick the phone up, so this is a lock they come back to.
+    #
+    # Nothing depends on it. What it pays out is the WHY: the succession, in
+    # Hale's own shorthand, written the week he died. A team who never opens it
+    # can still name Carter; a team who does can say what he was covering.
+    # It does not name the shooter, the rifle or the night.
+    ("the letter",
+     "the letter\n\n"
+     "in the safe at the office, not here. do not leave it to a lawyer\n\n"
+     "tell Adrian first. he should hear it from me and not from a list\n"
+     "with his name suddenly on it\n\n"
+     "twenty-one years of keeping him off every page, and the keeping is\n"
+     "the part he will not forgive me for\n\n"
+     "Samuel says put it in writing while there is still somebody to\n"
+     "argue with about it\n\n"
+     "if the four hear it before he does they will each make it about\n"
+     "themselves",
+     None, "HS-40117", "Two letters and five digits. Somebody's service number."),
     ("never the day itself",
      "never the day itself\n\n"
      "gate      190372\n"
@@ -947,14 +960,36 @@ def write_answer_key(slides, requests) -> None:
         w(f"- **If they are stuck:** {nudge}")
         w("")
 
-    w("## The laptop")
+    w("## The two devices in the house")
+    w("")
+    w("### The phone")
+    w("")
+    w("- **Code:** `0361` (5 tries). His date of birth, on the licence in "
+      "the wallet, which the same slide hands over.")
+    w("- **Hint shown:** Four digits.")
+    w("- The notes app is the third icon.")
+    w("")
+    w("### The locked note in the phone")
+    w("")
+    w("- **Key:** `HS-40117`. Blake's service number, the same answer as "
+      "Blake's medical record, so they can only open it once they have had "
+      "the Console C-06 reward — two arcs after they pick the phone up.")
+    w("- **Hint shown:** Two letters and five digits. Somebody's service "
+      "number.")
+    w("- **Tries:** unlimited. Guessing costs them nothing.")
+    w("- **Nothing depends on it.** It pays out the motive in Hale's own "
+      "words — the chair was never going to be one of the four — and names "
+      "nobody as the shooter. A team who never opens it can still win.")
+    w("- They will see it locked in arc three and ask what it is. The honest "
+      "answer is that they cannot open it yet and should come back.")
+    w("")
+    w("### The laptop")
     w("")
     w("- **Password:** `131184` (5 tries). Blake's birthday, 13.11.84.")
     w("- **First hint, always shown:** Six digits. He wrote his down.")
     w("- **Second hint, from the fourth try:** it is in the phone twice — "
       "written down in the notes (`AB 131184`) and typed out in Blake's "
       "birthday message.")
-    w("- The phone is not locked. The notes app is the third icon.")
     w("")
 
     w("## The request desk")
@@ -971,17 +1006,21 @@ def write_answer_key(slides, requests) -> None:
         if r["after"]:
             when.append(f"after *{r['after']}*")
         if r["interview"]:
-            when.append(f"once **{r['interview']}**'s file is pulled")
+            when.append(f"spends the arc's interview on **{r['interview']}**")
         w(f"| {r['label']} | {'granted' if r['granted'] else 'refused'} | "
           f"{', '.join(when) or 'from the start'} |")
     w("")
 
     w("## Rules a team will run into")
     w("")
-    w("- **A file comes before a person.** An interview only joins the menu "
-      "once that person's personnel file has been requested.")
+    w("- **No interviews before slide 11.** The rooms are not on the menu "
+      "until that slide releases them, and the slide says so on screen. "
+      "Arcs one to three are the case on paper.")
     w("- **One interview per arc**, two in the arc slide 11 opens. Nobody "
       "twice, ever — somebody used earlier stays on the roster as notes.")
+    w("- **One personnel file per arc**, from slide 7. A file and an "
+      "interview are rationed separately, so pulling a file does not cost "
+      "them a room.")
     w("- **A refused interview is not recorded.** They keep the name and can "
       "ask again in the next arc.")
     w("- **The slides hold the desk.** While a slide they have not read is "

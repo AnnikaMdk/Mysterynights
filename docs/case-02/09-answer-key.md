@@ -78,12 +78,27 @@ For the person running the room. Everything a team can be stuck on, what the ans
 - **Answer lives in:** *Disk activity, C-06*, released by the second granted request. The sedative took hold about 21:30 (the medical record says so), and everything after that was somebody else at his desk — including four property lookups. Three are decoys; the fourth is in the name HALE.
 - **If they are stuck:** Ask them what time Cole stopped being the person at that keyboard.
 
-## The laptop
+## The two devices in the house
+
+### The phone
+
+- **Code:** `0361` (5 tries). His date of birth, on the licence in the wallet, which the same slide hands over.
+- **Hint shown:** Four digits.
+- The notes app is the third icon.
+
+### The locked note in the phone
+
+- **Key:** `HS-40117`. Blake's service number, the same answer as Blake's medical record, so they can only open it once they have had the Console C-06 reward — two arcs after they pick the phone up.
+- **Hint shown:** Two letters and five digits. Somebody's service number.
+- **Tries:** unlimited. Guessing costs them nothing.
+- **Nothing depends on it.** It pays out the motive in Hale's own words — the chair was never going to be one of the four — and names nobody as the shooter. A team who never opens it can still win.
+- They will see it locked in arc three and ask what it is. The honest answer is that they cannot open it yet and should come back.
+
+### The laptop
 
 - **Password:** `131184` (5 tries). Blake's birthday, 13.11.84.
 - **First hint, always shown:** Six digits. He wrote his down.
 - **Second hint, from the fourth try:** it is in the phone twice — written down in the notes (`AB 131184`) and typed out in Blake's birthday message.
-- The phone is not locked. The notes app is the third icon.
 
 ## The request desk
 
@@ -108,19 +123,20 @@ Granted and refused are both written in advance. A refusal costs them nothing an
 | Request the personnel file on Naomi Ward | granted | after slide 7 |
 | Request the personnel file on Ravi Menon | granted | after slide 7 |
 | Request the personnel file on Hector Ruiz | granted | after slide 7 |
-| Request an interview with Head of Operations Morgan | granted | after slide 11, once **Morgan, Victoria**'s file is pulled |
-| Request an interview with Director Reed | granted | after slide 11, once **Reed, Marcus**'s file is pulled |
-| Request an interview with Director Carter | granted | after slide 11, once **Carter, Daniel**'s file is pulled |
-| Request an interview with Director Cole | granted | after slide 11, once **Cole, Ethan**'s file is pulled |
-| Request an interview with Adrian Blake | granted | after slide 11, once **Blake, Adrian**'s file is pulled |
-| Request an interview with the forensic examiner | granted | after slide 11, once **Ward, Naomi**'s file is pulled |
-| Request an interview with the chief scientist, IT | granted | after slide 11, once **Menon, Ravi**'s file is pulled |
-| Request an interview with the armory sergeant | granted | after slide 11, once **Ruiz, Hector**'s file is pulled |
+| Request an interview with Head of Operations Morgan | granted | after slide 11, spends the arc's interview on **Morgan, Victoria** |
+| Request an interview with Director Reed | granted | after slide 11, spends the arc's interview on **Reed, Marcus** |
+| Request an interview with Director Carter | granted | after slide 11, spends the arc's interview on **Carter, Daniel** |
+| Request an interview with Director Cole | granted | after slide 11, spends the arc's interview on **Cole, Ethan** |
+| Request an interview with Adrian Blake | granted | after slide 11, spends the arc's interview on **Blake, Adrian** |
+| Request an interview with the forensic examiner | granted | after slide 11, spends the arc's interview on **Ward, Naomi** |
+| Request an interview with the chief scientist, IT | granted | after slide 11, spends the arc's interview on **Menon, Ravi** |
+| Request an interview with the armory sergeant | granted | after slide 11, spends the arc's interview on **Ruiz, Hector** |
 
 ## Rules a team will run into
 
-- **A file comes before a person.** An interview only joins the menu once that person's personnel file has been requested.
+- **No interviews before slide 11.** The rooms are not on the menu until that slide releases them, and the slide says so on screen. Arcs one to three are the case on paper.
 - **One interview per arc**, two in the arc slide 11 opens. Nobody twice, ever — somebody used earlier stays on the roster as notes.
+- **One personnel file per arc**, from slide 7. A file and an interview are rationed separately, so pulling a file does not cost them a room.
 - **A refused interview is not recorded.** They keep the name and can ask again in the next arc.
 - **The slides hold the desk.** While a slide they have not read is waiting, the terminal shows nothing. They read first.
 - **A solved lock usually fires a slide.** The lock screen tells them to go and read it.

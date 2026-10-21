@@ -3754,8 +3754,22 @@ insert into public.device_messages (thread_id, is_them, body, sent_label, sort_o
 values ($t$0c2a0009-0000-4000-8000-000000000007$t$::uuid, false, $t$Thursday works fine.$t$, $t$Mon 11:30$t$, 2);
 insert into public.device_notes
   (device_id, title, body, edited_label, sort_order, password, lock_hint)
-values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$the thing I keep meaning to write down$t$, $t$⟨OPEN: contents of the locked note⟩$t$, null, 1,
-        $t$HS-40117$t$, $t$Six characters and two digits. You have not met it yet.$t$);
+values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$the letter$t$, $t$the letter
+
+in the safe at the office, not here. do not leave it to a lawyer
+
+tell Adrian first. he should hear it from me and not from a list
+with his name suddenly on it
+
+twenty-one years of keeping him off every page, and the keeping is
+the part he will not forgive me for
+
+Samuel says put it in writing while there is still somebody to
+argue with about it
+
+if the four hear it before he does they will each make it about
+themselves$t$, null, 1,
+        $t$HS-40117$t$, $t$Two letters and five digits. Somebody's service number.$t$);
 insert into public.device_notes
   (device_id, title, body, edited_label, sort_order, password, lock_hint)
 values ($t$0c2a0008-0000-4000-8000-000000000001$t$::uuid, $t$never the day itself$t$, $t$never the day itself
