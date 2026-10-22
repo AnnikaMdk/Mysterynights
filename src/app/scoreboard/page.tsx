@@ -120,8 +120,18 @@ export default function ScoreboardPage() {
                     )}
                   </span>
                   {/* How they got there, in the roughest terms. Never which
-                      lock, which scene, or who said what. */}
+                      lock, which scene, or who said what.
+
+                      The code is on this room's own line and nobody else's.
+                      A join code is not a label, it is the way into a board:
+                      printing all of them here would let any player walk into
+                      any other team's case. */}
                   <span className="typewriter mt-0.5 block text-[12px] tracking-[0.1em] text-[var(--th-mute)]">
+                    {r.is_mine && session?.join_code && (
+                      <span className="text-[var(--th-mark)]">
+                        CODE {session.join_code} ·{" "}
+                      </span>
+                    )}
                     {r.locks_opened} OPENED · {r.scenes_found} FOUND
                     {r.named_right > 0 && ` · ${r.named_right} NAMED THEM`}
                   </span>
