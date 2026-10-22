@@ -13,6 +13,15 @@ export default function StorylinesPage() {
   const router = useRouter();
   const { settings } = useSettings();
   const { player, session, loading: sessionLoading, refreshPlayer } = useSession();
+  /**
+   * What this pair are calling themselves.
+   *
+   * Asked here because here is the only moment it can be asked: a room
+   * is named once, as it is made, and the badge a player signed carries
+   * one person's name while a room holds two. Blank is allowed and falls
+   * back to the badge, so nobody is held at a text box.
+   */
+  const [teamName, setTeamName] = useState("");
 
   const [storylines, setStorylines] = useState<Storyline[]>([]);
   const [loading, setLoading] = useState(true);
@@ -54,11 +63,13 @@ export default function StorylinesPage() {
 
     const { error } = await supabase.rpc("start_session", {
       p_storyline_id: storyline.id,
-      // Named for whoever opened it, not for the case. Thirty rooms all
-      // called Falling Star is thirty identical lines on the standings and
-      // thirty identical cards in the control room, and no way to say which
-      // one is the table by the window.
-      p_name: player?.name ? `${player.name}'s room` : storyline.title,
+      // What they called themselves, or failing that whoever opened it.
+      // Never the case title: thirty rooms all called Falling Star is thirty
+      // identical lines on the standings and thirty identical cards in the
+      // control room, and no way to say which one is the table by the window.
+      p_name:
+        teamName.trim() ||
+        (player?.name ? `${player.name}'s room` : storyline.title),
       p_auto_run: true,
     });
 
@@ -355,7 +366,29 @@ export default function StorylinesPage() {
                   "This opens a fresh board and gives you a code to share with\nthe others. Once you're on a case you can't switch — only the\ngame manager can move you."
                 }
               </p>
-              <p className="typewriter mt-3 border-t border-[var(--th-label)]/40 pt-3 text-[12px] leading-relaxed tracking-[0.12em] text-[var(--th-label)]">
+              <div className="mt-4 border-t border-[var(--th-label)]/40 pt-4">
+                <label
+                  htmlFor="team"
+                  className="typewriter block text-[12px] tracking-[0.12em] text-[var(--th-label)]"
+                >
+                  WHAT ARE THE TWO OF YOU CALLED?
+                </label>
+                <input
+                  id="team"
+                  value={teamName}
+                  onChange={(e) => setTeamName(e.target.value)}
+                  maxLength={32}
+                  autoComplete="off"
+                  placeholder={player?.name ? `${player.name}'s room` : "Your team"}
+                  className="typewriter mt-1 w-full border-0 border-b-2 border-dashed border-[var(--th-label)]/70 bg-transparent pb-1 text-lg text-[var(--th-ink)] placeholder:text-[var(--th-label)]/50 focus:border-[var(--th-mark)] focus:outline-none"
+                />
+                <p className="dossier-body mt-2 text-[13px]">
+                  This is the name the standings will show. Leave it as it is
+                  if you would rather not choose one.
+                </p>
+              </div>
+
+              <p className="typewriter mt-4 border-t border-[var(--th-label)]/40 pt-3 text-[12px] leading-relaxed tracking-[0.12em] text-[var(--th-label)]">
                 THE CASE DOES ITSELF — THE FILES COME TO YOU AS YOU PROCEED,
                 AND NONE OF IT IS SCHEDULED.
               </p>
@@ -370,7 +403,10 @@ export default function StorylinesPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setChosen(null)}
+                  onClick={() => {
+                    setChosen(null);
+                    setTeamName("");
+                  }}
                   disabled={busy}
                   className="typewriter text-[13px] tracking-[0.1em] text-[var(--th-label)] underline underline-offset-4"
                 >
