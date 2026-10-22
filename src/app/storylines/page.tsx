@@ -54,7 +54,11 @@ export default function StorylinesPage() {
 
     const { error } = await supabase.rpc("start_session", {
       p_storyline_id: storyline.id,
-      p_name: storyline.title,
+      // Named for whoever opened it, not for the case. Thirty rooms all
+      // called Falling Star is thirty identical lines on the standings and
+      // thirty identical cards in the control room, and no way to say which
+      // one is the table by the window.
+      p_name: player?.name ? `${player.name}'s room` : storyline.title,
       p_auto_run: true,
     });
 

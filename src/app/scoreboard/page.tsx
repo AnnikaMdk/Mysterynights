@@ -146,9 +146,11 @@ export default function ScoreboardPage() {
         )}
 
         <p className="typewriter mt-8 text-center text-[12px] leading-relaxed tracking-[0.1em] text-[var(--th-mute)]">
-          A LOCK OPENED IS 10 · SOMETHING FOUND IN A SCENE IS 5
+          A LOCK IS 10 ON THE FIRST TRY, DOWN TO 5 ON THE LAST · 0 IF IT
+          NEVER OPENS
           <br />
-          NAMING THEM IS 25, AND ONLY COUNTS ONCE THE CASE IS SETTLED
+          SOMETHING FOUND IN A SCENE IS 5 · NAMING THEM IS 25, AND ONLY
+          COUNTS ONCE THE CASE IS SETTLED
         </p>
 
         {!session && !busy && (
