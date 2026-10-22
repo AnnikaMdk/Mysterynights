@@ -4248,11 +4248,11 @@ The four heads have been pulled out of their work. They are in the building and 
 
 Nobody is brought to you. You ask for them, and the desk decides.
 
-[ YOU MAY NOW REQUEST AN INTERVIEW. TWO, AT THIS STAGE ]$t$,
+[ YOU MAY NOW REQUEST INTERVIEWS. FOUR, AT THIS STAGE ]$t$,
         'ready', null, null,
         false,
         true,
-        2)
+        4)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
   title = excluded.title, narration = excluded.narration,
@@ -4430,7 +4430,7 @@ It isn't an address. It's a code.$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid,
         false,
         true,
-        1)
+        2)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
   title = excluded.title, narration = excluded.narration,
@@ -4937,7 +4937,8 @@ last thing they read before the room.
 
 Three rules the mechanism enforces, so none of these have to say it:
 
-- One person per arc, and the arc that opens with slide 11 is worth two.
+- Four people in the arc that opens with slide 11, and two in the arc that
+  opens with slide 18. Six of the eight, so two are always out of reach.
 - Nobody twice. A person used in an earlier arc stays on the roster as a page
   of notes.
 - A team with nothing left is told so and keeps the name on their menu. It is

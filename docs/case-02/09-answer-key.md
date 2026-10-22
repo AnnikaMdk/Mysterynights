@@ -138,7 +138,7 @@ Granted and refused are both written in advance. A refusal costs them nothing an
 ## Rules a team will run into
 
 - **No interviews before slide 11.** The rooms are not on the menu until that slide releases them, and the slide says so on screen. Arcs one to three are the case on paper.
-- **One interview per arc**, two in the arc slide 11 opens. Nobody twice, ever — somebody used earlier stays on the roster as notes.
+- **Four interviews in the arc slide 11 opens**, two in the arc slide 18 opens. Six of the eight people. Nobody twice, ever — somebody used earlier stays on the roster as notes.
 - **One personnel file per arc**, from slide 7. A file and an interview are rationed separately, so pulling a file does not cost them a room.
 - **A refused interview is not recorded.** They keep the name and can ask again in the next arc.
 - **The slides hold the desk.** While a slide they have not read is waiting, the terminal shows nothing. They read first.

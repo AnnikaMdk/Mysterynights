@@ -174,7 +174,7 @@ Go through all of it before you leave. Nothing in this room leaves it, and you a
 
 - **Fires:** ready
 - **Turns the round:** yes
-- **Interviews:** 2
+- **Interviews:** 4
 - **Status:** draft
 
 ---
@@ -185,7 +185,7 @@ The four heads have been pulled out of their work. They are in the building and 
 
 Nobody is brought to you. You ask for them, and the desk decides.
 
-[ YOU MAY NOW REQUEST AN INTERVIEW. TWO, AT THIS STAGE ]
+[ YOU MAY NOW REQUEST INTERVIEWS. FOUR, AT THIS STAGE ]
 
 ## Slide 12 — What was left on the console
 
@@ -281,7 +281,7 @@ Six yellowed newspaper clippings scatter over the wood—one dated before you we
 
 - **Fires:** lock: The cuttings
 - **Turns the round:** yes
-- **Interviews:** 1
+- **Interviews:** 2
 - **Status:** approved
 
 ---

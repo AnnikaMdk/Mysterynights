@@ -1032,7 +1032,7 @@ def write_answer_key(slides, requests) -> None:
     w("- **No interviews before slide 11.** The rooms are not on the menu "
       "until that slide releases them, and the slide says so on screen. "
       "Arcs one to three are the case on paper.")
-    w("- **One interview per arc**, two in the arc slide 11 opens. Nobody "
+    w("- **Four interviews in the arc slide 11 opens**, two in the arc slide 18 opens. Six of the eight people. Nobody "
       "twice, ever — somebody used earlier stays on the roster as notes.")
     w("- **One personnel file per arc**, from slide 7. A file and an "
       "interview are rationed separately, so pulling a file does not cost "

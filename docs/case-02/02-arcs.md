@@ -2,7 +2,7 @@
 
 The spine of the night, as the author laid it out. An **arc** is a run of
 slides, not a slide. It matters mechanically for one reason: a team questions
-one person per arc (two, in arc 4), so the slide that closes an arc is the one
+four people in arc 4 and two in arc 7, so the slide that closes an arc is the one
 marked `- **Turns the round:** yes` in `08-slide-story.md`.
 
 Nothing here is the deck. This is the order of events the deck has to deliver.
@@ -53,7 +53,7 @@ gives on the third try" and opens it for them.
 
 **Built:** slides 11–13 and the roster.
 **Needs:** interviews granted per arc rather than per case, so arc 4 can be
-worth two.
+worth four.
 
 ## Arc 5 — The files, and the request
 

@@ -336,7 +336,8 @@ last thing they read before the room.
 
 Three rules the mechanism enforces, so none of these have to say it:
 
-- One person per arc, and the arc that opens with slide 11 is worth two.
+- Four people in the arc that opens with slide 11, and two in the arc that
+  opens with slide 18. Six of the eight, so two are always out of reach.
 - Nobody twice. A person used in an earlier arc stays on the roster as a page
   of notes.
 - A team with nothing left is told so and keeps the name on their menu. It is
