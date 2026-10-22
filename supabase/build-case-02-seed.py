@@ -230,7 +230,7 @@ LOCKS = [
         "title": "The trace",
         "solution": "203.0.113.47",
         "max_attempts": 999,
-        "prompt": "Find the address.",
+        "prompt": "Find the IP address.",
         "success_text": "11 Halloran Ridge Road. The Hollywood Hills, off Mulholland.",
     },
     {

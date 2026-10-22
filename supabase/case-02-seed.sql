@@ -3374,7 +3374,7 @@ insert into public.locks
    max_attempts, sort_order)
 values ($t$0c2a0006-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid,
         $t$The trace$t$,
-        $t$Find the address.$t$,
+        $t$Find the IP address.$t$,
         'text', 12,
         $t$203.0.113.47$t$, false,
         $t$11 Halloran Ridge Road. The Hollywood Hills, off Mulholland.$t$,

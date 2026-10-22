@@ -11,7 +11,7 @@ For the person running the room. Everything a team can be stuck on, what the ans
 ### The trace
 
 - **Answer:** `203.0.113.47`  (unlimited)
-- **Asks:** Find the address.
+- **Asks:** Find the IP address.
 - **Answer lives in:** Page 1 of *Three days of the President*. Every message goes via 198.51.100.12/.13/.14 except Tuesday 23:20, which left from 203.0.113.47 — page 2 says relay 14 was down that night.
 - **If they are stuck:** Ask them which message did not go the way the others did.
 
