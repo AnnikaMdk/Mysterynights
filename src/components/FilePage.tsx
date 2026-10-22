@@ -97,7 +97,9 @@ const FilePage = forwardRef<HTMLDivElement, Props>(function FilePage(
           )}
 
           <div className="min-w-0 flex-1 overflow-y-auto pr-1">
-            <p className="dossier-body">{page.content ?? "— page intentionally blank —"}</p>
+            <p className="dossier-body file-body">
+              {page.content ?? "— page intentionally blank —"}
+            </p>
           </div>
         </div>
 

@@ -445,6 +445,20 @@
     font-family: var(--font-typewriter);
   }
 
+  /* A dossier leaf is read, not glanced at, and it is the only place in the
+     app where a whole page of body copy has to hold the screen on its own.
+     So it sizes up with the leaf instead of taking the shared card size. */
+  .file-body {
+    font-size: 0.98rem;
+    line-height: 1.72;
+  }
+
+  @media (min-width: 640px) {
+    .file-body {
+      font-size: 1.06rem;
+    }
+  }
+
   .dossier-body {
     font-family: var(--font-dossier);
     font-size: 0.9rem;

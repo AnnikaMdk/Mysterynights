@@ -110,7 +110,7 @@ export default function FileBook({
   return (
     <div className="flex flex-col items-center">
       <div
-        className="relative w-[min(26rem,86vw)] [perspective:1800px]"
+        className="relative w-[min(34rem,92vw,55vh)] [perspective:1800px]"
         style={{ aspectRatio: "3 / 4" }}
       >
         {/* Spine shadow, so the leaf looks bound on the left */}
