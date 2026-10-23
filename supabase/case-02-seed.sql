@@ -3959,9 +3959,9 @@ Twenty-five, and he'd already figured out what the rest of them were up to.$t$,
 
 -- 4b. Evidence --------------------------------------------------------
 -- Evidence cut from the case.
-delete from public.evidence where id not in ($t$0c2a000b-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000b-0000-4000-8000-000000000002$t$::uuid)
+delete from public.evidence where id not in ($t$0c2a000b-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000b-0000-4000-8000-000000000002$t$::uuid, $t$0c2a000b-0000-4000-8000-000000000003$t$::uuid, $t$0c2a000b-0000-4000-8000-000000000004$t$::uuid, $t$0c2a000b-0000-4000-8000-000000000005$t$::uuid, $t$0c2a000b-0000-4000-8000-000000000006$t$::uuid)
   and folder_id in (select id from public.folders where id in (
-    $t$0c2a0002-0000-4000-8000-000000000003$t$::uuid));
+    $t$0c2a0002-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000002$t$::uuid));
 insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)
 values ($t$0c2a000b-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000003$t$::uuid,
         $t$West glass, from inside$t$, $t$One hole, chest height. The cracks run from it, not towards it.$t$, $t$/scene/window-shots.webp$t$, $t$photo$t$, 1)
@@ -3972,6 +3972,34 @@ on conflict (id) do update set
 insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)
 values ($t$0c2a000b-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000003$t$::uuid,
         $t$Recovered from the plaster$t$, $t$The round, out of the north wall. The headstamp is legible.$t$, $t$/scene/cartridge.png$t$, $t$photo$t$, 2)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, title = excluded.title,
+  body = excluded.body, image_url = excluded.image_url,
+  kind = excluded.kind, sort_order = excluded.sort_order;
+insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)
+values ($t$0c2a000b-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000002$t$::uuid,
+        $t$A driving licence$t$, $t$HALE, RICHARD. 11 Halloran Ridge Road, Los Angeles. DOB 03/02/1961. No Agency identification of any kind, anywhere in it.$t$, null, $t$clue$t$, 3)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, title = excluded.title,
+  body = excluded.body, image_url = excluded.image_url,
+  kind = excluded.kind, sort_order = excluded.sort_order;
+insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)
+values ($t$0c2a000b-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000002$t$::uuid,
+        $t$A doctor's card$t$, $t$SAMUEL PRICE, MD · Internal Medicine · By appointment only. A private physician, carried loose. Not the Agency's.$t$, null, $t$clue$t$, 4)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, title = excluded.title,
+  body = excluded.body, image_url = excluded.image_url,
+  kind = excluded.kind, sort_order = excluded.sort_order;
+insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)
+values ($t$0c2a000b-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000002$t$::uuid,
+        $t$A photograph, not recent$t$, $t$Two men on a dock, neither looking at the camera. One is him, twenty years younger. The other has his back half turned.$t$, null, $t$clue$t$, 5)
+on conflict (id) do update set
+  folder_id = excluded.folder_id, title = excluded.title,
+  body = excluded.body, image_url = excluded.image_url,
+  kind = excluded.kind, sort_order = excluded.sort_order;
+insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)
+values ($t$0c2a000b-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000002$t$::uuid,
+        $t$A service call, unpaid$t$, $t$CASCADE GATE & FENCE. Gate motor, no charge, under warranty. Second visit. Dated 10 December, engineer's initials only.$t$, null, $t$note$t$, 6)
 on conflict (id) do update set
   folder_id = excluded.folder_id, title = excluded.title,
   body = excluded.body, image_url = excluded.image_url,

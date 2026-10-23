@@ -526,6 +526,27 @@ EVIDENCE = [
     ("The room", "Recovered from the plaster",
      "The round, out of the north wall. The headstamp is legible.",
      "/scene/cartridge.png", "photo"),
+
+    # The wallet, in the drawer. Not a second copy of the folder — four
+    # things worth carrying out of it, in the order they matter. The first
+    # is the whole reason the wallet exists: nobody in the Agency has ever
+    # known the President's name, and it is printed on a driving licence.
+    ("The wallet", "A driving licence",
+     "HALE, RICHARD. 11 Halloran Ridge Road, Los Angeles. "
+     "DOB 03/02/1961. No Agency identification of any kind, anywhere in it.",
+     None, "clue"),
+    ("The wallet", "A doctor's card",
+     "SAMUEL PRICE, MD · Internal Medicine · By appointment only. "
+     "A private physician, carried loose. Not the Agency's.",
+     None, "clue"),
+    ("The wallet", "A photograph, not recent",
+     "Two men on a dock, neither looking at the camera. One is him, twenty "
+     "years younger. The other has his back half turned.",
+     None, "clue"),
+    ("The wallet", "A service call, unpaid",
+     "CASCADE GATE & FENCE. Gate motor, no charge, under warranty. Second "
+     "visit. Dated 10 December, engineer's initials only.",
+     None, "note"),
 ]
 
 
