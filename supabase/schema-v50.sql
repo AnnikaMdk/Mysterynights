@@ -170,10 +170,13 @@ begin
            coalesce((
              select jsonb_agg(to_jsonb(r) order by r.sort_order)
              from (
-               select id, question_id, sort_order, reply, response, tell
-               from public.interview_replies
-               where question_id = v_best.id
-               order by sort_order
+               select ir.id, ir.question_id, ir.sort_order,
+                      ir.reply, ir.response, ir.tell
+               from public.interview_replies ir
+               -- Qualified: this function RETURNS a column called
+               -- question_id, so the bare name is ambiguous in here.
+               where ir.question_id = v_best.id
+               order by ir.sort_order
              ) r
            ), '[]'::jsonb);
 end;

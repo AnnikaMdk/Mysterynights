@@ -123,17 +123,50 @@ export default function StoryBeats() {
     return all;
   }, [sessionId, playerId]);
 
+  /**
+   * How many polls in a row could not reach the server.
+   *
+   * One is weather: a tab waking up, a dev server rebuilding, a second of
+   * bad wifi in a hall with forty laptops in it. The next tick is three
+   * minutes later and it almost always succeeds, and Falling Star's slides
+   * arrive over Realtime anyway, so a single miss costs a room nothing.
+   * Three in a row is nine minutes of silence, which is worth saying.
+   */
+  const missed = useRef(0);
+
   // The backstop for slides nothing announces. See POLL_MS.
   const advance = useCallback(async () => {
     if (!sessionId || !autoRun) return;
     const { error } = await supabase.rpc("advance_session", {
       p_session_id: sessionId,
     });
+
+    if (!error) {
+      missed.current = 0;
+      return;
+    }
+
     // A case still on schema-v8 has no such function; that isn't worth
     // shouting about on a screen somebody is playing on.
-    if (error && !/function .* does not exist/i.test(error.message)) {
-      console.error("[mn] could not advance the case:", error.message);
+    if (/function .* does not exist/i.test(error.message)) return;
+
+    // The request never reached the server. That is not the database
+    // refusing anything, and printing it the same way sent somebody
+    // hunting for a fault that was a dropped packet.
+    if (/failed to fetch|networkerror|load failed|network request failed|aborted|timed? ?out/i
+          .test(error.message)) {
+      missed.current += 1;
+      if (missed.current >= 3) {
+        console.warn(
+          `[mn] cannot reach the server — ${missed.current} checks in a row. ` +
+            "Slides still arrive live; this is the slow backstop.",
+        );
+      }
+      return;
     }
+
+    missed.current = 0;
+    console.error("[mn] could not advance the case:", error.message);
   }, [sessionId, autoRun]);
 
   useEffect(() => {
