@@ -14,12 +14,12 @@ export default function StorylinesPage() {
   const { settings } = useSettings();
   const { player, session, loading: sessionLoading, refreshPlayer } = useSession();
   /**
-   * What this pair are calling themselves.
+   * What whoever is on this board is calling themselves.
    *
-   * Asked here because here is the only moment it can be asked: a room
-   * is named once, as it is made, and the badge a player signed carries
-   * one person's name while a room holds two. Blank is allowed and falls
-   * back to the badge, so nobody is held at a text box.
+   * A team name or one player's — a board can be a pair or a single person,
+   * and the field does not care which. Asked here because here is the only
+   * moment it can be asked: a room is named once, as it is made. Blank is
+   * allowed and falls back to the badge, so nobody is held at a text box.
    */
   const [teamName, setTeamName] = useState("");
 
@@ -371,7 +371,7 @@ export default function StorylinesPage() {
                   htmlFor="team"
                   className="typewriter block text-[12px] tracking-[0.12em] text-[var(--th-label)]"
                 >
-                  WHAT ARE THE TWO OF YOU CALLED?
+                  WHAT NAME ARE YOU PLAYING UNDER?
                 </label>
                 <input
                   id="team"
@@ -383,8 +383,9 @@ export default function StorylinesPage() {
                   className="typewriter mt-1 w-full border-0 border-b-2 border-dashed border-[var(--th-label)]/70 bg-transparent pb-1 text-lg text-[var(--th-ink)] placeholder:text-[var(--th-label)]/50 focus:border-[var(--th-mark)] focus:outline-none"
                 />
                 <p className="dossier-body mt-2 text-[13px]">
-                  This is the name the standings will show. Leave it as it is
-                  if you would rather not choose one.
+                  This is the name the standings will show, whether you are a
+                  team or playing on your own. Leave it as it is if you would
+                  rather not choose one.
                 </p>
               </div>
 
