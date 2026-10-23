@@ -80,22 +80,31 @@ see it.
 
 33. The answer is always in something they already have. Nothing asks for what
     they have not been given.
-34. Tries belong to the room, not the player. One of them guessing wildly costs
-    them both.
+34. Each of them gets their own tries on a lock. The **points**, though, are
+    worked out from what the room spent together — so one of them guessing
+    wildly costs them both.
 35. Wrong answers break nothing. No lockout.
 36. Each lock has **one written hint**. Annika has it. Do not invent one.
 37. **10 points on the first try, down to 5 on the last try allowed, 0 if it
     never opens.**
+38. When **both** of them have used every try, a button appears on the lock:
+    **ASK FOR AN ANALYST**. It brings the answer back in pieces, shuffled.
+    They put the pieces in order and the lock opens.
+39. The analyst is **worth nothing**. No points for that lock, and it does not
+    count among the locks they have opened. The story carries on, which is the
+    whole purpose.
+40. They cannot fail it. Wrong orders cost nothing and they can go again.
+41. Nobody has to come and find Annika for this. The team does it themselves.
 
 ---
 
 ## Phone and laptop
 
-38. The password is somewhere in the case.
-39. Each one shows **one hint** from the start.
-40. A **second hint** appears on its own once they are within two tries of the
+42. The password is somewhere in the case.
+43. Each one shows **one hint** from the start.
+44. A **second hint** appears on its own once they are within two tries of the
     limit. They do not have to ask.
-41. A note inside the phone can be locked separately. If a note will not open,
+45. A note inside the phone can be locked separately. If a note will not open,
     that is correct — it opens later.
 
 ---
@@ -110,24 +119,24 @@ see it.
 | Naming the right person | 25 |
 | By hand, from the control room | ±5 |
 
-42. Points are computed. Nobody can edit what a team earned.
-43. ±5 is for what the app cannot see — sportsmanship, helping another table,
+46. Points are computed. Nobody can edit what a team earned.
+47. ±5 is for what the app cannot see — sportsmanship, helping another table,
     time lost to Wi-Fi or a crash. Tell Annika if a team loses time to us.
-44. The 25 only lands once the case is settled, so the standings move at the
+48. The 25 only lands once the case is settled, so the standings move at the
     end.
 
 ---
 
 ## The end
 
-45. The case asks for **a name**.
-46. It is submitted **once**. Both of them should agree before anybody presses
+49. The case asks for **a name**.
+50. It is submitted **once**. Both of them should agree before anybody presses
     it. Make sure they mean it.
-47. The reason box matters. A person reads it, not the app. A right name with
+51. The reason box matters. A person reads it, not the app. A right name with
     no reasoning is a worse answer than a right name with the motive.
-48. The case then tells them what actually happened. **Let them read it.** Do
+52. The case then tells them what actually happened. **Let them read it.** Do
     not interrupt. That is the payoff for three hours.
-49. Point them at the standings.
+53. Point them at the standings.
 
 ---
 
@@ -139,6 +148,7 @@ see it.
 | "There are no interviews." | They open at the first lock. Not yet. |
 | "The person won't answer." | Ask something specific. |
 | "This note won't open." | It opens later. Nothing depends on it. |
+| "We are out of tries." | ASK FOR AN ANALYST appears once both of them are out. It opens the lock for no points. |
 | "The newspaper is too small." | Pinch to zoom, or Ctrl and +. The small print matters. |
 | "Are we allowed to search the internet?" | Yes. In places it is the puzzle. Say so. |
 
@@ -146,12 +156,12 @@ see it.
 
 ## Never
 
-50. Never say a code, a password, a name, or who is lying.
-51. Never invent a hint. A wrong one sends a team somewhere that does not
+54. Never say a code, a password, a name, or who is lying.
+55. Never invent a hint. A wrong one sends a team somewhere that does not
     exist.
-52. Never tell them whether a suspicion is right — not with words, not with
+56. Never tell them whether a suspicion is right — not with words, not with
     your face.
-53. Never restart a room or hold the hall without asking Annika.
+57. Never restart a room or hold the hall without asking Annika.
 
 **Get Annika for:** anybody who cannot sign in or cannot see the case; two
 players stuck on separate boards; a team stuck on one lock more than ten

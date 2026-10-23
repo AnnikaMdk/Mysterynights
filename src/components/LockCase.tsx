@@ -35,6 +35,73 @@ export default function LockCase({
   const [message, setMessage] = useState<string | null>(null);
   const [shake, setShake] = useState(false);
 
+  /** The analyst's door, open only once every try in the room is gone.
+   *  `pieces` is the answer in shuffled parts — its words, or its letters if
+   *  it is one word — and `picked` is the order they have put them in. The
+   *  answer never reaches here any other way: the server serves the pieces
+   *  only when it agrees there is nothing left to try. */
+  const [pieces, setPieces] = useState<string[] | null>(null);
+  const [picked, setPicked] = useState<number[]>([]);
+  const [salvaging, setSalvaging] = useState(false);
+  const [salvageNote, setSalvageNote] = useState<string | null>(null);
+
+  const asLetters = !!pieces && pieces.every((x) => x.length === 1);
+  const assembled = (pieces ?? [])
+    .filter((_, i) => picked.includes(i))
+    .length
+    ? picked.map((i) => pieces![i]).join(asLetters ? "" : " ")
+    : "";
+
+  async function askForAnalyst() {
+    setSalvaging(true);
+    setSalvageNote(null);
+    const { data, error } = await supabase.rpc("lock_salvage", {
+      p_lock_id: lock.id,
+    });
+    setSalvaging(false);
+
+    const row = (Array.isArray(data) ? data[0] : data) as
+      | { ok: boolean; pieces: string[] | null; message: string }
+      | null;
+
+    if (error || !row?.ok) {
+      setSalvageNote(error?.message ?? row?.message ?? "That did not go through.");
+      return;
+    }
+    setPieces(row.pieces ?? []);
+    setPicked([]);
+    setSalvageNote(row.message);
+  }
+
+  async function submitSalvage() {
+    if (!pieces || picked.length !== pieces.length) return;
+    setSalvaging(true);
+    const { data, error } = await supabase.rpc("submit_salvage", {
+      p_lock_id: lock.id,
+      p_guess: assembled,
+    });
+    setSalvaging(false);
+
+    const row = (Array.isArray(data) ? data[0] : data) as
+      | { ok: boolean; message: string; reward: string | null }
+      | null;
+
+    if (error || !row?.ok) {
+      setSalvageNote(error?.message ?? row?.message ?? "Not in that order.");
+      setPicked([]);
+      setShake(true);
+      return;
+    }
+
+    if (settings.sfx) playSfx(SFX.pageFlip, settings.volume);
+    onResult({
+      correct: true,
+      attempts_left: 0,
+      message: row.message,
+      reward_text: row.reward,
+    });
+  }
+
   const digits = lock.kind !== "text";
   const spent = attemptsLeft <= 0 && !solved;
 
@@ -215,9 +282,94 @@ export default function LockCase({
       )}
 
       {spent && !solved && (
-        <p className="typewriter mt-4 text-center text-[12px] leading-relaxed tracking-[0.1em] text-[var(--th-mute)]">
-          THE GAME MANAGER CAN GIVE YOU ANOTHER GO.
-        </p>
+        <div className="mt-5 w-full border border-[var(--th-hairline)] bg-[var(--th-panel-dark)] p-4">
+          <p className="typewriter text-[12px] tracking-[0.14em] text-[var(--th-label)]">
+            NOTHING LEFT TO TRY
+          </p>
+
+          {!pieces ? (
+            <>
+              <p className="dossier-body mt-2">
+                An analyst can bring the answer back in pieces. Putting them
+                back in the right order opens the lock. It is worth no points,
+                and the case carries on from there.
+              </p>
+              <button
+                type="button"
+                onClick={askForAnalyst}
+                disabled={salvaging}
+                className="btn btn-ghost mt-3 w-full"
+              >
+                {salvaging ? "ASKING…" : "ASK FOR AN ANALYST"}
+              </button>
+            </>
+          ) : (
+            <>
+              <p className="dossier-body mt-2">
+                Here it is, out of order. Put it back together.
+              </p>
+
+              <p className="typewriter mt-3 min-h-[2.2rem] border-b border-[var(--th-hairline)] pb-2 text-center text-lg tracking-[0.12em] text-[var(--th-text-bright)]">
+                {assembled || "—"}
+              </p>
+
+              <div className="mt-3 flex flex-wrap justify-center gap-2">
+                {pieces.map((piece, i) => {
+                  const used = picked.includes(i);
+                  return (
+                    <button
+                      key={`${piece}-${i}`}
+                      type="button"
+                      disabled={used || salvaging}
+                      onClick={() => setPicked((q) => [...q, i])}
+                      className={`typewriter rounded-sm border px-3 py-2 text-base tracking-[0.1em] transition ${
+                        used
+                          ? "border-[var(--th-hairline)] text-[var(--th-panel)]"
+                          : "border-[var(--th-brass)] text-[var(--th-text-bright)] hover:border-[var(--th-brass-lit)]"
+                      }`}
+                    >
+                      {piece}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-4 flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPicked((q) => q.slice(0, -1))}
+                  disabled={!picked.length || salvaging}
+                  className="btn btn-ghost flex-1"
+                >
+                  UNDO
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPicked([])}
+                  disabled={!picked.length || salvaging}
+                  className="btn btn-ghost flex-1"
+                >
+                  START AGAIN
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={submitSalvage}
+                disabled={salvaging || picked.length !== pieces.length}
+                className="btn btn-go mt-2 w-full"
+              >
+                {salvaging ? "CHECKING…" : "OPEN IT"}
+              </button>
+            </>
+          )}
+
+          {salvageNote && (
+            <p className="dossier-body mt-3 text-[var(--th-mute-warm)]">
+              {salvageNote}
+            </p>
+          )}
+        </div>
       )}
     </div>
   );
