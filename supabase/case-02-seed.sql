@@ -4517,11 +4517,11 @@ The Head of Investigation stops asking for daily updates. He signs every warrant
 
 Forty hours left on the clock.
 
-[ ACCESS GRANTED: REQUEST ANY FILE OR PERSONNEL ]$t$,
+[ ONE MORE PERSONNEL FILE AND TWO MORE INTERVIEWS CAN BE REQUESTED ]$t$,
         'ready', null, null,
         false,
-        false,
-        null)
+        true,
+        2)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
   title = excluded.title, narration = excluded.narration,
@@ -4837,7 +4837,7 @@ values ($t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0001-0000-4000-
 MORGAN, Victoria Anne. Head of Operations. Twenty-six years, nine of them in the chair she has now.
 
 Service record and the cover sheet from her last medical. The findings are on the terminal, behind her own details, as they are for everybody.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, null,
+        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null,
         $t$file$t$, 10)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
@@ -4859,7 +4859,7 @@ values ($t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0001-0000-4000-
 REED, Marcus James. Director of Tactical Operations. Fourteen years in uniform before this.
 
 Service record, the cover sheet from his last medical, and the tasking order he filed for Thursday night, which is in the file because he put it there himself.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, null,
+        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null,
         $t$file$t$, 11)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
@@ -4881,7 +4881,7 @@ values ($t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0001-0000-4000-
 CARTER, Daniel Reid. Director of International Affairs. Eleven years, five languages, three commendations.
 
 Service record and the cover sheet from his last medical. His travel clearance is named in the record and is not in it.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, null,
+        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null,
         $t$file$t$, 12)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
@@ -4903,7 +4903,7 @@ values ($t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0001-0000-4000-
 COLE, Ethan Marsh. Director of Cyber Operations. Suspended the tenth of December, review pending.
 
 Service record and the cover sheet from his last medical. The reason for the suspension is withheld by order of the President's office, and we are not the office that can lift it.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, null,
+        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null,
         $t$file$t$, 13)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
@@ -4925,7 +4925,7 @@ values ($t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0001-0000-4000-
 BLAKE, Adrian. Head of Home Security. Joined 2003. Six postings, all domestic.
 
 Service record and the cover sheet from his last medical. The approving officer on his postings is withheld, which is unusual at his grade and is not an error.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, null,
+        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null,
         $t$file$t$, 14)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
@@ -4947,7 +4947,7 @@ values ($t$0c2a000a-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0001-0000-4000-
 WARD, Naomi. Senior forensic examiner, attached to this investigation by order on Friday.
 
 Staff record. She is one of ours and she is inside the case, which is why there is nothing in here you could not have asked her yourself.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, null,
+        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null,
         $t$file$t$, 15)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
@@ -4969,7 +4969,7 @@ values ($t$0c2a000a-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0001-0000-4000-
 MENON, Ravi. Chief Scientist, Information Technology. Runs the Agency's own machines.
 
 Staff record. He recovered console C-06 on Friday and logged it the same hour, which is in here and is the only thing in here.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, null,
+        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null,
         $t$file$t$, 16)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
@@ -5006,7 +5006,7 @@ Three rules the mechanism enforces, so none of these have to say it:
   of notes.
 - A team with nothing left is told so and keeps the name on their menu. It is
   not written to their file, because they never got an answer.$t$,
-        $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, null, null,
+        $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, null, null,
         $t$file$t$, 17)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,

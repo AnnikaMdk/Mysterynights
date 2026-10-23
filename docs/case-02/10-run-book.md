@@ -80,8 +80,8 @@ until the case says so — a slide announces it in as many words
 (*YOU MAY NOW REQUEST AN INTERVIEW*). Before that, there is nothing to find.
 Tell them it comes later and to work the paperwork they have.
 
-**They want to interview everybody.** Four when the rooms open, two more
-later. They can ask for someone again in a later stage, but it costs them an
+**They want to interview everybody.** Four when the rooms open, then two more
+at slide 18 and two more at slide 19 — all eight people across the night. They can ask for someone again in a later stage, but it costs them an
 interview. It is meant to hurt. Let it.
 
 **They are typing questions and getting *"I can't answer that."*** That is the
@@ -172,8 +172,9 @@ If a team loses time to Wi-Fi or a crash, tell Annika. That is what +5 is for.
 
 Late on, the case asks them for **a name**. They type who did it and why.
 
-- The accusation can be submitted **once**. Make sure they mean it. Both of
-  them should agree before anybody presses it.
+- The accusation can be **changed until you call it** — the page says so.
+  Both of them should still agree before anybody presses it, because once
+  you call it, it is final.
 - The reason box matters — a right name with no reasoning is a worse answer
   than a right name with the motive, and it is read by a person, not scored by
   the app.

@@ -24,6 +24,17 @@ export default function LockPage() {
   const [lock, setLock] = useState<LockPublic | null>(null);
   const [attemptsLeft, setAttemptsLeft] = useState(0);
   const [solved, setSolved] = useState(false);
+  /**
+   * Whether opening this lock fired a slide.
+   *
+   * Four locks move the story on (the trace, the door, the cabin, the
+   * cuttings); the console and the five medical records only pay out the
+   * text on this screen. The page used to tell every team "the case has moved
+   * on, open the slides" after any lock, and six times out of ten the deck had
+   * nothing new in it. A fired slide carries the lock that fired it, and a
+   * player can read the slides their room has had, so ask.
+   */
+  const [movedOn, setMovedOn] = useState(false);
   const [reward, setReward] = useState<string | null>(null);
   const [state, setState] = useState<"loading" | "denied" | "ready" | "missing">(
     "loading",
@@ -91,6 +102,28 @@ export default function LockPage() {
       cancelled = true;
     };
   }, [id, player, session, sessionLoading]);
+
+  useEffect(() => {
+    if (!solved || !session) return;
+    let active = true;
+    const check = async () => {
+      const { data } = await supabase
+        .from("session_beats")
+        .select("beat:storyline_beats!inner(trigger_lock_id)")
+        .eq("session_id", session.id)
+        .eq("beat.trigger_lock_id", id)
+        .limit(1);
+      if (active && data && data.length > 0) setMovedOn(true);
+    };
+    // Once now, and once more a moment later in case the slide is still
+    // being written when the answer comes back.
+    void check();
+    const again = window.setTimeout(() => void check(), 2500);
+    return () => {
+      active = false;
+      window.clearTimeout(again);
+    };
+  }, [solved, session, id]);
 
   function handleResult(result: LockAttemptResult) {
     setAttemptsLeft(result.attempts_left);
@@ -161,6 +194,7 @@ export default function LockPage() {
               lock={lock}
               attemptsLeft={attemptsLeft}
               solved={solved}
+              movedOn={movedOn}
               reward={reward}
               onResult={handleResult}
             />

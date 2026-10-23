@@ -259,7 +259,11 @@ export default function InterviewGrid({
                             aria-hidden="true"
                             className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--th-thread)]"
                           />
-                          INTERVIEW CLEARED
+                          {state === "open"
+                            ? "INTERVIEW CLEARED"
+                            : state === "closed"
+                              ? "INTERVIEWED"
+                              : "NOT YET GRANTED"}
                         </span>
                         <span>{person.cover_label ?? "DOSSIER"}</span>
                       </div>
@@ -297,7 +301,11 @@ export default function InterviewGrid({
                             {isSuspect ? "PRIORITY SUSPECT" : "PERSON OF INTEREST"}
                           </span>
                           <span className="text-[11px] text-[var(--th-text-faint)]">
-                            ROOM WAITING
+                            {state === "open"
+                              ? "ROOM WAITING"
+                              : state === "closed"
+                                ? "ROOM SHUT"
+                                : "ASK AT THE DESK"}
                           </span>
                         </div>
 

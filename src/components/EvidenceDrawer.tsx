@@ -159,7 +159,7 @@ export default function EvidenceDrawer({
                       )}
                       <div className="min-w-0 flex-1">
                         <p className="typewriter text-[12px] tracking-[0.1em] text-[var(--th-label)]">
-                          {folder ? folder.cover_label ?? folder.title : "GENERAL"}
+                          {folder ? folder.title : "GENERAL"}
                         </p>
                         <p className="typewriter mt-0.5 text-[15px] leading-tight text-[var(--th-ink)]">
                           {item.title}

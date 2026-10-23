@@ -87,8 +87,9 @@ export default function RequestDesk({
           {/* The cost is the thing worth saying, since nothing else on
               this screen says it. */}
           <p className="mt-1.5 text-xs leading-relaxed text-[var(--th-text-dim)]">
-            One personnel file and one interview per stage of the case.
-            Neither can be undone, and the rest of the desk is free.
+            One personnel file per stage of the case. Four interviews when
+            the rooms open, and two more at each stage after that. Neither
+            can be undone, and the rest of the desk is free.
           </p>
 
           <select

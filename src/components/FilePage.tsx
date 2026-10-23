@@ -72,7 +72,7 @@ const FilePage = forwardRef<HTMLDivElement, Props>(function FilePage(
 
         {/* Body */}
         <div className="mt-4 flex min-h-0 flex-1 gap-4">
-          {isCover && (
+          {isCover && (folder.kind === "person" || page.image_url) && (
             <figure className="relative w-[6.5rem] shrink-0 sm:w-28">
               <div
                 aria-hidden

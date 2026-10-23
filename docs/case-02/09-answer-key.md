@@ -12,7 +12,7 @@ For the person running the room. Everything a team can be stuck on, what the ans
 
 - **Answer:** `203.0.113.47`  (unlimited)
 - **Asks:** Find the IP address.
-- **Answer lives in:** Page 1 of *Three days of the President*. Every message goes via 198.51.100.12/.13/.14 except Tuesday 23:20, which left from 203.0.113.47 — page 2 says relay 14 was down that night.
+- **Answer lives in:** Page 1 of *Three days of the President*. Every message goes through one of three Agency relays (198.51.100.12, .13, .14) except one: **Wednesday 16:52**, a dull note to the duty desk — "Nothing from me tonight. Don't hold the line open." — which left from 203.0.113.47. Not the Tuesday 23:20 message to Cole: that one sounds like the secret and goes through a normal relay, on purpose. Teams have to read the addresses, not the words.
 - **If they are stuck:** Ask them which message did not go the way the others did.
 
 ### The door
@@ -118,14 +118,14 @@ Granted and refused are both written in advance. A refusal costs them nothing an
 | Ask Forensics to match the round against armory stock | refused | after slide 12 |
 | Request the Tier III inventory from the armory | granted | after slide 18 |
 | Request the armory book | granted | after slide 18, after *Request the Tier III inventory from the armory* |
-| Request the personnel file on Victoria Morgan | granted | after slide 7 |
-| Request the personnel file on Marcus Reed | granted | after slide 7 |
-| Request the personnel file on Daniel Carter | granted | after slide 7 |
-| Request the personnel file on Ethan Cole | granted | after slide 7 |
-| Request the personnel file on Adrian Blake | granted | after slide 7 |
-| Request the personnel file on Naomi Ward | granted | after slide 7 |
-| Request the personnel file on Ravi Menon | granted | after slide 7 |
-| Request the personnel file on Hector Ruiz | granted | after slide 7 |
+| Request the personnel file on Victoria Morgan | granted | after slide 12 |
+| Request the personnel file on Marcus Reed | granted | after slide 12 |
+| Request the personnel file on Daniel Carter | granted | after slide 12 |
+| Request the personnel file on Ethan Cole | granted | after slide 12 |
+| Request the personnel file on Adrian Blake | granted | after slide 12 |
+| Request the personnel file on Naomi Ward | granted | after slide 12 |
+| Request the personnel file on Ravi Menon | granted | after slide 12 |
+| Request the personnel file on Hector Ruiz | granted | after slide 12 |
 | Request an interview with Head of Operations Morgan | granted | after slide 11, spends the arc's interview on **Morgan, Victoria** |
 | Request an interview with Director Reed | granted | after slide 11, spends the arc's interview on **Reed, Marcus** |
 | Request an interview with Director Carter | granted | after slide 11, spends the arc's interview on **Carter, Daniel** |
@@ -138,7 +138,7 @@ Granted and refused are both written in advance. A refusal costs them nothing an
 ## Rules a team will run into
 
 - **No interviews before slide 11.** The rooms are not on the menu until that slide releases them, and the slide says so on screen. Arcs one to three are the case on paper.
-- **Four interviews in the arc slide 11 opens**, two in the arc slide 18 opens. Six of the eight people. Nobody twice, ever — somebody used earlier stays on the roster as notes.
+- **Four interviews when slide 11 opens the rooms**, then two at slide 18 and two at slide 19. Personnel files open at slide 12, one per stage. A person already questioned can be asked for again in a later stage, at the cost of an interview.
 - **One personnel file per arc**, from slide 7. A file and an interview are rationed separately, so pulling a file does not cost them a room.
 - **A refused interview is not recorded.** They keep the name and can ask again in the next arc.
 - **The slides hold the desk.** While a slide they have not read is waiting, the terminal shows nothing. They read first.

@@ -111,7 +111,11 @@ export default function CyberCipher({
           <div className="flex items-center gap-1">
             <span className="text-[var(--th-text-faint)]">ATTEMPTS:</span>
             <span className={solved ? "text-[var(--th-accent)]" : "text-[var(--th-text-dim)]"}>
-              {solved ? "BYPASSED" : `MAX ${lock.max_attempts}`}
+              {solved
+                ? "BYPASSED"
+                : lock.max_attempts > 20
+                  ? "NO LIMIT"
+                  : `MAX ${lock.max_attempts}`}
             </span>
           </div>
         </div>

@@ -20,12 +20,15 @@ export default function LockCase({
   lock,
   attemptsLeft,
   solved,
+  movedOn = false,
   reward,
   onResult,
 }: {
   lock: LockPublic;
   attemptsLeft: number;
   solved: boolean;
+  /** A slide was fired by this lock. Only then is there anything to go to. */
+  movedOn?: boolean;
   reward: string | null;
   onResult: (result: LockAttemptResult) => void;
 }) {
@@ -194,7 +197,9 @@ export default function LockCase({
             ? "OPEN"
             : spent
               ? "NO ATTEMPTS LEFT"
-              : `${attemptsLeft} ATTEMPT${attemptsLeft === 1 ? "" : "S"} LEFT`}
+              : lock.max_attempts > 20
+                ? "NO LIMIT ON TRIES"
+                : `${attemptsLeft} ATTEMPT${attemptsLeft === 1 ? "" : "S"} LEFT`}
         </p>
 
         {solved || spent ? null : digits ? (
@@ -273,7 +278,7 @@ export default function LockCase({
           {/* A solved lock usually fires a slide, and a player who stays on
               this screen never learns that. The deck opens itself when one
               lands, but only on a screen that is listening — so say it. */}
-          {solved && (
+          {solved && movedOn && (
             <p className="typewriter mt-3 text-[12px] leading-relaxed tracking-[0.1em] text-[var(--th-ok-lit)]">
               THE CASE HAS MOVED ON. OPEN THE SLIDES TO CONTINUE.
             </p>

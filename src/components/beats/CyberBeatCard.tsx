@@ -195,8 +195,8 @@ export default function CyberBeatCard({
         <footer className="relative z-20 shrink-0 border-t border-[var(--th-line)] bg-[var(--th-night-soft)]/90 px-5 py-4 sm:px-7 sm:py-5">
           {nothingYet && (
             <p className="mb-3 text-[12px] leading-relaxed tracking-[0.1em] text-[var(--th-text-dim)]">
-              THERE ARE NO FURTHER SLIDES AT PRESENT; THE NEXT ONE WILL OPEN BY
-              ITSELF WHEN IT ARRIVES.
+              THERE ARE NO FURTHER SLIDES AT PRESENT; THE NEXT ONE WILL WAIT UNDER
+              SLIDES WHEN IT ARRIVES.
             </p>
           )}
           <div className="flex flex-wrap items-center justify-between gap-4">

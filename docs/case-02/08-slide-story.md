@@ -311,6 +311,8 @@ It isn't an address. It's a code.
 ## Slide 19 — Forty Hours
 
 - **Fires:** ready
+- **Turns the round:** yes
+- **Interviews:** 2
 - **Status:** approved
 
 ---
@@ -321,7 +323,7 @@ The Head of Investigation stops asking for daily updates. He signs every warrant
 
 Forty hours left on the clock.
 
-[ ACCESS GRANTED: REQUEST ANY FILE OR PERSONNEL ]
+[ ONE MORE PERSONNEL FILE AND TWO MORE INTERVIEWS CAN BE REQUESTED ]
 
 ## Slide 20 — A Name
 

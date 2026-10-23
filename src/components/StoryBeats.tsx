@@ -108,17 +108,10 @@ export default function StoryBeats() {
     setBeats(all);
     setLoaded(true);
 
-    // Something new landed for a player who has already started: open the
-    // deck at the first slide they have not read.
-    if (startedRef.current && !openRef.current) {
-      const seen = readSeen(playerId);
-      const first = all.findIndex((b) => !seen.has(b.id));
-      if (first >= 0) {
-        setIndex(first);
-        setNothingYet(false);
-        setOpen(true);
-      }
-    }
+    // A new slide does NOT open itself. It waits under SLIDES, which says
+    // how many are new, and the desk holds its files until they are read.
+    // Popping the deck over whatever a team was in the middle of — a phone,
+    // a lock, an interview — was the author's call to stop.
 
     return all;
   }, [sessionId, playerId]);
@@ -236,7 +229,9 @@ export default function StoryBeats() {
   }
 
   function reopen() {
-    setIndex(Math.max(0, beats.length - 1));
+    const seen = playerId ? readSeen(playerId) : new Set<string>();
+    const firstUnread = beats.findIndex((b) => !seen.has(b.id));
+    setIndex(firstUnread >= 0 ? firstUnread : Math.max(0, beats.length - 1));
     setNothingYet(false);
     setOpen(true);
   }
@@ -288,6 +283,8 @@ export default function StoryBeats() {
 
   // Closed: the desk shows START, or a way back into the deck.
   if (!current) {
+    const seenNow = playerId ? readSeen(playerId) : new Set<string>();
+    const unreadNow = beats.filter((b) => !seenNow.has(b.id)).length;
     return (
       <button
         type="button"
@@ -296,10 +293,14 @@ export default function StoryBeats() {
            furniture — the Next dev badge sits exactly there and covered this
            button on every machine running the dev server. */
         className={`fixed bottom-5 left-1/2 z-[60] -translate-x-1/2 ${
-          started ? "btn btn-ghost btn-sm" : "btn btn-go"
+          !started || unreadNow > 0 ? "btn btn-go" : "btn btn-ghost btn-sm"
         }`}
       >
-        {started ? "SLIDES" : "START"}
+        {started
+          ? unreadNow > 0
+            ? `SLIDES · ${unreadNow} NEW`
+            : "SLIDES"
+          : "START"}
       </button>
     );
   }

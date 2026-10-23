@@ -368,9 +368,13 @@ CLOSING_TEXT = (
 # to say to one that is stuck. Keyed by lock title.
 LOCK_SOURCE = {
     "The trace": (
-        "Page 1 of *Three days of the President*. Every message goes via "
-        "198.51.100.12/.13/.14 except Tuesday 23:20, which left from "
-        "203.0.113.47 — page 2 says relay 14 was down that night.",
+        "Page 1 of *Three days of the President*. Every message goes through "
+        "one of three Agency relays (198.51.100.12, .13, .14) except one: "
+        "**Wednesday 16:52**, a dull note to the duty desk — \"Nothing from "
+        "me tonight. Don't hold the line open.\" — which left from "
+        "203.0.113.47. Not the Tuesday 23:20 message to Cole: that one sounds "
+        "like the secret and goes through a normal relay, on purpose. Teams "
+        "have to read the addresses, not the words.",
         "Ask them which message did not go the way the others did."),
     "The door": (
         "Page 2 of *Three days of the President*. Thursday 06:34, a "
@@ -1053,8 +1057,10 @@ def write_answer_key(slides, requests) -> None:
     w("- **No interviews before slide 11.** The rooms are not on the menu "
       "until that slide releases them, and the slide says so on screen. "
       "Arcs one to three are the case on paper.")
-    w("- **Four interviews in the arc slide 11 opens**, two in the arc slide 18 opens. Six of the eight people. Nobody "
-      "twice, ever — somebody used earlier stays on the roster as notes.")
+    w("- **Four interviews when slide 11 opens the rooms**, then two at "
+      "slide 18 and two at slide 19. Personnel files open at slide 12, one "
+      "per stage. A person already questioned can be asked for again in a "
+      "later stage, at the cost of an interview.")
     w("- **One personnel file per arc**, from slide 7. A file and an "
       "interview are rationed separately, so pulling a file does not cost "
       "them a room.")

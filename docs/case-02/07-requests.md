@@ -204,7 +204,7 @@ lock, and the lock is the whole of arc five.
 ## Request — Request the personnel file on Victoria Morgan
 
 - **Answer:** granted
-- **Available from:** Slide 7
+- **Available from:** Slide 12
 - **Counts as:** file
 - **Releases:** Morgan, Victoria · Medical — Morgan
 - **Status:** draft
@@ -220,7 +220,7 @@ Service record and the cover sheet from her last medical. The findings are on th
 ## Request — Request the personnel file on Marcus Reed
 
 - **Answer:** granted
-- **Available from:** Slide 7
+- **Available from:** Slide 12
 - **Counts as:** file
 - **Releases:** Reed, Marcus · Medical — Reed
 - **Status:** draft
@@ -236,7 +236,7 @@ Service record, the cover sheet from his last medical, and the tasking order he 
 ## Request — Request the personnel file on Daniel Carter
 
 - **Answer:** granted
-- **Available from:** Slide 7
+- **Available from:** Slide 12
 - **Counts as:** file
 - **Releases:** Carter, Daniel · Medical — Carter
 - **Status:** draft
@@ -252,7 +252,7 @@ Service record and the cover sheet from his last medical. His travel clearance i
 ## Request — Request the personnel file on Ethan Cole
 
 - **Answer:** granted
-- **Available from:** Slide 7
+- **Available from:** Slide 12
 - **Counts as:** file
 - **Releases:** Cole, Ethan · Medical — Cole
 - **Status:** draft
@@ -268,7 +268,7 @@ Service record and the cover sheet from his last medical. The reason for the sus
 ## Request — Request the personnel file on Adrian Blake
 
 - **Answer:** granted
-- **Available from:** Slide 7
+- **Available from:** Slide 12
 - **Counts as:** file
 - **Releases:** Blake, Adrian · Medical — Blake
 - **Status:** draft
@@ -284,7 +284,7 @@ Service record and the cover sheet from his last medical. The approving officer 
 ## Request — Request the personnel file on Naomi Ward
 
 - **Answer:** granted
-- **Available from:** Slide 7
+- **Available from:** Slide 12
 - **Counts as:** file
 - **Releases:** Ward, Naomi
 - **Status:** draft
@@ -300,7 +300,7 @@ Staff record. She is one of ours and she is inside the case, which is why there 
 ## Request — Request the personnel file on Ravi Menon
 
 - **Answer:** granted
-- **Available from:** Slide 7
+- **Available from:** Slide 12
 - **Counts as:** file
 - **Releases:** Menon, Ravi
 - **Status:** draft
@@ -316,7 +316,7 @@ Staff record. He recovered console C-06 on Friday and logged it the same hour, w
 ## Request — Request the personnel file on Hector Ruiz
 
 - **Answer:** granted
-- **Available from:** Slide 7
+- **Available from:** Slide 12
 - **Counts as:** file
 - **Releases:** Ruiz, Hector
 - **Status:** draft

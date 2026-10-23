@@ -460,7 +460,8 @@ export default function InterviewRoom({
           aria-label="Prepared lines of questioning"
           className="relative z-20 flex flex-col border-t border-[var(--th-line)] bg-[var(--th-night-soft)]/95 lg:w-[400px] lg:border-t-0 lg:border-l xl:w-[440px]"
         >
-          {/* Rail header telemetry */}
+          {/* Rail header telemetry — only when there is a list to count. */}
+          {questions.length > 0 && (
           <div className="border-b border-[var(--th-line)] p-4 sm:p-5">
             <div className="flex items-center justify-between text-[12px] tracking-[0.12em] text-[var(--th-text-dim)]">
               <span className="font-bold text-[var(--th-thread)]">
@@ -489,6 +490,7 @@ export default function InterviewRoom({
               )}
             </div>
           </div>
+          )}
 
           {/* Ask in your own words.
 

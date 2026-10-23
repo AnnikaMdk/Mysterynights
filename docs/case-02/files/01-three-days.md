@@ -8,11 +8,13 @@
 
 Released at the start, with the lock *The trace*. Every message on page 1 went
 through one of three Agency relays — `198.51.100.12`, `.13` and `.14` — except
-the one on Tuesday at 23:20, which left from `203.0.113.47` while relay 14 was
-down (the notice on page 2 says so). That message is to Cole, and it is the one
-he traced.
+one: Wednesday at 16:52, a dull note to the duty desk, which left from
+`203.0.113.47`. The message that sounds like a secret (Tuesday 23:20, to Cole)
+goes through a normal relay on purpose, so a team has to read the addresses and
+not the words. Cole traced the same address from his own console.
 
-Hale dies about 03:00 on Friday 11 December.
+The President's home protocol stops reporting about 03:00 on Friday 11
+December. There is no body: he is alive, and at the cabin.
 
 ---
 
