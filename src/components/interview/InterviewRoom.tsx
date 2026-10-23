@@ -550,6 +550,37 @@ export default function InterviewRoom({
                     {askResult.result.tell}
                   </p>
                 )}
+
+                {/* What they can put to them next. Written lines, not
+                    generated ones, and the only way to reach them now that
+                    the prepared list is withheld. */}
+                {(askResult.result.replies ?? []).length > 0 && (
+                  <div className="mt-3 border-t border-[var(--th-line)] pt-3">
+                    <p className="text-[12px] tracking-[0.1em] text-[var(--th-text-dim)]">
+                      YOU COULD PUT IT TO THEM LIKE THIS
+                    </p>
+                    <ul className="mt-2 space-y-2.5">
+                      {(askResult.result.replies ?? []).map((r) => (
+                        <li
+                          key={r.id}
+                          className="rounded border border-[var(--th-line)] bg-[var(--th-night)] p-2.5"
+                        >
+                          <p className="text-xs italic text-[var(--th-text-dim)]">
+                            &ldquo;{r.reply}&rdquo;
+                          </p>
+                          <p className="mt-1.5 whitespace-pre-wrap text-xs leading-relaxed text-[var(--th-text)]">
+                            {r.response}
+                          </p>
+                          {r.tell && (
+                            <p className="mt-1.5 text-[13px] italic text-[var(--th-thread)]">
+                              {r.tell}
+                            </p>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
             )}
           </div>
