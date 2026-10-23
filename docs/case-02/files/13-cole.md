@@ -131,6 +131,7 @@ Declines: "I can’t answer that. I’m sorry."
 ### Q — What was the President like?
 
 "He answers. Whatever hour it is, he answers. That is why Friday was strange."
+- R: What happened on Friday? → "I tried to call him in the night. He didn't answer. He always answers."
 
 ### Q — Why should we believe you?
 

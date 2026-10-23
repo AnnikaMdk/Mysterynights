@@ -1766,8 +1766,13 @@ values ($t$0c2a000d-0000-4000-8000-000000000710$t$::uuid, $t$0c2a0002-0000-4000-
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
   answer = excluded.answer, hidden = excluded.hidden;
+insert into public.interview_replies (id, question_id, sort_order, reply, response)
+values ($t$0c2a000e-0000-4000-8000-000000007101$t$::uuid, $t$0c2a000d-0000-4000-8000-000000000710$t$::uuid, 1, $t$What happened on Friday?$t$, $t$"I tried to call him in the night. He didn't answer. He always answers."$t$)
+on conflict (id) do update set question_id = excluded.question_id,
+  sort_order = excluded.sort_order, reply = excluded.reply,
+  response = excluded.response;
 delete from public.interview_replies
- where question_id = $t$0c2a000d-0000-4000-8000-000000000710$t$::uuid and sort_order > 0;
+ where question_id = $t$0c2a000d-0000-4000-8000-000000000710$t$::uuid and sort_order > 1;
 insert into public.interview_questions
   (id, folder_id, sort_order, question, answer, hidden)
 values ($t$0c2a000d-0000-4000-8000-000000000711$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 11,
