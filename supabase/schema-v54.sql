@@ -28,6 +28,38 @@
 
 
 -- ---------------------------------------------------------------------------
+-- 0. What v53 added, repeated here
+--
+-- Only so this file can be run on a database that has not seen v53 yet. The
+-- function below asks a person for their repeat line, and a missing column is
+-- a fault on screen in the middle of an interview rather than an error in a
+-- migration log. Both statements are no-ops once v53 has run.
+-- ---------------------------------------------------------------------------
+
+alter table public.folders
+  add column if not exists interview_repeat text;
+
+comment on column public.folders.interview_repeat is
+  'What this person says when asked something they have already answered and '
+  'there are no follow-up lines left. Distinct from interview_decline.';
+
+update public.folders f
+   set interview_repeat = v.line
+  from (values
+  ('Reed, Marcus', 'I have answered that.'),
+  ('Morgan, Victoria', 'You have that answer already.'),
+  ('Carter, Daniel', 'I did say. Shall we move on?'),
+  ('Cole, Ethan', 'I already told you that. Sorry.'),
+  ('Blake, Adrian', 'I told you already.'),
+  ('Ward, Naomi', 'That is in what I have given you.'),
+  ('Menon, Ravi', 'Asked and answered, as they say.'),
+  ('Ruiz, Hector', 'Already said, sir.')
+       ) as v (title, line)
+ where f.title = v.title
+   and f.interview_repeat is distinct from v.line;
+
+
+-- ---------------------------------------------------------------------------
 -- 1. Which questions are guarded
 --
 -- NOT the same as hidden. `hidden` keeps a question off the prepared list,
