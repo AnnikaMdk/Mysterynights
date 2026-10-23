@@ -170,6 +170,27 @@ Go through all of it before you leave. Nothing in this room leaves it, and you a
 
 [ EXAMINE THE WALLET, THE PHONE AND THE LAPTOP ]
 
+## Slide 10 — Nothing leaves this room
+
+- **Fires:** ready
+- **Status:** draft
+
+---
+
+The Head of Investigation is on the line before you have finished the first room.
+
+"Photograph it. Read it. Leave it where it is. Nothing in that house travels."
+
+A pause.
+
+"And you are not going back in. Once that door is sealed it stays sealed."
+
+Three things on the table. A wallet. A phone. A laptop with the lid down.
+
+Whatever is in them, you get it now or you never get it.
+
+[ GO THROUGH THE WALLET, THE PHONE AND THE LAPTOP BEFORE YOU LEAVE ]
+
 ## Slide 11 — One of four
 
 - **Fires:** ready
@@ -187,23 +208,20 @@ Nobody is brought to you. You ask for them, and the desk decides.
 
 [ YOU MAY NOW REQUEST INTERVIEWS. FOUR, AT THIS STAGE ]
 
-## Slide 12 — What was left on the console
+## Slide 12 — They do not send files down
 
 - **Fires:** ready
-- **Releases:** Console C-06
 - **Status:** draft
 
 ---
 
 The interview rooms empty out.
 
-Dr. Ravi Menon is waiting in the corridor, a drive in his hand.
-
-"Director Cole's console. Nobody wiped it after the suspension. They want you to investigate."
-
-Behind him, a clerk from Personnel waits to be spoken to, and goes away again when nobody speaks to her.
+A clerk from Personnel is waiting in the corridor, holding nothing at all, and waits to be spoken to.
 
 "They do not send files down. You ask for a name, and they pull it."
+
+"One name at a time. And they will want to know why you are asking, so have an answer."
 
 [ PERSONNEL FILES CAN BE REQUESTED ]
 

@@ -25,8 +25,10 @@ be solved, so none of them can be played until those are filled in.
 
 ## Lock 2 — Console C-06
 
-A stack puzzle, under the surface. Released with slide 12, from Dr. Menon's
-recovery of Cole's console.
+A stack puzzle, under the surface. Released by the first granted request —
+the one that asks what Cole was suspended for. It does not arrive with a
+slide, because a slide handing it over named the suspension before the laptop
+had a chance to point at it.
 
 | Field | Value |
 | --- | --- |
@@ -112,7 +114,8 @@ a guess nor a glance at the bottom of the file gets it.
 
 ## Locks 3–7 — The medical records
 
-Five small locks, released together with slide 12. Each is one person's
+Five small locks, each released with that person's personnel file from the
+request desk. Each is one person's
 medical file, opened by a verification question whose answer is somewhere else
 in the case. The success text is the record.
 

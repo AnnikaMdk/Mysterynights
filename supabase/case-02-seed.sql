@@ -4263,6 +4263,38 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
+-- Slide 10: Nothing leaves this room  [draft]
+insert into public.storyline_beats
+  (id, storyline_id, sort_order, title, narration, trigger_kind,
+   trigger_minutes, trigger_lock_id, opens_accusation,
+   advances_interview_round, grants_interviews)
+values ($t$0c2a0007-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 10,
+        $t$Nothing leaves this room$t$,
+        $t$The Head of Investigation is on the line before you have finished the first room.
+
+"Photograph it. Read it. Leave it where it is. Nothing in that house travels."
+
+A pause.
+
+"And you are not going back in. Once that door is sealed it stays sealed."
+
+Three things on the table. A wallet. A phone. A laptop with the lid down.
+
+Whatever is in them, you get it now or you never get it.
+
+[ GO THROUGH THE WALLET, THE PHONE AND THE LAPTOP BEFORE YOU LEAVE ]$t$,
+        'ready', null, null,
+        false,
+        false,
+        null)
+on conflict (id) do update set
+  storyline_id = excluded.storyline_id, sort_order = excluded.sort_order,
+  title = excluded.title, narration = excluded.narration,
+  trigger_kind = excluded.trigger_kind,
+  trigger_lock_id = excluded.trigger_lock_id,
+  opens_accusation = excluded.opens_accusation,
+  advances_interview_round = excluded.advances_interview_round,
+  grants_interviews = excluded.grants_interviews;
 -- Slide 11: One of four  [draft]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
@@ -4289,22 +4321,20 @@ on conflict (id) do update set
   opens_accusation = excluded.opens_accusation,
   advances_interview_round = excluded.advances_interview_round,
   grants_interviews = excluded.grants_interviews;
--- Slide 12: What was left on the console  [draft]
+-- Slide 12: They do not send files down  [draft]
 insert into public.storyline_beats
   (id, storyline_id, sort_order, title, narration, trigger_kind,
    trigger_minutes, trigger_lock_id, opens_accusation,
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 12,
-        $t$What was left on the console$t$,
+        $t$They do not send files down$t$,
         $t$The interview rooms empty out.
 
-Dr. Ravi Menon is waiting in the corridor, a drive in his hand.
-
-"Director Cole's console. Nobody wiped it after the suspension. They want you to investigate."
-
-Behind him, a clerk from Personnel waits to be spoken to, and goes away again when nobody speaks to her.
+A clerk from Personnel is waiting in the corridor, holding nothing at all, and waits to be spoken to.
 
 "They do not send files down. You ask for a name, and they pull it."
+
+"One name at a time. And they will want to know why you are asking, so have an answer."
 
 [ PERSONNEL FILES CAN BE REQUESTED ]$t$,
         'ready', null, null,
@@ -4520,12 +4550,12 @@ on conflict (id) do update set
 
 -- Slides that have been cut from the deck.
 delete from public.storyline_beats
- where storyline_id = $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid and id not in ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000019$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000020$t$::uuid);
+ where storyline_id = $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid and id not in ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000019$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000020$t$::uuid);
 
 -- 7. What each slide releases ----------------------------------------
-delete from public.beat_folder_releases where beat_id in ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000019$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000020$t$::uuid);
-delete from public.beat_lock_releases   where beat_id in ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000019$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000020$t$::uuid);
-delete from public.beat_device_releases where beat_id in ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000019$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000020$t$::uuid);
+delete from public.beat_folder_releases where beat_id in ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000019$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000020$t$::uuid);
+delete from public.beat_lock_releases   where beat_id in ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000019$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000020$t$::uuid);
+delete from public.beat_device_releases where beat_id in ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000003$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000004$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000010$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000011$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000019$t$::uuid, $t$0c2a0007-0000-4000-8000-000000000020$t$::uuid);
 insert into public.beat_folder_releases (beat_id, folder_id)
 values ($t$0c2a0007-0000-4000-8000-000000000006$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000001$t$::uuid);
 insert into public.beat_lock_releases (beat_id, lock_id)
@@ -4540,8 +4570,6 @@ insert into public.beat_device_releases (beat_id, device_id)
 values ($t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000001$t$::uuid);
 insert into public.beat_device_releases (beat_id, device_id)
 values ($t$0c2a0007-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0008-0000-4000-8000-000000000002$t$::uuid);
-insert into public.beat_lock_releases (beat_id, lock_id)
-values ($t$0c2a0007-0000-4000-8000-000000000012$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000003$t$::uuid);
 insert into public.beat_lock_releases (beat_id, lock_id)
 values ($t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid);
 -- 8. The request desk ------------------------------------------------
@@ -5179,6 +5207,8 @@ on conflict (id) do update set
 delete from public.request_folder_releases where request_id in ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000015$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000016$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000017$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000018$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000019$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000020$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000021$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000022$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000023$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000024$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000025$t$::uuid);
 delete from public.request_lock_releases   where request_id in ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000015$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000016$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000017$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000018$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000019$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000020$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000021$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000022$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000023$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000024$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000025$t$::uuid);
 delete from public.request_device_releases where request_id in ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000003$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000004$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000005$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000006$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000007$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000008$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000009$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000010$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000011$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000012$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000013$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000014$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000015$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000016$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000017$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000018$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000019$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000020$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000021$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000022$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000023$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000024$t$::uuid, $t$0c2a000a-0000-4000-8000-000000000025$t$::uuid);
+insert into public.request_lock_releases (request_id, lock_id)
+values ($t$0c2a000a-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0006-0000-4000-8000-000000000003$t$::uuid);
 insert into public.request_folder_releases (request_id, folder_id)
 values ($t$0c2a000a-0000-4000-8000-000000000002$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000012$t$::uuid);
 insert into public.request_lock_releases (request_id, lock_id)

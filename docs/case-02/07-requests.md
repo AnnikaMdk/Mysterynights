@@ -29,6 +29,7 @@ How the builder reads this file:
 
 - **Answer:** granted
 - **Available from:** Slide 12
+- **Releases:** Console C-06
 - **Status:** draft
 
 ---
