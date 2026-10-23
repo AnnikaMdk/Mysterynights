@@ -80,8 +80,9 @@ until the case says so — a slide announces it in as many words
 (*YOU MAY NOW REQUEST AN INTERVIEW*). Before that, there is nothing to find.
 Tell them it comes later and to work the paperwork they have.
 
-**They want to interview everybody.** One person per stage, two in the stage
-that opens the rooms, and nobody twice ever. It is meant to hurt. Let it.
+**They want to interview everybody.** Four when the rooms open, two more
+later. They can ask for someone again in a later stage, but it costs them an
+interview. It is meant to hurt. Let it.
 
 **They are typing questions and getting *"I can't answer that."*** That is the
 real answer, not a bug. People in this case only say what they are willing to

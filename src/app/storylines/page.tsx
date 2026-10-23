@@ -187,8 +187,8 @@ export default function StorylinesPage() {
               </h1>
               <p className="dossier-body mt-3">
                 {justJoined
-                  ? "Everyone working this case shares one board, so pins and\nthreads show up for the others as you make them.\n\nYou can only work one case at a time. To take a different\none, quit this case from the front door first — nothing on\nthe board is lost, and the code below walks you back in."
-                  : "You can only work one case at a time. To take a different\none, quit this case from the front door first — your board\nkeeps everything on it, and the code below walks you\nstraight back in."}
+                  ? "Everyone working this case shares one board, so pins and threads show up for the others as you make them.\n\nYou can only work one case at a time. To take a different one, quit this case from the front door first — nothing on the board is lost, and the code below walks you back in."
+                  : "You can only work one case at a time. To take a different one, quit this case from the front door first — your board keeps everything on it, and the code below walks you straight back in."}
               </p>
               <p className="typewriter mt-4 text-[13px] tracking-[0.12em] text-[var(--th-label)]">
                 CODE {session.join_code}
@@ -363,7 +363,7 @@ export default function StorylinesPage() {
               </h2>
               <p className="dossier-body mt-3 text-[13px]">
                 {
-                  "This opens a fresh board and gives you a code to share with\nthe others. Once you're on a case you can't switch — only the\ngame manager can move you."
+                  "This opens a fresh board and gives you a code to share with the others. Once you're on a case you can't switch — only the game manager can move you."
                 }
               </p>
               <div className="mt-4 border-t border-[var(--th-label)]/40 pt-4">

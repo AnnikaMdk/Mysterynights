@@ -74,7 +74,7 @@ export default function HouseRules({ playerId, sessionId }: HouseRulesProps) {
             <strong className="text-[var(--th-text-bright)]">
               2. Schedule Interviews
             </strong>{" "}
-            The interview rooms do not open at the start of the case. A slide will tell you when they do. From then on, submit interview requests at your request desk. You can question one person per phase, except during the phase that opens the rooms, where you may question two. No subject can be interviewed twice—choose your targets carefully.
+            The interview rooms do not open at the start of the case. A slide will tell you when they do. From then on, submit interview requests at your request desk. You may question four people when the rooms first open, and two more later in the case. You can ask for the same person again in a later phase, but it costs you one of your interviews—choose your targets carefully.
           </li>
           <li>
             <strong className="text-[var(--th-text-bright)]">
