@@ -24,10 +24,10 @@ Personnel code 162.
 Nine years running the Agency's strike teams. Fourteen years in the military
 before that.
 
-Tier III weapons only leave the armory on his signature, and only for a
-sanctioned operation.
+Tier III weapons leave the armory only on his signature, and only for an
+approved operation.
 
-Has made it known he'd take the Directorate chair.
+He has told people he wants the top job.
 
 ## Page 2 — Tasking order TAC-1210-03
 
@@ -35,7 +35,7 @@ ISSUED · 12/10/2026 · 06:15
 
 RAISED BY · International Affairs, liaison desk
 
-BASIS · Information from a source overseas. Graded reliable.
+BASIS · A tip from a source abroad. Rated reliable.
 
 TARGET · Warehouse unit, Van Nuys industrial estate.
 
@@ -57,11 +57,11 @@ With the Agency since 2017. Fourteen years' military service before that.
 
 Clearance: Directorate. Status: active.
 
-Holds the armory. Every Tier III weapon in this building leaves it on his
+He holds the armory. Every Tier III weapon in this building leaves on his
 signature and comes back to his count.
 
-Two commendations. One reprimand, 2019, for an entry made without the warrant
-in hand.
+Two commendations. One reprimand, 2019. He went in before the warrant
+arrived.
 
 ## Page 4 — Medical, latest
 
@@ -71,8 +71,8 @@ Examining physician: J. Harlow, MD.
 
 Fitness: cleared for deployment. No restrictions.
 
-FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
-verification.
+FINDINGS WITHHELD. The full record is on the medical terminal. It asks a
+security question before it opens.
 
 ## Interview
 

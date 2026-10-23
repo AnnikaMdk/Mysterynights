@@ -26,8 +26,8 @@ With the Agency since 2022. Eleven years' military service before that.
 
 Clearance: Section. Status: active.
 
-Signs every weapon out and counts every weapon back in. The book is his, and
-his name is on all of it except Thursday night.
+He signs every weapon out and counts every weapon back in. The book is his,
+and his name is on every page of it except Thursday night.
 
 ## Page 3 — Medical, latest
 

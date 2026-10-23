@@ -38,7 +38,7 @@ T3-0420  ·  in rack  ·  last out 7 Aug, returned same day
 FIVE OF SIX PRESENT.
 
 Note (H. RUIZ): The case for T3-0419 is in the rack with the number on it.
-The case is empty. I have been signing the weekly count against the case and
-not against the weapon, which is how it is done when a weapon is out on a
-standing tasking, and I am recording here that nobody has asked me about it
-since the first of December.
+The case is empty. I have been signing the weekly count against the case, not
+against the weapon. That is the normal way when a weapon is out on a standing
+order. I am writing down here that nobody has asked me about it since
+1 December.

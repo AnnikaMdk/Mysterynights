@@ -26,10 +26,11 @@ Personnel code 173.
 
 Eight years in the job. Assigned workstation: C-06.
 
-Runs every operation the Agency mounts against somebody else's machines.
+He is in charge of every attack the Agency makes on somebody else's
+machines.
 
-SUSPENDED · Thursday, December 10, pending review. Reason withheld by order of
-the President's office.
+SUSPENDED · Thursday, December 10, while he is reviewed. The reason is held
+back on the orders of the President's office.
 
 ## Page 2 — Personnel summary
 
@@ -37,24 +38,24 @@ COLE, Ethan Marsh · Director of Cyber Operations · Code 173
 
 With the Agency since 2018. In post eight years.
 
-Clearance: Directorate, currently held. Status: SUSPENDED, December 10,
-pending review.
+Clearance: Directorate, still held. Status: SUSPENDED, December 10, while he
+is reviewed.
 
-Assigned workstation C-06. Badge withdrawn the same morning; the machine was
-seized with it.
+Assigned workstation C-06. His badge was taken the same morning, and the
+machine was taken with it.
 
 No commendations. No disciplinary record before this one.
 
 ## Page 3 — Medical, latest
 
-Last examination: December 10, 2026. Agency medical wing. Not a scheduled one.
+Last examination: December 10, 2026. Agency medical wing. Not a booked one.
 
 Examining physician: J. Harlow, MD.
 
-Fitness: withheld pending review.
+Fitness: held back while he is reviewed.
 
-FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
-verification.
+FINDINGS WITHHELD. The full record is on the medical terminal. It asks a
+security question before it opens.
 
 ## Interview
 

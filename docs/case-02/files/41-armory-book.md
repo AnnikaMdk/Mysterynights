@@ -56,13 +56,13 @@ STRIKE-TEAM ARMORY · RESTRICTED RACK · SIGN-OUT BOOK
 
 ## Page 2 — Standing authority, note
 
-A standing authority is a signature left on file so a desk can move
+A standing authority is a signature kept on file. It lets a desk move
 equipment without waking a Director at four in the morning. International
-Affairs has held one since 2019.
+Affairs has had one since 2019.
 
 It is used perhaps twice a year.
 
-Anybody on the liaison desk can raise against it. The Director does not see
-the request, and is not notified when one is raised.
+Anyone on the liaison desk can use it. The Director never sees the request,
+and nobody tells him one was made.
 
-The Director's travel for the period 1–8 December is in his personnel file.
+Where the Director was between 1 and 8 December is in his personnel file.

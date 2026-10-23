@@ -22,19 +22,19 @@ has looked at them has something to disagree with her over.
 
 ## Page 1 — Scene note
 
-ENTRY MADE 12:14, FRI 11 DEC. KEYPAD, NOT FORCED.
+WE WENT IN AT 12:14, FRI 11 DEC. WE USED THE KEYPAD. THE DOOR WAS NOT FORCED.
 
-Residence single storey, glass on three sides, no neighbours in line of
-sight. Power on. Heating on. Every interior light burning.
+One floor. Glass on three sides. No neighbour can see in. Power on. Heating
+on. Every light inside is burning.
 
-One perforation, west glass, 1.1 m from the floor. No glass on the floor
-inside beyond the immediate spray. Corresponding impact in the plaster of the
-north wall, 1.3 m from the floor.
+One hole in the west glass, 1.1 m above the floor. Almost no glass on the
+floor inside — only a little, right under the window. A matching mark in the
+plaster of the north wall, 1.3 m up.
 
-No blood. No body. No sign anybody has been in the room since the heating was
-set.
+No blood. No body. No sign anyone has been in the room since the heating was
+turned on.
 
-Chair positioned facing the glass. Table beside it: one wallet, one handset,
-one laptop, lid closed.
+A chair facing the glass. A table beside it: one wallet, one phone, one
+laptop with the lid down.
 
-Nothing taken, as far as anybody can tell. Nothing disturbed.
+Nothing taken, as far as anyone can tell. Nothing moved.

@@ -17,18 +17,18 @@ thing worth knowing.
 
 WARD, Naomi. Senior forensic examiner.
 
-Attached to the Investigation Section by order, Friday December 11.
+Sent to work with the Investigation Section by order, Friday December 11.
 
 ## Page 2 — Staff summary
 
 WARD, Naomi · Senior forensic examiner.
 
-With the Agency since 2011. Attached to the Investigation Section by order,
-Friday December 11.
+With the Agency since 2011. Sent to work with the Investigation Section by
+order, Friday December 11.
 
 Clearance: Section. Status: active.
 
-Signs her own reports and will not sign anybody else's.
+She signs her own reports. She will not sign anybody else's.
 
 ## Page 3 — Medical, latest
 

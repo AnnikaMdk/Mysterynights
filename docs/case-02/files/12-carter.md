@@ -22,14 +22,15 @@ Operational name: BLUEPOINT.
 
 Personnel code 149.
 
-Eleven years in the job. Runs the Agency's liaison channels overseas,
-including the ones that aren't in any treaty.
+Eleven years in the job. Runs the Agency's contacts abroad, including the
+ones no treaty covers.
 
 Five languages. Commended three times.
 
-Recent travel: December 1–8, liaison. Destination: see his travel clearance.
+Recent travel: December 1–8, liaison work. Where he went: see his travel
+clearance.
 
-Has made it known he'd take the Directorate chair.
+He has told people he wants the top job.
 
 ## Page 2 — Personnel summary
 
@@ -39,11 +40,11 @@ With the Agency since 2015. In post eleven years.
 
 Clearance: Directorate. Status: active.
 
-Five languages. Three commendations, all for work abroad, all with the
-citations sealed.
+Five languages. Three commendations, all for work abroad. What they were for
+is sealed.
 
-Travels more than any other head in this building. The destinations sit on his
-clearances rather than here.
+Travels more than any other head in this building. Where he goes is on his
+travel clearances, not here.
 
 ## Page 3 — Medical, latest
 
@@ -53,8 +54,8 @@ Examining physician: J. Harlow, MD.
 
 Fitness: cleared, including for travel.
 
-FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
-verification.
+FINDINGS WITHHELD. The full record is on the medical terminal. It asks a
+security question before it opens.
 
 ## Interview
 

@@ -23,10 +23,10 @@ Personnel code 118.
 
 Twenty-six years in the Agency. Nine of them running Operations.
 
-Every live operation the Agency has, on every desk, in every country, goes
-through her.
+Every live operation the Agency runs, anywhere in the world, goes through
+her.
 
-Turned down consideration for the Directorate chair twice, in writing.
+Offered the top job twice. Said no both times, in writing.
 
 No disciplinary record.
 
@@ -38,10 +38,10 @@ With the Agency since 2000. In post nine years.
 
 Clearance: Directorate. Status: active.
 
-Four commendations. No disciplinary record, and no complaint on file against
+Four commendations. No disciplinary record. Nobody has made a complaint about
 her in twenty-six years.
 
-Considered for the Directorate chair twice. Declined both times, in writing.
+Offered the top job twice. Said no both times, in writing.
 
 ## Page 3 — Medical, latest
 
@@ -51,8 +51,8 @@ Examining physician: J. Harlow, MD.
 
 Fitness: cleared. No restrictions, no duty limitations.
 
-FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
-verification.
+FINDINGS WITHHELD. The full record is on the medical terminal. It asks a
+security question before it opens.
 
 ## Interview
 

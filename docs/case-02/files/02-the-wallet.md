@@ -29,7 +29,7 @@ $140 in cash, folded once.
 A business card:
 SAMUEL PRICE, MD · Internal Medicine · By appointment only
 
-A dry-cleaning ticket, collected.
+A dry-cleaning ticket. Already collected.
 
 No Agency identification of any kind.
 
@@ -46,8 +46,9 @@ Paid cash.
 
 A library card, Los Angeles Public Library, expired 2019.
 
-A photograph, not recent. Two men on a dock, neither of them looking at the
-camera. One is him, twenty years younger. The other has his back half turned.
+A photograph, taken a long time ago. Two men on a dock. Neither is looking at
+the camera. One is him, twenty years younger. The other has his back half
+turned.
 Nothing written on it.
 
 A key, brass, worn smooth. Not a house key. No tag.

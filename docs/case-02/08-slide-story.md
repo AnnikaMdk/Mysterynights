@@ -35,7 +35,7 @@ moment the IP opens.
 
 Your first morning in the building.
 
-You expected it to feel like an arrival. It feels like a bank.
+You thought it would feel like a big moment. It feels like a bank.
 
 Nobody is told anything on a first day. You are shown a desk and left at it.
 
@@ -89,11 +89,11 @@ The Head of Investigation does the talking.
 
 "It has reported nothing since."
 
-"We believe the sensor has failed. Or that it has been damaged."
+"We think the sensor has failed. Or that somebody has broken it."
 
-"Either way, it is a risk this Agency does not carry."
+"Either way, this Agency does not take that risk."
 
-A pause, the length of a held breath.
+A pause. Nobody breathes.
 
 "Nobody in this building knows where the President lives."
 
@@ -124,9 +124,9 @@ Three days of the President. Everything the Agency kept of him, up to the hour h
 
 ---
 
-The number resolves to a house.
+The number leads to a house.
 
-The Hollywood Hills. A private road off Mulholland, and no name against the deed.
+The Hollywood Hills. A private road off Mulholland. No name on the deed.
 
 The Head of Investigation reads it twice.
 
@@ -140,7 +140,7 @@ The Head of Investigation reads it twice.
 
 ---
 
-Two hours of road, the last twenty minutes of it climbing.
+Two hours of driving. The last twenty minutes climb.
 
 The house stands alone on the ridge, glass on three sides, the hills black behind it.
 
@@ -148,7 +148,7 @@ It is noon, and every light inside is burning.
 
 The gate stands open. The door does not.
 
-Nobody answers it. There is a keypad beside it, and the light on it is live.
+Nobody answers. There is a keypad beside it, and its light is on.
 
 ## Slide 9 — The room
 
@@ -230,11 +230,11 @@ A clerk from Personnel waits in the hallway, hands completely empty.
 
 ---
 
-The city dissolves into highway, and the highway shrinks to two lanes of cracked asphalt.
+The city turns into highway. The highway narrows to two lanes of cracked tarmac.
 
-Blackpine Road is a mile of loose gravel marked by four rusted mailboxes. The last one has no name.
+Blackpine Road is a mile of loose gravel with four rusted mailboxes on it. The last one has no name.
 
-At the end of the track sits a dark wood cabin. A warm yellow light glows through the front window.
+At the end of the track is a dark wooden cabin. A warm yellow light is on in the front window.
 
 ## Slide 14 — The Door
 
@@ -243,9 +243,9 @@ At the end of the track sits a dark wood cabin. A warm yellow light glows throug
 
 ---
 
-The heavy timber door swings open before anyone reaches the porch.
+The heavy wooden door opens before anyone reaches the porch.
 
-A man in a worn coat stands in the frame, holding a galvanized watering can. No one on the team has ever met him in person, but every agent recognizes the face instantly.
+A man in a worn coat stands in the doorway, holding a watering can. Nobody here has ever met him. Everybody knows the face at once.
 
 “You’re late,” Richard Hale says. “Come in. It’s cold.”
 
@@ -256,13 +256,13 @@ A man in a worn coat stands in the frame, holding a galvanized watering can. No 
 
 ---
 
-He fills three mugs with black coffee and waits until the last drop is gone before speaking.
+He fills three mugs with black coffee. He waits until the pot is empty before he speaks.
 
 “You found me. That was the point.”
 
-He sets the pot back on the stove. “I left a house with the heat running and three items on a table. Three days, and you're the only two who showed up. So. You pass.”
+He puts the pot back on the stove. “I left a house with the heating on and three things on a table. Three days, and you are the only ones who turned up. So. You pass.”
 
-“Four people have spent a year working out whether the job is theirs. It was never going to be any of them, and one of them has finally understood that.”
+“Four people have spent a year wondering if the job is theirs. It was never going to be any of them. One of them has worked that out.”
 
 ## Slide 16 — The Unscripted Line
 
@@ -271,11 +271,11 @@ He sets the pot back on the stove. “I left a house with the heat running and t
 
 ---
 
-Hale leans against the counter, his smile fading.
+Hale leans against the counter. His smile goes.
 
-“Now for the part I didn’t arrange. Someone put a bullet through my window while I was two hundred miles away. That wasn't in the script.”
+“Now the part I did not plan. Someone put a bullet through my window while I was two hundred miles away. That was not meant to happen.”
 
-He steps closer to the table. “For two years, classified files that exist in only one room at HQ have been turning up on the other side of the world. There is a breach inside my Agency. You have forty-eight hours.”
+He steps closer to the table. “For two years, secret files that exist in only one room at HQ have been turning up on the other side of the world. Someone inside my Agency is leaking them. You have forty-eight hours.”
 
 ## Slide 17 — The Cuttings
 
@@ -285,9 +285,9 @@ He steps closer to the table. “For two years, classified files that exist in o
 
 ---
 
-He leaves the room, returning with a faded paper folder, and spills its contents across the table.
+He leaves the room and comes back with a faded paper folder. He tips it out across the table.
 
-Six yellowed newspaper clippings scatter over the wood—one dated before you were born.
+Six yellowed newspaper cuttings spread across the wood. One of them is older than you are.
 
 “I’ve been collecting these since the spring,” Hale says. “Start there.”
 
@@ -302,9 +302,9 @@ Six yellowed newspaper clippings scatter over the wood—one dated before you we
 
 ---
 
-The serial number is real, but the newsprint surrounding it is a fabrication.
+The serial number is real. The newspaper around it is fake.
 
-No cargo was ever logged at that shipping berth, and the date printed on the masthead never fell on that day of the week. Someone fabricated an entire front page just to conceal three digits.
+No cargo was ever recorded at that dock, and the date printed at the top never fell on that day of the week. Someone faked a whole front page to hide three numbers.
 
 It isn't an address. It's a code.
 
@@ -315,11 +315,11 @@ It isn't an address. It's a code.
 
 ---
 
-Back inside HQ, the halls are silent. Nobody asks where you’ve been.
+Back inside HQ, the corridors are quiet. Nobody asks where you have been.
 
-The Head of Investigation stops demanding daily updates; he simply signs every warrant placed in front of him and retreats to his office.
+The Head of Investigation stops asking for daily updates. He signs every warrant you put in front of him and goes back to his office.
 
-Forty hours remain on the clock.
+Forty hours left on the clock.
 
 [ ACCESS GRANTED: REQUEST ANY FILE OR PERSONNEL ]
 
@@ -331,8 +331,8 @@ Forty hours remain on the clock.
 
 ---
 
-Late on the second night, the Head of Investigation enters your workspace without knocking. He leaves the door open behind him.
+Late on the second night, the Head of Investigation walks in without knocking. He leaves the door open behind him.
 
-“Whatever you have right now is all you're going to get,” he says, holding your gaze.
+“Whatever you have now is all you are going to get,” he says, looking straight at you.
 
 “Give me a name.”

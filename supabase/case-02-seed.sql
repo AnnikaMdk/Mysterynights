@@ -308,7 +308,7 @@ values ($t$0c2a0003-0000-4000-8000-000000000202$t$::uuid, $t$0c2a0002-0000-4000-
 A business card:
 SAMUEL PRICE, MD · Internal Medicine · By appointment only
 
-A dry-cleaning ticket, collected.
+A dry-cleaning ticket. Already collected.
 
 No Agency identification of any kind.$t$)
 on conflict (id) do update set
@@ -328,8 +328,9 @@ Paid cash.
 
 A library card, Los Angeles Public Library, expired 2019.
 
-A photograph, not recent. Two men on a dock, neither of them looking at the
-camera. One is him, twenty years younger. The other has his back half turned.
+A photograph, taken a long time ago. Two men on a dock. Neither is looking at
+the camera. One is him, twenty years younger. The other has his back half
+turned.
 Nothing written on it.
 
 A key, brass, worn smooth. Not a house key. No tag.$t$)
@@ -369,22 +370,22 @@ on conflict (id) do update set
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000000301$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000003$t$::uuid, 1,
         $t$Scene note$t$,
-        $t$ENTRY MADE 12:14, FRI 11 DEC. KEYPAD, NOT FORCED.
+        $t$WE WENT IN AT 12:14, FRI 11 DEC. WE USED THE KEYPAD. THE DOOR WAS NOT FORCED.
 
-Residence single storey, glass on three sides, no neighbours in line of
-sight. Power on. Heating on. Every interior light burning.
+One floor. Glass on three sides. No neighbour can see in. Power on. Heating
+on. Every light inside is burning.
 
-One perforation, west glass, 1.1 m from the floor. No glass on the floor
-inside beyond the immediate spray. Corresponding impact in the plaster of the
-north wall, 1.3 m from the floor.
+One hole in the west glass, 1.1 m above the floor. Almost no glass on the
+floor inside — only a little, right under the window. A matching mark in the
+plaster of the north wall, 1.3 m up.
 
-No blood. No body. No sign anybody has been in the room since the heating was
-set.
+No blood. No body. No sign anyone has been in the room since the heating was
+turned on.
 
-Chair positioned facing the glass. Table beside it: one wallet, one handset,
-one laptop, lid closed.
+A chair facing the glass. A table beside it: one wallet, one phone, one
+laptop with the lid down.
 
-Nothing taken, as far as anybody can tell. Nothing disturbed.$t$)
+Nothing taken, as far as anyone can tell. Nothing moved.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -438,10 +439,10 @@ Personnel code 118.
 
 Twenty-six years in the Agency. Nine of them running Operations.
 
-Every live operation the Agency has, on every desk, in every country, goes
-through her.
+Every live operation the Agency runs, anywhere in the world, goes through
+her.
 
-Turned down consideration for the Directorate chair twice, in writing.
+Offered the top job twice. Said no both times, in writing.
 
 No disciplinary record.$t$)
 on conflict (id) do update set
@@ -456,10 +457,10 @@ With the Agency since 2000. In post nine years.
 
 Clearance: Directorate. Status: active.
 
-Four commendations. No disciplinary record, and no complaint on file against
+Four commendations. No disciplinary record. Nobody has made a complaint about
 her in twenty-six years.
 
-Considered for the Directorate chair twice. Declined both times, in writing.$t$)
+Offered the top job twice. Said no both times, in writing.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -472,8 +473,8 @@ Examining physician: J. Harlow, MD.
 
 Fitness: cleared. No restrictions, no duty limitations.
 
-FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
-verification.$t$)
+FINDINGS WITHHELD. The full record is on the medical terminal. It asks a
+security question before it opens.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -808,10 +809,10 @@ Personnel code 162.
 Nine years running the Agency's strike teams. Fourteen years in the military
 before that.
 
-Tier III weapons only leave the armory on his signature, and only for a
-sanctioned operation.
+Tier III weapons leave the armory only on his signature, and only for an
+approved operation.
 
-Has made it known he'd take the Directorate chair.$t$)
+He has told people he wants the top job.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -822,7 +823,7 @@ values ($t$0c2a0003-0000-4000-8000-000000000502$t$::uuid, $t$0c2a0002-0000-4000-
 
 RAISED BY · International Affairs, liaison desk
 
-BASIS · Information from a source overseas. Graded reliable.
+BASIS · A tip from a source abroad. Rated reliable.
 
 TARGET · Warehouse unit, Van Nuys industrial estate.
 
@@ -847,11 +848,11 @@ With the Agency since 2017. Fourteen years' military service before that.
 
 Clearance: Directorate. Status: active.
 
-Holds the armory. Every Tier III weapon in this building leaves it on his
+He holds the armory. Every Tier III weapon in this building leaves on his
 signature and comes back to his count.
 
-Two commendations. One reprimand, 2019, for an entry made without the warrant
-in hand.$t$)
+Two commendations. One reprimand, 2019. He went in before the warrant
+arrived.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -864,8 +865,8 @@ Examining physician: J. Harlow, MD.
 
 Fitness: cleared for deployment. No restrictions.
 
-FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
-verification.$t$)
+FINDINGS WITHHELD. The full record is on the medical terminal. It asks a
+security question before it opens.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -1172,14 +1173,15 @@ Operational name: BLUEPOINT.
 
 Personnel code 149.
 
-Eleven years in the job. Runs the Agency's liaison channels overseas,
-including the ones that aren't in any treaty.
+Eleven years in the job. Runs the Agency's contacts abroad, including the
+ones no treaty covers.
 
 Five languages. Commended three times.
 
-Recent travel: December 1–8, liaison. Destination: see his travel clearance.
+Recent travel: December 1–8, liaison work. Where he went: see his travel
+clearance.
 
-Has made it known he'd take the Directorate chair.$t$)
+He has told people he wants the top job.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -1192,11 +1194,11 @@ With the Agency since 2015. In post eleven years.
 
 Clearance: Directorate. Status: active.
 
-Five languages. Three commendations, all for work abroad, all with the
-citations sealed.
+Five languages. Three commendations, all for work abroad. What they were for
+is sealed.
 
-Travels more than any other head in this building. The destinations sit on his
-clearances rather than here.$t$)
+Travels more than any other head in this building. Where he goes is on his
+travel clearances, not here.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -1209,8 +1211,8 @@ Examining physician: J. Harlow, MD.
 
 Fitness: cleared, including for travel.
 
-FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
-verification.$t$)
+FINDINGS WITHHELD. The full record is on the medical terminal. It asks a
+security question before it opens.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -1550,10 +1552,11 @@ Personnel code 173.
 
 Eight years in the job. Assigned workstation: C-06.
 
-Runs every operation the Agency mounts against somebody else's machines.
+He is in charge of every attack the Agency makes on somebody else's
+machines.
 
-SUSPENDED · Thursday, December 10, pending review. Reason withheld by order of
-the President's office.$t$)
+SUSPENDED · Thursday, December 10, while he is reviewed. The reason is held
+back on the orders of the President's office.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -1564,11 +1567,11 @@ values ($t$0c2a0003-0000-4000-8000-000000000702$t$::uuid, $t$0c2a0002-0000-4000-
 
 With the Agency since 2018. In post eight years.
 
-Clearance: Directorate, currently held. Status: SUSPENDED, December 10,
-pending review.
+Clearance: Directorate, still held. Status: SUSPENDED, December 10, while he
+is reviewed.
 
-Assigned workstation C-06. Badge withdrawn the same morning; the machine was
-seized with it.
+Assigned workstation C-06. His badge was taken the same morning, and the
+machine was taken with it.
 
 No commendations. No disciplinary record before this one.$t$)
 on conflict (id) do update set
@@ -1577,14 +1580,14 @@ on conflict (id) do update set
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000000703$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000007$t$::uuid, 3,
         $t$Medical, latest$t$,
-        $t$Last examination: December 10, 2026. Agency medical wing. Not a scheduled one.
+        $t$Last examination: December 10, 2026. Agency medical wing. Not a booked one.
 
 Examining physician: J. Harlow, MD.
 
-Fitness: withheld pending review.
+Fitness: held back while he is reviewed.
 
-FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
-verification.$t$)
+FINDINGS WITHHELD. The full record is on the medical terminal. It asks a
+security question before it opens.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -1944,9 +1947,10 @@ Personnel code 205.
 
 Joined the Agency in 2003.
 
-Six postings, all domestic. Every one of them approved at Directorate level.
+Six postings, all inside the country. Every one of them approved at
+Directorate level.
 
-Responsible for building access, badges and doors.
+In charge of building access, badges and doors.
 
 Approving officer on file: withheld.$t$)
 on conflict (id) do update set
@@ -1957,15 +1961,15 @@ values ($t$0c2a0003-0000-4000-8000-000000000802$t$::uuid, $t$0c2a0002-0000-4000-
         $t$Personnel summary$t$,
         $t$BLAKE, Adrian · Head of Home Security · Code 205
 
-With the Agency since 2003. Six postings, all domestic.
+With the Agency since 2003. Six postings, all inside the country.
 
 Clearance: Directorate. Status: active.
 
-Doors, badges and building access. Nothing operational, nothing overseas, and
-nothing that would put him in a room with any of the other four.
+Doors, badges and building access. Nothing operational, nothing abroad, and
+nothing that would ever put him in a room with the other four.
 
-Every posting approved at Directorate level. Approving officer on file:
-withheld.$t$)
+Every posting approved at Directorate level. The officer who approved them is
+not named.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -1974,13 +1978,13 @@ values ($t$0c2a0003-0000-4000-8000-000000000803$t$::uuid, $t$0c2a0002-0000-4000-
         $t$Medical, latest$t$,
         $t$Last examination: October 2, 2026.
 
-Examining physician: not one of ours. He is seen privately, and has been for
-as long as the file runs.
+Examining physician: not one of ours. He sees a private doctor, and has done
+for as long as this file goes back.
 
 Fitness: cleared. No restrictions.
 
-FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
-verification.$t$)
+FINDINGS WITHHELD. The full record is on the medical terminal. It asks a
+security question before it opens.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -2323,7 +2327,7 @@ values ($t$0c2a0003-0000-4000-8000-000000000901$t$::uuid, $t$0c2a0002-0000-4000-
         $t$Staff record$t$,
         $t$WARD, Naomi. Senior forensic examiner.
 
-Attached to the Investigation Section by order, Friday December 11.$t$)
+Sent to work with the Investigation Section by order, Friday December 11.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -2332,12 +2336,12 @@ values ($t$0c2a0003-0000-4000-8000-000000000902$t$::uuid, $t$0c2a0002-0000-4000-
         $t$Staff summary$t$,
         $t$WARD, Naomi · Senior forensic examiner.
 
-With the Agency since 2011. Attached to the Investigation Section by order,
-Friday December 11.
+With the Agency since 2011. Sent to work with the Investigation Section by
+order, Friday December 11.
 
 Clearance: Section. Status: active.
 
-Signs her own reports and will not sign anybody else's.$t$)
+She signs her own reports. She will not sign anybody else's.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -2627,13 +2631,13 @@ values ($t$0c2a0003-0000-4000-8000-000000001002$t$::uuid, $t$0c2a0002-0000-4000-
         $t$Staff summary$t$,
         $t$MENON, Ravi · Chief Scientist, Information Technology.
 
-With the Agency since 2009. Runs the Agency's own machines, which is a
-different job from running operations against anybody else's.
+With the Agency since 2009. Runs the Agency's own machines. That is a
+different job from attacking somebody else's.
 
 Clearance: Section. Status: active.
 
-Recovered console C-06 on Friday December 11, on a written order he keeps a
-copy of.$t$)
+Recovered console C-06 on Friday December 11, on a written order. He kept a
+copy of it.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -2642,7 +2646,7 @@ values ($t$0c2a0003-0000-4000-8000-000000001003$t$::uuid, $t$0c2a0002-0000-4000-
         $t$Medical, latest$t$,
         $t$Last examination: July 21, 2026. Agency medical wing.
 
-Fitness: cleared. Desk duties, which is all he has ever had.
+Fitness: cleared. Desk work, which is all he has ever done.
 
 Nothing further on file.$t$)
 on conflict (id) do update set
@@ -2931,8 +2935,8 @@ With the Agency since 2022. Eleven years' military service before that.
 
 Clearance: Section. Status: active.
 
-Signs every weapon out and counts every weapon back in. The book is his, and
-his name is on all of it except Thursday night.$t$)
+He signs every weapon out and counts every weapon back in. The book is his,
+and his name is on every page of it except Thursday night.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -3181,7 +3185,7 @@ insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000001201$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000012$t$::uuid, 1,
         $t$Disk activity$t$,
         $t$WORKSTATION C-06 · REBUILT FROM THE DISK BY R. MENON, FRI 11 DEC
-NOT THE WINDOW JOURNAL. What was read, written and mounted, in order.
+NOT THE WINDOW JOURNAL. What was read, written and opened, in order.
 SESSION OPENED 20:02 · BADGE 4471 · COLE, E.
 
 20:02  session start
@@ -3269,10 +3273,10 @@ T3-0420  ·  in rack  ·  last out 7 Aug, returned same day
 FIVE OF SIX PRESENT.
 
 Note (H. RUIZ): The case for T3-0419 is in the rack with the number on it.
-The case is empty. I have been signing the weekly count against the case and
-not against the weapon, which is how it is done when a weapon is out on a
-standing tasking, and I am recording here that nobody has asked me about it
-since the first of December.$t$)
+The case is empty. I have been signing the weekly count against the case, not
+against the weapon. That is the normal way when a weapon is out on a standing
+order. I am writing down here that nobody has asked me about it since
+1 December.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -3340,16 +3344,16 @@ on conflict (id) do update set
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ($t$0c2a0003-0000-4000-8000-000000001402$t$::uuid, $t$0c2a0002-0000-4000-8000-000000000014$t$::uuid, 2,
         $t$Standing authority, note$t$,
-        $t$A standing authority is a signature left on file so a desk can move
+        $t$A standing authority is a signature kept on file. It lets a desk move
 equipment without waking a Director at four in the morning. International
-Affairs has held one since 2019.
+Affairs has had one since 2019.
 
 It is used perhaps twice a year.
 
-Anybody on the liaison desk can raise against it. The Director does not see
-the request, and is not notified when one is raised.
+Anyone on the liaison desk can use it. The Director never sees the request,
+and nobody tells him one was made.
 
-The Director's travel for the period 1–8 December is in his personnel file.$t$)
+Where the Director was between 1 and 8 December is in his personnel file.$t$)
 on conflict (id) do update set
   folder_id = excluded.folder_id, page_order = excluded.page_order,
   heading = excluded.heading, content = excluded.content;
@@ -4032,7 +4036,7 @@ values ($t$0c2a0007-0000-4000-8000-000000000001$t$::uuid, $t$0c2a0001-0000-4000-
         $t$The building$t$,
         $t$Your first morning in the building.
 
-You expected it to feel like an arrival. It feels like a bank.
+You thought it would feel like a big moment. It feels like a bank.
 
 Nobody is told anything on a first day. You are shown a desk and left at it.$t$,
         'start', null, null,
@@ -4130,11 +4134,11 @@ values ($t$0c2a0007-0000-4000-8000-000000000005$t$::uuid, $t$0c2a0001-0000-4000-
 
 "It has reported nothing since."
 
-"We believe the sensor has failed. Or that it has been damaged."
+"We think the sensor has failed. Or that somebody has broken it."
 
-"Either way, it is a risk this Agency does not carry."
+"Either way, this Agency does not take that risk."
 
-A pause, the length of a held breath.
+A pause. Nobody breathes.
 
 "Nobody in this building knows where the President lives."
 
@@ -4186,9 +4190,9 @@ insert into public.storyline_beats
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000007$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 7,
         $t$The address$t$,
-        $t$The number resolves to a house.
+        $t$The number leads to a house.
 
-The Hollywood Hills. A private road off Mulholland, and no name against the deed.
+The Hollywood Hills. A private road off Mulholland. No name on the deed.
 
 The Head of Investigation reads it twice.
 
@@ -4212,7 +4216,7 @@ insert into public.storyline_beats
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000008$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 8,
         $t$The ridge$t$,
-        $t$Two hours of road, the last twenty minutes of it climbing.
+        $t$Two hours of driving. The last twenty minutes climb.
 
 The house stands alone on the ridge, glass on three sides, the hills black behind it.
 
@@ -4220,7 +4224,7 @@ It is noon, and every light inside is burning.
 
 The gate stands open. The door does not.
 
-Nobody answers it. There is a keypad beside it, and the light on it is live.$t$,
+Nobody answers. There is a keypad beside it, and its light is on.$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000001$t$::uuid,
         false,
         false,
@@ -4354,11 +4358,11 @@ insert into public.storyline_beats
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000013$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 13,
         $t$Two Hundred Miles$t$,
-        $t$The city dissolves into highway, and the highway shrinks to two lanes of cracked asphalt.
+        $t$The city turns into highway. The highway narrows to two lanes of cracked tarmac.
 
-Blackpine Road is a mile of loose gravel marked by four rusted mailboxes. The last one has no name.
+Blackpine Road is a mile of loose gravel with four rusted mailboxes on it. The last one has no name.
 
-At the end of the track sits a dark wood cabin. A warm yellow light glows through the front window.$t$,
+At the end of the track is a dark wooden cabin. A warm yellow light is on in the front window.$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000010$t$::uuid,
         false,
         false,
@@ -4378,9 +4382,9 @@ insert into public.storyline_beats
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000014$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 14,
         $t$The Door$t$,
-        $t$The heavy timber door swings open before anyone reaches the porch.
+        $t$The heavy wooden door opens before anyone reaches the porch.
 
-A man in a worn coat stands in the frame, holding a galvanized watering can. No one on the team has ever met him in person, but every agent recognizes the face instantly.
+A man in a worn coat stands in the doorway, holding a watering can. Nobody here has ever met him. Everybody knows the face at once.
 
 “You’re late,” Richard Hale says. “Come in. It’s cold.”$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000010$t$::uuid,
@@ -4402,13 +4406,13 @@ insert into public.storyline_beats
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000015$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 15,
         $t$That Was the Point$t$,
-        $t$He fills three mugs with black coffee and waits until the last drop is gone before speaking.
+        $t$He fills three mugs with black coffee. He waits until the pot is empty before he speaks.
 
 “You found me. That was the point.”
 
-He sets the pot back on the stove. “I left a house with the heat running and three items on a table. Three days, and you're the only two who showed up. So. You pass.”
+He puts the pot back on the stove. “I left a house with the heating on and three things on a table. Three days, and you are the only ones who turned up. So. You pass.”
 
-“Four people have spent a year working out whether the job is theirs. It was never going to be any of them, and one of them has finally understood that.”$t$,
+“Four people have spent a year wondering if the job is theirs. It was never going to be any of them. One of them has worked that out.”$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000010$t$::uuid,
         false,
         false,
@@ -4428,11 +4432,11 @@ insert into public.storyline_beats
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000016$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 16,
         $t$The Unscripted Line$t$,
-        $t$Hale leans against the counter, his smile fading.
+        $t$Hale leans against the counter. His smile goes.
 
-“Now for the part I didn’t arrange. Someone put a bullet through my window while I was two hundred miles away. That wasn't in the script.”
+“Now the part I did not plan. Someone put a bullet through my window while I was two hundred miles away. That was not meant to happen.”
 
-He steps closer to the table. “For two years, classified files that exist in only one room at HQ have been turning up on the other side of the world. There is a breach inside my Agency. You have forty-eight hours.”$t$,
+He steps closer to the table. “For two years, secret files that exist in only one room at HQ have been turning up on the other side of the world. Someone inside my Agency is leaking them. You have forty-eight hours.”$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000010$t$::uuid,
         false,
         false,
@@ -4452,9 +4456,9 @@ insert into public.storyline_beats
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000017$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 17,
         $t$The Cuttings$t$,
-        $t$He leaves the room, returning with a faded paper folder, and spills its contents across the table.
+        $t$He leaves the room and comes back with a faded paper folder. He tips it out across the table.
 
-Six yellowed newspaper clippings scatter over the wood—one dated before you were born.
+Six yellowed newspaper cuttings spread across the wood. One of them is older than you are.
 
 “I’ve been collecting these since the spring,” Hale says. “Start there.”
 
@@ -4478,9 +4482,9 @@ insert into public.storyline_beats
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000018$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 18,
         $t$Not an Address$t$,
-        $t$The serial number is real, but the newsprint surrounding it is a fabrication.
+        $t$The serial number is real. The newspaper around it is fake.
 
-No cargo was ever logged at that shipping berth, and the date printed on the masthead never fell on that day of the week. Someone fabricated an entire front page just to conceal three digits.
+No cargo was ever recorded at that dock, and the date printed at the top never fell on that day of the week. Someone faked a whole front page to hide three numbers.
 
 It isn't an address. It's a code.$t$,
         'lock_solved', null, $t$0c2a0006-0000-4000-8000-000000000009$t$::uuid,
@@ -4502,11 +4506,11 @@ insert into public.storyline_beats
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000019$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 19,
         $t$Forty Hours$t$,
-        $t$Back inside HQ, the halls are silent. Nobody asks where you’ve been.
+        $t$Back inside HQ, the corridors are quiet. Nobody asks where you have been.
 
-The Head of Investigation stops demanding daily updates; he simply signs every warrant placed in front of him and retreats to his office.
+The Head of Investigation stops asking for daily updates. He signs every warrant you put in front of him and goes back to his office.
 
-Forty hours remain on the clock.
+Forty hours left on the clock.
 
 [ ACCESS GRANTED: REQUEST ANY FILE OR PERSONNEL ]$t$,
         'ready', null, null,
@@ -4528,9 +4532,9 @@ insert into public.storyline_beats
    advances_interview_round, grants_interviews)
 values ($t$0c2a0007-0000-4000-8000-000000000020$t$::uuid, $t$0c2a0001-0000-4000-8000-000000000001$t$::uuid, 20,
         $t$A Name$t$,
-        $t$Late on the second night, the Head of Investigation enters your workspace without knocking. He leaves the door open behind him.
+        $t$Late on the second night, the Head of Investigation walks in without knocking. He leaves the door open behind him.
 
-“Whatever you have right now is all you're going to get,” he says, holding your gaze.
+“Whatever you have now is all you are going to get,” he says, looking straight at you.
 
 “Give me a name.”$t$,
         'ready', null, null,

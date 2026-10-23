@@ -24,9 +24,10 @@ Personnel code 205.
 
 Joined the Agency in 2003.
 
-Six postings, all domestic. Every one of them approved at Directorate level.
+Six postings, all inside the country. Every one of them approved at
+Directorate level.
 
-Responsible for building access, badges and doors.
+In charge of building access, badges and doors.
 
 Approving officer on file: withheld.
 
@@ -34,27 +35,27 @@ Approving officer on file: withheld.
 
 BLAKE, Adrian · Head of Home Security · Code 205
 
-With the Agency since 2003. Six postings, all domestic.
+With the Agency since 2003. Six postings, all inside the country.
 
 Clearance: Directorate. Status: active.
 
-Doors, badges and building access. Nothing operational, nothing overseas, and
-nothing that would put him in a room with any of the other four.
+Doors, badges and building access. Nothing operational, nothing abroad, and
+nothing that would ever put him in a room with the other four.
 
-Every posting approved at Directorate level. Approving officer on file:
-withheld.
+Every posting approved at Directorate level. The officer who approved them is
+not named.
 
 ## Page 3 — Medical, latest
 
 Last examination: October 2, 2026.
 
-Examining physician: not one of ours. He is seen privately, and has been for
-as long as the file runs.
+Examining physician: not one of ours. He sees a private doctor, and has done
+for as long as this file goes back.
 
 Fitness: cleared. No restrictions.
 
-FINDINGS WITHHELD. The record itself is on the medical terminal and opens to
-verification.
+FINDINGS WITHHELD. The full record is on the medical terminal. It asks a
+security question before it opens.
 
 ## Interview
 
