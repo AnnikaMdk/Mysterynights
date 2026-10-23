@@ -759,9 +759,9 @@ found it.*"
 The Annex logs every door. Menon pulled Wednesday night for me without being
 asked twice.
 
-> 20:40 — COLE, E. — CYBER FLOOR — IN
+> 19:55 — COLE, E. — CYBER FLOOR — IN
 > 21:24 — [DIRECTORATE] — CYBER FLOOR — IN
-> 21:52 — [DIRECTORATE] — CYBER FLOOR — OUT
+> 22:21 — [DIRECTORATE] — CYBER FLOOR — OUT
 > 23:10 — MEDICAL — CYBER FLOOR — IN
 
 "It doesn't give a name," I said.

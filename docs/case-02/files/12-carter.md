@@ -108,7 +108,7 @@ Declines: "I can’t help you with that one."
 
 ### Q — Where were you today?
 
-"Catching up. Eleven days of mail does not read itself. Why — where were you?"
+"Catching up. A week of mail does not read itself. Why — where were you?"
 
 ### Q — Who do you think did it?
 

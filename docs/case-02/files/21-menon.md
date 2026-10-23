@@ -48,7 +48,7 @@ Intro: He talks faster than you can write.
 "The window log for Wednesday night. Everything he opened, everything he closed, and when. It's on your desk. Read it the way the machine would."
 
 ### Q — Who was on the Cyber floor that night?
-"Cole badged in at 8:40 and never badged out — they carried him out at ten past eleven. One other badge came through that door at 9:24 and left at 9:52. Directorate level. That door doesn't log a name for a directorate badge. Just the grade."
+"Cole badged in at 7:55 and never badged out — they carried him out at ten past eleven. One other badge came through that door at 9:24 and left at 10:21. Directorate level. That door doesn't log a name for a directorate badge. Just the grade."
 
 ### Q — Where did our copy of the President's traffic come from?
 "Off C-06. Cole's machine. We seized it Thursday when they suspended him, and the traffic file you're reading is what was on it."
@@ -57,7 +57,7 @@ Intro: He talks faster than you can write.
 - R: Who? → "It was running on Cole's box. Whether it was Cole sitting at it is your problem, not mine."
 
 ### Q — How many people carry a directorate badge?
-"Five. The four heads and the President. And the President doesn't come into the building."
+"Six. The four heads, the President, and Adrian Blake. And the President doesn't come into the building."
 
 ## Summary
 

@@ -93,7 +93,7 @@ Intro: He sits stiffly, like a man who's been ordered to stay put.
 ### Q — Who takes over the chair?
 "The Directorate decides. There are four of us. Look, I'd be lying if I said I hadn't run the numbers."
 - R: What numbers? → "Who'd vote for me. Two, maybe. That's not a crime."
-- R: You were counting votes before anything happened to him? → "Nothing has happened to him. He's in a hospital bed. Right?"
+- R: You were counting votes before anything happened to him? → "He's going to be fine. He's in a hospital bed. Right?"
 - R: And if it's none of the four of you? → "Then I have no idea who it'd be. Neither does anybody else."
 
 ## Summary
@@ -178,7 +178,7 @@ Declines: "I can’t answer that."
 
 ### Q — Do you know why you are here?
 
-"Somebody shot at a window with one of my rifles. Allegedly."
+"Something happened to the President. Somebody thinks Tactical had a hand in it."
 
 ### Q — Would you like some water?
 

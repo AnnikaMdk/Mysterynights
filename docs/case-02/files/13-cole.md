@@ -62,7 +62,7 @@ security question before it opens.
 Intro: He's in a suit that doesn't fit him this week. He hasn't slept.
 
 ### Q — You got suspended on Thursday.
-"I failed a test. I sat down at my desk Wednesday around nine and woke up in the medical wing. They're saying I took something. I didn't take anything. I've never taken anything."
+"I failed a test. I sat down at my desk Wednesday around eight and woke up in the medical wing. They're saying I took something. I didn't take anything. I've never taken anything."
 - R: So how did it get into you? → "That's what I've been asking for two days."
 - R: Everybody says that. → "Yeah. I'm sure they do."
 - R: Did you eat or drink anything that night? → "Coffee. Somebody brought me a coffee. I can't remember who, and I've tried."
@@ -88,7 +88,7 @@ Intro: He's in a suit that doesn't fit him this week. He hasn't slept.
 ### Q (held) — You texted the President at 1:44 Friday morning.
 "From my own phone. They took my work one when they suspended me."
 - R: What did you mean, somebody's been in your machine? → "Exactly what it sounds like. Something was open that I didn't open."
-- R: Why were you up at that hour? → "I'd been sitting in the dark two nights trying to work out who'd been at my desk. I got as far as knowing somebody had."
+- R: Why were you up at that hour? → "I'd been sitting in the dark all night trying to work out who'd been at my desk. I got as far as knowing somebody had."
 - R: Why call him twice? → "Because he didn't pick up. He always picks up."
 
 ## Summary

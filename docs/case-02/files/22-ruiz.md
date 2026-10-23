@@ -48,7 +48,7 @@ Intro: He keeps his cap in his hands the whole time.
 "The book says it did. I didn't see it. Director Reed sent me home at ten and signed the returns himself. First time he's done that in the four years I've been here."
 
 ### Q — Is the Tier III in the armory right now?
-"There's a case with that number on it sitting in the rack. I haven't opened it. Nobody's told me to."
+"There's a case with that number on it sitting in the rack. I sign for the case. Nobody's asked me about what's in it."
 
 ## Summary
 
@@ -82,7 +82,7 @@ Declines: "I couldn’t say, sir."
 
 ### Q — How long have you worked here?
 
-"Four years in the post. Eleven in the Agency."
+"Four years here. Eleven in the army before that."
 
 ### Q — What was the President like?
 

@@ -46,7 +46,7 @@ Intro: She's got the report open before you sit down.
 "One round, through the west glass, chest height, and into the plaster behind the chair. No blood, no body, nothing to examine but a hole at each end."
 - R: So nobody was hit? → "Nobody was in the chair. Somebody went to a great deal of trouble on the assumption that he was."
 - R: Where was it fired from? → "The angle puts your shooter on the ridge across the canyon. Call it nine hundred yards."
-- R: Could he have moved after? → "Not out of a chair he was never in. There is no second set of anything in that room.\""
+- R: Could he have moved after? → "Not out of a chair he was never in. There is no second set of anything in that room."
 
 ### Q — What kind of weapon?
 "The round is Tier III. Restricted. You can't go buy one. In this Agency they sit with the tactical teams and nowhere else."
