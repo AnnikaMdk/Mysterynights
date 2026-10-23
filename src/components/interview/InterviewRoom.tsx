@@ -551,34 +551,27 @@ export default function InterviewRoom({
                   </p>
                 )}
 
-                {/* What they can put to them next. Written lines, not
-                    generated ones, and the only way to reach them now that
-                    the prepared list is withheld. */}
+                {/* What they could say next, when the manager has handed
+                    this room the prepared lines. The lines only — the answer
+                    comes when it is asked, which a tap does. */}
                 {(askResult.result.replies ?? []).length > 0 && (
                   <div className="mt-3 border-t border-[var(--th-line)] pt-3">
                     <p className="text-[12px] tracking-[0.1em] text-[var(--th-text-dim)]">
-                      YOU COULD PUT IT TO THEM LIKE THIS
+                      YOU COULD ASK
                     </p>
-                    <ul className="mt-2 space-y-2.5">
+                    <div className="mt-2 flex flex-wrap gap-2">
                       {(askResult.result.replies ?? []).map((r) => (
-                        <li
+                        <button
                           key={r.id}
-                          className="rounded border border-[var(--th-line)] bg-[var(--th-night)] p-2.5"
+                          type="button"
+                          disabled={busy}
+                          onClick={() => void onType(r.reply)}
+                          className="rounded border border-[var(--th-line)] bg-[var(--th-night)] px-2.5 py-1.5 text-left text-xs italic text-[var(--th-text-dim)] transition hover:border-[var(--th-accent)] hover:text-[var(--th-text)] disabled:opacity-40"
                         >
-                          <p className="text-xs italic text-[var(--th-text-dim)]">
-                            &ldquo;{r.reply}&rdquo;
-                          </p>
-                          <p className="mt-1.5 whitespace-pre-wrap text-xs leading-relaxed text-[var(--th-text)]">
-                            {r.response}
-                          </p>
-                          {r.tell && (
-                            <p className="mt-1.5 text-[13px] italic text-[var(--th-thread)]">
-                              {r.tell}
-                            </p>
-                          )}
-                        </li>
+                          &ldquo;{r.reply}&rdquo;
+                        </button>
                       ))}
-                    </ul>
+                    </div>
                   </div>
                 )}
               </div>

@@ -532,13 +532,12 @@ export type AskResult = {
   tell: string | null;
   score: number;
   /**
-   * The follow-up lines written for whichever question this landed on.
-   *
-   * They come back with the answer rather than being fetched, because
-   * ask_interview() is security definer and the prepared list is withheld
-   * from the browser — see schema-v50.sql. Empty when nothing matched.
+   * What they could say next — the follow-up lines written under whichever
+   * question this landed on, WITHOUT their answers. Answers are earned by
+   * asking. Only sent when the game manager has switched the prepared
+   * questions on for this room; otherwise always empty. See schema-v55.sql.
    */
-  replies?: InterviewReply[];
+  replies?: { id: string; reply: string }[];
 };
 
 /**
