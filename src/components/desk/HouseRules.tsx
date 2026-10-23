@@ -109,7 +109,7 @@ export default function HouseRules({ playerId, sessionId }: HouseRulesProps) {
             <strong className="text-[var(--th-text-bright)]">
               7. Shared Intelligence
             </strong>{" "}
-            You operate as a two-person team on a single case. All unlocked leads, requested files, and witness testimonies are automatically shared between both agents.
+            You operate on a single case, whether there is one of you or two. All unlocked leads, requested files, and witness testimonies are automatically shared with everyone on your board.
           </li>
         </ol>
 
