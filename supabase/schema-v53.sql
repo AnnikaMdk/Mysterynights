@@ -1,243 +1,319 @@
 -- ============================================================================
 -- Mystery Nights — phase 53
 --
--- Put the answer back together.
+-- They remember what they already told you.
 --
--- v46 gave the game manager a way past a lock a room cannot open. It works,
--- and it costs a volunteer: somebody has to notice the room is stuck, walk
--- over, and press it. In a hall of thirty rooms the noticing is the expensive
--- part, and the rooms that most need it are the quiet ones nobody is watching.
+-- Ask Cole what he knows about the President and he answers. Ask "what
+-- Friday" and he reads the same answer out again, word for word, because the
+-- matcher has no memory and "Friday" lands on the same question. That is the
+-- one thing a person in a room never does, and it makes the whole thing feel
+-- like a search box.
 --
--- So the room can do it themselves, once there is nothing left to do. When
--- EVERY agent in the room has spent EVERY try on a lock, an analyst comes
--- back with the answer in pieces — its words, or its letters if it is one
--- word — shuffled. They put them back in order and the lock opens.
+-- Now a second pass at a question they have already answered moves them on to
+-- the NEXT line written for it — there are seventy of those, and this is the
+-- other way to reach them. When the lines run out they say so, in their own
+-- voice, and stop.
 --
--- IT IS WORTH NOTHING. It marks the same `passed` flag v46 added, so the
--- leaderboard already knows not to pay for it and not to count it among the
--- locks the room has opened. They get the story back. They do not get points.
+-- The tables already existed: interview_asked and interview_replies_seen have
+-- tracked the prepared list since v16 and v23. The typed path simply never
+-- wrote to them.
 --
--- Three decisions:
+-- The manager and the preview screens have no player id, so they keep getting
+-- the plain answer every time — which is what you want when you are checking
+-- the case rather than playing it.
 --
---   THE WHOLE ROOM HAS TO BE OUT. A lock is the room's, and so are its
---   points. One agent burning five guesses must not spend their partner's
---   chance to earn it properly.
---
---   THE PIECES ARE SERVED ONLY THEN. lock_salvage() checks the same
---   allowance try_lock() does, so the scramble is not a second way to read
---   the answer early.
---
---   NOTHING IS LOGGED AS A GUESS. A reordering is not an attempt at the
---   lock, so player_lock_attempts is left alone and the tries a room spent
---   stay the tries a room spent.
---
--- Run AFTER schema-v46.sql, which this leans on for `passed` and for the
--- leaderboard that already refuses to pay for it. Idempotent: safe to re-run.
+-- Run AFTER schema-v52.sql. Idempotent: safe to re-run.
 -- ============================================================================
 
 -- ---------------------------------------------------------------------------
--- 1. Is there anything left to try?
+-- 1. What they say when there is nothing left to add
 --
--- True once every agent in the room has spent their allowance on this lock,
--- and nobody has opened it. A player who has never touched the lock has all
--- of their tries, so a room with a late arrival in it is not out.
+-- Not the refusal line: refusing a question they cannot answer and declining
+-- to repeat one they already did are different moments, and a person who says
+-- "I can't answer that" to a question they just answered reads as broken.
+--
+-- Set here rather than in the builder on purpose — the folder upsert in the
+-- seed does not name this column, so a reseed leaves these lines alone.
 -- ---------------------------------------------------------------------------
 
-create or replace function public.lock_is_exhausted(
-  p_session_id uuid,
-  p_lock_id    uuid
+alter table public.folders
+  add column if not exists interview_repeat text;
+
+comment on column public.folders.interview_repeat is
+  'What this person says when asked something they have already answered and '
+  'there are no follow-up lines left. Distinct from interview_decline.';
+
+update public.folders f
+   set interview_repeat = v.line
+  from (values
+  ('Reed, Marcus', 'I have answered that.'),
+  ('Morgan, Victoria', 'You have that answer already.'),
+  ('Carter, Daniel', 'I did say. Shall we move on?'),
+  ('Cole, Ethan', 'I already told you that. Sorry.'),
+  ('Blake, Adrian', 'I told you already.'),
+  ('Ward, Naomi', 'That is in what I have given you.'),
+  ('Menon, Ravi', 'Asked and answered, as they say.'),
+  ('Ruiz, Hector', 'Already said, sir.')
+       ) as v (title, line)
+ where f.title = v.title
+   and f.interview_repeat is distinct from v.line;
+
+
+-- ---------------------------------------------------------------------------
+-- 2. The matcher, with a memory
+--
+-- v52's function. Everything about the matching — the concepts, the synonym
+-- table, the politeness stripping, the answer scoring, the access test — is
+-- exactly as it was.
+-- ---------------------------------------------------------------------------
+
+drop function if exists public.ask_interview(uuid, text);
+
+create or replace function public.ask_interview(
+  p_folder_id uuid,
+  p_text      text
 )
-returns boolean
-language sql
-stable
-security definer
-set search_path = public
-as $$
-  select
-    exists (select 1 from public.players where current_session_id = p_session_id)
-    and not exists (
-      select 1
-      from public.players p
-      left join public.player_lock_progress g
-        on g.player_id = p.id and g.lock_id = p_lock_id
-      join public.locks l on l.id = p_lock_id
-      where p.current_session_id = p_session_id
-        and (
-          coalesce(g.solved, false)
-          or coalesce(g.attempts_used, 0)
-             < l.max_attempts + coalesce(g.extra_attempts, 0)
-        )
-    );
-$$;
-
-grant execute on function public.lock_is_exhausted(uuid, uuid) to authenticated;
-
-
--- ---------------------------------------------------------------------------
--- 2. The pieces
---
--- Several words come back as words. One word comes back as letters. Nothing
--- is hidden and nothing is added: the only thing left to work out is the
--- order, which is the point — it is a way through, not a puzzle.
--- ---------------------------------------------------------------------------
-
-create or replace function public.lock_salvage(p_lock_id uuid)
-returns table (ok boolean, pieces text[], message text)
+returns table (
+  matched     boolean,
+  question_id uuid,
+  question    text,
+  answer      text,
+  tell        text,
+  score       real,
+  replies     jsonb
+)
 language plpgsql
-volatile
+volatile          -- it records what it told them
 security definer
 set search_path = public
 as $$
 declare
+  v_session public.sessions;
+  v_ok      boolean;
+  v_said    text := coalesce(trim(p_text), '');
+  v_clean   text;
+  v_best    record;
+  v_words   text[];
+  v_concepts jsonb;
   v_me      uuid := public.current_player_id();
-  v_session uuid := public.current_session_id();
-  v_lock    public.locks;
-  v_answer  text;
-  v_pieces  text[];
+  v_reply   record;
+  v_stop    text[] := array[
+    'what','when','where','which','whose','that','this','there','they','them',
+    'then','than','with','your','yours','you','about','have','has','had','did',
+    'does','do','are','is','was','were','will','would','could','should','can',
+    'tell','told','say','said','know','think','just','like','from','into','for',
+    'and','but','not','the','him','her','his','she','and','any','all','how',
+    'why','who','me','us','we','it','a','an','of','on','in','to','be','been',
+    'please','want','asking','ask','question','answer','really','actually'
+  ];
 begin
-  if v_me is null or v_session is null then
-    raise exception 'You are not on a case.';
+  if length(v_said) < 2 then
+    raise exception 'Ask them something.';
   end if;
 
-  select * into v_lock from public.locks l where l.id = p_lock_id;
-  if v_lock.id is null then
-    raise exception 'No such lock.';
-  end if;
+  select * into v_session from public.sessions where id = public.current_session_id();
 
-  if not exists (
-    select 1 from public.session_lock_access sa
-    where sa.lock_id = v_lock.id and sa.session_id = v_session
-  ) then
-    raise exception 'This lock has not been released to you.';
-  end if;
-
-  if not public.lock_is_exhausted(v_session, v_lock.id) then
-    return query select false, null::text[],
-      'There are still tries left on this one. Use them first.'::text;
-    return;
-  end if;
-
-  v_answer := trim(v_lock.solution);
-
-  if position(' ' in v_answer) > 0 then
-    select array_agg(w order by random()) into v_pieces
-    from regexp_split_to_table(v_answer, '\s+') as w
-    where w <> '';
-  else
-    select array_agg(ch order by random()) into v_pieces
-    from regexp_split_to_table(v_answer, '') as ch
-    where ch <> '';
-  end if;
-
-  return query select true, v_pieces,
-    'Put it back in the right order. The lock opens and scores nothing.'::text;
-end;
-$$;
-
-grant execute on function public.lock_salvage(uuid) to authenticated;
-
-
--- ---------------------------------------------------------------------------
--- 3. Handing it back
---
--- As many goes as they like: they are holding every piece of the answer, so
--- a wrong order is a slip rather than a decision. Getting it right opens the
--- lock for the whole room and fires whatever slide was waiting on it.
--- ---------------------------------------------------------------------------
-
-create or replace function public.submit_salvage(p_lock_id uuid, p_guess text)
-returns table (ok boolean, message text, reward text)
-language plpgsql
-volatile
-security definer
-set search_path = public
-as $$
-declare
-  v_me      uuid := public.current_player_id();
-  v_session uuid := public.current_session_id();
-  v_lock    public.locks;
-  v_guess   text := coalesce(trim(p_guess), '');
-  v_match   boolean;
-begin
-  if v_me is null or v_session is null then
-    raise exception 'You are not on a case.';
-  end if;
-
-  select * into v_lock from public.locks l where l.id = p_lock_id;
-  if v_lock.id is null then
-    raise exception 'No such lock.';
-  end if;
-
-  if not exists (
-    select 1 from public.session_lock_access sa
-    where sa.lock_id = v_lock.id and sa.session_id = v_session
-  ) then
-    raise exception 'This lock has not been released to you.';
-  end if;
-
-  -- Somebody got there first, by one road or the other.
-  if exists (
+  -- Unchanged: this team holds the room, in this round.
+  v_ok := public.is_admin() or exists (
     select 1
-    from public.player_lock_progress g
-    join public.players p on p.id = g.player_id
-    where g.lock_id = v_lock.id
-      and p.current_session_id = v_session
-      and g.solved
-  ) then
-    return query select true, v_lock.success_text, v_lock.success_text;
+    from public.session_interview_picks p
+    where p.folder_id = p_folder_id
+      and p.session_id = v_session.id
+      and p.round = v_session.interview_round
+  );
+
+  if not v_ok then
+    raise exception 'You are not in that room.';
+  end if;
+
+  -- (2) Strip the way people actually open a question. Applied twice, because
+  -- "could you please tell me" is two of these stacked.
+  v_clean := lower(v_said);
+  for i in 1..2 loop
+    v_clean := regexp_replace(
+      v_clean,
+      '^\s*(so|ok|okay|right|now|and|but|hey|hi|hello)\b[\s,]*',
+      '', 'i');
+    v_clean := regexp_replace(
+      v_clean,
+      '^\s*(can|could|would|will|do|did|may)\s+(you|u|we|i)\s*', '', 'i');
+    v_clean := regexp_replace(
+      v_clean,
+      '^\s*(please\s+)?(tell|told|say|explain|describe|remind)\s+(me|us)?\s*', '', 'i');
+    v_clean := regexp_replace(
+      v_clean,
+      '^\s*(i\s+(want|need|would like)\s+to\s+(ask|know)|i\s+wanted\s+to\s+ask)\s*',
+      '', 'i');
+    v_clean := regexp_replace(v_clean, '^\s*(about|regarding)\s+', '', 'i');
+  end loop;
+  v_clean := trim(v_clean);
+  if length(v_clean) < 2 then
+    v_clean := lower(v_said);      -- they said nothing but politeness
+  end if;
+
+  -- The content of what they said.
+  select array_agg(w) into v_words
+  from (
+    select distinct lower(w) as w
+    from regexp_split_to_table(v_clean, '[^a-z0-9]+') as w
+    where length(w) >= 3 and not (w = any(v_stop))
+  ) s;
+
+  -- Each word becomes a CONCEPT carrying every word that means the same.
+  -- "evening" and "night" are one concept, so a question written with either
+  -- is found by a player who typed the other. A concept counts once however
+  -- many of its words a question happens to use.
+  select jsonb_agg(distinct forms) into v_concepts
+  from (
+    select distinct on (w)
+           to_jsonb(coalesce(g.words, array[w])) as forms
+    from unnest(coalesce(v_words, array[]::text[])) w
+    left join public.match_synonyms g on w = any(g.words)
+    order by w, g.id
+  ) s;
+
+  -- (1) and (3): rank on how many of their words this question or its answer
+  -- actually carries, then on how close the wording is — the answer scored
+  -- too, at a slight discount, since a question is the better thing to match.
+  select q.id, q.question, q.answer, q.tell,
+         greatest(
+           similarity(v_clean, q.question),
+           word_similarity(v_clean, q.question),
+           word_similarity(v_clean, q.answer) * 0.9
+         ) as s,
+         (
+           select count(*)
+           from jsonb_array_elements(coalesce(v_concepts, '[]'::jsonb)) c
+           where exists (
+             select 1 from jsonb_array_elements_text(c) f
+             where q.question ilike '%' || f || '%'
+                or q.answer   ilike '%' || f || '%'
+           )
+         ) as hits
+    into v_best
+  from public.interview_questions q
+  where q.folder_id = p_folder_id
+  order by hits desc, s desc, q.sort_order
+  limit 1;
+
+  -- Same bar as before, expressed against the count: a word in common, or a
+  -- near-exact rephrasing. Anything else gets this person's own refusal.
+  if v_best.id is null
+     or (v_best.hits = 0 and v_best.s < 0.55)
+     or v_best.s < 0.18 then
+    return query
+      select false, null::uuid, null::text,
+             coalesce(
+               (select f.interview_decline from public.folders f where f.id = p_folder_id),
+               'I can''t answer that.'
+             ),
+             null::text, coalesce(v_best.s, 0)::real, '[]'::jsonb;
     return;
   end if;
 
-  -- The same gate as the pieces. Without it this is try_lock with no limit.
-  if not public.lock_is_exhausted(v_session, v_lock.id) then
-    return query select false,
-      'There are still tries left on this one. Use them first.'::text,
-      null::text;
-    return;
+  -- They remember saying it.
+  --
+  -- Ask the same thing twice and the old function read the answer out again
+  -- word for word, which is the one thing a real person never does. A second
+  -- pass at a question they have already answered moves them on to the next
+  -- line written for it instead; when those run out they say so, in their own
+  -- voice, and stop.
+  --
+  -- Only for a player at a desk. The manager and the preview screens have no
+  -- player id and get the plain answer every time, which is what you want
+  -- when you are checking the case rather than playing it.
+  if v_me is not null then
+    if exists (
+      select 1 from public.interview_asked a
+      where a.player_id = v_me and a.question_id = v_best.id
+    ) then
+      select r.id, r.reply, r.response, r.tell into v_reply
+      from public.interview_replies r
+      where r.question_id = v_best.id
+        and not exists (
+          select 1 from public.interview_replies_seen s
+          where s.player_id = v_me and s.reply_id = r.id
+        )
+      order by r.sort_order
+      limit 1;
+
+      if v_reply.id is not null then
+        insert into public.interview_replies_seen (player_id, reply_id)
+        values (v_me, v_reply.id)
+        on conflict do nothing;
+
+        return query
+          select true, v_best.id, v_reply.reply, v_reply.response, v_reply.tell,
+                 v_best.s::real,
+                 coalesce((
+                   select jsonb_agg(to_jsonb(r2) order by r2.sort_order)
+                   from (
+                     select ir.id, ir.question_id, ir.sort_order,
+                            ir.reply, ir.response, ir.tell
+                     from public.interview_replies ir
+                     where ir.question_id = v_best.id
+                       and not exists (
+                         select 1 from public.interview_replies_seen s2
+                         where s2.player_id = v_me and s2.reply_id = ir.id
+                       )
+                     order by ir.sort_order
+                   ) r2
+                 ), '[]'::jsonb);
+        return;
+      end if;
+
+      -- Nothing left to add on that one.
+      return query
+        select true, v_best.id, v_best.question,
+               coalesce(
+                 (select f.interview_repeat from public.folders f
+                   where f.id = p_folder_id),
+                 'I have already told you that.'
+               ),
+               null::text, v_best.s::real, '[]'::jsonb;
+      return;
+    end if;
+
+    insert into public.interview_asked (player_id, question_id)
+    values (v_me, v_best.id)
+    on conflict do nothing;
   end if;
 
-  v_match := case
-    when v_lock.case_sensitive then v_guess = trim(v_lock.solution)
-    else lower(v_guess) = lower(trim(v_lock.solution))
-  end;
-
-  if not v_match then
-    return query select false,
-      'Not in that order. Go again — this costs you nothing.'::text,
-      null::text;
-    return;
-  end if;
-
-  -- Opened for the room, and marked the way v46 marks a lock that was given
-  -- rather than earned. Nobody in this room can have solved it honestly by
-  -- here, because lock_is_exhausted() said so.
-  insert into public.player_lock_progress
-    (player_id, lock_id, solved, passed, last_guess, solved_at)
-  select p.id, v_lock.id, true, true, v_guess, now()
-  from public.players p
-  where p.current_session_id = v_session
-  on conflict (player_id, lock_id) do update
-    set solved     = true,
-        passed     = public.player_lock_progress.passed
-                     or not public.player_lock_progress.solved,
-        solved_at  = coalesce(public.player_lock_progress.solved_at, now()),
-        updated_at = now();
-
-  -- Whatever slide was waiting on this lock fires through the ordinary path.
-  perform public.advance_session(v_session);
-
-  return query select true, v_lock.success_text, v_lock.success_text;
+  -- (4) The follow-up lines, with the answer. Rows an author wrote, read here
+  -- rather than by the browser, so hiding the prepared list cannot hide them.
+  return query
+    select true, v_best.id, v_best.question, v_best.answer, v_best.tell,
+           v_best.s::real,
+           coalesce((
+             select jsonb_agg(to_jsonb(r) order by r.sort_order)
+             from (
+               select ir.id, ir.question_id, ir.sort_order,
+                      ir.reply, ir.response, ir.tell
+               from public.interview_replies ir
+               -- Qualified: this function RETURNS a column called
+               -- question_id, so the bare name is ambiguous in here.
+               where ir.question_id = v_best.id
+               order by ir.sort_order
+             ) r
+           ), '[]'::jsonb);
 end;
 $$;
 
-grant execute on function public.submit_salvage(uuid, text) to authenticated;
+revoke all on function public.ask_interview(uuid, text) from public, anon;
+grant execute on function public.ask_interview(uuid, text) to authenticated;
 
 
 -- ---------------------------------------------------------------------------
--- Check it worked
+-- Check it
+--
+-- Ask the same thing twice as a player: the second answer should be the next
+-- written reply, not the first answer again.
+--
+--   select question, answer from public.ask_interview('<folder>', 'what friday');
+--   select question, answer from public.ask_interview('<folder>', 'what friday');
+--
+-- To let a player hear it all again from the top:
+--
+--   delete from public.interview_asked where player_id = '<player>';
+--   delete from public.interview_replies_seen where player_id = '<player>';
 -- ---------------------------------------------------------------------------
--- select public.lock_is_exhausted('<session>', '<lock>');
--- As a player with nothing left: select * from public.lock_salvage('<lock>');
---                                select * from public.submit_salvage('<lock>', 'the answer');
--- select l.title, g.solved, g.passed from public.player_lock_progress g
---   join public.locks l on l.id = g.lock_id where g.passed;
