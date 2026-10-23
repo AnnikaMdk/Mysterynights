@@ -177,19 +177,19 @@ Go through all of it before you leave. Nothing in this room leaves it, and you a
 
 ---
 
-The Head of Investigation is on the line before you have finished the first room.
+"Photograph it. Read it. Leave it. Nothing leaves this room."
 
-"Photograph it. Read it. Leave it where it is. Nothing in that house travels."
+"When that door clicks shut, you don't get a second look."
 
-A pause.
+Three items sit on the table:
 
-"And you are not going back in. Once that door is sealed it stays sealed."
+A leather wallet
 
-Three things on the table. A wallet. A phone. A laptop with the lid down.
+A blacked-out phone
 
-Whatever is in them, you get it now or you never get it.
+A closed laptop
 
-[ GO THROUGH THE WALLET, THE PHONE AND THE LAPTOP BEFORE YOU LEAVE ]
+Whatever's inside, you get it now—or it stays in the dark.
 
 ## Slide 11 — One of four
 
@@ -215,13 +215,11 @@ Nobody is brought to you. You ask for them, and the desk decides.
 
 ---
 
-The interview rooms empty out.
+A clerk from Personnel waits in the hallway, hands completely empty.
 
-A clerk from Personnel is waiting in the corridor, holding nothing at all, and waits to be spoken to.
+"Files don't sit on a shelf waiting. You give them a name, they pull the folder."
 
-"They do not send files down. You ask for a name, and they pull it."
-
-"One name at a time. And they will want to know why you are asking, so have an answer."
+"One name at a time. And that's all you get until the investigation moves on."
 
 [ PERSONNEL FILES CAN BE REQUESTED ]
 
