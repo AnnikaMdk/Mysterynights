@@ -139,3 +139,11 @@ Declines: "I couldn’t say, sir."
 ### Q — Thank you for coming in.
 
 "Not at all, sir."
+
+### Q — Where were you on Wednesday night?
+
+"In the armory until six, sir. Then home."
+
+### Q — Did you do it?
+
+"No, sir."

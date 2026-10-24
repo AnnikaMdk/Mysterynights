@@ -148,3 +148,7 @@ Declines: "Can’t help you there."
 ### Q — Thank you for coming in.
 
 "I came at a run. This is the most interesting thing to happen to that floor in nine years."
+
+### Q — Did you do it?
+
+"Me? I need a ticket to change a printer cartridge."

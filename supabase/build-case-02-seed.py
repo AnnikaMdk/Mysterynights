@@ -356,7 +356,7 @@ CLOSING_TEXT = (
     "and has been the obvious answer since the first morning. He is not the "
     "answer.\n\n"
     "As for why: the chair was never going to be one of the four. Richard "
-    "Hale had spent twenty years quietly bringing somebody up and keeping him "
+    "Hale had spent more than twenty years quietly bringing somebody up and keeping him "
     "off every list — no next of kin on file, every posting signed off by "
     "Hale himself, and the same private doctor as Hale in the wallet on the "
     "table. Ethan Cole found it and decided to say nothing. Daniel Carter "
@@ -634,20 +634,27 @@ NOTES = [
     # arcs after they pick the phone up, so this is a lock they come back to.
     #
     # Nothing depends on it. What it pays out is the WHY: the succession, in
-    # Hale's own shorthand, written the week he died. A team who never opens it
-    # can still name Carter; a team who does can say what he was covering.
-    # It does not name the shooter, the rifle or the night.
+    # Hale's own shorthand, the week he went dark. Adrian has been kept off
+    # every page for twenty-three years (his file opens in 2003, aged 19);
+    # Samuel Price is the private doctor in the wallet and on Blake's record.
+    # The last line is a pointer, not an answer: "D." is Daniel Carter, back
+    # on Tuesday 8 December, still fishing about the succession — the same
+    # thing Cole says he came to talk about on Wednesday. It does not name the
+    # shooter, the rifle or the night, and a team who never opens it can
+    # still name Carter.
     ("the letter",
      "the letter\n\n"
      "in the safe at the office, not here. do not leave it to a lawyer\n\n"
      "tell Adrian first. he should hear it from me and not from a list\n"
      "with his name suddenly on it\n\n"
-     "twenty-one years of keeping him off every page, and the keeping is\n"
-     "the part he will not forgive me for\n\n"
+     "twenty-three years of keeping him off every page, and the keeping\n"
+     "is the part he will not forgive me for\n\n"
      "Samuel says put it in writing while there is still somebody to\n"
      "argue with about it\n\n"
      "if the four hear it before he does they will each make it about\n"
-     "themselves",
+     "themselves\n\n"
+     "D. asked about the list again on Tuesday. told him there isn't one.\n"
+     "he didn't believe me",
      None, "HS-40117", "Two letters and five digits. Somebody's service number."),
     ("never the day itself",
      "never the day itself\n\n"

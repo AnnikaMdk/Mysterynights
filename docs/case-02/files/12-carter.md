@@ -177,3 +177,19 @@ Declines: "I can’t help you with that one."
 ### Q — Thank you for coming in.
 
 "Of course. I moved two things. I wanted that passed on, and now I have passed it on myself."
+
+### Q — Where were you on Thursday night?
+
+"At home, asleep. A week of flights does that to you. Nobody to vouch for it, if that is what you are asking."
+
+### Q — Where were you on Wednesday night?
+
+"Home. I had been back a day. I was not fit to be anywhere."
+
+### Q — Did you do it?
+
+"Of course not. I was out of the country for most of the month, as you will have seen."
+
+### Q — Did you shoot at the President?
+
+"No. I have spent eleven years keeping people alive on the other side of the world. I do not start shooting at my own."

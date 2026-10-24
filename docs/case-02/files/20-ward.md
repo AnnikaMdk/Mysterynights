@@ -147,3 +147,15 @@ Declines: "That is outside what I can tell you."
 ### Q — Thank you for coming in.
 
 "It is the job."
+
+### Q — Where were you on Thursday night?
+
+"Asleep. They rang me at six on Friday morning."
+
+### Q — Where were you on Wednesday night?
+
+"At home. I had no reason to be in that building until Friday."
+
+### Q — Did you do it?
+
+"I examine scenes. I do not make them."

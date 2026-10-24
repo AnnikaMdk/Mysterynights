@@ -187,3 +187,11 @@ Declines: "I can’t answer that."
 ### Q — Thank you for coming in.
 
 "I was told to. Get on with it."
+
+### Q — Did you do it?
+
+"No. Next question."
+
+### Q — Did you shoot at the President?
+
+"No. I don't shoot at my own side."

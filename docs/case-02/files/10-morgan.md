@@ -174,3 +174,19 @@ Declines: "I am not going to answer that."
 ### Q — Thank you for coming in.
 
 "You did not ask me. But you are welcome."
+
+### Q — Where were you on Thursday night?
+
+"At my desk until nine, then home. Alone, before you ask."
+
+### Q — Where were you on Wednesday night?
+
+"Here until about eight. The eastern desk. Then home."
+
+### Q — Did you do it?
+
+"No. And be careful who you ask that, in this building."
+
+### Q — Did you shoot at the President?
+
+"No. I have never fired at anybody, and I would not start with him."

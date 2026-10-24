@@ -184,3 +184,11 @@ Declines: "I can’t answer that. I’m sorry."
 ### Q — Thank you for coming in.
 
 "I did not have anything else on."
+
+### Q — Did you do it?
+
+"No. I've never fired a gun outside a range. And I liked him."
+
+### Q — Did you shoot at the President?
+
+"No. I was trying to reach him. Why would I do that and then shoot at him?"

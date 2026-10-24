@@ -179,3 +179,11 @@ Declines: "I can’t answer that."
 ### Q — Thank you for coming in.
 
 "Not at all."
+
+### Q — Did you do it?
+
+"No."
+
+### Q — Did you shoot at the President?
+
+"No. I would never. Not him."
