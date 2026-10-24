@@ -3844,9 +3844,7 @@ values ($t$0c2a0006-0000-4000-8000-000000000009$t$::uuid, $t$0c2a0001-0000-4000-
         $t$The cuttings$t$,
         $t$The six cuttings are on your desk, under THE CUTTINGS.
 
-Five of them happened. One did not.
-
-The one that did not carries a number. What is it?$t$,
+Three digits. They belong to one of the papers.$t$,
         'text', 3,
         $t$162$t$, false,
         $t$It is not an address.$t$,

@@ -321,8 +321,7 @@ LOCKS = [
         "solution": "162",
         "max_attempts": 3,
         "prompt": "The six cuttings are on your desk, under THE CUTTINGS.\n\n"
-                  "Five of them happened. One did not.\n\n"
-                  "The one that did not carries a number. What is it?",
+                  "Three digits. They belong to one of the papers.",
         "success_text": "It is not an address.",
     },
     {
