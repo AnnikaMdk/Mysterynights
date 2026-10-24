@@ -394,11 +394,15 @@ LOCK_SOURCE = {
         "his service number.",
         "Tell them to track what is on top, not what is open."),
     "The cuttings": (
-        "**THE CUTTINGS** on their own desk — the link appears there with "
-        "this lock and not before. Five of the six survive a search; the "
-        "sixth (The Harbor Ledger, San Pedro) does not exist anywhere, and "
-        "its date falls on a Friday, not the Thursday it prints. The number "
-        "on it is 162. They are allowed to search the web for these.",
+        "**THE CUTTINGS** on their own desk — the link appears with this "
+        "lock and not before. The lock says only \"Three digits. They belong to "
+        "one of the papers.\" Five of the six survive a search; the sixth (The "
+        "Harbor Ledger, San Pedro) does not exist anywhere, and its date, "
+        "Thursday June 14 2019, was a Friday. **162 is printed once in the "
+        "whole set, in that story: Berth 162 on Terminal Island.** Four of the "
+        "other papers carry three-digit numbers of their own (issue numbers, a "
+        "freight rate, a box number, page numbers) so a team has to find the "
+        "fake paper first. Searching the web is allowed.",
         "Ask them which story they cannot find anywhere else."),
     "The cabin": (
         "*Disk activity, C-06*, released by the second granted request. The "
@@ -1028,8 +1032,11 @@ def write_answer_key(slides, requests) -> None:
       "number.")
     w("- **Tries:** unlimited. Guessing costs them nothing.")
     w("- **Nothing depends on it.** It pays out the motive in Hale's own "
-      "words — the chair was never going to be one of the four — and names "
-      "nobody as the shooter. A team who never opens it can still win.")
+      "words — twenty-three years of keeping Adrian off every page, a letter "
+      "naming him in the office safe — and one pointer: \"D. asked about "
+      "the list again on Tuesday\". D. is Daniel Carter, home that Tuesday. "
+      "It names nobody as the shooter; a team who never opens it can still "
+      "win.")
     w("- They will see it locked in arc three and ask what it is. The honest "
       "answer is that they cannot open it yet and should come back.")
     w("")
