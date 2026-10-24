@@ -311,7 +311,7 @@ Personnel, to the investigation team.
 
 MENON, Ravi. Chief Scientist, Information Technology. Runs the Agency's own machines.
 
-Staff record. He recovered console C-06 on Friday and logged it the same hour, which is in here and is the only thing in here.
+Staff record. He took console C-06 on Thursday and logged it the same hour, which is in here and is the only thing in here.
 
 ## Request — Request the personnel file on Hector Ruiz
 

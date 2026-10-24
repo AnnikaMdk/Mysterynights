@@ -43,12 +43,20 @@ Intro: He keeps his cap in his hands the whole time.
 
 ### Q — What went out on Thursday's raid?
 "Six service rifles and one Tier III long gun. Serial T3-0417. All of it on the Director's signature."
+- R: Who signed for them? → "Director Reed. A Tier III goes out on his signature or not at all."
+- R: Was that normal? → "For a raid, yes, sir. Six rifles and one long gun is a normal night."
+- R: Was anything else out? → "Not that night, sir. One was already out on a standing order. That is in the book."
 
 ### Q — Did it all come back?
 "The book says it did. I didn't see it. Director Reed sent me home at ten and signed the returns himself. First time he's done that in the four years I've been here."
+- R: Why did he send you home? → "He said it was getting late. It was ten. I have stayed later than that every week."
+- R: Has he ever done that before? → "No, sir. Never."
+- R: Did you check it yourself after? → "Not the rifles, sir. The cases. If someone wants the rifles counted, they have to ask."
 
 ### Q — Is the Tier III in the armory right now?
 "Every Tier III case is in the rack. I sign for the cases. Nobody's asked me about what's in them."
+- R: Why count the cases? → "That is how it is done when a weapon is out on an order, sir. The case stays in the rack."
+- R: Would you open them if we asked? → "If someone asks in writing, sir. Then I will check every one."
 
 ## Summary
 
@@ -147,3 +155,23 @@ Declines: "I couldn’t say, sir."
 ### Q — Did you do it?
 
 "No, sir."
+
+### Q — Where were you on Thursday night?
+
+"In the armory until ten, sir. The Director sent me home. Then home."
+
+### Q — Did you shoot at the President?
+
+"No, sir. I count rifles. I don't take them out."
+
+### Q — Do you want the chair?
+
+"No, sir. I like the armory."
+
+### Q — Do you trust the other directors?
+
+"I only deal with Director Reed, sir."
+
+### Q — When did you last speak to the President?
+
+"Never, sir. I have never spoken to him."

@@ -193,3 +193,7 @@ Declines: "I can’t help you with that one."
 ### Q — Did you shoot at the President?
 
 "No. I have spent eleven years keeping people alive on the other side of the world. I do not start shooting at my own."
+
+### Q — When did you last speak to the President?
+
+"Tuesday. I let him know I had landed."

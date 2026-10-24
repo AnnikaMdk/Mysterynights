@@ -18,7 +18,7 @@ trace somebody ran against the President, on Cole's machine.
 
 MENON, Ravi. Chief Scientist, Information Technology.
 
-Runs the Agency's own machines. Recovered console C-06 on Friday December 11.
+Runs the Agency's own machines. Took console C-06 on Thursday December 10.
 
 ## Page 2 — Staff summary
 
@@ -29,8 +29,8 @@ different job from attacking somebody else's.
 
 Clearance: Section. Status: active.
 
-Recovered console C-06 on Friday December 11, on a written order. He kept a
-copy of it.
+Took console C-06 on Thursday December 10, on a written order. He kept a
+copy of the order, and rebuilt the disk on Friday.
 
 ## Page 3 — Medical, latest
 
@@ -46,9 +46,15 @@ Intro: He talks faster than you can write.
 
 ### Q — What did you pull off Director Cole's machine?
 "The window log for Wednesday night. Everything he opened, everything he closed, and when. It's on your desk. Read it the way the machine would."
+- R: What does that mean? → "Each CLOSE shuts the window on top. Keep track, and you will see what was left on the screen."
+- R: Is that all you took? → "No. The disk tells the rest of the night. Ask the desk for the console logs."
+- R: Who told you to take it? → "A written order, Thursday morning. I kept a copy."
 
 ### Q — Who was on the Cyber floor that night?
 "Cole badged in at 7:55 and never badged out — they carried him out at ten past eleven. One other badge came through that door at 9:24 and left at 10:21. Directorate level. That door doesn't log a name for a directorate badge. Just the grade."
+- R: Which directorate badge? → "The door doesn't say. That is the point of a directorate badge."
+- R: What was the visitor doing there? → "The door doesn't know. The machine might. Look at what was opened after half past nine."
+- R: Who carried Cole out? → "Medical. Ten past eleven. He was out cold."
 
 ### Q — Where did our copy of the President's traffic come from?
 "Off C-06. Cole's machine. We seized it Thursday when they suspended him, and the traffic file you're reading is what was on it."
@@ -58,6 +64,8 @@ Intro: He talks faster than you can write.
 
 ### Q — How many people carry a directorate badge?
 "Six. The four heads, the President, and Adrian Blake. And the President doesn't come into the building."
+- R: So it was one of five? → "One of five who come into the building. I am not going to guess which."
+- R: Why does Blake have one? → "Nobody has ever told me. It is unusual for Home Security."
 
 ## Summary
 
@@ -149,6 +157,30 @@ Declines: "Can’t help you there."
 
 "I came at a run. This is the most interesting thing to happen to that floor in nine years."
 
+### Q — Where were you on Wednesday night?
+
+"Home by seven. I heard about Ethan on Thursday morning."
+
+### Q — Where were you on Thursday night?
+
+"Home. I started on Cole's disk first thing on Friday."
+
+### Q — Did you shoot at the President?
+
+"I have never held a rifle. I would hold it the wrong way round."
+
+### Q — Do you want the chair?
+
+"No. I want my cupboard back."
+
+### Q — Do you trust the other directors?
+
+"I trust their logs. People are not my department."
+
 ### Q — Did you do it?
 
 "Me? I need a ticket to change a printer cartridge."
+
+### Q — When did you last speak to the President?
+
+"By email, back in the summer. One line, like always."

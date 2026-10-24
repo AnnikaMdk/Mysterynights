@@ -50,6 +50,9 @@ Intro: She's got the report open before you sit down.
 
 ### Q — What kind of weapon?
 "The round is Tier III. Restricted. You can't go buy one. In this Agency they sit with the tactical teams and nowhere else."
+- R: Could it be a hunting rifle? → "No. Nothing you can buy in a shop sends that round that far."
+- R: Who can take one out? → "Ask the armory. They keep the book, not me."
+- R: Can you match it to a rifle? → "Bring me the rifle and I will. I can't match it to a rack."
 
 ### Q — When did it happen?
 "Between two-thirty and three-fifteen. His house sensor stops at three, and I've got no reason to argue with it."
@@ -159,3 +162,19 @@ Declines: "That is outside what I can tell you."
 ### Q — Did you do it?
 
 "I examine scenes. I do not make them."
+
+### Q — Did you shoot at the President?
+
+"No. I was asleep, and I don't own a rifle."
+
+### Q — Do you want the chair?
+
+"No. I measure rooms. I don't want to run them."
+
+### Q — Do you trust the other directors?
+
+"I have never met them. I trust what I can measure."
+
+### Q — When did you last speak to the President?
+
+"Never. I have never met him."

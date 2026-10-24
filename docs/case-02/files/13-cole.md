@@ -192,3 +192,7 @@ Declines: "I can’t answer that. I’m sorry."
 ### Q — Did you shoot at the President?
 
 "No. I was trying to reach him. Why would I do that and then shoot at him?"
+
+### Q — When did you last speak to the President?
+
+"Thursday afternoon. I texted him. Then I tried to call him in the night, and he didn't answer."

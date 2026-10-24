@@ -195,3 +195,7 @@ Declines: "I can’t answer that."
 ### Q — Did you shoot at the President?
 
 "No. I don't shoot at my own side."
+
+### Q — When did you last speak to the President?
+
+"Monday morning. I rang him about the audit. Less than a minute."

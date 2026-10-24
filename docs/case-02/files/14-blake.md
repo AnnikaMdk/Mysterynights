@@ -187,3 +187,7 @@ Declines: "I can’t answer that."
 ### Q — Did you shoot at the President?
 
 "No. I would never. Not him."
+
+### Q — When did you last speak to the President?
+
+"I'm Home Security. I don't speak to the President."
