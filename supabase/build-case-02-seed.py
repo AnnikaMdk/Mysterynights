@@ -447,7 +447,7 @@ FIELD = re.compile(
 
 REQUEST = re.compile(r"^## Request\s*—\s*(.+?)\s*$", re.MULTILINE)
 RFIELD = re.compile(
-    r"^- \*\*(Answer|Available from|After|Releases|Interview|Counts as|Status):\*\*\s*(.+)$",
+    r"^- \*\*(Answer|Available from|After|Listed after|Releases|Interview|Counts as|Status):\*\*\s*(.+)$",
     re.MULTILINE,
 )
 
@@ -483,6 +483,9 @@ def parse_requests():
             # A kind that is rationed per arc. "file" is the personnel
             # records: one at a time, so pulling a file is a choice.
             "counts_as": fields.get("counts as"),
+            # Where it sits on the menu, when that is not where it sits in
+            # the document: straight after the request named here.
+            "listed_after": fields.get("listed after"),
             "status": fields.get("status", "draft"),
             "response": response.strip(),
         })
@@ -898,6 +901,17 @@ def emit_requests(w, requests, folder_ids, lock_ids, device_ids, slide_ns,
         sys.exit("Two requests share a label, and a label is how they are "
                  f"referred to: {dupes[0]!r}.")
     ids = {r["label"]: uid("000a", r["n"]) for r in requests}
+    # The menu order. Ten apart, so a request "listed after" another can sit
+    # just behind it without its id (which is its place in the document)
+    # changing.
+    by_label = {r["label"]: r for r in requests}
+    def menu_order(r, seen=()):
+        after = r["listed_after"]
+        if not after:
+            return r["n"] * 10
+        if after not in by_label or after in seen:
+            sys.exit(f"Request {r['label']!r} is listed after {after!r}, which is no request.")
+        return menu_order(by_label[after], seen + (r["label"],)) + 1
     all_ids = ", ".join(f"{q(i)}::uuid" for i in ids.values()) or "null"
     w("-- Requests cut from the menu.")
     w("delete from public.storyline_requests")
@@ -938,7 +952,7 @@ def emit_requests(w, requests, folder_ids, lock_ids, device_ids, slide_ns,
                 sys.exit(f"Request {r['label']!r} interviews {r['interview']!r}, who is no folder.")
             person_ref = f"{q(folder_ids[r['interview']])}::uuid"
         w(f"        {beat_ref}, {after_ref}, {person_ref},")
-        w(f"        {q(r['counts_as'])}, {r['n']})")
+        w(f"        {q(r['counts_as'])}, {menu_order(r)})")
         w("on conflict (id) do update set")
         w("  storyline_id = excluded.storyline_id, label = excluded.label,")
         w("  is_granted = excluded.is_granted, response = excluded.response,")

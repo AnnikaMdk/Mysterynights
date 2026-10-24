@@ -29,6 +29,7 @@ How the builder reads this file:
 
 - **Answer:** granted
 - **Available from:** Slide 12
+- **Listed after:** Request the personnel file on Ethan Cole
 - **Releases:** Console C-06
 - **Status:** draft
 
@@ -49,6 +50,7 @@ did not volunteer it.
 
 - **Answer:** granted
 - **After:** Ask what Director Cole was suspended for
+- **Listed after:** Ask what Director Cole was suspended for
 - **Releases:** Disk activity, C-06 · The cabin
 - **Status:** draft
 

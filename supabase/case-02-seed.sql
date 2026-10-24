@@ -6078,7 +6078,7 @@ with onset around 21:30, and he holds no prescription for it and never has.
 The review is closed. Nobody asked us what he had been given, or when, and we
 did not volunteer it.',
         '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
-        null, 1)
+        null, 131)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6103,7 +6103,7 @@ Dr. Menon has sent it up without comment, except to say you should read it the
 way the machine would, and that the part worth your evening is not in the part
 Director Cole was awake for.',
         null, '0c2a000a-0000-4000-8000-000000000001'::uuid, null,
-        null, 2)
+        null, 132)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6127,7 +6127,7 @@ an investigation team.
 If there is a name, you are not cleared for it. If there is not, the question
 answers itself.',
         '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
-        null, 3)
+        null, 30)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6150,7 +6150,7 @@ Refused. The armory was audited on Monday and the count balanced.
 A second search would be a statement about a serving Director, in writing,
 with his name on it. Bring us something first.',
         '0c2a0007-0000-4000-8000-000000000012'::uuid, '0c2a000a-0000-4000-8000-000000000011'::uuid, null,
-        null, 4)
+        null, 40)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6173,7 +6173,7 @@ who was met, and it is not going to.
 
 The file stays where it is. If you want more of it, ask him.',
         '0c2a0007-0000-4000-8000-000000000012'::uuid, '0c2a000a-0000-4000-8000-000000000012'::uuid, null,
-        null, 5)
+        null, 50)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6197,7 +6197,7 @@ why he bought on it.
 The house protocol logs presence and nothing else. You already have what it
 recorded, and what it stopped recording.',
         '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
-        null, 6)
+        null, 60)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6220,7 +6220,7 @@ We can match a round to a weapon. We cannot match it to a rack.
 Bring us the weapon that fired it, or an order opening a case against the
 section that holds them, and we will do the work in an afternoon.',
         '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
-        null, 7)
+        null, 70)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6243,7 +6243,7 @@ rack and not against the paperwork, which is what you asked for.
 
 Five of six present.',
         '0c2a0007-0000-4000-8000-000000000018'::uuid, null, null,
-        null, 8)
+        null, 80)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6268,7 +6268,7 @@ The quartermaster asks us to pass on that he has raised the outstanding
 weapon at every weekly count since the first of December and has the
 countersignatures to show it.',
         '0c2a0007-0000-4000-8000-000000000018'::uuid, '0c2a000a-0000-4000-8000-000000000008'::uuid, null,
-        null, 9)
+        null, 90)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6290,7 +6290,7 @@ MORGAN, Victoria Anne. Head of Operations. Twenty-six years, nine of them in the
 
 Service record and the cover sheet from her last medical. The findings are on the terminal, behind her own details, as they are for everybody.',
         '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
-        'file', 10)
+        'file', 100)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6312,7 +6312,7 @@ REED, Marcus James. Director of Tactical Operations. Fourteen years in uniform b
 
 Service record, the cover sheet from his last medical, and the tasking order he filed for Thursday night, which is in the file because he put it there himself.',
         '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
-        'file', 11)
+        'file', 110)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6334,7 +6334,7 @@ CARTER, Daniel Reid. Director of International Affairs. Eleven years, five langu
 
 Service record and the cover sheet from his last medical. His travel clearance is named in the record and is not in it.',
         '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
-        'file', 12)
+        'file', 120)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6356,7 +6356,7 @@ COLE, Ethan Marsh. Director of Cyber Operations. Suspended the tenth of December
 
 Service record and the cover sheet from his last medical. The reason for the suspension is withheld by order of the President''s office, and we are not the office that can lift it.',
         '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
-        'file', 13)
+        'file', 130)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6378,7 +6378,7 @@ BLAKE, Adrian. Head of Home Security. Joined 2003. Six postings, all domestic.
 
 Service record and the cover sheet from his last medical. The approving officer on his postings is withheld, which is unusual at his grade and is not an error.',
         '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
-        'file', 14)
+        'file', 140)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6400,7 +6400,7 @@ WARD, Naomi. Senior forensic examiner, attached to this investigation by order o
 
 Staff record. She is one of ours and she is inside the case, which is why there is nothing in here you could not have asked her yourself.',
         '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
-        'file', 15)
+        'file', 150)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6422,7 +6422,7 @@ MENON, Ravi. Chief Scientist, Information Technology. Runs the Agency''s own mac
 
 Staff record. He took console C-06 on Thursday and logged it the same hour, which is in here and is the only thing in here.',
         '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
-        'file', 16)
+        'file', 160)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6444,7 +6444,7 @@ RUIZ, Hector. Sergeant, quartermaster of the strike-team armory. Four years in t
 
 Staff record. No disciplinary entries. He signs every weapon out and counts every weapon back, and the one night he did not is not in his file, because it is not his signature on it.',
         '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
-        'file', 17)
+        'file', 170)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6468,7 +6468,7 @@ Room 4.
 
 Please proceed to the interview desk.',
         '0c2a0007-0000-4000-8000-000000000011'::uuid, null, '0c2a0002-0000-4000-8000-000000000004'::uuid,
-        null, 18)
+        null, 180)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6493,7 +6493,7 @@ Room 2.
 
 Please proceed to the interview desk.',
         '0c2a0007-0000-4000-8000-000000000011'::uuid, null, '0c2a0002-0000-4000-8000-000000000005'::uuid,
-        null, 19)
+        null, 190)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6517,7 +6517,7 @@ Room 4.
 
 Please proceed to the interview desk.',
         '0c2a0007-0000-4000-8000-000000000011'::uuid, null, '0c2a0002-0000-4000-8000-000000000006'::uuid,
-        null, 20)
+        null, 200)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6542,7 +6542,7 @@ Room 2.
 
 Please proceed to the interview desk.',
         '0c2a0007-0000-4000-8000-000000000011'::uuid, null, '0c2a0002-0000-4000-8000-000000000007'::uuid,
-        null, 21)
+        null, 210)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6566,7 +6566,7 @@ Room 1.
 
 Please proceed to the interview desk.',
         '0c2a0007-0000-4000-8000-000000000011'::uuid, null, '0c2a0002-0000-4000-8000-000000000008'::uuid,
-        null, 22)
+        null, 220)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6590,7 +6590,7 @@ Room 1.
 
 Please proceed to the interview desk.',
         '0c2a0007-0000-4000-8000-000000000011'::uuid, null, '0c2a0002-0000-4000-8000-000000000009'::uuid,
-        null, 23)
+        null, 230)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6614,7 +6614,7 @@ Room 3.
 
 Please proceed to the interview desk.',
         '0c2a0007-0000-4000-8000-000000000011'::uuid, null, '0c2a0002-0000-4000-8000-000000000010'::uuid,
-        null, 24)
+        null, 240)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6639,7 +6639,7 @@ Room 3.
 
 Please proceed to the interview desk.',
         '0c2a0007-0000-4000-8000-000000000011'::uuid, null, '0c2a0002-0000-4000-8000-000000000011'::uuid,
-        null, 25)
+        null, 250)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
