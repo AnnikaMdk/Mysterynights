@@ -2007,7 +2007,7 @@ insert into public.interview_questions
   (id, folder_id, sort_order, question, answer, hidden)
 values ('0c2a000d-0000-4000-8000-000000000724'::uuid, '0c2a0002-0000-4000-8000-000000000007'::uuid, 24,
         'Did you do it?',
-        '"No. I''ve never fired a gun outside a range. And I liked him."', true)
+        '"No. I''ve never fired a gun outside a range. And I like him."', true)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
   answer = excluded.answer, hidden = excluded.hidden;
@@ -3162,7 +3162,7 @@ insert into public.interview_questions
   (id, folder_id, sort_order, question, answer, hidden)
 values ('0c2a000d-0000-4000-8000-000000001103'::uuid, '0c2a0002-0000-4000-8000-000000000011'::uuid, 3,
         'Is the Tier III in the armory right now?',
-        '"There''s a case with that number on it sitting in the rack. I sign for the case. Nobody''s asked me about what''s in it."', false)
+        '"Every Tier III case is in the rack. I sign for the cases. Nobody''s asked me about what''s in them."', false)
 on conflict (id) do update set folder_id = excluded.folder_id,
   sort_order = excluded.sort_order, question = excluded.question,
   answer = excluded.answer, hidden = excluded.hidden;

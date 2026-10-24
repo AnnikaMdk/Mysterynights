@@ -48,7 +48,7 @@ Intro: He keeps his cap in his hands the whole time.
 "The book says it did. I didn't see it. Director Reed sent me home at ten and signed the returns himself. First time he's done that in the four years I've been here."
 
 ### Q — Is the Tier III in the armory right now?
-"There's a case with that number on it sitting in the rack. I sign for the case. Nobody's asked me about what's in it."
+"Every Tier III case is in the rack. I sign for the cases. Nobody's asked me about what's in them."
 
 ## Summary
 

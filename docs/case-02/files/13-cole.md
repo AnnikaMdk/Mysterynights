@@ -187,7 +187,7 @@ Declines: "I can’t answer that. I’m sorry."
 
 ### Q — Did you do it?
 
-"No. I've never fired a gun outside a range. And I liked him."
+"No. I've never fired a gun outside a range. And I like him."
 
 ### Q — Did you shoot at the President?
 
