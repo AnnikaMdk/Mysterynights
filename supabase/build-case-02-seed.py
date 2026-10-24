@@ -464,6 +464,9 @@ def parse_requests():
         end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
         block = text[m.end():end]
         head, _, response = block.partition("\n---\n")
+        # A section heading or a second rule after the reply is notes for
+        # the author, not something the desk says.
+        response = re.split(r"\n---\n|\n# ", "\n" + response, maxsplit=1)[0]
         fields = {k.lower(): v.strip() for k, v in RFIELD.findall(head)}
         answer = fields.get("answer", "denied").lower()
         if answer not in ("granted", "denied"):

@@ -4943,17 +4943,7 @@ values ('0c2a000a-0000-4000-8000-000000000007'::uuid, '0c2a0001-0000-4000-8000-0
 We can match a round to a weapon. We cannot match it to a rack.
 
 Bring us the weapon that fired it, or an order opening a case against the
-section that holds them, and we will do the work in an afternoon.
-
----
-
-# The armory
-
-Arc seven. The cuttings give 162, 162 is a personnel code, and the code is
-Reed''s. Reed runs the armory, so the armory is what a team asks for next.
-
-Both are granted. The second only appears once the first has been asked, so a
-team reads the rack before they read the book.',
+section that holds them, and we will do the work in an afternoon.',
         '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
         null, 7)
 on conflict (id) do update set
@@ -5001,21 +4991,7 @@ and the standing authority note that goes with it.
 
 The quartermaster asks us to pass on that he has raised the outstanding
 weapon at every weekly count since the first of December and has the
-countersignatures to show it.
-
-# The personnel files
-
-Since the desk opened, a file is asked for rather than handed over. Slides 11
-and 12 no longer release anybody: they put the people in the building, and a
-team that wants to read about one goes to the desk and says so.
-
-Every one of these is granted. Asking for paper costs nothing — it is asking
-for a *person* that spends the arc''s interview, and an interview only appears
-on the menu once that person''s file has been pulled.
-
-Their own medical record comes with the file, still behind its lock. The
-cover sheet says when the exam was and who signed it; the findings are the
-lock, and the lock is the whole of arc five.',
+countersignatures to show it.',
         '0c2a0007-0000-4000-8000-000000000018'::uuid, '0c2a000a-0000-4000-8000-000000000008'::uuid, null,
         null, 9)
 on conflict (id) do update set
@@ -5191,22 +5167,7 @@ values ('0c2a000a-0000-4000-8000-000000000017'::uuid, '0c2a0001-0000-4000-8000-0
 
 RUIZ, Hector. Sergeant, quartermaster of the strike-team armory. Four years in the post.
 
-Staff record. No disciplinary entries. He signs every weapon out and counts every weapon back, and the one night he did not is not in his file, because it is not his signature on it.
-
-# The interviews
-
-Every interview is asked for here. A granted one spends the arc''s interview on
-that person; the response is what the desk says on the way in, and it is the
-last thing they read before the room.
-
-Three rules the mechanism enforces, so none of these have to say it:
-
-- Four people in the arc that opens with slide 11, and two in the arc that
-  opens with slide 18. Six of the eight, so two are always out of reach.
-- Nobody twice. A person used in an earlier arc stays on the roster as a page
-  of notes.
-- A team with nothing left is told so and keeps the name on their menu. It is
-  not written to their file, because they never got an answer.',
+Staff record. No disciplinary entries. He signs every weapon out and counts every weapon back, and the one night he did not is not in his file, because it is not his signature on it.',
         '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
         'file', 17)
 on conflict (id) do update set
