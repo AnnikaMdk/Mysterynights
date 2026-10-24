@@ -178,3 +178,51 @@ Declines: "That is outside what I can tell you."
 ### Q — When did you last speak to the President?
 
 "Never. I have never met him."
+
+### Q — What do you do?
+
+"I tell you what a room says happened in it."
+
+### Q — Where were you on Monday?
+
+"The lab. Another case."
+
+### Q — Where were you on Tuesday night?
+
+"At home."
+
+### Q — Where were you when the shot was fired, at three on Friday morning?
+
+"Asleep. They rang me at six."
+
+### Q — What do you know about Morgan?
+
+"I have never met her."
+
+### Q — What do you know about Reed?
+
+"I know his rifles better than I know him."
+
+### Q — What do you know about Carter?
+
+"I have never met him."
+
+### Q — What do you know about Cole?
+
+"Not my case. Ask Medical."
+
+### Q — What do you know about Blake?
+
+"I have never met him."
+
+### Q — What do you know about Menon?
+
+"Ravi? We share a coffee machine. He talks, I listen."
+
+### Q — What do you know about Ruiz?
+
+"He is the one who would hand me a rifle, if anyone ever did."
+
+### Q — What is your job here?
+
+"I tell you what a room says happened in it."

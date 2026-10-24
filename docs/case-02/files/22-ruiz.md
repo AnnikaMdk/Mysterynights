@@ -175,3 +175,51 @@ Declines: "I couldn’t say, sir."
 ### Q — When did you last speak to the President?
 
 "Never, sir. I have never spoken to him."
+
+### Q — What do you do?
+
+"I sign weapons out and count them back in, sir."
+
+### Q — Where were you on Monday?
+
+"The audit, sir. Director Reed's. Every case counted."
+
+### Q — Where were you on Tuesday night?
+
+"A normal day, sir. Off at six."
+
+### Q — Where were you when the shot was fired, at three on Friday morning?
+
+"Asleep, sir. I was home by half ten."
+
+### Q — What do you know about Morgan?
+
+"She has never been down to the armory, sir. Not that I know of."
+
+### Q — What do you know about Reed?
+
+"A good officer, sir. Fair with me. Thursday is the only night he has signed the returns himself."
+
+### Q — What do you know about Carter?
+
+"Never met him, sir. His desk sends paperwork down now and then. Standing orders."
+
+### Q — What do you know about Cole?
+
+"I don't know him, sir."
+
+### Q — What do you know about Blake?
+
+"Mr. Blake checks the doors at six every morning. Says good morning. That's all, sir."
+
+### Q — What do you know about Ward?
+
+"Never met her, sir."
+
+### Q — What do you know about Menon?
+
+"I don't know him, sir."
+
+### Q — What is your job here?
+
+"I sign weapons out and count them back in, sir."

@@ -800,8 +800,118 @@ on conflict (id) do update set folder_id = excluded.folder_id,
   answer = excluded.answer, hidden = excluded.hidden;
 delete from public.interview_replies
  where question_id = '0c2a000d-0000-4000-8000-000000000426'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000427'::uuid, '0c2a0002-0000-4000-8000-000000000004'::uuid, 27,
+        'What do you do?',
+        '"I run Operations. Every live operation, anywhere in the world, goes across my desk."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000427'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000428'::uuid, '0c2a0002-0000-4000-8000-000000000004'::uuid, 28,
+        'Where were you on Monday?',
+        '"Here. The eastern desk. A long day and a quiet one."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000428'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000429'::uuid, '0c2a0002-0000-4000-8000-000000000004'::uuid, 29,
+        'Where were you on Tuesday night?',
+        '"Here, then home. I called the President at half past seven."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000429'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000430'::uuid, '0c2a0002-0000-4000-8000-000000000004'::uuid, 30,
+        'Where were you when the shot was fired, at three on Friday morning?',
+        '"Asleep, at home."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000430'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000431'::uuid, '0c2a0002-0000-4000-8000-000000000004'::uuid, 31,
+        'What do you know about Reed?',
+        '"Marcus is a good soldier. He wants the chair more than he should."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000431'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000432'::uuid, '0c2a0002-0000-4000-8000-000000000004'::uuid, 32,
+        'What do you know about Carter?',
+        '"Daniel is charming, and he spends a lot of time in countries that want us gone. I told the President to keep an eye on that."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000432'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000433'::uuid, '0c2a0002-0000-4000-8000-000000000004'::uuid, 33,
+        'What do you know about Cole?',
+        '"Ethan is the cleverest person in this building and the worst at looking after himself. I do not believe he took anything."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000433'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000434'::uuid, '0c2a0002-0000-4000-8000-000000000004'::uuid, 34,
+        'What do you know about Ward?',
+        '"I know her reports. They are always right."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000434'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000435'::uuid, '0c2a0002-0000-4000-8000-000000000004'::uuid, 35,
+        'What do you know about Menon?',
+        '"Ravi talks too much and is right about machines. Listen to the second part."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000435'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000436'::uuid, '0c2a0002-0000-4000-8000-000000000004'::uuid, 36,
+        'What do you know about Ruiz?',
+        '"The armory sergeant? I know his name. That is all."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000436'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000437'::uuid, '0c2a0002-0000-4000-8000-000000000004'::uuid, 37,
+        'What is your job here?',
+        '"I run Operations. Every live operation, anywhere in the world, goes across my desk."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000437'::uuid and sort_order > 0;
 delete from public.interview_questions
- where folder_id = '0c2a0002-0000-4000-8000-000000000004'::uuid and sort_order > 26;
+ where folder_id = '0c2a0002-0000-4000-8000-000000000004'::uuid and sort_order > 37;
 
 -- Reed, Marcus  (files/11-reed.md, 4 pages)
 insert into public.folders
@@ -1197,8 +1307,138 @@ on conflict (id) do update set folder_id = excluded.folder_id,
   answer = excluded.answer, hidden = excluded.hidden;
 delete from public.interview_replies
  where question_id = '0c2a000d-0000-4000-8000-000000000524'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000525'::uuid, '0c2a0002-0000-4000-8000-000000000005'::uuid, 25,
+        'What do you do?',
+        '"I run the strike teams. And the armory, which seems to be what you care about."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000525'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000526'::uuid, '0c2a0002-0000-4000-8000-000000000005'::uuid, 26,
+        'Where were you on Monday?',
+        '"Here. The armory audit. Everything counted, and I told the President so."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000526'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000527'::uuid, '0c2a0002-0000-4000-8000-000000000005'::uuid, 27,
+        'Where were you on Tuesday night?',
+        '"Home. Nothing happened on Tuesday."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000527'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000528'::uuid, '0c2a0002-0000-4000-8000-000000000005'::uuid, 28,
+        'Where were you on Wednesday night?',
+        '"Home by eight. Wednesday was nothing, as far as I knew."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000528'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000529'::uuid, '0c2a0002-0000-4000-8000-000000000005'::uuid, 29,
+        'Where were you when the shot was fired, at three on Friday morning?',
+        '"Asleep. The raid was done by midnight. I was in bed by one."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000529'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000530'::uuid, '0c2a0002-0000-4000-8000-000000000005'::uuid, 30,
+        'What do you know about Morgan?',
+        '"Victoria is the only one of us who doesn''t want the chair. I believe her."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000530'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000531'::uuid, '0c2a0002-0000-4000-8000-000000000005'::uuid, 31,
+        'What do you know about Carter?',
+        '"Daniel sends me tips. Most of them are rubbish. Thursday''s was too."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000531'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000532'::uuid, '0c2a0002-0000-4000-8000-000000000005'::uuid, 32,
+        'What do you know about Cole?',
+        '"Kid''s a genius with a keyboard. I didn''t have him down as a user. I still don''t, really."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000532'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000533'::uuid, '0c2a0002-0000-4000-8000-000000000005'::uuid, 33,
+        'What do you know about Blake?',
+        '"Home Security. Doors. I couldn''t tell you one thing about him, and I''ve been here nine years."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000533'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000534'::uuid, '0c2a0002-0000-4000-8000-000000000005'::uuid, 34,
+        'What do you know about Ward?',
+        '"Forensics. Good. She doesn''t guess."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000534'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000535'::uuid, '0c2a0002-0000-4000-8000-000000000005'::uuid, 35,
+        'What do you know about Menon?',
+        '"The IT man. Talks a lot."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000535'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000536'::uuid, '0c2a0002-0000-4000-8000-000000000005'::uuid, 36,
+        'What do you know about Ruiz?',
+        '"Best quartermaster I''ve had. I sent him home on Thursday because it was late. That''s all that was."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000536'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000537'::uuid, '0c2a0002-0000-4000-8000-000000000005'::uuid, 37,
+        'What is your job here?',
+        '"I run the strike teams. And the armory, which seems to be what you care about."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000537'::uuid and sort_order > 0;
 delete from public.interview_questions
- where folder_id = '0c2a0002-0000-4000-8000-000000000005'::uuid and sort_order > 24;
+ where folder_id = '0c2a0002-0000-4000-8000-000000000005'::uuid and sort_order > 37;
 
 -- Carter, Daniel  (files/12-carter.md, 3 pages)
 insert into public.folders
@@ -1623,8 +1863,128 @@ on conflict (id) do update set folder_id = excluded.folder_id,
   answer = excluded.answer, hidden = excluded.hidden;
 delete from public.interview_replies
  where question_id = '0c2a000d-0000-4000-8000-000000000627'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000628'::uuid, '0c2a0002-0000-4000-8000-000000000006'::uuid, 28,
+        'What do you do?',
+        '"I keep the Agency talking to people nobody else will talk to."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000628'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000629'::uuid, '0c2a0002-0000-4000-8000-000000000006'::uuid, 29,
+        'Where were you on Monday?',
+        '"Abroad. I was away until Tuesday."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000629'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000630'::uuid, '0c2a0002-0000-4000-8000-000000000006'::uuid, 30,
+        'Where were you on Tuesday night?',
+        '"I landed in the afternoon. I sent the President a note and went home to sleep."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000630'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000631'::uuid, '0c2a0002-0000-4000-8000-000000000006'::uuid, 31,
+        'Where were you when the shot was fired, at three on Friday morning?',
+        '"Asleep. I told you, a week of flights."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000631'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000632'::uuid, '0c2a0002-0000-4000-8000-000000000006'::uuid, 32,
+        'What do you know about Morgan?',
+        '"Victoria? Twenty-six years, and she has never wanted anything. That makes people trust her. I would think about that."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000632'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000633'::uuid, '0c2a0002-0000-4000-8000-000000000006'::uuid, 33,
+        'What do you know about Reed?',
+        '"Marcus does what the paper says. If the paper is wrong, Marcus is wrong with it."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000633'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000634'::uuid, '0c2a0002-0000-4000-8000-000000000006'::uuid, 34,
+        'What do you know about Cole?',
+        '"Ethan is brilliant and he is tired. That is a dangerous mix in his job."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000634'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000635'::uuid, '0c2a0002-0000-4000-8000-000000000006'::uuid, 35,
+        'What do you know about Blake?',
+        '"Doors and badges. I''m not sure I have ever had a conversation with him."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000635'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000636'::uuid, '0c2a0002-0000-4000-8000-000000000006'::uuid, 36,
+        'What do you know about Ward?',
+        '"I have read her reports. She doesn''t guess. It makes a change."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000636'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000637'::uuid, '0c2a0002-0000-4000-8000-000000000006'::uuid, 37,
+        'What do you know about Menon?',
+        '"Ravi will tell you everything a machine did and nothing about why."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000637'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000638'::uuid, '0c2a0002-0000-4000-8000-000000000006'::uuid, 38,
+        'What do you know about Ruiz?',
+        '"The sergeant downstairs? I have never needed the armory. Marcus looks after that."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000638'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000639'::uuid, '0c2a0002-0000-4000-8000-000000000006'::uuid, 39,
+        'What is your job here?',
+        '"I keep the Agency talking to people nobody else will talk to."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000639'::uuid and sort_order > 0;
 delete from public.interview_questions
- where folder_id = '0c2a0002-0000-4000-8000-000000000006'::uuid and sort_order > 27;
+ where folder_id = '0c2a0002-0000-4000-8000-000000000006'::uuid and sort_order > 39;
 
 -- Cole, Ethan  (files/13-cole.md, 3 pages)
 insert into public.folders
@@ -2053,8 +2413,148 @@ on conflict (id) do update set folder_id = excluded.folder_id,
   answer = excluded.answer, hidden = excluded.hidden;
 delete from public.interview_replies
  where question_id = '0c2a000d-0000-4000-8000-000000000726'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000727'::uuid, '0c2a0002-0000-4000-8000-000000000007'::uuid, 27,
+        'What do you do?',
+        '"I run Cyber. Ran. We break into other people''s machines."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000727'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000728'::uuid, '0c2a0002-0000-4000-8000-000000000007'::uuid, 28,
+        'Where were you on Monday?',
+        '"At my desk. A normal Monday. The last one I''ve had."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000728'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000729'::uuid, '0c2a0002-0000-4000-8000-000000000007'::uuid, 29,
+        'Where were you on Tuesday night?',
+        '"At my desk, late. I was looking at something I shouldn''t have been. The President told me to stop. I stopped."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000729'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000730'::uuid, '0c2a0002-0000-4000-8000-000000000007'::uuid, 30,
+        'Where were you on Wednesday night?',
+        '"At my desk, from about eight. Daniel came by. Somebody brought me a coffee. Then I woke up in the medical wing."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000730'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000731'::uuid, '0c2a0002-0000-4000-8000-000000000007'::uuid, 31,
+        'Where were you on Thursday night?',
+        '"At home. Suspended. Sitting in the dark, trying to work out who had been at my desk."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000731'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000732'::uuid, '0c2a0002-0000-4000-8000-000000000007'::uuid, 32,
+        'Where were you when the shot was fired, at three on Friday morning?',
+        '"Awake. I texted him at quarter to two and he didn''t answer. I was still sitting there at three."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000732'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000733'::uuid, '0c2a0002-0000-4000-8000-000000000007'::uuid, 33,
+        'What do you know about Morgan?',
+        '"Vicky''s straight. If she says something, it''s true. She just doesn''t say much."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000733'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000734'::uuid, '0c2a0002-0000-4000-8000-000000000007'::uuid, 34,
+        'What do you know about Reed?',
+        '"Marcus wants the chair, and he''s honest about it. I don''t think he could hide anything if he tried."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000734'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000735'::uuid, '0c2a0002-0000-4000-8000-000000000007'::uuid, 35,
+        'What do you know about Carter?',
+        '"Daniel wanted to talk about the succession. I told him there was nothing to talk about. He didn''t like that."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000735'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000736'::uuid, '0c2a0002-0000-4000-8000-000000000007'::uuid, 36,
+        'What do you know about Blake?',
+        '"I''m not talking about Adrian Blake. Not in here."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000736'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000737'::uuid, '0c2a0002-0000-4000-8000-000000000007'::uuid, 37,
+        'What do you know about Ward?',
+        '"I''ve never met her."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000737'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000738'::uuid, '0c2a0002-0000-4000-8000-000000000007'::uuid, 38,
+        'What do you know about Menon?',
+        '"Ravi''s the only person in this building I''d trust with my machine. He has it now, so that''s lucky."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000738'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000739'::uuid, '0c2a0002-0000-4000-8000-000000000007'::uuid, 39,
+        'What do you know about Ruiz?',
+        '"I don''t know him. Cyber doesn''t go down to the armory."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000739'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000740'::uuid, '0c2a0002-0000-4000-8000-000000000007'::uuid, 40,
+        'What is your job here?',
+        '"I run Cyber. Ran. We break into other people''s machines."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000740'::uuid and sort_order > 0;
 delete from public.interview_questions
- where folder_id = '0c2a0002-0000-4000-8000-000000000007'::uuid and sort_order > 26;
+ where folder_id = '0c2a0002-0000-4000-8000-000000000007'::uuid and sort_order > 40;
 
 -- Blake, Adrian  (files/14-blake.md, 3 pages)
 insert into public.folders
@@ -2465,8 +2965,138 @@ on conflict (id) do update set folder_id = excluded.folder_id,
   answer = excluded.answer, hidden = excluded.hidden;
 delete from public.interview_replies
  where question_id = '0c2a000d-0000-4000-8000-000000000825'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000826'::uuid, '0c2a0002-0000-4000-8000-000000000008'::uuid, 26,
+        'What do you do?',
+        '"Doors and badges. Who goes in, and who goes out."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000826'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000827'::uuid, '0c2a0002-0000-4000-8000-000000000008'::uuid, 27,
+        'Where were you on Monday?',
+        '"In the building from six, as always."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000827'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000828'::uuid, '0c2a0002-0000-4000-8000-000000000008'::uuid, 28,
+        'Where were you on Tuesday night?',
+        '"Here late, with the lift. Then home."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000828'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000829'::uuid, '0c2a0002-0000-4000-8000-000000000008'::uuid, 29,
+        'Where were you on Wednesday night?',
+        '"Home by seven. Nobody called."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000829'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000830'::uuid, '0c2a0002-0000-4000-8000-000000000008'::uuid, 30,
+        'Where were you when the shot was fired, at three on Friday morning?',
+        '"Asleep. The call was a little after midnight, and then I went to bed."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000830'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000831'::uuid, '0c2a0002-0000-4000-8000-000000000008'::uuid, 31,
+        'What do you know about Morgan?',
+        '"Victoria Morgan has been kind to me for a long time. I have never asked why."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000831'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000832'::uuid, '0c2a0002-0000-4000-8000-000000000008'::uuid, 32,
+        'What do you know about Reed?',
+        '"Director Reed. Tactical. I check his badge, like everyone''s."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000832'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000833'::uuid, '0c2a0002-0000-4000-8000-000000000008'::uuid, 33,
+        'What do you know about Carter?',
+        '"Director Carter asks a lot of questions for someone who is always away."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000833'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000834'::uuid, '0c2a0002-0000-4000-8000-000000000008'::uuid, 34,
+        'What do you know about Cole?',
+        '"Director Cole is a decent man. I hope he''s all right."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000834'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000835'::uuid, '0c2a0002-0000-4000-8000-000000000008'::uuid, 35,
+        'What do you know about Ward?',
+        '"Forensics. I issue her badge. That''s all."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000835'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000836'::uuid, '0c2a0002-0000-4000-8000-000000000008'::uuid, 36,
+        'What do you know about Menon?',
+        '"Dr. Menon. He is always the last one out of the building."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000836'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000837'::uuid, '0c2a0002-0000-4000-8000-000000000008'::uuid, 37,
+        'What do you know about Ruiz?',
+        '"The armory sergeant. A steady man. He says good morning at the door at six, every day."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000837'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000838'::uuid, '0c2a0002-0000-4000-8000-000000000008'::uuid, 38,
+        'What is your job here?',
+        '"Doors and badges. Who goes in, and who goes out."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000838'::uuid and sort_order > 0;
 delete from public.interview_questions
- where folder_id = '0c2a0002-0000-4000-8000-000000000008'::uuid and sort_order > 25;
+ where folder_id = '0c2a0002-0000-4000-8000-000000000008'::uuid and sort_order > 38;
 
 -- Ward, Naomi  (files/20-ward.md, 3 pages)
 insert into public.folders
@@ -2848,8 +3478,128 @@ on conflict (id) do update set folder_id = excluded.folder_id,
   answer = excluded.answer, hidden = excluded.hidden;
 delete from public.interview_replies
  where question_id = '0c2a000d-0000-4000-8000-000000000927'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000928'::uuid, '0c2a0002-0000-4000-8000-000000000009'::uuid, 28,
+        'What do you do?',
+        '"I tell you what a room says happened in it."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000928'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000929'::uuid, '0c2a0002-0000-4000-8000-000000000009'::uuid, 29,
+        'Where were you on Monday?',
+        '"The lab. Another case."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000929'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000930'::uuid, '0c2a0002-0000-4000-8000-000000000009'::uuid, 30,
+        'Where were you on Tuesday night?',
+        '"At home."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000930'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000931'::uuid, '0c2a0002-0000-4000-8000-000000000009'::uuid, 31,
+        'Where were you when the shot was fired, at three on Friday morning?',
+        '"Asleep. They rang me at six."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000931'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000932'::uuid, '0c2a0002-0000-4000-8000-000000000009'::uuid, 32,
+        'What do you know about Morgan?',
+        '"I have never met her."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000932'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000933'::uuid, '0c2a0002-0000-4000-8000-000000000009'::uuid, 33,
+        'What do you know about Reed?',
+        '"I know his rifles better than I know him."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000933'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000934'::uuid, '0c2a0002-0000-4000-8000-000000000009'::uuid, 34,
+        'What do you know about Carter?',
+        '"I have never met him."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000934'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000935'::uuid, '0c2a0002-0000-4000-8000-000000000009'::uuid, 35,
+        'What do you know about Cole?',
+        '"Not my case. Ask Medical."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000935'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000936'::uuid, '0c2a0002-0000-4000-8000-000000000009'::uuid, 36,
+        'What do you know about Blake?',
+        '"I have never met him."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000936'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000937'::uuid, '0c2a0002-0000-4000-8000-000000000009'::uuid, 37,
+        'What do you know about Menon?',
+        '"Ravi? We share a coffee machine. He talks, I listen."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000937'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000938'::uuid, '0c2a0002-0000-4000-8000-000000000009'::uuid, 38,
+        'What do you know about Ruiz?',
+        '"He is the one who would hand me a rifle, if anyone ever did."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000938'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000000939'::uuid, '0c2a0002-0000-4000-8000-000000000009'::uuid, 39,
+        'What is your job here?',
+        '"I tell you what a room says happened in it."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000000939'::uuid and sort_order > 0;
 delete from public.interview_questions
- where folder_id = '0c2a0002-0000-4000-8000-000000000009'::uuid and sort_order > 27;
+ where folder_id = '0c2a0002-0000-4000-8000-000000000009'::uuid and sort_order > 39;
 
 -- Menon, Ravi  (files/21-menon.md, 3 pages)
 insert into public.folders
@@ -3259,8 +4009,128 @@ on conflict (id) do update set folder_id = excluded.folder_id,
   answer = excluded.answer, hidden = excluded.hidden;
 delete from public.interview_replies
  where question_id = '0c2a000d-0000-4000-8000-000000001028'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001029'::uuid, '0c2a0002-0000-4000-8000-000000000010'::uuid, 29,
+        'What do you do?',
+        '"I look after the Agency''s own machines. And, this week, Cole''s."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001029'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001030'::uuid, '0c2a0002-0000-4000-8000-000000000010'::uuid, 30,
+        'Where were you on Monday?',
+        '"In my cupboard. Nothing happened on Monday."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001030'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001031'::uuid, '0c2a0002-0000-4000-8000-000000000010'::uuid, 31,
+        'Where were you on Tuesday night?',
+        '"At home, with a book about machines. Yes, really."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001031'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001032'::uuid, '0c2a0002-0000-4000-8000-000000000010'::uuid, 32,
+        'Where were you when the shot was fired, at three on Friday morning?',
+        '"Asleep. Nobody rang me until eight."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001032'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001033'::uuid, '0c2a0002-0000-4000-8000-000000000010'::uuid, 33,
+        'What do you know about Morgan?',
+        '"She has thanked me once in nine years. I still have the email."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001033'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001034'::uuid, '0c2a0002-0000-4000-8000-000000000010'::uuid, 34,
+        'What do you know about Reed?',
+        '"He thinks a computer is a kind of radio. Nice man."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001034'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001035'::uuid, '0c2a0002-0000-4000-8000-000000000010'::uuid, 35,
+        'What do you know about Carter?',
+        '"His machine is the cleanest in the building. Nothing on it at all. I have always found that odd."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001035'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001036'::uuid, '0c2a0002-0000-4000-8000-000000000010'::uuid, 36,
+        'What do you know about Cole?',
+        '"Ethan is the best I have seen at this, and he looks after nothing else."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001036'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001037'::uuid, '0c2a0002-0000-4000-8000-000000000010'::uuid, 37,
+        'What do you know about Blake?',
+        '"He carries a directorate badge. I have never seen what he does with it."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001037'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001038'::uuid, '0c2a0002-0000-4000-8000-000000000010'::uuid, 38,
+        'What do you know about Ward?',
+        '"Naomi is the only person here more exact than me. It is annoying."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001038'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001039'::uuid, '0c2a0002-0000-4000-8000-000000000010'::uuid, 39,
+        'What do you know about Ruiz?',
+        '"I have never been to the armory. They don''t let me near anything that goes bang."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001039'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001040'::uuid, '0c2a0002-0000-4000-8000-000000000010'::uuid, 40,
+        'What is your job here?',
+        '"I look after the Agency''s own machines. And, this week, Cole''s."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001040'::uuid and sort_order > 0;
 delete from public.interview_questions
- where folder_id = '0c2a0002-0000-4000-8000-000000000010'::uuid and sort_order > 28;
+ where folder_id = '0c2a0002-0000-4000-8000-000000000010'::uuid and sort_order > 40;
 
 -- Ruiz, Hector  (files/22-ruiz.md, 3 pages)
 insert into public.folders
@@ -3643,8 +4513,128 @@ on conflict (id) do update set folder_id = excluded.folder_id,
   answer = excluded.answer, hidden = excluded.hidden;
 delete from public.interview_replies
  where question_id = '0c2a000d-0000-4000-8000-000000001127'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001128'::uuid, '0c2a0002-0000-4000-8000-000000000011'::uuid, 28,
+        'What do you do?',
+        '"I sign weapons out and count them back in, sir."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001128'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001129'::uuid, '0c2a0002-0000-4000-8000-000000000011'::uuid, 29,
+        'Where were you on Monday?',
+        '"The audit, sir. Director Reed''s. Every case counted."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001129'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001130'::uuid, '0c2a0002-0000-4000-8000-000000000011'::uuid, 30,
+        'Where were you on Tuesday night?',
+        '"A normal day, sir. Off at six."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001130'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001131'::uuid, '0c2a0002-0000-4000-8000-000000000011'::uuid, 31,
+        'Where were you when the shot was fired, at three on Friday morning?',
+        '"Asleep, sir. I was home by half ten."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001131'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001132'::uuid, '0c2a0002-0000-4000-8000-000000000011'::uuid, 32,
+        'What do you know about Morgan?',
+        '"She has never been down to the armory, sir. Not that I know of."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001132'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001133'::uuid, '0c2a0002-0000-4000-8000-000000000011'::uuid, 33,
+        'What do you know about Reed?',
+        '"A good officer, sir. Fair with me. Thursday is the only night he has signed the returns himself."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001133'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001134'::uuid, '0c2a0002-0000-4000-8000-000000000011'::uuid, 34,
+        'What do you know about Carter?',
+        '"Never met him, sir. His desk sends paperwork down now and then. Standing orders."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001134'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001135'::uuid, '0c2a0002-0000-4000-8000-000000000011'::uuid, 35,
+        'What do you know about Cole?',
+        '"I don''t know him, sir."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001135'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001136'::uuid, '0c2a0002-0000-4000-8000-000000000011'::uuid, 36,
+        'What do you know about Blake?',
+        '"Mr. Blake checks the doors at six every morning. Says good morning. That''s all, sir."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001136'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001137'::uuid, '0c2a0002-0000-4000-8000-000000000011'::uuid, 37,
+        'What do you know about Ward?',
+        '"Never met her, sir."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001137'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001138'::uuid, '0c2a0002-0000-4000-8000-000000000011'::uuid, 38,
+        'What do you know about Menon?',
+        '"I don''t know him, sir."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001138'::uuid and sort_order > 0;
+insert into public.interview_questions
+  (id, folder_id, sort_order, question, answer, hidden)
+values ('0c2a000d-0000-4000-8000-000000001139'::uuid, '0c2a0002-0000-4000-8000-000000000011'::uuid, 39,
+        'What is your job here?',
+        '"I sign weapons out and count them back in, sir."', true)
+on conflict (id) do update set folder_id = excluded.folder_id,
+  sort_order = excluded.sort_order, question = excluded.question,
+  answer = excluded.answer, hidden = excluded.hidden;
+delete from public.interview_replies
+ where question_id = '0c2a000d-0000-4000-8000-000000001139'::uuid and sort_order > 0;
 delete from public.interview_questions
- where folder_id = '0c2a0002-0000-4000-8000-000000000011'::uuid and sort_order > 27;
+ where folder_id = '0c2a0002-0000-4000-8000-000000000011'::uuid and sort_order > 39;
 
 -- Disk activity, C-06  (files/30-c06-log.md, 1 pages)
 insert into public.folders

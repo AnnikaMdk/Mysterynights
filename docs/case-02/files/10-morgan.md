@@ -190,3 +190,47 @@ Declines: "I am not going to answer that."
 ### Q — Did you shoot at the President?
 
 "No. I have never fired at anybody, and I would not start with him."
+
+### Q — What do you do?
+
+"I run Operations. Every live operation, anywhere in the world, goes across my desk."
+
+### Q — Where were you on Monday?
+
+"Here. The eastern desk. A long day and a quiet one."
+
+### Q — Where were you on Tuesday night?
+
+"Here, then home. I called the President at half past seven."
+
+### Q — Where were you when the shot was fired, at three on Friday morning?
+
+"Asleep, at home."
+
+### Q — What do you know about Reed?
+
+"Marcus is a good soldier. He wants the chair more than he should."
+
+### Q — What do you know about Carter?
+
+"Daniel is charming, and he spends a lot of time in countries that want us gone. I told the President to keep an eye on that."
+
+### Q — What do you know about Cole?
+
+"Ethan is the cleverest person in this building and the worst at looking after himself. I do not believe he took anything."
+
+### Q — What do you know about Ward?
+
+"I know her reports. They are always right."
+
+### Q — What do you know about Menon?
+
+"Ravi talks too much and is right about machines. Listen to the second part."
+
+### Q — What do you know about Ruiz?
+
+"The armory sergeant? I know his name. That is all."
+
+### Q — What is your job here?
+
+"I run Operations. Every live operation, anywhere in the world, goes across my desk."

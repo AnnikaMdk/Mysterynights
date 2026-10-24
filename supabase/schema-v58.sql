@@ -12,6 +12,9 @@
 -- A greeting followed by a real question ("hi, where were you on Thursday")
 -- still goes to the question, as before.
 --
+-- It also learns the names Ward, Menon and Ruiz, the days Monday and
+-- Tuesday, and that "job" means a job, not the chair.
+--
 -- This file is schema-v57.sql with that one change, so it stands alone: run
 -- it on its own, and run it LAST. Everything else in v57 is unchanged.
 -- ============================================================================
@@ -106,6 +109,21 @@ update public.match_synonyms
  where 'president' = any(words)
    and words is distinct from array['president', 'hale', 'richard', 'boss'];
 
+
+-- Names, days and "your job" the room did not know. "job" was in the chair
+-- group, so "what is your job?" was taken as "do you want the chair?".
+update public.match_synonyms
+   set words = array_remove(words, 'job')
+ where 'chair' = any(words) and 'job' = any(words);
+insert into public.match_synonyms (id, words) values
+  (46, array['ward', 'naomi']),
+  (47, array['menon', 'ravi']),
+  (48, array['ruiz', 'hector', 'sergeant']),
+  (49, array['monday', 'mon']),
+  (50, array['tuesday', 'tues', 'tue']),
+  (51, array['job', 'jobs', 'role', 'work', 'position', 'duties', 'responsibilities']),
+  (52, array['three', '3am'])
+on conflict (id) do update set words = excluded.words;
 
 -- ---------------------------------------------------------------------------
 -- 1. The room

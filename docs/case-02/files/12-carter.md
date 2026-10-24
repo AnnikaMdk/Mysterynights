@@ -197,3 +197,51 @@ Declines: "I can’t help you with that one."
 ### Q — When did you last speak to the President?
 
 "Tuesday. I let him know I had landed."
+
+### Q — What do you do?
+
+"I keep the Agency talking to people nobody else will talk to."
+
+### Q — Where were you on Monday?
+
+"Abroad. I was away until Tuesday."
+
+### Q — Where were you on Tuesday night?
+
+"I landed in the afternoon. I sent the President a note and went home to sleep."
+
+### Q — Where were you when the shot was fired, at three on Friday morning?
+
+"Asleep. I told you, a week of flights."
+
+### Q — What do you know about Morgan?
+
+"Victoria? Twenty-six years, and she has never wanted anything. That makes people trust her. I would think about that."
+
+### Q — What do you know about Reed?
+
+"Marcus does what the paper says. If the paper is wrong, Marcus is wrong with it."
+
+### Q — What do you know about Cole?
+
+"Ethan is brilliant and he is tired. That is a dangerous mix in his job."
+
+### Q — What do you know about Blake?
+
+"Doors and badges. I'm not sure I have ever had a conversation with him."
+
+### Q — What do you know about Ward?
+
+"I have read her reports. She doesn't guess. It makes a change."
+
+### Q — What do you know about Menon?
+
+"Ravi will tell you everything a machine did and nothing about why."
+
+### Q — What do you know about Ruiz?
+
+"The sergeant downstairs? I have never needed the armory. Marcus looks after that."
+
+### Q — What is your job here?
+
+"I keep the Agency talking to people nobody else will talk to."

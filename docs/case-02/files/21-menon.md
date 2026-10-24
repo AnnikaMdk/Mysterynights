@@ -184,3 +184,51 @@ Declines: "Can’t help you there."
 ### Q — When did you last speak to the President?
 
 "By email, back in the summer. One line, like always."
+
+### Q — What do you do?
+
+"I look after the Agency's own machines. And, this week, Cole's."
+
+### Q — Where were you on Monday?
+
+"In my cupboard. Nothing happened on Monday."
+
+### Q — Where were you on Tuesday night?
+
+"At home, with a book about machines. Yes, really."
+
+### Q — Where were you when the shot was fired, at three on Friday morning?
+
+"Asleep. Nobody rang me until eight."
+
+### Q — What do you know about Morgan?
+
+"She has thanked me once in nine years. I still have the email."
+
+### Q — What do you know about Reed?
+
+"He thinks a computer is a kind of radio. Nice man."
+
+### Q — What do you know about Carter?
+
+"His machine is the cleanest in the building. Nothing on it at all. I have always found that odd."
+
+### Q — What do you know about Cole?
+
+"Ethan is the best I have seen at this, and he looks after nothing else."
+
+### Q — What do you know about Blake?
+
+"He carries a directorate badge. I have never seen what he does with it."
+
+### Q — What do you know about Ward?
+
+"Naomi is the only person here more exact than me. It is annoying."
+
+### Q — What do you know about Ruiz?
+
+"I have never been to the armory. They don't let me near anything that goes bang."
+
+### Q — What is your job here?
+
+"I look after the Agency's own machines. And, this week, Cole's."

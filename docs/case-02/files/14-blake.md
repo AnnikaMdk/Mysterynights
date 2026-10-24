@@ -191,3 +191,55 @@ Declines: "I can’t answer that."
 ### Q — When did you last speak to the President?
 
 "I'm Home Security. I don't speak to the President."
+
+### Q — What do you do?
+
+"Doors and badges. Who goes in, and who goes out."
+
+### Q — Where were you on Monday?
+
+"In the building from six, as always."
+
+### Q — Where were you on Tuesday night?
+
+"Here late, with the lift. Then home."
+
+### Q — Where were you on Wednesday night?
+
+"Home by seven. Nobody called."
+
+### Q — Where were you when the shot was fired, at three on Friday morning?
+
+"Asleep. The call was a little after midnight, and then I went to bed."
+
+### Q — What do you know about Morgan?
+
+"Victoria Morgan has been kind to me for a long time. I have never asked why."
+
+### Q — What do you know about Reed?
+
+"Director Reed. Tactical. I check his badge, like everyone's."
+
+### Q — What do you know about Carter?
+
+"Director Carter asks a lot of questions for someone who is always away."
+
+### Q — What do you know about Cole?
+
+"Director Cole is a decent man. I hope he's all right."
+
+### Q — What do you know about Ward?
+
+"Forensics. I issue her badge. That's all."
+
+### Q — What do you know about Menon?
+
+"Dr. Menon. He is always the last one out of the building."
+
+### Q — What do you know about Ruiz?
+
+"The armory sergeant. A steady man. He says good morning at the door at six, every day."
+
+### Q — What is your job here?
+
+"Doors and badges. Who goes in, and who goes out."

@@ -196,3 +196,59 @@ Declines: "I can’t answer that. I’m sorry."
 ### Q — When did you last speak to the President?
 
 "Thursday afternoon. I texted him. Then I tried to call him in the night, and he didn't answer."
+
+### Q — What do you do?
+
+"I run Cyber. Ran. We break into other people's machines."
+
+### Q — Where were you on Monday?
+
+"At my desk. A normal Monday. The last one I've had."
+
+### Q — Where were you on Tuesday night?
+
+"At my desk, late. I was looking at something I shouldn't have been. The President told me to stop. I stopped."
+
+### Q — Where were you on Wednesday night?
+
+"At my desk, from about eight. Daniel came by. Somebody brought me a coffee. Then I woke up in the medical wing."
+
+### Q — Where were you on Thursday night?
+
+"At home. Suspended. Sitting in the dark, trying to work out who had been at my desk."
+
+### Q — Where were you when the shot was fired, at three on Friday morning?
+
+"Awake. I texted him at quarter to two and he didn't answer. I was still sitting there at three."
+
+### Q — What do you know about Morgan?
+
+"Vicky's straight. If she says something, it's true. She just doesn't say much."
+
+### Q — What do you know about Reed?
+
+"Marcus wants the chair, and he's honest about it. I don't think he could hide anything if he tried."
+
+### Q — What do you know about Carter?
+
+"Daniel wanted to talk about the succession. I told him there was nothing to talk about. He didn't like that."
+
+### Q — What do you know about Blake?
+
+"I'm not talking about Adrian Blake. Not in here."
+
+### Q — What do you know about Ward?
+
+"I've never met her."
+
+### Q — What do you know about Menon?
+
+"Ravi's the only person in this building I'd trust with my machine. He has it now, so that's lucky."
+
+### Q — What do you know about Ruiz?
+
+"I don't know him. Cyber doesn't go down to the armory."
+
+### Q — What is your job here?
+
+"I run Cyber. Ran. We break into other people's machines."

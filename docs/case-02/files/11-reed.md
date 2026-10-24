@@ -199,3 +199,55 @@ Declines: "I can’t answer that."
 ### Q — When did you last speak to the President?
 
 "Monday morning. I rang him about the audit. Less than a minute."
+
+### Q — What do you do?
+
+"I run the strike teams. And the armory, which seems to be what you care about."
+
+### Q — Where were you on Monday?
+
+"Here. The armory audit. Everything counted, and I told the President so."
+
+### Q — Where were you on Tuesday night?
+
+"Home. Nothing happened on Tuesday."
+
+### Q — Where were you on Wednesday night?
+
+"Home by eight. Wednesday was nothing, as far as I knew."
+
+### Q — Where were you when the shot was fired, at three on Friday morning?
+
+"Asleep. The raid was done by midnight. I was in bed by one."
+
+### Q — What do you know about Morgan?
+
+"Victoria is the only one of us who doesn't want the chair. I believe her."
+
+### Q — What do you know about Carter?
+
+"Daniel sends me tips. Most of them are rubbish. Thursday's was too."
+
+### Q — What do you know about Cole?
+
+"Kid's a genius with a keyboard. I didn't have him down as a user. I still don't, really."
+
+### Q — What do you know about Blake?
+
+"Home Security. Doors. I couldn't tell you one thing about him, and I've been here nine years."
+
+### Q — What do you know about Ward?
+
+"Forensics. Good. She doesn't guess."
+
+### Q — What do you know about Menon?
+
+"The IT man. Talks a lot."
+
+### Q — What do you know about Ruiz?
+
+"Best quartermaster I've had. I sent him home on Thursday because it was late. That's all that was."
+
+### Q — What is your job here?
+
+"I run the strike teams. And the armory, which seems to be what you care about."
