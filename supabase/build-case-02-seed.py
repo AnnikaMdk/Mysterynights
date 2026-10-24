@@ -39,15 +39,18 @@ def uid(prefix: str, n: int) -> str:
 
 
 def q(text) -> str:
-    """Dollar-quote a literal so apostrophes and quotes need no escaping."""
+    """Quote a literal the plain SQL way: 'text', with ' doubled.
+
+    This used to dollar-quote ($t$text$t$), which Postgres reads perfectly and
+    the Supabase SQL editor does not: its tokenizer treats the apostrophe in
+    "He's" as the start of a string, and the seed is run from that editor. As
+    the case gained lines with apostrophes the editor started cutting the file
+    in the wrong places, and the run failed without a word. Standard quoting is
+    understood by every editor there is.
+    """
     if text is None:
         return "null"
-    body = str(text)
-    tag, i = "$t$", 0
-    while tag in body:
-        i += 1
-        tag = f"$t{i}$"
-    return f"{tag}{body}{tag}"
+    return "'" + str(text).replace("'", "''") + "'"
 
 
 # ---------------------------------------------------------------------------
