@@ -12,11 +12,13 @@ import type { ModuleManifest, ModuleRoute } from "./types";
 import { manifest as files } from "./files/module";
 import { manifest as evidence } from "./evidence/module";
 import { manifest as interviews } from "./interviews/module";
+import { manifest as scenes } from "./scenes/module";
 
 export const MODULES = [
   files,
   evidence,
   interviews,
+  scenes,
 ] as const satisfies readonly ModuleManifest[];
 
 export type AnyModule = (typeof MODULES)[number];
