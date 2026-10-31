@@ -5,49 +5,25 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import StorylineEditor from "./StorylineEditor";
 import SessionsPanel from "./SessionsPanel";
-import FolderEditor from "./FolderEditor";
-import EvidenceEditor from "./EvidenceEditor";
-import InterviewEditor from "./InterviewEditor";
-import FloorPlanEditor from "./FloorPlanEditor";
-import LockEditor from "./LockEditor";
-import DeviceEditor from "./DeviceEditor";
-import PlacesEditor from "./PlacesEditor";
 import FeaturesEditor from "./FeaturesEditor";
 import { useSession } from "@/components/SessionProvider";
+import { MODULES, type TabModule } from "@/modules/registry";
+import { MODULE_EDITORS } from "@/modules/editors";
 
-const TABS = [
+type ModuleTabId = TabModule["id"];
+type TabId = "storylines" | ModuleTabId | "switches" | "sessions";
+
+// The tools' tabs come from src/modules, in their declared order, between
+// the case list and the switches.
+const TABS: readonly { id: TabId; label: string; hint: string }[] = [
   {
     id: "storylines",
     label: "STORYLINES",
     hint: "The cases players choose between",
   },
-  { id: "files", label: "FILES", hint: "Build the folders and their pages" },
-  { id: "evidence", label: "EVIDENCE", hint: "Write clues players can pin" },
-  {
-    id: "interviews",
-    label: "INTERVIEWS",
-    hint: "Put the suspects in a chair and write what they say",
-  },
-  {
-    id: "scenes",
-    label: "SCENES",
-    hint: "Floor plans players search for hidden things",
-  },
-  {
-    id: "locks",
-    label: "LOCKS",
-    hint: "Ciphers and keypads players have to crack",
-  },
-  {
-    id: "devices",
-    label: "DEVICES",
-    hint: "Phones and laptops, and what is on them",
-  },
-  {
-    id: "map",
-    label: "MAP",
-    hint: "The places on the case map, and what is in each one",
-  },
+  ...MODULES.filter((m): m is TabModule => "managerTab" in m)
+    .sort((a, b) => a.managerTab.order - b.managerTab.order)
+    .map((m) => ({ id: m.id, label: m.managerTab.label, hint: m.managerTab.hint })),
   {
     id: "switches",
     label: "SWITCHES",
@@ -58,9 +34,10 @@ const TABS = [
     label: "CASES IN PLAY",
     hint: "Who is playing what, and what they have been given",
   },
-] as const;
+];
 
-type TabId = (typeof TABS)[number]["id"];
+const isModuleTab = (id: TabId): id is ModuleTabId => id in MODULE_EDITORS;
+
 
 export default function ManagerShell({ email }: { email: string }) {
   const [tab, setTab] = useState<TabId>("storylines");
@@ -68,6 +45,7 @@ export default function ManagerShell({ email }: { email: string }) {
   const router = useRouter();
 
   const active = TABS.find((t) => t.id === tab)!;
+  const Editor = isModuleTab(tab) ? MODULE_EDITORS[tab] : null;
 
   return (
     <main className="relative min-h-screen bg-[#0d0b09] px-4 py-8 sm:px-5 sm:py-10">
@@ -129,13 +107,7 @@ export default function ManagerShell({ email }: { email: string }) {
         </p>
 
         {tab === "storylines" && <StorylineEditor />}
-        {tab === "files" && <FolderEditor />}
-        {tab === "evidence" && <EvidenceEditor />}
-        {tab === "interviews" && <InterviewEditor />}
-        {tab === "scenes" && <FloorPlanEditor />}
-        {tab === "locks" && <LockEditor />}
-        {tab === "devices" && <DeviceEditor />}
-        {tab === "map" && <PlacesEditor />}
+        {Editor && <Editor />}
         {tab === "switches" && <FeaturesEditor />}
         {tab === "sessions" && <SessionsPanel />}
       </div>
