@@ -1,0 +1,16 @@
+# The throwaway test database. Never pointed at anything real.
+#
+# Postgres 15, the major version Supabase runs, on 54329 so it cannot be
+# mistaken for a local Supabase (54322) or a stray Postgres (5432).
+name: mysterynights-testdb
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: mn-testdb
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "54329:5432"
+    tmpfs:
+      - /var/lib/postgresql/data

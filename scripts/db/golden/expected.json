@@ -1,0 +1,531 @@
+{
+  "story": "Falling Star",
+  "steps": [
+    {
+      "step": "1. The manager opens a room, two players join, both press READY",
+      "seated": [
+        "Alice",
+        "Ben",
+        "Manager"
+      ],
+      "room_status": "open",
+      "arrived": {
+        "slides": [
+          "1. The building",
+          "2. The call",
+          "3. Room 2-C",
+          "4. The four",
+          "5. Find his location",
+          "6. The badge"
+        ],
+        "files": [
+          "Three days of the President"
+        ],
+        "locks": [
+          "The trace"
+        ]
+      }
+    },
+    {
+      "step": "2. Lock 1 (the trace), right on the first try",
+      "alice": {
+        "correct": true,
+        "attempts_left": 998
+      },
+      "arrived": {
+        "slides": [
+          "7. The address",
+          "8. The ridge"
+        ],
+        "locks": [
+          "The door"
+        ]
+      }
+    },
+    {
+      "step": "3. Lock 2 (the door): both players spend every try, then the analyst",
+      "analyst_with_one_player_out": {
+        "ok": false,
+        "has_pieces": false
+      },
+      "analyst_with_both_out_and_manager_seated": {
+        "ok": false,
+        "has_pieces": false
+      },
+      "analyst_after_manager_moves_on": {
+        "ok": true,
+        "pieces": 6
+      },
+      "wrong_order_accepted": false,
+      "right_order_accepted": true,
+      "alice": {
+        "tries": 10,
+        "passed": true,
+        "solved": true
+      },
+      "ben": {
+        "tries": 10,
+        "passed": true,
+        "solved": true
+      },
+      "arrived": {
+        "slides": [
+          "9. The room",
+          "10. Nothing leaves this room",
+          "11. One of four",
+          "12. They do not send files down"
+        ],
+        "files": [
+          "The room",
+          "The wallet"
+        ],
+        "devices": [
+          "Hale — laptop",
+          "Hale — phone"
+        ]
+      }
+    },
+    {
+      "step": "4. The devices: the phone at the second try; the laptop's late hint",
+      "phone": {
+        "wrong": {
+          "correct": false,
+          "attempts_left": 4
+        },
+        "right": {
+          "correct": true,
+          "attempts_left": 3
+        },
+        "once_open": {
+          "locked": false,
+          "late_hint_shown": false,
+          "threads": 7,
+          "calls": 6,
+          "notes": 5,
+          "locked_notes": 1,
+          "emails": 0,
+          "files": 0
+        }
+      },
+      "laptop": {
+        "wrong": [
+          {
+            "correct": false,
+            "attempts_left": 4,
+            "late_hint_shown": false
+          },
+          {
+            "correct": false,
+            "attempts_left": 3,
+            "late_hint_shown": false
+          },
+          {
+            "correct": false,
+            "attempts_left": 2,
+            "late_hint_shown": true
+          }
+        ],
+        "right": {
+          "correct": true,
+          "attempts_left": 1
+        },
+        "once_open": {
+          "locked": false,
+          "late_hint_shown": false,
+          "threads": 0,
+          "calls": 0,
+          "notes": 0,
+          "locked_notes": 0,
+          "emails": 10,
+          "files": 7
+        }
+      },
+      "arrived": {}
+    },
+    {
+      "step": "5. Requests: Cole's file, then his suspension, then the console logs",
+      "requests_on_the_menu": 20,
+      "console_logs_before_suspension": "That is not something you can ask for yet.",
+      "cole_file": {
+        "ok": true,
+        "granted": true
+      },
+      "cole_suspended": {
+        "ok": true,
+        "granted": true
+      },
+      "console_logs": {
+        "ok": true,
+        "granted": true
+      },
+      "arrived": {
+        "files": [
+          "Cole, Ethan",
+          "Disk activity, C-06"
+        ],
+        "locks": [
+          "Console C-06",
+          "Medical — Cole",
+          "The cabin"
+        ]
+      }
+    },
+    {
+      "step": "6. Interview Cole: one exact question, one loose, one nobody wrote",
+      "interview_request": {
+        "ok": true,
+        "granted": true
+      },
+      "questions": [
+        {
+          "asked": "You got suspended on Thursday.",
+          "matched": true,
+          "landed_on": "You got suspended on Thursday.",
+          "score": 1,
+          "follow_ups_offered": 0
+        },
+        {
+          "asked": "why did they suspend u on thursday",
+          "matched": true,
+          "landed_on": "You got suspended on Thursday.",
+          "score": 0.53,
+          "follow_ups_offered": 0
+        },
+        {
+          "asked": "what is your favourite colour of submarine",
+          "matched": false,
+          "landed_on": null,
+          "score": 0.33,
+          "follow_ups_offered": 0
+        }
+      ],
+      "arrived": {}
+    },
+    {
+      "step": "7. Keep asking for interviews until the arc's allowance runs out",
+      "also_granted": [
+        "Request an interview with Head of Operations Morgan",
+        "Request an interview with Director Reed",
+        "Request an interview with Director Carter"
+      ],
+      "refused": {
+        "request": "Request an interview with Adrian Blake",
+        "ok": false,
+        "message": "You have used your interviews for this stage of the case. The rooms are not free again until the investigation moves on.",
+        "rows_logged": 0
+      },
+      "roster": [
+        {
+          "round": 2,
+          "state": "open",
+          "person": "Morgan, Victoria",
+          "picks_left": 0,
+          "has_summary": false
+        },
+        {
+          "round": 2,
+          "state": "open",
+          "person": "Reed, Marcus",
+          "picks_left": 0,
+          "has_summary": false
+        },
+        {
+          "round": 2,
+          "state": "open",
+          "person": "Carter, Daniel",
+          "picks_left": 0,
+          "has_summary": false
+        },
+        {
+          "round": 2,
+          "state": "open",
+          "person": "Cole, Ethan",
+          "picks_left": 0,
+          "has_summary": false
+        }
+      ],
+      "arrived": {}
+    },
+    {
+      "step": "8. The cabin, then the cuttings (one wrong guess): the arc turns",
+      "cabin": {
+        "correct": true,
+        "attempts_left": 4
+      },
+      "cuttings_wrong": {
+        "correct": false,
+        "attempts_left": 2
+      },
+      "cuttings_right": {
+        "correct": true,
+        "attempts_left": 1
+      },
+      "arrived": {
+        "slides": [
+          "13. Two Hundred Miles",
+          "14. The Door",
+          "15. That Was the Point",
+          "16. The Unscripted Line",
+          "17. The Cuttings",
+          "18. Not an Address",
+          "19. Forty Hours",
+          "20. A Name"
+        ],
+        "locks": [
+          "The cuttings"
+        ]
+      }
+    },
+    {
+      "step": "9. After the turn, Cole is closed and leaves his summary",
+      "round": 4,
+      "roster": [
+        {
+          "round": 2,
+          "state": "closed",
+          "person": "Morgan, Victoria",
+          "picks_left": 2,
+          "has_summary": true
+        },
+        {
+          "round": 2,
+          "state": "closed",
+          "person": "Reed, Marcus",
+          "picks_left": 2,
+          "has_summary": true
+        },
+        {
+          "round": 2,
+          "state": "closed",
+          "person": "Carter, Daniel",
+          "picks_left": 2,
+          "has_summary": true
+        },
+        {
+          "round": 2,
+          "state": "closed",
+          "person": "Cole, Ethan",
+          "picks_left": 2,
+          "has_summary": true
+        }
+      ],
+      "arrived": {}
+    },
+    {
+      "step": "10. Accusations filed, revealed and settled",
+      "stage_when_the_deck_ended": "open",
+      "filing_refused": {
+        "alice": null,
+        "ben": null
+      },
+      "final_stage": "settled",
+      "verdicts": [
+        {
+          "name": "Alice",
+          "was_correct": true,
+          "suspect_name": "Daniel Carter"
+        },
+        {
+          "name": "Ben",
+          "was_correct": false,
+          "suspect_name": "Marcus Reed"
+        }
+      ],
+      "arrived": {}
+    },
+    {
+      "step": "11. The standings",
+      "standings": [
+        {
+          "room": "Golden room",
+          "score": 52,
+          "is_mine": true,
+          "adjustment": 0,
+          "named_right": 1,
+          "locks_opened": 3,
+          "scenes_found": 0
+        },
+        {
+          "room": "Next room",
+          "score": 0,
+          "is_mine": false,
+          "adjustment": 0,
+          "named_right": 0,
+          "locks_opened": 0,
+          "scenes_found": 0
+        }
+      ],
+      "arrived": {}
+    }
+  ],
+  "final": {
+    "slides": [
+      "1. The building",
+      "2. The call",
+      "3. Room 2-C",
+      "4. The four",
+      "5. Find his location",
+      "6. The badge",
+      "7. The address",
+      "8. The ridge",
+      "9. The room",
+      "10. Nothing leaves this room",
+      "11. One of four",
+      "12. They do not send files down",
+      "13. Two Hundred Miles",
+      "14. The Door",
+      "15. That Was the Point",
+      "16. The Unscripted Line",
+      "17. The Cuttings",
+      "18. Not an Address",
+      "19. Forty Hours",
+      "20. A Name"
+    ],
+    "files": [
+      "Cole, Ethan",
+      "Disk activity, C-06",
+      "The room",
+      "The wallet",
+      "Three days of the President"
+    ],
+    "locks": [
+      "Console C-06",
+      "Medical — Cole",
+      "The cabin",
+      "The cuttings",
+      "The door",
+      "The trace"
+    ],
+    "devices": [
+      "Hale — laptop",
+      "Hale — phone"
+    ],
+    "scenes": [],
+    "locks_by_player": [
+      {
+        "name": "Alice",
+        "title": "The trace",
+        "tries": 1,
+        "passed": false,
+        "solved": true
+      },
+      {
+        "name": "Alice",
+        "title": "The door",
+        "tries": 10,
+        "passed": true,
+        "solved": true
+      },
+      {
+        "name": "Alice",
+        "title": "The cabin",
+        "tries": 1,
+        "passed": false,
+        "solved": true
+      },
+      {
+        "name": "Ben",
+        "title": "The door",
+        "tries": 10,
+        "passed": true,
+        "solved": true
+      },
+      {
+        "name": "Ben",
+        "title": "The cuttings",
+        "tries": 2,
+        "passed": false,
+        "solved": true
+      }
+    ],
+    "devices_on_alices_desk": [
+      {
+        "kind": "laptop",
+        "label": "Hale — laptop",
+        "is_locked": true
+      },
+      {
+        "kind": "phone",
+        "label": "Hale — phone",
+        "is_locked": true
+      }
+    ],
+    "devices_by_player": [
+      {
+        "name": "Alice",
+        "label": "Hale — laptop",
+        "tries": 4,
+        "unlocked": true
+      },
+      {
+        "name": "Alice",
+        "label": "Hale — phone",
+        "tries": 2,
+        "unlocked": true
+      }
+    ],
+    "interview_picks": [
+      {
+        "round": 2,
+        "person": "Carter, Daniel"
+      },
+      {
+        "round": 2,
+        "person": "Cole, Ethan"
+      },
+      {
+        "round": 2,
+        "person": "Morgan, Victoria"
+      },
+      {
+        "round": 2,
+        "person": "Reed, Marcus"
+      }
+    ],
+    "requests": [
+      {
+        "label": "Request the personnel file on Ethan Cole",
+        "round": 2,
+        "was_granted": true
+      },
+      {
+        "label": "Ask what Director Cole was suspended for",
+        "round": 2,
+        "was_granted": true
+      },
+      {
+        "label": "Ask for the console logs from the night Director Cole was suspended",
+        "round": 2,
+        "was_granted": true
+      },
+      {
+        "label": "Request an interview with Head of Operations Morgan",
+        "round": 2,
+        "was_granted": true
+      },
+      {
+        "label": "Request an interview with Director Reed",
+        "round": 2,
+        "was_granted": true
+      },
+      {
+        "label": "Request an interview with Director Carter",
+        "round": 2,
+        "was_granted": true
+      },
+      {
+        "label": "Request an interview with Director Cole",
+        "round": 2,
+        "was_granted": true
+      }
+    ],
+    "room": {
+      "status": "open",
+      "beats_released": 5,
+      "interview_round": 4,
+      "accusation_stage": "settled",
+      "beats_released_used": 5,
+      "interview_picks_allowed": 2
+    }
+  }
+}

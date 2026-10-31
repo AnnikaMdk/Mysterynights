@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:reset": "node scripts/db/reset.mjs",
+    "db:golden": "node scripts/db/reset.mjs && node scripts/db/golden-run.mjs && node scripts/db/leak-test.mjs && node scripts/db/compare.mjs",
+    "db:accept": "node scripts/db/compare.mjs --accept"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.4",

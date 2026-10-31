@@ -57,3 +57,6 @@ next-env.d.ts
 __pycache__/
 
 .vercel
+
+# Test database: the latest golden run is local; expected.json is committed.
+scripts/db/golden/latest.json
