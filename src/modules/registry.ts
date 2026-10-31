@@ -42,6 +42,11 @@ export const MODULES = [
 export type AnyModule = (typeof MODULES)[number];
 export type ModuleId = AnyModule["id"];
 
+/** Modules the manager can switch off for a case. */
+export type SwitchableModule = Extract<AnyModule, { switch: object }>;
+/** Modules with a Control Room tab of their own. */
+export type TabModule = Extract<AnyModule, { managerTab: object }>;
+
 /** The screens that belong to no module. */
 const CORE_ROUTES: readonly ModuleRoute[] = [
   { path: "/table", needsCase: true },
