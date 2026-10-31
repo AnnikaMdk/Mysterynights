@@ -16,6 +16,7 @@ import { manifest as scenes } from "./scenes/module";
 import { manifest as locks } from "./locks/module";
 import { manifest as devices } from "./devices/module";
 import { manifest as map } from "./map/module";
+import { manifest as requests } from "./requests/module";
 
 export const MODULES = [
   files,
@@ -25,6 +26,7 @@ export const MODULES = [
   locks,
   devices,
   map,
+  requests,
 ] as const satisfies readonly ModuleManifest[];
 
 export type AnyModule = (typeof MODULES)[number];
