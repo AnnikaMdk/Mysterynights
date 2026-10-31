@@ -336,3 +336,41 @@ number. CLI timestamps make collisions unlikely rather than impossible.
 3. Confirmation that the scripted night in §1.4 covers what you would check by
    hand. Anything missing from that list is behaviour the later phases could
    break silently.
+
+---
+
+## 5. Stories already named for later
+
+Recorded 31 October 2026, so the engine is not built against detective fiction
+alone: **Indian**, **Indian mythological**, and **pure fantasy where players
+may have powers**. Earlier in the same conversation: murder mystery,
+historical, cybercrime, supernatural.
+
+Two of these push on the design, and both are cheap to allow for now and
+expensive to retrofit.
+
+**Powers are gameplay, not a skin.** A power is held, spent, and sometimes
+recharged, and having it changes what other modules permit — a lock that only
+opens for somebody who can read minds, a scene only enterable once. That
+needs three things the plan already has, and one it does not:
+
+- the rules engine (`when / if / then`) — phase 3;
+- flags, to hold "has the sight" — phase 3;
+- the score ledger, if using a power costs or earns — phase 4;
+- **per-player state.** Everything in the engine today is per room. A power
+  belongs to one player. `session_flags` should therefore take an optional
+  `player_id` from the start, rather than being widened later.
+
+**An Indian or mythological story needs the theme layer to carry fonts and
+words.** A theme preset in phase 6 is not only colours:
+
+- a typeface per story, loaded on demand, including Devanagari or Kannada,
+  which the current two themes never required;
+- the vocabulary list replacing "The Agency", "Director", "Operative" rather
+  than restyling them — already planned, and now it has a second reason;
+- room for right-to-left or vertical layouts to be *refused* cleanly rather
+  than half-supported.
+
+Neither changes phases 0 or 1. They are written here so phase 3 adds
+`player_id` to flags on the first pass, and phase 6 treats fonts as part of a
+theme rather than something in `layout.tsx`.
