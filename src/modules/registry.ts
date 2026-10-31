@@ -20,6 +20,7 @@ import { manifest as requests } from "./requests/module";
 import { manifest as standings } from "./standings/module";
 import { manifest as bag } from "./bag/module";
 import { manifest as pinboard } from "./pinboard/module";
+import { manifest as slides } from "./slides/module";
 
 export const MODULES = [
   files,
@@ -33,6 +34,7 @@ export const MODULES = [
   standings,
   bag,
   pinboard,
+  slides,
 ] as const satisfies readonly ModuleManifest[];
 
 export type AnyModule = (typeof MODULES)[number];
