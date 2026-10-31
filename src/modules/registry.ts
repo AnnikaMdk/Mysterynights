@@ -18,6 +18,7 @@ import { manifest as devices } from "./devices/module";
 import { manifest as map } from "./map/module";
 import { manifest as requests } from "./requests/module";
 import { manifest as standings } from "./standings/module";
+import { manifest as bag } from "./bag/module";
 
 export const MODULES = [
   files,
@@ -29,6 +30,7 @@ export const MODULES = [
   map,
   requests,
   standings,
+  bag,
 ] as const satisfies readonly ModuleManifest[];
 
 export type AnyModule = (typeof MODULES)[number];
