@@ -14,6 +14,7 @@ import { manifest as evidence } from "./evidence/module";
 import { manifest as interviews } from "./interviews/module";
 import { manifest as scenes } from "./scenes/module";
 import { manifest as locks } from "./locks/module";
+import { manifest as devices } from "./devices/module";
 
 export const MODULES = [
   files,
@@ -21,6 +22,7 @@ export const MODULES = [
   interviews,
   scenes,
   locks,
+  devices,
 ] as const satisfies readonly ModuleManifest[];
 
 export type AnyModule = (typeof MODULES)[number];
