@@ -25,6 +25,8 @@ export type RequestDeskProps = {
   error: string | null;
   /** Left out in the preview, where there is no desk to go back to. */
   backHref?: string;
+  /** What the back link says. Defaults to the desk. */
+  backLabel?: string;
 };
 
 export default function RequestDesk({
@@ -37,6 +39,7 @@ export default function RequestDesk({
   busy,
   error,
   backHref,
+  backLabel = "‹ BACK TO THE DESK",
 }: RequestDeskProps) {
   const answered = menu.filter((m) => m.answered);
   const open = menu.filter((m) => !m.answered);
@@ -49,7 +52,7 @@ export default function RequestDesk({
             href={backHref}
             className="font-mono text-[12px] tracking-[0.12em] text-[var(--th-text-dim)] transition hover:text-[var(--th-accent)]"
           >
-            ‹ BACK TO THE DESK
+            {backLabel}
           </Link>
         )}
 

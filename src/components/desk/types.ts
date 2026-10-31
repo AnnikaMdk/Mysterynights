@@ -1,4 +1,4 @@
-import type { AccusationStage, DeskItem, Player, Session } from "@/lib/types";
+import type { AccusationStage, DeskItem, Place, Player, Session } from "@/lib/types";
 
 /**
  * Everything a desk needs to draw itself.
@@ -40,4 +40,14 @@ export type DeskProps = {
   isAdmin: boolean;
   /** The film-grain setting, from the field kit. */
   grain: boolean;
+  /** The place being shown, or null when this is the desk itself. */
+  place: Place | null;
+  /** The case has a map, so the screen offers a way to it. */
+  hasMap: boolean;
+  /** Whether the interview room and request desk buttons belong here. */
+  showInterviews: boolean;
+  showRequests: boolean;
+  /** The evidence drawer and the standings, each switched per case. */
+  showEvidence: boolean;
+  showStandings: boolean;
 };

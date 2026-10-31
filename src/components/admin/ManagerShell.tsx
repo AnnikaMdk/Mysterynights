@@ -11,6 +11,8 @@ import InterviewEditor from "./InterviewEditor";
 import FloorPlanEditor from "./FloorPlanEditor";
 import LockEditor from "./LockEditor";
 import DeviceEditor from "./DeviceEditor";
+import PlacesEditor from "./PlacesEditor";
+import FeaturesEditor from "./FeaturesEditor";
 import { useSession } from "@/components/SessionProvider";
 
 const TABS = [
@@ -40,6 +42,16 @@ const TABS = [
     id: "devices",
     label: "DEVICES",
     hint: "Phones and laptops, and what is on them",
+  },
+  {
+    id: "map",
+    label: "MAP",
+    hint: "The places on the case map, and what is in each one",
+  },
+  {
+    id: "switches",
+    label: "SWITCHES",
+    hint: "Turn each tool on or off for a case",
   },
   {
     id: "sessions",
@@ -123,6 +135,8 @@ export default function ManagerShell({ email }: { email: string }) {
         {tab === "scenes" && <FloorPlanEditor />}
         {tab === "locks" && <LockEditor />}
         {tab === "devices" && <DeviceEditor />}
+        {tab === "map" && <PlacesEditor />}
+        {tab === "switches" && <FeaturesEditor />}
         {tab === "sessions" && <SessionsPanel />}
       </div>
     </main>

@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase/client";
 import { useSession } from "@/components/SessionProvider";
 import SettingsMenu from "@/components/SettingsMenu";
 import type { LeaderboardRow } from "@/lib/types";
+import { useFeatureGate } from "@/lib/caseSettings";
 
 /**
  * Where every room stands.
@@ -22,6 +23,8 @@ import type { LeaderboardRow } from "@/lib/types";
 const POLL_MS = 12_000;
 
 export default function ScoreboardPage() {
+  // Back to the desk if this case does not have standings.
+  useFeatureGate("standings");
   const { session, loading: sessionLoading } = useSession();
 
   const [rows, setRows] = useState<LeaderboardRow[]>([]);

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import BackLink from "@/components/BackLink";
 
 /**
  * The six cuttings Hale spreads on the table, on their own screen.
@@ -29,12 +29,11 @@ export default function CuttingsPage() {
   return (
     <main className="flex h-screen flex-col bg-[var(--th-night)] text-[var(--th-text)]">
       <header className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-[var(--th-line)] px-4 py-3 sm:px-6">
-        <Link
-          href="/table"
-          className="font-mono text-[12px] tracking-[0.12em] text-[var(--th-text-dim)] transition hover:text-[var(--th-accent)]"
-        >
-          ‹ BACK TO THE DESK
-        </Link>
+        <BackLink
+            source={{ table: "locks_public", column: "title", value: "The cuttings" }}
+            className="font-mono text-[12px] tracking-[0.12em] text-[var(--th-text-dim)] transition hover:text-[var(--th-accent)]"
+            deskLabel="‹ BACK TO THE DESK"
+          />
 
         <div className="mr-auto">
           <p className="font-mono text-[12px] tracking-[0.12em] text-[var(--th-accent)]">

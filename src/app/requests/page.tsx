@@ -4,7 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase/client";
 import { useSession } from "@/components/SessionProvider";
 import RequestDesk from "@/components/requests/RequestDesk";
+import { useBackTo } from "@/lib/backTo";
 import type { RequestMenuRow, RequestResult } from "@/lib/types";
+import { useFeatureGate } from "@/lib/caseSettings";
 
 /**
  * The request desk.
@@ -20,7 +22,11 @@ import type { RequestMenuRow, RequestResult } from "@/lib/types";
  * unasked request however hard somebody reads the network tab.
  */
 export default function RequestsPage() {
+  // Back to the desk if this case does not have requests.
+  useFeatureGate("requests");
   const { session, loading: sessionLoading } = useSession();
+  // Back to the place on the map that holds the request desk, if one does.
+  const back = useBackTo({ hosts: "requests" });
 
   const [menu, setMenu] = useState<RequestMenuRow[]>([]);
   const [choice, setChoice] = useState("");
@@ -101,7 +107,8 @@ export default function RequestsPage() {
       loaded={loaded}
       busy={busy}
       error={error}
-      backHref="/table"
+      backHref={back.href}
+      backLabel={back.place ? `‹ BACK TO ${back.place.toUpperCase()}` : undefined}
     />
   );
 }

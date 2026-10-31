@@ -19,9 +19,15 @@ he misses a meeting of the heads, and the Agency does not know whether he is
 alive — only that something is wrong.
 
 The team finds him through his own traffic: in the log of his messages, one
-line carries an IP address that should not be there. It leads to a house, and in
-the house **Richard Hale** has been shot, from a long way off. **The players are
-the first to know he is dead.**
+line carries an IP address that should not be there. It leads to a house, and
+the house is empty. One round has been fired through the west glass from a long
+way off, into a chair with nobody in it. **The players are the first to know
+that somebody tried to kill him, and missed a man who was never there.**
+
+**Hale is alive.** He had left for his cabin at Lone Pine on purpose, two
+hundred miles north, with the heating on and three things on a table: a test,
+to see whether anyone in the Agency could find him in three days. The shot was
+not part of his plan.
 
 Four people stood to inherit the chair. The chair was never going to any of
 them: the succession is **Adrian Blake's** to decide, and until this week none
@@ -59,9 +65,10 @@ openly, and when asked why, will not explain it properly:
 > "I believe in that kid."
 
 ### Marcus Reed
-Commands the strike teams. **The day before Hale died he received a raid
-assignment.** Hale was killed with a unique, military-grade weapon held only by
-those teams. Every arrow points at him. He did not do it.
+Commands the strike teams. **The day of the shot he received a raid
+assignment.** The round fired into Hale's chair came from a unique,
+military-grade weapon held only by those teams. Every arrow points at him. He
+did not do it.
 
 The raid was Carter's. Reed **received** the assignment; the file shows
 International Affairs **sent** it, on a tip "from a source abroad".
@@ -80,7 +87,7 @@ questioning, says what it is.
 What he did, in order:
 1. **Made the raid.** An intelligence tip, passed through International Affairs
    as coming "from a source abroad" — from the trip. It became the raid
-   assignment Reed received the day before Hale died, and it brought the weapon
+   assignment Reed received on the day of the shot, and it brought the weapon
    out of the armory with Reed's name on the sign-out.
 2. Saw that Cole did not want the chair, and tried to coax the address out of
    him. Cole gave him nothing.
@@ -129,8 +136,7 @@ way everybody sees him: which is to say they don't. They get ready.
 The next day there is a meeting of all the heads. **Hale does not answer.**
 
 That trips an **emergency protocol that runs inside Hale's own home** — a
-heatmap sensor. It reports that the figure in the house **has not moved since
-about 3 a.m.**
+movement sensor. The house has **reported nothing since about 3 a.m.**
 
 **Nothing is announced.** The Agency does not declare him dead; it is
 suspicious, and it runs an investigation. The investigation is the players.
@@ -139,11 +145,11 @@ suspicious, and it runs an investigation. The investigation is the players.
 system, reporting inward to the Agency the way his messages do. It says
 something is wrong and nothing about where. That is what keeps act one alive.
 
-**Keep the reading ambiguous.** Not moving since 3 a.m. could be asleep, could
-be a phone left on a table, could be a man who has gone to ground. If the
-sensor could tell a living body from a cooling one, the Agency would *know*,
-and the suspicion would be gone. So it senses presence and movement, not
-temperature. See *Proposed*, item 1.
+**Keep the reading ambiguous.** Silence since 3 a.m. could be a man asleep, a
+house nobody is in, a sensor that has failed, or a man who has gone to ground.
+If it could tell a living body from a cooling one — or an empty room from an
+occupied one — the Agency would *know*, and the suspicion would be gone. So it
+reports movement and nothing else. See *Proposed*, item 1.
 
 ---
 
@@ -177,7 +183,9 @@ Menon is where that lands. Nothing else says it.
 
 ## Act two — the house
 
-Hale is dead, **shot from long range**. **A wallet, a phone and a laptop.**
+The house is empty. One round **fired from long range** through the west glass
+and into an empty chair. No body, and no blood. **A wallet, a phone and a
+laptop** left on the table beside it.
 
 ### The phone
 Five or six personal chats, ordinary. One is to **Adrian Blake, under his full
@@ -235,15 +243,16 @@ Not heads, not suspects in the ordinary sense.
   before the case can be closed.
 
 Interviews come **after** the house, so the players carry a fact nobody else at
-the Agency has: that Hale is dead.
+the Agency has: that a shot was fired into an empty chair, and that nobody
+knows where the President is.
 
-**The Agency puts out a cover story.** On the Head of Investigation's order,
-Hale is announced as alive — taken to critical care, not taking calls. Nobody
-outside the team is told otherwise.
-
-So every head walks into the interview believing the President survived. The
-one who knows better is the one who had him killed, and the only way it shows
-is in something Carter *says*.
+> **OPEN — needs a decision.** This section was written when Hale died in the
+> house, and the cover story existed so that one head could give himself away
+> by knowing better. With Hale alive the cover story has nothing to cover, but
+> **the tell still works, and works better**: Carter believes the shot landed.
+> He is the only person in the building who thinks the President is dead, and
+> he has to talk for an hour without showing it. Decide whether the Agency
+> still announces anything at all, or whether the silence does the same job.
 
 Interviews, and the files that release with them: Reed's raid assignment, the
 forensic report on the weapon, Cole's medical test and suspension.

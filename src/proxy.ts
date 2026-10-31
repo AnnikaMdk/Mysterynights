@@ -12,6 +12,8 @@ const PROTECTED = [
   "/lock",
   "/device",
   "/pinboard",
+  "/map",
+  "/place",
   "/accusation",
   "/profile",
   "/manager",
@@ -29,6 +31,8 @@ const NEEDS_CASE = [
   "/lock",
   "/device",
   "/pinboard",
+  "/map",
+  "/place",
   "/accusation",
 ];
 
@@ -154,6 +158,8 @@ export const config = {
     "/lock/:path*",
     "/device/:path*",
     "/pinboard/:path*",
+    "/map/:path*",
+    "/place/:path*",
     "/accusation/:path*",
     "/profile/:path*",
     "/manager/:path*",

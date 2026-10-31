@@ -12,6 +12,7 @@ import type {
   InterviewReply,
   InterviewRosterRow,
 } from "@/lib/types";
+import { useFeatureGate } from "@/lib/caseSettings";
 
 /**
  * One person, in the chair.
@@ -22,6 +23,8 @@ import type {
  * TypeScript would only give it somewhere to be wrong.
  */
 export default function InterviewPage() {
+  // Back to the desk if this case does not have interviews.
+  useFeatureGate("interviews");
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const { player, loading: sessionLoading } = useSession();

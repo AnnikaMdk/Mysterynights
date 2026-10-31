@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { supabase } from "@/lib/supabase/client";
 import { useSettings } from "@/lib/settings";
 import { useSession } from "@/components/SessionProvider";
@@ -10,6 +11,7 @@ import WaitingRoom from "@/components/desk/WaitingRoom";
 import CyberDesk from "@/components/desk/CyberDesk";
 import HouseRules from "@/components/desk/HouseRules";
 import { BEATS_READ_EVENT, countUnread } from "@/lib/beats";
+import { useCaseSettings } from "@/lib/caseSettings";
 import type {
   Accusation,
   AccusationStage,
@@ -35,9 +37,14 @@ export default function DeskScreen({ placeId }: { placeId: string | null }) {
   const { theme } = useTheme();
   const { player, session, isAdmin, loading: sessionLoading } = useSession();
 
+  const { on } = useCaseSettings();
+  // With the map switched off, places are ignored and everything is on the desk.
+  const mapOn = on("map");
   const [allItems, setItems] = useState<DeskItem[]>([]);
   const [places, setPlaces] = useState<Place[]>([]);
   const [placesLoaded, setPlacesLoaded] = useState(false);
+  /** Slides that have reached this case. A place can close after one. */
+  const [fired, setFired] = useState<Set<string>>(new Set());
   /**
    * Slides this room has had that this player has not read.
    *
@@ -390,24 +397,25 @@ export default function DeskScreen({ placeId }: { placeId: string | null }) {
   }, [session?.storyline_id]);
 
   const place = placeId ? (places.find((p) => p.id === placeId) ?? null) : null;
+  const placeClosed = !!place?.closes_after_beat_id && fired.has(place.closes_after_beat_id);
   const placeIds = new Set(places.map((p) => p.id));
   // Something put in a place that has since been deleted belongs on the desk.
   // Until the places have loaded, trust the item: otherwise everything in a
   // place flashes onto the desk for a moment first.
   const whereIs = (i: DeskItem) =>
-    i.data.place_id && (!placesLoaded || placeIds.has(i.data.place_id))
+    mapOn && i.data.place_id && (!placesLoaded || placeIds.has(i.data.place_id))
       ? i.data.place_id
       : null;
   const items = allItems.filter((i) => whereIs(i) === placeId);
 
   // The interview rooms and the request desk are on the desk unless a place
   // has been given them, and then they are only there.
-  const showInterviews = place
-    ? place.has_interviews
-    : !places.some((p) => p.has_interviews);
-  const showRequests = place
-    ? place.has_requests
-    : !places.some((p) => p.has_requests);
+  const showInterviews =
+    on("interviews") &&
+    (place ? place.has_interviews : !(mapOn && places.some((p) => p.has_interviews)));
+  const showRequests =
+    on("requests") &&
+    (place ? place.has_requests : !(mapOn && places.some((p) => p.has_requests)));
 
   const busy = sessionLoading || (loading && !!session);
 
@@ -434,6 +442,7 @@ export default function DeskScreen({ placeId }: { placeId: string | null }) {
         .eq("session_id", sid);
       if (!alive) return;
       const ids = (data ?? []).map((r) => r.beat_id as string);
+      setFired(new Set(ids));
       setBriefingUnread(countUnread(ids, pid));
     };
     void recount();
@@ -478,7 +487,9 @@ export default function DeskScreen({ placeId }: { placeId: string | null }) {
     isAdmin,
     grain: settings.grain,
     place,
-    hasMap: places.length > 0,
+    hasMap: mapOn && places.length > 0,
+    showEvidence: on("evidence"),
+    showStandings: on("standings"),
     showInterviews,
     showRequests,
   };
@@ -488,6 +499,32 @@ export default function DeskScreen({ placeId }: { placeId: string | null }) {
   // land on the same waiting room, which knows the difference.
   if (session && (session.status === "waiting" || session.status === "paused")) {
     return <WaitingRoom session={session} />;
+  }
+
+  // The story has moved on and this place is shut. What the team put in the
+  // bag before it closed is still in the bag.
+  if (placeClosed && place) {
+    return (
+      <main className="grid min-h-screen place-items-center bg-[var(--th-night)] px-4 text-center text-[var(--th-text)]">
+        <div className="max-w-md font-mono">
+          <p className="text-[12px] tracking-[0.18em] text-[var(--th-text-dim)]">CLOSED</p>
+          <h1 className="mt-2 text-2xl font-bold tracking-[0.1em] text-[var(--th-text-bright)]">
+            {place.title.toUpperCase()}
+          </h1>
+          <p className="mt-3 text-[15px] leading-relaxed text-[var(--th-text-dim)]">
+            This place is closed, and you cannot go back there.
+          </p>
+          <div className="mt-6 flex justify-center gap-3">
+            <Link href="/map" className="rounded border border-[var(--th-accent)] px-4 py-2 text-[13px] font-bold tracking-wider text-[var(--th-accent)] hover:bg-[var(--th-accent)] hover:text-[var(--th-night)]">
+              THE MAP ›
+            </Link>
+            <Link href="/table" className="rounded border border-[var(--th-line)] px-4 py-2 text-[13px] font-bold tracking-wider text-[var(--th-text-dim)] hover:text-[var(--th-text)]">
+              ‹ YOUR DESK
+            </Link>
+          </div>
+        </div>
+      </main>
+    );
   }
 
   return (

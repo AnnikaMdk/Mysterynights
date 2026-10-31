@@ -11,6 +11,8 @@ import CyberCipher from "./CyberCipher";
 import CyberDevice from "./CyberDevice";
 import CyberNotepad from "./CyberNotepad";
 import EvidenceDrawer from "@/components/EvidenceDrawer";
+import BagButton from "@/components/BagButton";
+import PinboardLink from "@/components/PinboardLink";
 import type { DeskProps } from "@/components/desk/types";
 
 
@@ -34,6 +36,12 @@ export default function CyberDesk({
   isAdmin,
   grain,
   briefingUnread,
+  place,
+  hasMap,
+  showInterviews,
+  showRequests,
+  showEvidence,
+  showStandings,
 }: DeskProps) {
   // Safe hydration: start empty and hydrate UTC timestamp on client mount
   const [utcTime, setUtcTime] = useState("");
@@ -132,24 +140,46 @@ export default function CyberDesk({
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-[12px] tracking-[0.18em] text-[var(--th-thread)]">
-                {session
-                  ? `OPERATION // ${session.name.toUpperCase()} [CODE: ${session.join_code}]`
-                  : "DIRECTIVE TERMINAL // STANDBY"}
+                {place
+                  ? "LOCATION"
+                  : session
+                    ? `OPERATION // ${session.name.toUpperCase()} [CODE: ${session.join_code}]`
+                    : "DIRECTIVE TERMINAL // STANDBY"}
               </p>
               <h1 className="mt-1 text-xl font-extrabold tracking-[0.1em] text-[var(--th-text-bright)] sm:text-3xl">
-                {player
-                  ? `ANALYST: ${player.name.toUpperCase()}`
-                  : "ANALYST CONSOLE"}
+                {place
+                  ? place.title.toUpperCase()
+                  : player
+                    ? `ANALYST: ${player.name.toUpperCase()}`
+                    : "ANALYST CONSOLE"}
               </h1>
               <p className="mt-1 text-[13px] text-[var(--th-text-dim)]">
-                {player?.badge_no
-                  ? `CLEARANCE: ${player.badge_no} · STATION: ${player.station ?? "LANGLEY"}`
-                  : "TERMINAL OPERATIVE · CLASSIFIED DESK"}
+                {place
+                  ? (place.subtitle ?? "")
+                  : player?.badge_no
+                    ? `CLEARANCE: ${player.badge_no} · STATION: ${player.station ?? "LANGLEY"}`
+                    : "TERMINAL OPERATIVE · CLASSIFIED DESK"}
               </p>
             </div>
 
             {/* Quick action rails */}
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+              {place && (
+                <Link
+                  href="/table"
+                  className="rounded border border-[var(--th-line)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-text-dim)] transition-all hover:border-[var(--th-accent)] hover:text-[var(--th-accent)]"
+                >
+                  ‹ YOUR DESK
+                </Link>
+              )}
+              {hasMap && (
+                <Link
+                  href="/map"
+                  className="rounded border border-[var(--th-accent)] bg-[var(--th-glow)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-accent)] transition-all hover:bg-[var(--th-accent)] hover:text-[var(--th-night)]"
+                >
+                  MAP ›
+                </Link>
+              )}
               {isAdmin && (
                 <Link
                   href="/manager"
@@ -158,31 +188,44 @@ export default function CyberDesk({
                   CONTROL ROOM ›
                 </Link>
               )}
-              <button
-                type="button"
-                onClick={() => setDrawer(true)}
+              {showEvidence && (
+                <button
+                  type="button"
+                  onClick={() => setDrawer(true)}
+                  className="rounded border border-[var(--th-line)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-text-dim)] transition-all hover:border-[var(--th-thread)] hover:text-[var(--th-thread)]"
+                >
+                  EVIDENCE ›
+                </button>
+              )}
+              <BagButton here={place?.id ?? null} />
+              <PinboardLink
+                label="PINBOARD ›"
                 className="rounded border border-[var(--th-line)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-text-dim)] transition-all hover:border-[var(--th-thread)] hover:text-[var(--th-thread)]"
-              >
-                EVIDENCE ›
-              </button>
-              <Link
-                href="/scoreboard"
-                className="rounded border border-[var(--th-line)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-text-dim)] transition-all hover:border-[var(--th-brass-lit)] hover:text-[var(--th-brass-lit)]"
-              >
-                STANDINGS ›
-              </Link>
-              <Link
-                href="/interviews"
-                className="rounded border border-[var(--th-line)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-text-dim)] transition-all hover:border-[var(--th-thread)] hover:text-[var(--th-thread)]"
-              >
-                INTERVIEW ROOM ›
-              </Link>
-              <Link
-                href="/requests"
-                className="rounded border border-[var(--th-line)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-text-dim)] transition-all hover:border-[var(--th-thread)] hover:text-[var(--th-thread)]"
-              >
-                REQUEST DESK ›
-              </Link>
+              />
+              {showStandings && (
+                <Link
+                  href="/scoreboard"
+                  className="rounded border border-[var(--th-line)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-text-dim)] transition-all hover:border-[var(--th-brass-lit)] hover:text-[var(--th-brass-lit)]"
+                >
+                  STANDINGS ›
+                </Link>
+              )}
+              {showInterviews && (
+                <Link
+                  href="/interviews"
+                  className="rounded border border-[var(--th-line)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-text-dim)] transition-all hover:border-[var(--th-thread)] hover:text-[var(--th-thread)]"
+                >
+                  INTERVIEW ROOM ›
+                </Link>
+              )}
+              {showRequests && (
+                <Link
+                  href="/requests"
+                  className="rounded border border-[var(--th-line)] px-3 py-1.5 text-xs font-bold tracking-wider text-[var(--th-text-dim)] transition-all hover:border-[var(--th-thread)] hover:text-[var(--th-thread)]"
+                >
+                  REQUEST DESK ›
+                </Link>
+              )}
               {cuttingsReleased && (
                 <Link
                   href="/cuttings"
@@ -212,7 +255,7 @@ export default function CyberDesk({
         )}
 
         {/* Priority 1 Accusation Flash Directive */}
-        {!busy && stage !== "closed" && (
+        {!busy && !place && stage !== "closed" && (
           <div className="mt-6 font-mono">
             <Link
               href="/accusation"

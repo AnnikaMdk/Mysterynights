@@ -25,6 +25,17 @@ type Row = {
 const key = (ownerId: string, itemId: string) => `${ownerId}:${itemId}`;
 
 /**
+ * How far one press moves a room's score.
+ *
+ * These are for what the app cannot see: a team that worked something out on
+ * paper, a group that helped another, a point back for a nudge that was too
+ * large a hint. The earned score is computed from locks, scenes and the
+ * accusation and is not editable, so everything here is a small correction
+ * rather than a scoring system of its own.
+ */
+const STEPS = [-2, -1, 1, 2] as const;
+
+/**
  * Running a game: who's in which case, and what's been released to them.
  * This is the screen you sit on while people are playing.
  */
@@ -511,19 +522,33 @@ export default function SessionsPanel() {
     setOpenId((current) => (current === session.id ? null : current));
   }
 
-  /** Hand one player more tries at a lock, without touching anyone else. */
+  /**
+   * Hand one player more tries at a lock, without touching anyone else.
+   *
+   * The number is asked for rather than fixed. Three was the right answer to
+   * "they mistyped it", and the wrong one to "they have the idea and have run
+   * out of room to prove it" — which is the case that actually comes up at a
+   * table, and which sometimes wants one try and sometimes wants ten.
+   */
   async function grantAttempts(player: Player, lockId: string, lockTitle: string) {
-    if (
-      !window.confirm(
-        `Give ${player.name} 3 more attempts at "${lockTitle}"?`,
-      )
-    )
-      return;
+    const typed = window.prompt(
+      `How many more attempts should ${player.name} have at "${lockTitle}"?`,
+      "3",
+    );
+    // Cancel means cancel.
+    if (typed === null) return;
 
+    const extra = Number.parseInt(typed.trim(), 10);
+    if (!Number.isFinite(extra) || extra < 1) {
+      setError("That needs to be a whole number of attempts, at least one.");
+      return;
+    }
+
+    setError(null);
     const { error } = await supabase.rpc("grant_lock_attempts", {
       p_player_id: player.id,
       p_lock_id: lockId,
-      p_extra: 3,
+      p_extra: extra,
     });
 
     if (error) {
@@ -845,6 +870,78 @@ export default function SessionsPanel() {
   }
 
   /**
+   * The accusation, across the whole hall.
+   *
+   * Each of these is the bulk twin of a button that already exists on a
+   * single room, and they move in the same order: ask, call in, settle. The
+   * database refuses anything else, so a press that would skip a step comes
+   * back as an error rather than a surprise.
+   *
+   * Rooms that are closed are left alone, and so are rooms that are not yet
+   * at the stage before the one being asked for. That is what makes the count
+   * in the note worth reading: it is the number of rooms that actually moved,
+   * not the number that were asked to.
+   */
+  async function askEveryRoom(to: "open" | "revealed") {
+    const what =
+      to === "open"
+        ? "Ask every room in play to name somebody?"
+        : "Put every room's answer on the table at once?";
+
+    if (!window.confirm(what)) return;
+
+    setBusyAll(true);
+    setError(null);
+
+    const { data, error } = await supabase.rpc("set_all_accusation_stage", {
+      p_to: to,
+    });
+
+    if (error) setError(error.message);
+    else
+      setNote(
+        `${data ?? 0} ${data === 1 ? "room was" : "rooms were"} ${
+          to === "open" ? "asked" : "called in"
+        }.`,
+      );
+
+    await load();
+    setBusyAll(false);
+  }
+
+  /**
+   * Settle the hall.
+   *
+   * The last press of the morning, and the only one that writes whether
+   * anybody was right. An answer that was typed rather than picked from the
+   * folders stays unmarked, exactly as it does room by room.
+   */
+  async function settleEveryRoom() {
+    if (
+      !window.confirm(
+        "Settle every room that has been asked?" +
+          "\n\n" +
+          "This marks every answer against its own case and reveals who it " +
+          "was. It is the end of the game, and going back afterwards is done " +
+          "one room at a time.",
+      )
+    )
+      return;
+
+    setBusyAll(true);
+    setError(null);
+
+    const { data, error } = await supabase.rpc("settle_all_cases");
+
+    if (error) setError(error.message);
+    else
+      setNote(`${data ?? 0} ${data === 1 ? "room is" : "rooms are"} settled.`);
+
+    await load();
+    setBusyAll(false);
+  }
+
+  /**
    * Open every waiting room at once.
    *
    * Its own call rather than a wider set_all_case_status, because that one is
@@ -947,6 +1044,23 @@ export default function SessionsPanel() {
   const held = rows.filter((r) => r.session.status === "paused").length;
   const waiting = rows.filter((r) => r.session.status === "waiting").length;
 
+  // Accusation stages, counted only across rooms that are still live. A
+  // closed room cannot be asked, called in or settled, so counting it here
+  // would light a button that then reports nothing moved.
+  const live = rows.filter((r) => r.session.status !== "closed");
+  const unasked = live.filter(
+    (r) => (r.session.accusation_stage ?? "closed") === "closed",
+  ).length;
+  const writing = live.filter(
+    (r) => r.session.accusation_stage === "open",
+  ).length;
+  const onTable = live.filter(
+    (r) => r.session.accusation_stage === "revealed",
+  ).length;
+  const settled = live.filter(
+    (r) => r.session.accusation_stage === "settled",
+  ).length;
+
   return (
     <div className="mt-6">
       {error && (
@@ -996,6 +1110,52 @@ export default function SessionsPanel() {
           className="btn btn-go btn-sm"
         >
           {busyAll ? "…" : "CARRY ON, ALL"}
+        </button>
+      </div>
+
+      {/* The end of the morning, kept apart from the running controls above.
+          These are pressed once each, in this order, and two of them cannot
+          be taken back across the hall — so they do not sit beside the
+          button used every time somebody comes back from the break. */}
+      <div className="mb-5 flex flex-wrap items-center gap-3 border border-dashed border-[var(--th-thread)]/40 p-4">
+        <div className="mr-auto">
+          <p className="typewriter text-[9px] tracking-[0.22em] text-[var(--th-label)]">
+            THE ACCUSATION, EVERY ROOM
+          </p>
+          <p className="dossier-body mt-0.5 text-[11px]">
+            {unasked} not asked · {writing} writing · {onTable} on the
+            table · {settled} settled
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => askEveryRoom("open")}
+          disabled={busyAll || unasked === 0}
+          title="Ask every live room that has not been asked yet to name somebody. Rooms already writing, on the table or settled are left alone."
+          className="btn btn-danger btn-sm"
+        >
+          {busyAll ? "…" : "ASK EVERY ROOM"}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => askEveryRoom("revealed")}
+          disabled={busyAll || writing === 0}
+          title="Put every writing room's answer on the table at the same moment. Rooms that have not been asked are left alone."
+          className="btn btn-danger btn-sm"
+        >
+          {busyAll ? "…" : "CALL IN EVERY ROOM"}
+        </button>
+
+        <button
+          type="button"
+          onClick={settleEveryRoom}
+          disabled={busyAll || writing + onTable === 0}
+          title="Mark every asked room against its own case and reveal who it was. Rooms that were never asked are left alone."
+          className="btn btn-go btn-sm"
+        >
+          {busyAll ? "…" : "SETTLE EVERY ROOM"}
         </button>
       </div>
 
@@ -1208,22 +1368,24 @@ export default function SessionsPanel() {
                   {/* Points by hand. The earned score is computed and cannot
                       be edited; this is for what the app cannot see. */}
                   <span className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      onClick={() => adjustScore(session, -5)}
-                      title="Take five points off this room"
-                      className="btn btn-ghost btn-sm"
-                    >
-                      −5
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => adjustScore(session, 5)}
-                      title="Give this room five points"
-                      className="btn btn-ghost btn-sm"
-                    >
-                      +5
-                    </button>
+                    {/* Ones and twos. Five at a time was too blunt for what
+                        this is actually used for — a point for working
+                        something out on paper, a point back for a nudge. */}
+                    {STEPS.map((d) => (
+                      <button
+                        key={d}
+                        type="button"
+                        onClick={() => adjustScore(session, d)}
+                        title={
+                          d < 0
+                            ? `Take ${-d} ${-d === 1 ? "point" : "points"} off this room.`
+                            : `Give this room ${d} ${d === 1 ? "point" : "points"}.`
+                        }
+                        className="btn btn-ghost btn-sm"
+                      >
+                        {d < 0 ? `−${-d}` : `+${d}`}
+                      </button>
+                    ))}
                     {nudged[session.id] !== undefined && nudged[session.id] !== 0 && (
                       <span className="typewriter text-[9px] tracking-[0.14em] text-[var(--th-ok)]">
                         {nudged[session.id] > 0 ? "+" : ""}

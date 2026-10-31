@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import Link from "next/link";
 import { supabase } from "@/lib/supabase/client";
 import { useSettings } from "@/lib/settings";
 import { useSession } from "@/components/SessionProvider";
@@ -12,6 +11,7 @@ import StoryBeats from "@/components/StoryBeats";
 import PhoneDevice from "@/components/devices/PhoneDevice";
 import LaptopDevice from "@/components/devices/LaptopDevice";
 import type { DevicePayload } from "@/lib/types";
+import BackLink from "@/components/BackLink";
 
 /**
  * One seized device, operated.
@@ -113,12 +113,11 @@ export default function DevicePage() {
 
       <div className="relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col px-4 py-8 sm:px-6 sm:py-10">
         <header className="flex flex-wrap items-center justify-between gap-3 pr-14 sm:pr-16">
-          <Link
-            href="/table"
+          <BackLink
+            source={{ table: "devices_public", value: id }}
             className="typewriter text-[13px] tracking-[0.12em] text-[var(--th-mute-warm)] transition hover:text-[var(--th-brass-lit)]"
-          >
-            ‹ BACK TO THE TABLE
-          </Link>
+            deskLabel="‹ BACK TO THE TABLE"
+          />
           {device && (
             <h1 className="typewriter text-[13px] tracking-[0.1em] text-[var(--th-text-bright)] sm:text-base sm:tracking-[0.1em]">
               {device.label}

@@ -12,6 +12,8 @@ import DeskDevice from "@/components/DeskDevice";
 import DeskAccusation from "@/components/DeskAccusation";
 import DeskNotepad from "@/components/DeskNotepad";
 import EvidenceDrawer from "@/components/EvidenceDrawer";
+import BagButton from "@/components/BagButton";
+import PinboardLink from "@/components/PinboardLink";
 import type { DeskItem } from "@/lib/types";
 import type { DeskProps } from "@/components/desk/types";
 
@@ -40,6 +42,11 @@ export default function NoirDesk({
   error,
   isAdmin,
   grain,
+  place,
+  hasMap,
+  showInterviews,
+  showEvidence,
+  showStandings,
 }: DeskProps) {
   const [drawer, setDrawer] = useState(false);
 
@@ -76,10 +83,16 @@ export default function NoirDesk({
         <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--th-brass)]/30 pb-4">
           <div>
             <p className="typewriter text-[12px] tracking-[0.18em] text-[var(--th-mute-warm)]">
-              THE TABLE{session ? ` · ${session.name.toUpperCase()}` : ""}
+              {place
+                ? (place.subtitle ?? "").toUpperCase()
+                : `THE TABLE${session ? ` · ${session.name.toUpperCase()}` : ""}`}
             </p>
             <h1 className="typewriter mt-1 text-xl leading-tight tracking-[0.1em] text-[var(--th-text-bright)] sm:text-3xl sm:tracking-[0.1em]">
-              {player ? `EVENING, ${player.name.toUpperCase()}` : "…"}
+              {place
+                ? place.title.toUpperCase()
+                : player
+                  ? `EVENING, ${player.name.toUpperCase()}`
+                  : "…"}
             </h1>
           </div>
 
@@ -92,24 +105,42 @@ export default function NoirDesk({
               />
               {live ? "LIVE" : "OFFLINE"}
             </span>
+            {place && (
+              <Link href="/table" className="btn btn-ghost btn-sm">
+                ‹ YOUR DESK
+              </Link>
+            )}
+            {hasMap && (
+              <Link href="/map" className="btn btn-primary btn-sm">
+                THE MAP
+              </Link>
+            )}
             {isAdmin && (
               <Link href="/manager" className="btn btn-danger btn-sm">
                 CONTROL ROOM
               </Link>
             )}
-            <button
-              type="button"
-              onClick={() => setDrawer(true)}
-              className="btn btn-ghost btn-sm"
-            >
-              EVIDENCE
-            </button>
-            <Link href="/interviews" className="btn btn-ghost btn-sm">
-              INTERVIEW ROOM
-            </Link>
-            <Link href="/scoreboard" className="btn btn-ghost btn-sm">
-              STANDINGS
-            </Link>
+            {showEvidence && (
+              <button
+                type="button"
+                onClick={() => setDrawer(true)}
+                className="btn btn-ghost btn-sm"
+              >
+                EVIDENCE
+              </button>
+            )}
+            <BagButton here={place?.id ?? null} className="btn btn-ghost btn-sm" />
+            <PinboardLink label="THE BOARD" className="btn btn-ghost btn-sm" />
+            {showInterviews && (
+              <Link href="/interviews" className="btn btn-ghost btn-sm">
+                INTERVIEW ROOM
+              </Link>
+            )}
+            {showStandings && (
+              <Link href="/scoreboard" className="btn btn-ghost btn-sm">
+                STANDINGS
+              </Link>
+            )}
           </div>
         </header>
 
@@ -119,7 +150,7 @@ export default function NoirDesk({
           </p>
         )}
 
-        {!busy && (
+        {!busy && !place && (
           <DeskAccusation stage={stage} filed={filed} waitingOn={waitingOn} />
         )}
 

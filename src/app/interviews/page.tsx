@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
 import { useSession } from "@/components/SessionProvider";
 import InterviewGrid from "@/components/interview/InterviewGrid";
+import { useBackTo } from "@/lib/backTo";
 import type { Folder, InterviewRosterRow } from "@/lib/types";
+import { useFeatureGate } from "@/lib/caseSettings";
 
 /**
  * Who you can go and talk to.
@@ -19,8 +21,12 @@ import type { Folder, InterviewRosterRow } from "@/lib/types";
  * from the one in the database that actually decides.
  */
 export default function InterviewsPage() {
+  // Back to the desk if this case does not have interviews.
+  useFeatureGate("interviews");
   const router = useRouter();
   const { player, session, loading: sessionLoading } = useSession();
+  // Back to the place on the map that holds the interview rooms, if one does.
+  const back = useBackTo({ hosts: "interviews" });
 
   const [people, setPeople] = useState<Folder[]>([]);
   /** Where each person stands with this team, by folder id. */
@@ -156,7 +162,7 @@ export default function InterviewsPage() {
       busy={sessionLoading || (!!player && !loaded)}
       error={error}
       onOpen={(id) => router.push(`/interviews/${id}`)}
-      onBack={() => router.push("/table")}
+      onBack={() => router.push(back.href)}
     />
   );
 }

@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <title>Halloran Ridge — site survey</title>
+
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#3ddc97" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="housefall" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3ddc97" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#3ddc97" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="canyonshade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#04080e" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="720" fill="#04080e"/>
+  <rect width="1000" height="720" fill="url(#grid)"/>
+
+  <!-- ===================== CONTOURS: west ridge ===================== -->
+  <g fill="none" stroke="#3ddc97" stroke-opacity="0.16" stroke-width="1">
+    <path d="M-20 150 C 90 128, 190 150, 268 198 C 330 236, 350 300, 330 372 C 308 452, 236 520, 140 566 C 84 592, 24 606, -20 612"/>
+    <path d="M-20 196 C 78 176, 166 198, 234 242 C 288 276, 306 330, 288 392 C 268 460, 206 518, 122 558 C 74 580, 22 592, -20 598"/>
+    <path d="M-20 242 C 64 226, 142 246, 200 286 C 246 318, 262 362, 246 414 C 228 470, 176 518, 104 552 C 62 572, 20 580, -20 584"/>
+  </g>
+  <g fill="none" stroke="#3ddc97" stroke-opacity="0.34" stroke-width="1.6">
+    <path d="M-20 290 C 50 276, 116 294, 166 330 C 204 358, 216 394, 202 438 C 188 482, 144 520, 86 548 C 50 564, 14 570, -20 572"/>
+  </g>
+  <g fill="none" stroke="#3ddc97" stroke-opacity="0.16" stroke-width="1">
+    <path d="M-20 338 C 38 328, 92 344, 134 374 C 164 396, 174 426, 162 462 C 148 498, 112 528, 66 548 C 36 560, 6 564, -20 566"/>
+    <path d="M-20 386 C 24 380, 66 394, 100 418 C 124 436, 132 458, 122 486 C 110 514, 82 536, 46 550 C 24 558, 0 560, -20 561"/>
+  </g>
+
+  <text x="112" y="300" fill="#658b99" font-size="10" letter-spacing="3.4" opacity="0.85">1 2 4 0 F T</text>
+
+  <!-- ===================== CONTOURS: east ridge ===================== -->
+  <g fill="none" stroke="#3ddc97" stroke-opacity="0.16" stroke-width="1">
+    <path d="M1020 158 C 930 150, 846 182, 792 234 C 744 280, 724 338, 740 398 C 758 466, 818 522, 900 556 C 952 578, 1000 588, 1020 590"/>
+    <path d="M1020 206 C 944 198, 872 228, 826 274 C 786 314, 770 362, 784 414 C 800 472, 850 520, 920 550 C 962 568, 1000 576, 1020 578"/>
+  </g>
+  <g fill="none" stroke="#3ddc97" stroke-opacity="0.34" stroke-width="1.6">
+    <path d="M1020 254 C 956 248, 896 274, 858 314 C 824 350, 812 390, 824 434 C 838 482, 880 522, 940 548 C 976 562, 1004 568, 1020 569"/>
+  </g>
+  <g fill="none" stroke="#3ddc97" stroke-opacity="0.16" stroke-width="1">
+    <path d="M1020 302 C 970 298, 922 320, 892 352 C 866 380, 856 412, 866 448 C 878 488, 912 520, 960 542 C 988 554, 1008 558, 1020 559"/>
+    <path d="M1020 350 C 982 348, 946 366, 924 390 C 904 412, 898 436, 906 464 C 916 496, 942 520, 978 536 C 998 545, 1012 548, 1020 549"/>
+  </g>
+
+  <text x="846" y="330" fill="#658b99" font-size="10" letter-spacing="3.4" opacity="0.85">1 3 1 0 F T</text>
+
+  <!-- ===================== THE CANYON ===================== -->
+  <path d="M384 128 C 446 236, 474 342, 466 448 C 458 552, 424 636, 378 712
+           L 648 712 C 614 626, 600 538, 612 444 C 626 342, 672 230, 730 132 Z"
+        fill="url(#canyonshade)"/>
+
+  <!-- the floor, and hatching down both slopes to read as a gully -->
+  <path id="floor" d="M548 120 C 582 244, 588 360, 566 472 C 546 572, 512 648, 492 716"
+        fill="none" stroke="#3ddc97" stroke-opacity="0.38" stroke-width="1.2"/>
+  <g stroke="#3ddc97" stroke-opacity="0.17" stroke-width="1" stroke-linecap="round">
+    <path d="M556 168 l-34 -11 M570 224 l-36 -9 M578 284 l-38 -7 M580 344 l-39 -4
+             M578 404 l-39 -2 M570 462 l-38 2 M556 520 l-36 6 M538 578 l-34 9
+             M520 636 l-33 11 M502 692 l-32 12"/>
+    <path d="M556 168 l31 -13 M570 224 l33 -11 M578 284 l35 -9 M580 344 l36 -6
+             M578 404 l36 -3 M570 462 l35 1 M556 520 l34 5 M538 578 l32 8
+             M520 636 l31 11 M502 692 l30 13"/>
+  </g>
+  <text fill="#96aeb0" font-size="11.5" letter-spacing="5.5">
+    <textPath href="#floor" startOffset="62%">THE CANYON</textPath>
+  </text>
+
+  <!-- ===================== ROADS ===================== -->
+  <!-- Mulholland, along the crest -->
+  <path d="M-20 108 C 160 76, 360 70, 540 92 C 720 114, 880 104, 1020 76"
+        fill="none" stroke="#96aeb0" stroke-opacity="0.5" stroke-width="2.4"/>
+  <path d="M-20 108 C 160 76, 360 70, 540 92 C 720 114, 880 104, 1020 76"
+        fill="none" stroke="#04080e" stroke-width="0.9" stroke-dasharray="9 11"/>
+  <text x="120" y="96" fill="#96aeb0" font-size="11" letter-spacing="4.2" word-spacing="10">MULHOLLAND DR</text>
+
+  <!-- the private road, no name on the deed -->
+  <path d="M742 110 C 760 168, 788 214, 816 258 C 838 292, 850 318, 852 344"
+        fill="none" stroke="#658b99" stroke-opacity="0.75" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="700" y="176" fill="#658b99" font-size="9.5" letter-spacing="2.4" text-anchor="end">PRIVATE ROAD</text>
+  <text x="700" y="190" fill="#658b99" font-size="9.5" letter-spacing="2.4" text-anchor="end" opacity="0.8">NO NAME ON THE DEED</text>
+  <path d="M706 172 L 756 150" fill="none" stroke="#658b99" stroke-opacity="0.5" stroke-width="1"/>
+
+  <!-- ===================== THE HOUSE ===================== -->
+  <circle cx="856" cy="372" r="86" fill="url(#housefall)"/>
+
+  <!-- footprint: one floor, glass on three sides -->
+  <g transform="translate(856 372)">
+    <rect x="-40" y="-27" width="80" height="54" fill="#0d1826" stroke="#3ddc97" stroke-opacity="0.45" stroke-width="1"/>
+    <!-- the three glass walls: west, north, south -->
+    <g stroke="#3ddc97" stroke-width="2.6" stroke-linecap="round">
+      <line x1="-40" y1="-27" x2="-40" y2="27"/>
+      <line x1="-40" y1="-27" x2="40" y2="-27"/>
+      <line x1="-40" y1="27" x2="40" y2="27"/>
+    </g>
+    <!-- the solid north wall carries the strike mark; east wall is the entry side -->
+    <line x1="40" y1="-27" x2="40" y2="27" stroke="#658b99" stroke-width="2" stroke-opacity="0.8"/>
+    <!-- chair facing the glass, table beside it -->
+    <rect x="-27" y="-6" width="9" height="12" fill="none" stroke="#96aeb0" stroke-opacity="0.75" stroke-width="1"/>
+    <rect x="-13" y="-4" width="13" height="8" fill="none" stroke="#96aeb0" stroke-opacity="0.5" stroke-width="1"/>
+  </g>
+
+  <g stroke="#3ddc97" stroke-width="1" stroke-opacity="0.55" fill="none">
+    <path d="M856 300 v-16"/>
+  </g>
+  <text x="856" y="272" fill="#e3f4f2" font-size="13" letter-spacing="2.4" text-anchor="middle">11 HALLORAN RIDGE RD</text>
+  <text x="856" y="290" fill="#658b99" font-size="9.5" letter-spacing="2.2" text-anchor="middle">ONE FLOOR · GLASS ON THREE SIDES</text>
+  <text x="856" y="478" fill="#96aeb0" font-size="9.5" letter-spacing="2.2" text-anchor="middle">EVERY LIGHT INSIDE BURNING</text>
+
+  <!-- ===================== THE FAR RIDGE ===================== -->
+  <!-- a survey spot height on the crest, so the name has something to sit on -->
+  <g transform="translate(150 372)">
+    <path d="M-7 0 H7 M0 -7 V7" stroke="#3ddc97" stroke-opacity="0.75" stroke-width="1.4"/>
+    <circle r="13" fill="none" stroke="#3ddc97" stroke-opacity="0.35" stroke-width="1"/>
+  </g>
+  <text x="150" y="420" fill="#cfe6e2" font-size="12.5" letter-spacing="3" text-anchor="middle">THE RIDGE OPPOSITE</text>
+  <text x="150" y="440" fill="#658b99" font-size="9.5" letter-spacing="2.2" text-anchor="middle">WEST · ACROSS THE CANYON</text>
+
+  <!-- ===================== THE SPAN ===================== -->
+  <g stroke="#3ddc97" stroke-opacity="0.38" stroke-width="1">
+    <line x1="186" y1="372" x2="804" y2="372" stroke-dasharray="3 8"/>
+    <line x1="186" y1="362" x2="186" y2="382"/>
+    <line x1="804" y1="362" x2="804" y2="382"/>
+  </g>
+  <rect x="432" y="358" width="126" height="28" fill="#04080e"/>
+  <text x="495" y="377" fill="#3ddc97" font-size="12.5" letter-spacing="2.6" text-anchor="middle">900 YARDS</text>
+
+  <!-- ===================== COMPASS ===================== -->
+  <g transform="translate(86 612)" stroke="#3ddc97" stroke-opacity="0.6" fill="none">
+    <circle r="30" stroke-opacity="0.3"/>
+    <path d="M0 -30 V30 M-30 0 H30" stroke-opacity="0.22"/>
+    <path d="M0 -30 L7 -6 L0 -11 L-7 -6 Z" fill="#3ddc97" stroke="none"/>
+  </g>
+  <text x="86" y="568" fill="#3ddc97" font-size="12" letter-spacing="2" text-anchor="middle">N</text>
+  <text x="86" y="664" fill="#658b99" font-size="9" letter-spacing="2" text-anchor="middle">S</text>
+  <text x="38" y="616" fill="#658b99" font-size="9" letter-spacing="2" text-anchor="middle">W</text>
+  <text x="134" y="616" fill="#658b99" font-size="9" letter-spacing="2" text-anchor="middle">E</text>
+
+  <!-- ===================== SCALE ===================== -->
+  <g transform="translate(798 638)">
+    <g stroke="#96aeb0" stroke-opacity="0.8" stroke-width="1.4">
+      <line x1="0" y1="0" x2="137" y2="0"/>
+      <line x1="0" y1="-5" x2="0" y2="5"/>
+      <line x1="68.5" y1="-3" x2="68.5" y2="3"/>
+      <line x1="137" y1="-5" x2="137" y2="5"/>
+    </g>
+    <text x="0" y="18" fill="#658b99" font-size="9" letter-spacing="1.6">0</text>
+    <text x="137" y="18" fill="#658b99" font-size="9" letter-spacing="1.6" text-anchor="end">200 YD</text>
+  </g>
+
+  <!-- ===================== FRAME AND HEADER ===================== -->
+  <g stroke="#3ddc97" stroke-opacity="0.3" fill="none" stroke-width="1">
+    <rect x="18" y="18" width="964" height="684"/>
+    <path d="M18 56 H982"/>
+  </g>
+  <g stroke="#3ddc97" stroke-opacity="0.75" stroke-width="2" fill="none">
+    <path d="M18 40 V18 H40"/><path d="M960 18 H982 V40"/>
+    <path d="M982 680 V702 H960"/><path d="M40 702 H18 V680"/>
+  </g>
+
+  <text x="38" y="44" fill="#e3f4f2" font-size="14" letter-spacing="4.6">HALLORAN RIDGE · SITE SURVEY</text>
+  <text x="962" y="44" fill="#3ddc97" font-size="10" letter-spacing="3.4" text-anchor="end">LOS ANGELES CA 90046</text>
+
+  <text x="38" y="684" fill="#658b99" font-size="9" letter-spacing="2.6">HOLLYWOOD HILLS · OFF MULHOLLAND · NO NEIGHBOUR CAN SEE IN</text>
+  <text x="962" y="684" fill="#658b99" font-size="9" letter-spacing="2.6" text-anchor="end">FRI 11 DEC · 12:14</text>
+</svg>

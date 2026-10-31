@@ -24,6 +24,36 @@ export type Storyline = {
   sort_order: number;
   /** Which visual world the case is played in. See supabase/schema-v13.sql. */
   theme: Theme;
+  /** The picture the case's places are pinned on. See schema-v59.sql. */
+  map_image_url?: string | null;
+  /** How many things the team bag holds. See schema-v60.sql. */
+  bag_size?: number;
+  /** Tools switched on or off for this case. See src/lib/features.ts. */
+  features?: Partial<Record<string, boolean>>;
+  created_at: string;
+};
+
+/**
+ * A place on the case's map — the Agency, a house, a cabin.
+ *
+ * Files, floor plans, locks and devices can be put in one with their
+ * `place_id`; anything without one stays on the desk. A place can also be
+ * where the interview rooms or the request desk are. See schema-v59.sql.
+ */
+export type Place = {
+  id: string;
+  storyline_id: string | null;
+  title: string;
+  subtitle: string | null;
+  image_url: string | null;
+  /** The pin, in percent across and down the map picture. */
+  x: number;
+  y: number;
+  has_interviews: boolean;
+  has_requests: boolean;
+  /** The slide after which this place is shut. See schema-v61.sql. */
+  closes_after_beat_id?: string | null;
+  sort_order: number;
   created_at: string;
 };
 
@@ -131,6 +161,10 @@ export type Folder = {
   interview_group: string | null;
   /** Shown in place of the interview once the round has turned. */
   interview_summary: string | null;
+  /** Which place on the map it is in. Null or missing means the desk. */
+  place_id?: string | null;
+  /** Can go in the team bag. See schema-v60.sql. */
+  carryable?: boolean;
   sort_order: number;
   created_at: string;
 };
@@ -197,6 +231,7 @@ export type FloorPlan = {
   title: string;
   description: string | null;
   image_url: string | null;
+  place_id?: string | null;
   sort_order: number;
   created_at: string;
 };
@@ -233,6 +268,8 @@ export type LockPublic = {
   code_length: number;
   max_attempts: number;
   sort_order: number;
+  place_id?: string | null;
+  carryable?: boolean;
 };
 
 /** Admin-only. Never fetched by a player — see try_lock() instead. */
@@ -496,6 +533,8 @@ export type DevicePublic = {
   max_attempts: number;
   sort_order: number;
   created_at: string;
+  place_id?: string | null;
+  carryable?: boolean;
 };
 
 /**
