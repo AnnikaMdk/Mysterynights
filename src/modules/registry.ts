@@ -13,12 +13,14 @@ import { manifest as files } from "./files/module";
 import { manifest as evidence } from "./evidence/module";
 import { manifest as interviews } from "./interviews/module";
 import { manifest as scenes } from "./scenes/module";
+import { manifest as locks } from "./locks/module";
 
 export const MODULES = [
   files,
   evidence,
   interviews,
   scenes,
+  locks,
 ] as const satisfies readonly ModuleManifest[];
 
 export type AnyModule = (typeof MODULES)[number];
