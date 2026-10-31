@@ -9,8 +9,11 @@
  * Data only: proxy.ts imports this in the edge runtime.
  */
 import type { ModuleManifest, ModuleRoute } from "./types";
+import { manifest as files } from "./files/module";
 
-export const MODULES = [] as const satisfies readonly ModuleManifest[];
+export const MODULES = [
+  files,
+] as const satisfies readonly ModuleManifest[];
 
 export type AnyModule = (typeof MODULES)[number];
 export type ModuleId = AnyModule["id"];
