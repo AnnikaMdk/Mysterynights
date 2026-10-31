@@ -1,40 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import { CASE_ROUTES, PROTECTED_ROUTES, unmatchedRoutes } from "@/modules/registry";
 
-/** Everything behind the front door. */
-const PROTECTED = [
-  "/table",
-  "/interviews",
-  "/requests",
-  "/scoreboard",
-  "/folder",
-  "/floorplan",
-  "/lock",
-  "/device",
-  "/pinboard",
-  "/map",
-  "/place",
-  "/accusation",
-  "/profile",
-  "/manager",
-  "/storylines",
-  "/preview",
-];
+/** Everything behind the front door. From src/modules. */
+const PROTECTED = PROTECTED_ROUTES;
 
-/** Screens that make no sense until you're on a case. */
-const NEEDS_CASE = [
-  "/table",
-  "/interviews",
-  "/requests",
-  "/folder",
-  "/floorplan",
-  "/lock",
-  "/device",
-  "/pinboard",
-  "/map",
-  "/place",
-  "/accusation",
-];
+/** Screens that make no sense until you're on a case. From src/modules. */
+const NEEDS_CASE = CASE_ROUTES;
 
 /**
  * Refreshes the Supabase Auth cookies on every request, keeps signed-out
@@ -147,6 +119,9 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
+// Next reads the matcher without running this file, so it has to stay
+// written out. When a module adds a screen, add it here too; the check
+// below names any screen that is missing.
 export const config = {
   matcher: [
     "/table/:path*",
@@ -168,3 +143,14 @@ export const config = {
     "/login",
   ],
 };
+
+const missing = unmatchedRoutes(config.matcher);
+if (missing.length) {
+  const message =
+    `src/proxy.ts: the matcher does not cover ${missing.join(", ")}. ` +
+    "Those screens would open without signing in.";
+  // Loud while building and testing. On the live site, say so in the log
+  // rather than take every screen down with it.
+  if (process.env.NODE_ENV === "production") console.error(message);
+  else throw new Error(message);
+}
