@@ -1,0 +1,471 @@
+/* ==========================================================================
+   Old India (pichwai)
+
+   Ivory paper, leaf green, sage, peacock teal and lotus. A light theme:
+   every "night" token here is pale and every text token is dark ink.
+   Modern India has its own file, bazaar.css.
+
+   It rides the 1947 component tree — the same landing structure, desk,
+   slides and Control Room — and repaints it through the --th-* tokens and
+   the selector overrides below. Screens arrive behind falling leaves rather
+   than fog (src/components/leaves).
+
+   Loaded after globals.css, into the same cascade layers, so at equal
+   specificity these win. Never unlayered: an unlayered `.paper` here would
+   beat Tailwind's utilities on the same element.
+   ========================================================================== */
+
+@layer base {
+  [data-theme="pichwai"],
+  [data-theme="pichwai"] .paper-noir {
+    color-scheme: light;
+
+    /* Ground — ivory with a breath of sage, not beige. */
+    --th-night: #f3f2e9;
+    --th-night-soft: #e8ebdd;
+    --th-surface: #fcfbf6;
+    --th-surface-edge: #cdd5bf;
+
+    /* Type */
+    --th-text: #263021;
+    --th-text-dim: #4b5443;
+    --th-text-faint: #5c6553;
+    --th-text-on-surface: #263021;
+    --th-text-bright: #18200f;
+
+    /* Marks. Leaf green is the one accent. Kumkum red means a warning and
+       nothing else. Peacock teal does hover, focus and decoration. */
+    --th-accent: #3f5a2a;
+    --th-accent-soft: #7f9466;
+    --th-danger: #a3271d;
+    --th-mark: #24566b;
+    --th-thread: #9c4257;
+    --th-line: rgba(63, 90, 42, 0.22);
+
+    /* Paper does not glow. These are daylight, kept faint. */
+    --th-glow: rgba(214, 196, 120, 0.14);
+    --th-glow-strong: rgba(214, 196, 120, 0.26);
+    --th-glow-signal: rgba(36, 86, 107, 0.1);
+    --th-glow-danger: rgba(163, 39, 29, 0.2);
+    --th-lamp: #d9b45a;
+    --th-lamp-glow: rgba(217, 180, 90, 0.16);
+
+    /* Roles */
+    --th-label: #4f6338;
+    --th-ink: #263021;
+    --th-mute: #5c6553;
+    --th-mute-warm: #565a45;
+    --th-brass: #7b8f62;
+    --th-brass-lit: #3f5a2a;
+    --th-hairline: #cfd6c2;
+    --th-panel: #e2e8d6;
+    --th-panel-dark: #d3dcc4;
+    --th-field: #ffffff;
+    --th-ok: #3a6a26;
+    --th-ok-lit: #4f8536;
+    --th-err: #a3271d;
+    --th-err-lit: #bf3a2c;
+    --th-danger-lit: #bf3a2c;
+    --th-info: #24566b;
+
+    /* The badge */
+    --th-card: #263021;
+    --th-card-edge: #9aa888;
+    --th-card-dim: #5c6553;
+    --th-card-text: #4b5443;
+    --th-card-ink: #263021;
+    --th-card-mount: #e2e8d6;
+
+    /* The notepad */
+    --th-note: #fffef9;
+    --th-note-edge: #cdd5bf;
+    --th-note-rule: #e3e9d8;
+    --th-well: #7b8f62;
+    --th-well-deep: #556b40;
+    --th-well-lit: #92a678;
+    --th-brass-hi: #eef2e4;
+    --th-torch: rgba(255, 248, 214, 0.45);
+    --th-torch-edge: rgba(123, 143, 98, 0.12);
+    --th-scan: rgba(38, 48, 33, 0.07);
+
+    /* Objects */
+    --th-folder-tab: #c9d3b4;
+    --th-folder: #f6f5ec;
+    --th-folder-shade: #e7ebdc;
+    --th-folder-edge: #b9c6a3;
+    --th-folder-glow: #f4e7b4;
+    /* Lock boxes and plans are light here: the 1947 ones are dark with lit
+       lettering, and the lettering in this theme is dark ink. */
+    --th-box-edge: #9aa888;
+    --th-box: #f1f4ea;
+    --th-box-deep: #e4eadb;
+    --th-box-deepest: #d6dfcb;
+    --th-leather: #31546a;
+    --th-leather-mid: #26465a;
+    --th-leather-deep: #1c3747;
+    --th-page: #fffef9;
+    --th-page-shade: #eff2e6;
+    --th-page-light: #fffef9;
+    --th-page-edge: #d3dcc4;
+    --th-page-tab: #c9d3b4;
+    --th-page-border: #cdd5bf;
+    --th-roll: #e7ebdc;
+    --th-roll-deep: #b9c6a3;
+    --th-roll-edge: #7b8f62;
+    --th-blueprint: #e6eef0;
+    --th-blueprint-deep: #d6e3e7;
+    --th-blueprint-deepest: #c6d7dd;
+    --th-plan-ink: #163a48;
+    --th-plan-mute: #3d5e6c;
+    --th-plan-glow: #24566b;
+    --th-rule: #9aa888;
+    --th-rim: #b9c6a3;
+    --th-ink-soft: #3a4434;
+    --th-room: #f3f2e9;
+    --th-room-wash-a: #fbfaf3;
+    --th-room-wash-b: #f1f1e6;
+    --th-room-wash-c: #e6eadb;
+    --th-entry-wash-a: #fbfaf3;
+    --th-entry-wash-c: #e6eadb;
+    --th-ink-ok: #3a6a26;
+    --th-ink-mute: #5c6553;
+    --th-kit: #3f5a2a;
+    --th-kit-deep: #2f4520;
+    --th-kit-lit: #4d6b35;
+    --th-kit-hi: #f3f2e9;
+    --th-lit-cream: #18200f;
+    --th-rule-dark: #cfd6c2;
+
+    --th-font-display: var(--font-tiro), "Noto Serif", Georgia, serif;
+    --th-font-body: var(--font-noto-serif), Georgia, serif;
+
+    /* Shadows. The 1947 screens cast near-black shadows, which on paper read
+       as dirt. Any shadow that does not name its own colour takes this. */
+    --tw-shadow-color: rgba(52, 66, 40, 0.14);
+  }
+
+  [data-theme="pichwai"] ::selection {
+    background: rgba(36, 86, 107, 0.2);
+  }
+
+  /* Native controls: a caret, ticks and radio dots in the theme's colours. */
+  [data-theme="pichwai"] :is(input, select, textarea) {
+    accent-color: var(--th-accent);
+    caret-color: var(--th-mark);
+  }
+
+  [data-theme="pichwai"] option {
+    background: #ffffff;
+    color: #263021;
+  }
+
+}
+
+@layer components {
+  /* ---- Type --------------------------------------------------------------
+
+     .typewriter carries every label and most headings in the 1947 tree. In
+     these themes labels take the body face and headings the display face,
+     and the letter spacing comes down: a serif or Devanagari face tracked
+     out like a typewriter falls apart. */
+
+  [data-theme="pichwai"] .typewriter {
+    font-family: var(--th-font-body);
+    letter-spacing: 0.04em;
+  }
+
+  [data-theme="pichwai"] :is(h1, h2, h3).typewriter {
+    font-family: var(--th-font-display);
+  }
+
+  [data-theme="pichwai"] .dossier-body {
+    font-family: var(--th-font-body);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  /* ---- Paper, cards and modals --------------------------------------- */
+
+  [data-theme="pichwai"] .paper {
+    background-color: var(--th-surface);
+    background-image: none;
+    color: var(--th-ink);
+    border: 1px solid var(--th-surface-edge);
+    box-shadow:
+      0 1px 2px rgba(52, 66, 40, 0.08),
+      0 10px 28px rgba(52, 66, 40, 0.08);
+  }
+
+  /* The fibres of handmade paper, barely there. */
+  [data-theme="pichwai"] .paper::before {
+    opacity: 0.16;
+  }
+
+  [data-theme="pichwai"] .grain::after {
+    opacity: 0.1;
+  }
+
+  [data-theme="pichwai"] .redacted {
+    background: var(--th-text-bright);
+  }
+
+  [data-theme="pichwai"] .stamp {
+    font-family: var(--th-font-display);
+    color: var(--th-thread);
+    border: 2px solid var(--th-thread);
+    letter-spacing: 0.12em;
+    opacity: 0.85;
+    box-shadow: none;
+  }
+
+  /* Tape becomes a strip of block-printed cloth. */
+  [data-theme="pichwai"] .tape {
+    background: rgba(201, 211, 180, 0.8);
+    box-shadow: 0 1px 2px rgba(52, 66, 40, 0.15);
+    border-left: 1px dashed rgba(63, 90, 42, 0.3);
+    border-right: 1px dashed rgba(63, 90, 42, 0.3);
+  }
+
+  [data-theme="pichwai"] .id-card {
+    background: linear-gradient(160deg, #fdfdf8 0%, #eef1e6 100%);
+    color: var(--th-card);
+    border: 1px solid var(--th-card-edge);
+    box-shadow:
+      0 0 0 4px #f3f2e9,
+      0 0 0 5px var(--th-hairline),
+      0 24px 50px rgba(52, 66, 40, 0.16);
+  }
+
+  [data-theme="pichwai"] .id-card::after {
+    opacity: 0.5;
+  }
+
+  /* On the light card, a filled button is ink with light lettering. */
+
+  [data-theme="pichwai"] .lightbox-frame {
+    background: var(--th-surface);
+    border: 1px solid var(--th-surface-edge);
+    box-shadow: 0 24px 60px rgba(52, 66, 40, 0.2);
+  }
+
+  /* ---- Buttons --------------------------------------------------------
+
+     Quiet and solid. One filled colour per role, no bevels, no glow; the
+     focus ring is always the mark colour, two pixels, offset. */
+
+  [data-theme="pichwai"] .btn {
+    font-family: var(--th-font-body);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    border-width: 1.5px;
+    border-radius: 3px;
+    box-shadow: none;
+  }
+
+  [data-theme="pichwai"] .btn:focus-visible {
+    outline: 2px solid var(--th-mark);
+    outline-offset: 2px;
+  }
+
+  [data-theme="pichwai"] .btn-primary {
+    background: #3f5a2a;
+    border-color: #3f5a2a;
+    color: #fcfbf6;
+  }
+
+  [data-theme="pichwai"] .btn-primary:hover:not(:disabled) {
+    background: #33491f;
+    border-color: #33491f;
+    color: #ffffff;
+  }
+
+  [data-theme="pichwai"] .btn-go {
+    background: #24566b;
+    border-color: #24566b;
+    color: #fcfbf6;
+  }
+
+  [data-theme="pichwai"] .btn-go:hover:not(:disabled) {
+    background: #1b4354;
+    border-color: #1b4354;
+    color: #ffffff;
+  }
+
+  [data-theme="pichwai"] .btn-danger {
+    background: #a3271d;
+    border-color: #a3271d;
+    color: #fffaf8;
+  }
+
+  [data-theme="pichwai"] .btn-danger:hover:not(:disabled) {
+    background: #861e16;
+    border-color: #861e16;
+  }
+
+  [data-theme="pichwai"] .btn-ghost {
+    background: rgba(252, 251, 246, 0.85);
+    border-color: #9aa888;
+    color: #2f4520;
+  }
+
+  [data-theme="pichwai"] .btn-ghost:hover:not(:disabled) {
+    background: #e8ede0;
+    border-color: #3f5a2a;
+    color: #1f2f14;
+  }
+
+  /* ---- Grounds -------------------------------------------------------- */
+
+  /* Old India: ivory, with the faintest wash of leaf and lotus at the edges. */
+  [data-theme="pichwai"] .desk {
+    background-color: var(--th-night);
+    background-image:
+      radial-gradient(ellipse 70% 50% at 0% 100%, rgba(127, 148, 102, 0.12), transparent 70%),
+      radial-gradient(ellipse 60% 45% at 100% 0%, rgba(156, 66, 87, 0.06), transparent 70%),
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, 0.7), transparent 70%);
+    box-shadow: none;
+  }
+
+  /* Modern India: plum, with block-print diamonds at a whisper. */
+
+  [data-theme="pichwai"] .board {
+    background-color: #e4e9d8;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(63, 90, 42, 0.04) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(63, 90, 42, 0.04) 0 1px, transparent 1px 4px);
+    box-shadow: inset 0 0 120px rgba(52, 66, 40, 0.1);
+  }
+
+  [data-theme="pichwai"] .lamp-glow {
+    background: radial-gradient(ellipse 60% 45% at 50% 12%, rgba(255, 252, 236, 0.55), transparent 72%);
+  }
+
+  /* A black vignette on paper is dirt. */
+  [data-theme="pichwai"] :is(.vignette, .vignette-soft, .interview-vignette) {
+    background: radial-gradient(ellipse at center, transparent 60%, rgba(52, 66, 40, 0.08) 100%);
+  }
+
+  /* ---- Story slides --------------------------------------------------- */
+
+  [data-theme="pichwai"] .beat-slide-panel {
+    box-shadow: 0 24px 60px rgba(52, 66, 40, 0.16);
+  }
+
+  [data-theme="pichwai"] .beat-slide-accusation {
+    box-shadow:
+      0 24px 60px rgba(52, 66, 40, 0.16),
+      inset 0 0 0 1px var(--th-danger);
+  }
+
+  [data-theme="pichwai"] .beat-scanlines::after {
+    display: none;
+  }
+
+  /* ---- Paper inside the theme ---------------------------------------
+
+     .paper-noir keeps the 1947 stock under the terminal: notes and evidence
+     are physical objects. Here the physical stock IS the theme's own paper,
+     so the subtree takes the theme's tokens again (see the token blocks at
+     the top) and these undo the texture overrides globals.css applies to
+     it. */
+
+  [data-theme="pichwai"] .paper-noir .typewriter {
+    font-family: var(--th-font-body);
+  }
+
+  /* ---- Waiting -------------------------------------------------------
+
+     The 1947 tree says "loading" with a pulsing line of text. That is kept;
+     it only needs the theme's face, which .typewriter already gives it. The
+     fog is not used: these themes arrive behind leaves, drawn on a canvas,
+     and the fog element is never rendered. */
+  [data-theme="pichwai"] .fog-wipe {
+    display: none;
+  }
+}
+
+@layer utilities {
+  /* Fields and codes are set in mono across the 1947 tree. A terminal face
+     here reads as the wrong world, so mono takes the body face too. */
+  [data-theme="pichwai"] .font-mono {
+    font-family: var(--th-font-body);
+  }
+}
+
+/* ==========================================================================
+   Old India's drawings
+
+   Lotus, a rose-ringed parakeet, a chhatri and a cusped arch, drawn in fine
+   line with a light wash (docs/themes/indian/motifs.mjs draws them). Cards
+   get a hairline frame with a lotus bud in each corner; story slides get the
+   arch, with a lotus at its point and the parakeet on one side; the desk and
+   the Control Room get a lotus pond and a chhatri in the lower corners,
+   faint. Never on the landing page, the transition or the pinboard.
+   ========================================================================== */
+
+@layer base {
+  [data-theme="pichwai"] {
+    /* MOTIFS */
+    --pw-corner-tl: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2026%2026%22%3E%3Cg%20transform%3D%22rotate(0%2013%2013)%22%3E%3Cg%20fill%3D%22rgba(127%2C148%2C102%2C0.2)%22%20stroke%3D%22rgb(84%2C110%2C62)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.65%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203%20C10%204%2018%206%2022%203%20C18%209%2010%209%203%203Z%22%2F%3E%3Cpath%20d%3D%22M3%203%20C4%2010%206%2018%203%2022%20C9%2018%209%2010%203%203Z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(4%204)%20rotate(135)%22%20fill%3D%22rgba(214%2C140%2C156%2C0.22)%22%20stroke%3D%22rgb(156%2C66%2C87)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.6%22%3E%3Cpath%20d%3D%22M0%200%20C3.85%20-4.4%202.75%20-11%200%20-14.3%20C-2.75%20-11%20-3.85%20-4.4%200%200Z%22%2F%3E%3Cpath%20d%3D%22M0%20-1.1%20Q0.83%20-7.15%200%20-13.2%22%20fill%3D%22none%22%20opacity%3D%220.5%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    --pw-corner-tr: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2026%2026%22%3E%3Cg%20transform%3D%22rotate(90%2013%2013)%22%3E%3Cg%20fill%3D%22rgba(127%2C148%2C102%2C0.2)%22%20stroke%3D%22rgb(84%2C110%2C62)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.65%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203%20C10%204%2018%206%2022%203%20C18%209%2010%209%203%203Z%22%2F%3E%3Cpath%20d%3D%22M3%203%20C4%2010%206%2018%203%2022%20C9%2018%209%2010%203%203Z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(4%204)%20rotate(135)%22%20fill%3D%22rgba(214%2C140%2C156%2C0.22)%22%20stroke%3D%22rgb(156%2C66%2C87)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.6%22%3E%3Cpath%20d%3D%22M0%200%20C3.85%20-4.4%202.75%20-11%200%20-14.3%20C-2.75%20-11%20-3.85%20-4.4%200%200Z%22%2F%3E%3Cpath%20d%3D%22M0%20-1.1%20Q0.83%20-7.15%200%20-13.2%22%20fill%3D%22none%22%20opacity%3D%220.5%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    --pw-corner-br: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2026%2026%22%3E%3Cg%20transform%3D%22rotate(180%2013%2013)%22%3E%3Cg%20fill%3D%22rgba(127%2C148%2C102%2C0.2)%22%20stroke%3D%22rgb(84%2C110%2C62)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.65%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203%20C10%204%2018%206%2022%203%20C18%209%2010%209%203%203Z%22%2F%3E%3Cpath%20d%3D%22M3%203%20C4%2010%206%2018%203%2022%20C9%2018%209%2010%203%203Z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(4%204)%20rotate(135)%22%20fill%3D%22rgba(214%2C140%2C156%2C0.22)%22%20stroke%3D%22rgb(156%2C66%2C87)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.6%22%3E%3Cpath%20d%3D%22M0%200%20C3.85%20-4.4%202.75%20-11%200%20-14.3%20C-2.75%20-11%20-3.85%20-4.4%200%200Z%22%2F%3E%3Cpath%20d%3D%22M0%20-1.1%20Q0.83%20-7.15%200%20-13.2%22%20fill%3D%22none%22%20opacity%3D%220.5%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    --pw-corner-bl: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2026%2026%22%3E%3Cg%20transform%3D%22rotate(270%2013%2013)%22%3E%3Cg%20fill%3D%22rgba(127%2C148%2C102%2C0.2)%22%20stroke%3D%22rgb(84%2C110%2C62)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.65%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%203%20C10%204%2018%206%2022%203%20C18%209%2010%209%203%203Z%22%2F%3E%3Cpath%20d%3D%22M3%203%20C4%2010%206%2018%203%2022%20C9%2018%209%2010%203%203Z%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(4%204)%20rotate(135)%22%20fill%3D%22rgba(214%2C140%2C156%2C0.22)%22%20stroke%3D%22rgb(156%2C66%2C87)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.6%22%3E%3Cpath%20d%3D%22M0%200%20C3.85%20-4.4%202.75%20-11%200%20-14.3%20C-2.75%20-11%20-3.85%20-4.4%200%200Z%22%2F%3E%3Cpath%20d%3D%22M0%20-1.1%20Q0.83%20-7.15%200%20-13.2%22%20fill%3D%22none%22%20opacity%3D%220.5%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    --pw-crest: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%20-12%20320%20118%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgb(110%2C118%2C96)%22%20stroke-width%3D%220.9%22%20stroke-opacity%3D%220.6%22%3E%3Cpath%20d%3D%22M40%2064%20A17.2%2017.2%200%200%200%2066.67%2048.77%20A16.57%2016.57%200%200%200%2093.33%2035.96%20A15.95%2015.95%200%200%200%20120%2025.93%20A15.38%2015.38%200%200%200%20146.67%2019.37%20A14.93%2014.93%200%200%200%20173.33%2019.37%20A15.38%2015.38%200%200%200%20200%2025.93%20A15.95%2015.95%200%200%200%20226.67%2035.96%20A16.57%2016.57%200%200%200%20253.33%2048.77%20A17.2%2017.2%200%200%200%20280%2064%22%2F%3E%3Cpath%20d%3D%22M30%2066%20Q160%20-12%20290%2066%22%20opacity%3D%220.5%22%2F%3E%3Cpath%20d%3D%22M14%2066%20L306%2066%22%20opacity%3D%220.6%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22rgba(127%2C148%2C102%2C0.2)%22%20stroke%3D%22rgb(84%2C110%2C62)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.6%22%3E%3Cpath%20d%3D%22M30%2064%20C24%2052%2012%2050%208%2056%20C16%2060%2024%2062%2030%2064Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22rgba(127%2C148%2C102%2C0.2)%22%20stroke%3D%22rgb(84%2C110%2C62)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.6%22%3E%3Cpath%20d%3D%22M290%2064%20C296%2052%20308%2050%20312%2056%20C304%2060%20296%2062%20290%2064Z%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22rgba(214%2C130%2C148%2C0.42)%22%20stroke%3D%22rgb(156%2C66%2C87)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20transform%3D%22translate(160%2016)%20rotate(-62)%22%20d%3D%22M0%200%20C5.3%20-4.43%203.46%20-12.96%200%20-15.81%20C-3.46%20-12.96%20-5.3%20-4.43%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(160%2016)%20rotate(-62)%22%20d%3D%22M0%20-1.26%20Q0.45%20-7.9%200%20-14.23%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(160%2016)%20rotate(-38)%22%20d%3D%22M0%200%20C5.3%20-4.95%203.46%20-14.49%200%20-17.67%20C-3.46%20-14.49%20-5.3%20-4.95%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(160%2016)%20rotate(-38)%22%20d%3D%22M0%20-1.41%20Q0.45%20-8.84%200%20-15.9%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(160%2016)%20rotate(-14)%22%20d%3D%22M0%200%20C5.3%20-4.43%203.46%20-12.96%200%20-15.81%20C-3.46%20-12.96%20-5.3%20-4.43%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(160%2016)%20rotate(-14)%22%20d%3D%22M0%20-1.26%20Q0.45%20-7.9%200%20-14.23%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(160%2016)%20rotate(14)%22%20d%3D%22M0%200%20C5.3%20-4.95%203.46%20-14.49%200%20-17.67%20C-3.46%20-14.49%20-5.3%20-4.95%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(160%2016)%20rotate(14)%22%20d%3D%22M0%20-1.41%20Q0.45%20-8.84%200%20-15.9%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(160%2016)%20rotate(38)%22%20d%3D%22M0%200%20C5.3%20-4.43%203.46%20-12.96%200%20-15.81%20C-3.46%20-12.96%20-5.3%20-4.43%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(160%2016)%20rotate(38)%22%20d%3D%22M0%20-1.26%20Q0.45%20-7.9%200%20-14.23%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(160%2016)%20rotate(62)%22%20d%3D%22M0%200%20C5.3%20-4.95%203.46%20-14.49%200%20-17.67%20C-3.46%20-14.49%20-5.3%20-4.95%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(160%2016)%20rotate(62)%22%20d%3D%22M0%20-1.41%20Q0.45%20-8.84%200%20-15.9%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22rgba(248%2C226%2C230%2C0.94)%22%20stroke%3D%22rgb(156%2C66%2C87)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20transform%3D%22translate(160%2017.24)%20rotate(-28)%22%20d%3D%22M0%200%20C6.48%20-5.9%204.23%20-17.29%200%20-21.08%20C-4.23%20-17.29%20-6.48%20-5.9%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(160%2017.24)%20rotate(-28)%22%20d%3D%22M0%20-1.69%20Q0.55%20-10.54%200%20-18.97%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(160%2017.24)%20rotate(0)%22%20d%3D%22M0%200%20C6.48%20-5.9%204.23%20-17.29%200%20-21.08%20C-4.23%20-17.29%20-6.48%20-5.9%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(160%2017.24)%20rotate(0)%22%20d%3D%22M0%20-1.69%20Q0.55%20-10.54%200%20-18.97%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(160%2017.24)%20rotate(28)%22%20d%3D%22M0%200%20C6.48%20-5.9%204.23%20-17.29%200%20-21.08%20C-4.23%20-17.29%20-6.48%20-5.9%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(160%2017.24)%20rotate(28)%22%20d%3D%22M0%20-1.69%20Q0.55%20-10.54%200%20-18.97%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(268%2052)%20scale(0.5%200.5)%22%20stroke%3D%22rgb(62%2C96%2C44)%22%20stroke-width%3D%221.8%22%20stroke-opacity%3D%220.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M10%2020%20C18%2034%2026%2050%2038%2066%20C30%2052%2020%2036%2014%2022Z%22%20fill%3D%22rgba(120%2C170%2C90%2C0.3)%22%2F%3E%3Cpath%20d%3D%22M12%2021%20C20%2038%2030%2054%2044%2070%22%20fill%3D%22none%22%20opacity%3D%220.6%22%2F%3E%3Cpath%20d%3D%22M-4%20-6%20C-10%204%20-6%2018%208%2024%20C16%2020%2018%208%2012%20-2%20C8%20-8%200%20-10%20-4%20-6Z%22%20fill%3D%22rgba(120%2C170%2C90%2C0.3)%22%2F%3E%3Cpath%20d%3D%22M2%200%20C10%202%2016%2010%2014%2020%20C10%2014%204%208%202%200Z%22%20fill%3D%22rgba(120%2C170%2C90%2C0.3)%22%20opacity%3D%220.9%22%2F%3E%3Cpath%20d%3D%22M4%204%20C9%207%2012%2011%2013%2016%20M5%208%20C9%2010%2011%2013%2012%2017%22%20fill%3D%22none%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22-4%22%20cy%3D%22-10%22%20r%3D%226.5%22%20fill%3D%22rgba(120%2C170%2C90%2C0.3)%22%2F%3E%3Cpath%20d%3D%22M-9%20-6%20C-6%20-2%200%20-2%203%20-6%22%20fill%3D%22none%22%20stroke%3D%22rgb(196%2C110%2C130)%22%20stroke-opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M-10%20-12%20C-15%20-12%20-16%20-7%20-13%20-5%20C-12%20-7%20-11%20-8%20-9.5%20-8Z%22%20fill%3D%22rgba(192%2C80%2C74%2C0.8)%22%20stroke%3D%22rgb(150%2C60%2C52)%22%2F%3E%3Ccircle%20cx%3D%22-5.5%22%20cy%3D%22-11.5%22%20r%3D%220.9%22%20fill%3D%22rgb(40%2C40%2C30)%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M2%2023%20L0%2027%20M6%2024%20L6%2028%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    --pw-pond: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%20104%20290%20208%22%3E%3Cpath%20d%3D%22M70%20300%20C66%20250%2076%20210%2092%20176%22%20fill%3D%22none%22%20stroke%3D%22rgb(84%2C110%2C62)%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.5%22%2F%3E%3Cpath%20d%3D%22M150%20300%20C150%20262%20142%20236%20128%20214%22%20fill%3D%22none%22%20stroke%3D%22rgb(84%2C110%2C62)%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.5%22%2F%3E%3Cpath%20d%3D%22M30%20300%20C34%20268%2040%20250%2048%20238%22%20fill%3D%22none%22%20stroke%3D%22rgb(84%2C110%2C62)%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.5%22%2F%3E%3Cpath%20d%3D%22M200%20300%20C204%20280%20212%20266%20224%20256%22%20fill%3D%22none%22%20stroke%3D%22rgb(84%2C110%2C62)%22%20stroke-width%3D%221%22%20stroke-opacity%3D%220.5%22%2F%3E%3Cg%20transform%3D%22translate(40%20268)%20rotate(-6)%22%20fill%3D%22rgba(127%2C148%2C102%2C0.2)%22%20stroke%3D%22rgb(84%2C110%2C62)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.55%22%3E%3Cpath%20d%3D%22M0%200%20L51.84%20-4.48%20A54%2016%200%201%200%2051.84%204.48%20Z%22%2F%3E%3Cpath%20d%3D%22M0%200%20L45.65%204.94%20M0%200%20L29.4%2011.47%20M0%200%20L3.81%2014.36%20M0%200%20L-22.99%2012.69%20M0%200%20L-42.49%206.99%20M0%200%20L-48.5%20-0.93%20M0%200%20L-39.11%20-8.55%20M0%200%20L-17.3%20-13.46%20M0%200%20L10%20-14.09%20M0%200%20L34.12%20-10.25%20M0%200%20L47.42%20-3.16%22%20fill%3D%22none%22%20opacity%3D%220.4%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(150%20284)%20rotate(4)%22%20fill%3D%22rgba(127%2C148%2C102%2C0.2)%22%20stroke%3D%22rgb(84%2C110%2C62)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.55%22%3E%3Cpath%20d%3D%22M0%200%20L61.44%20-5.04%20A64%2018%200%201%200%2061.44%205.04%20Z%22%2F%3E%3Cpath%20d%3D%22M0%200%20L54.11%205.55%20M0%200%20L34.84%2012.9%20M0%200%20L4.51%2016.15%20M0%200%20L-27.25%2014.27%20M0%200%20L-50.36%207.86%20M0%200%20L-57.48%20-1.04%20M0%200%20L-46.35%20-9.62%20M0%200%20L-20.51%20-15.14%20M0%200%20L11.85%20-15.85%20M0%200%20L40.44%20-11.54%20M0%200%20L56.2%20-3.55%22%20fill%3D%22none%22%20opacity%3D%220.4%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(238%20276)%20rotate(-3)%22%20fill%3D%22rgba(127%2C148%2C102%2C0.2)%22%20stroke%3D%22rgb(84%2C110%2C62)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.55%22%3E%3Cpath%20d%3D%22M0%200%20L38.4%20-3.36%20A40%2012%200%201%200%2038.4%203.36%20Z%22%2F%3E%3Cpath%20d%3D%22M0%200%20L33.82%203.7%20M0%200%20L21.78%208.6%20M0%200%20L2.82%2010.77%20M0%200%20L-17.03%209.51%20M0%200%20L-31.47%205.24%20M0%200%20L-35.93%20-0.7%20M0%200%20L-28.97%20-6.41%20M0%200%20L-12.82%20-10.09%20M0%200%20L7.41%20-10.57%20M0%200%20L25.28%20-7.69%20M0%200%20L35.12%20-2.37%22%20fill%3D%22none%22%20opacity%3D%220.4%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(96%20252)%20rotate(8)%22%20fill%3D%22rgba(127%2C148%2C102%2C0.2)%22%20stroke%3D%22rgb(84%2C110%2C62)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.55%22%3E%3Cpath%20d%3D%22M0%200%20L28.8%20-2.52%20A30%209%200%201%200%2028.8%202.52%20Z%22%2F%3E%3Cpath%20d%3D%22M0%200%20L25.36%202.78%20M0%200%20L16.33%206.45%20M0%200%20L2.11%208.08%20M0%200%20L-12.77%207.14%20M0%200%20L-23.61%203.93%20M0%200%20L-26.94%20-0.52%20M0%200%20L-21.73%20-4.81%20M0%200%20L-9.61%20-7.57%20M0%200%20L5.55%20-7.93%20M0%200%20L18.96%20-5.77%20M0%200%20L26.34%20-1.78%22%20fill%3D%22none%22%20opacity%3D%220.4%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22rgba(214%2C130%2C148%2C0.42)%22%20stroke%3D%22rgb(156%2C66%2C87)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20transform%3D%22translate(92%20178)%20rotate(-62)%22%20d%3D%22M0%200%20C13.68%20-11.42%208.93%20-33.46%200%20-40.8%20C-8.93%20-33.46%20-13.68%20-11.42%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(92%20178)%20rotate(-62)%22%20d%3D%22M0%20-3.26%20Q1.15%20-20.4%200%20-36.72%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(92%20178)%20rotate(-38)%22%20d%3D%22M0%200%20C13.68%20-12.77%208.93%20-37.39%200%20-45.599999999999994%20C-8.93%20-37.39%20-13.68%20-12.77%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(92%20178)%20rotate(-38)%22%20d%3D%22M0%20-3.65%20Q1.15%20-22.8%200%20-41.04%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(92%20178)%20rotate(-14)%22%20d%3D%22M0%200%20C13.68%20-11.42%208.93%20-33.46%200%20-40.8%20C-8.93%20-33.46%20-13.68%20-11.42%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(92%20178)%20rotate(-14)%22%20d%3D%22M0%20-3.26%20Q1.15%20-20.4%200%20-36.72%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(92%20178)%20rotate(14)%22%20d%3D%22M0%200%20C13.68%20-12.77%208.93%20-37.39%200%20-45.599999999999994%20C-8.93%20-37.39%20-13.68%20-12.77%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(92%20178)%20rotate(14)%22%20d%3D%22M0%20-3.65%20Q1.15%20-22.8%200%20-41.04%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(92%20178)%20rotate(38)%22%20d%3D%22M0%200%20C13.68%20-11.42%208.93%20-33.46%200%20-40.8%20C-8.93%20-33.46%20-13.68%20-11.42%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(92%20178)%20rotate(38)%22%20d%3D%22M0%20-3.26%20Q1.15%20-20.4%200%20-36.72%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(92%20178)%20rotate(62)%22%20d%3D%22M0%200%20C13.68%20-12.77%208.93%20-37.39%200%20-45.599999999999994%20C-8.93%20-37.39%20-13.68%20-12.77%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(92%20178)%20rotate(62)%22%20d%3D%22M0%20-3.65%20Q1.15%20-22.8%200%20-41.04%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22rgba(248%2C226%2C230%2C0.94)%22%20stroke%3D%22rgb(156%2C66%2C87)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20transform%3D%22translate(92%20181.2)%20rotate(-28)%22%20d%3D%22M0%200%20C16.72%20-15.23%2010.91%20-44.61%200%20-54.400000000000006%20C-10.91%20-44.61%20-16.72%20-15.23%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(92%20181.2)%20rotate(-28)%22%20d%3D%22M0%20-4.35%20Q1.41%20-27.2%200%20-48.96%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(92%20181.2)%20rotate(0)%22%20d%3D%22M0%200%20C16.72%20-15.23%2010.91%20-44.61%200%20-54.400000000000006%20C-10.91%20-44.61%20-16.72%20-15.23%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(92%20181.2)%20rotate(0)%22%20d%3D%22M0%20-4.35%20Q1.41%20-27.2%200%20-48.96%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(92%20181.2)%20rotate(28)%22%20d%3D%22M0%200%20C16.72%20-15.23%2010.91%20-44.61%200%20-54.400000000000006%20C-10.91%20-44.61%20-16.72%20-15.23%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(92%20181.2)%20rotate(28)%22%20d%3D%22M0%20-4.35%20Q1.41%20-27.2%200%20-48.96%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22rgba(214%2C130%2C148%2C0.42)%22%20stroke%3D%22rgb(156%2C66%2C87)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20transform%3D%22translate(128%20216)%20rotate(-52.699999999999996)%22%20d%3D%22M0%200%20C9.83%20-8.21%206.42%20-24.05%200%20-29.325%20C-6.42%20-24.05%20-9.83%20-8.21%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(128%20216)%20rotate(-52.699999999999996)%22%20d%3D%22M0%20-2.35%20Q0.83%20-14.66%200%20-26.39%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(128%20216)%20rotate(-32.3)%22%20d%3D%22M0%200%20C9.83%20-9.18%206.42%20-26.88%200%20-32.775%20C-6.42%20-26.88%20-9.83%20-9.18%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(128%20216)%20rotate(-32.3)%22%20d%3D%22M0%20-2.62%20Q0.83%20-16.39%200%20-29.5%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(128%20216)%20rotate(-11.9)%22%20d%3D%22M0%200%20C9.83%20-8.21%206.42%20-24.05%200%20-29.325%20C-6.42%20-24.05%20-9.83%20-8.21%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(128%20216)%20rotate(-11.9)%22%20d%3D%22M0%20-2.35%20Q0.83%20-14.66%200%20-26.39%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(128%20216)%20rotate(11.9)%22%20d%3D%22M0%200%20C9.83%20-9.18%206.42%20-26.88%200%20-32.775%20C-6.42%20-26.88%20-9.83%20-9.18%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(128%20216)%20rotate(11.9)%22%20d%3D%22M0%20-2.62%20Q0.83%20-16.39%200%20-29.5%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(128%20216)%20rotate(32.3)%22%20d%3D%22M0%200%20C9.83%20-8.21%206.42%20-24.05%200%20-29.325%20C-6.42%20-24.05%20-9.83%20-8.21%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(128%20216)%20rotate(32.3)%22%20d%3D%22M0%20-2.35%20Q0.83%20-14.66%200%20-26.39%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(128%20216)%20rotate(52.699999999999996)%22%20d%3D%22M0%200%20C9.83%20-9.18%206.42%20-26.88%200%20-32.775%20C-6.42%20-26.88%20-9.83%20-9.18%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(128%20216)%20rotate(52.699999999999996)%22%20d%3D%22M0%20-2.62%20Q0.83%20-16.39%200%20-29.5%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22rgba(248%2C226%2C230%2C0.94)%22%20stroke%3D%22rgb(156%2C66%2C87)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.6%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20transform%3D%22translate(128%20218.3)%20rotate(-23.8)%22%20d%3D%22M0%200%20C12.02%20-10.95%207.84%20-32.06%200%20-39.099999999999994%20C-7.84%20-32.06%20-12.02%20-10.95%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(128%20218.3)%20rotate(-23.8)%22%20d%3D%22M0%20-3.13%20Q1.01%20-19.55%200%20-35.19%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(128%20218.3)%20rotate(0)%22%20d%3D%22M0%200%20C12.02%20-10.95%207.84%20-32.06%200%20-39.099999999999994%20C-7.84%20-32.06%20-12.02%20-10.95%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(128%20218.3)%20rotate(0)%22%20d%3D%22M0%20-3.13%20Q1.01%20-19.55%200%20-35.19%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20transform%3D%22translate(128%20218.3)%20rotate(23.8)%22%20d%3D%22M0%200%20C12.02%20-10.95%207.84%20-32.06%200%20-39.099999999999994%20C-7.84%20-32.06%20-12.02%20-10.95%200%200Z%22%2F%3E%3Cpath%20transform%3D%22translate(128%20218.3)%20rotate(23.8)%22%20d%3D%22M0%20-3.13%20Q1.01%20-19.55%200%20-35.19%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(48%20240)%20rotate(-12)%22%20fill%3D%22rgba(214%2C140%2C156%2C0.22)%22%20stroke%3D%22rgb(156%2C66%2C87)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.6%22%3E%3Cpath%20d%3D%22M0%200%20C8.4%20-9.6%206%20-24%200%20-31.2%20C-6%20-24%20-8.4%20-9.6%200%200Z%22%2F%3E%3Cpath%20d%3D%22M0%20-2.4%20Q1.8%20-15.6%200%20-28.8%22%20fill%3D%22none%22%20opacity%3D%220.5%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(224%20258)%20rotate(14)%22%20fill%3D%22rgba(214%2C140%2C156%2C0.22)%22%20stroke%3D%22rgb(156%2C66%2C87)%22%20stroke-width%3D%220.8%22%20stroke-opacity%3D%220.6%22%3E%3Cpath%20d%3D%22M0%200%20C7%20-8%205%20-20%200%20-26%20C-5%20-20%20-7%20-8%200%200Z%22%2F%3E%3Cpath%20d%3D%22M0%20-2%20Q1.5%20-13%200%20-24%22%20fill%3D%22none%22%20opacity%3D%220.5%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22rgb(84%2C110%2C62)%22%20stroke-opacity%3D%220.28%22%20stroke-width%3D%220.8%22%3E%3Cpath%20d%3D%22M0%20296%20Q30%20292%2060%20296%20T120%20296%22%2F%3E%3Cpath%20d%3D%22M150%20300%20Q180%20296%20210%20300%20T270%20300%22%2F%3E%3Cpath%20d%3D%22M20%20306%20Q50%20302%2080%20306%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    --pw-chhatri: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-4%2010%20230%20244%22%3E%3Cg%20stroke%3D%22rgb(110%2C118%2C96)%22%20stroke-width%3D%220.9%22%20stroke-opacity%3D%220.55%22%20fill%3D%22rgba(214%2C200%2C160%2C0.18)%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%2210%22%20y%3D%22236%22%20width%3D%22180%22%20height%3D%2214%22%2F%3E%3Crect%20x%3D%2218%22%20y%3D%22226%22%20width%3D%22164%22%20height%3D%2210%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%22140%22%20width%3D%228%22%20height%3D%2286%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%22136%22%20width%3D%2214%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%2225%22%20y%3D%22221%22%20width%3D%2214%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%2264%22%20y%3D%22140%22%20width%3D%228%22%20height%3D%2286%22%2F%3E%3Crect%20x%3D%2261%22%20y%3D%22136%22%20width%3D%2214%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%2261%22%20y%3D%22221%22%20width%3D%2214%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%22128%22%20y%3D%22140%22%20width%3D%228%22%20height%3D%2286%22%2F%3E%3Crect%20x%3D%22125%22%20y%3D%22136%22%20width%3D%2214%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%22125%22%20y%3D%22221%22%20width%3D%2214%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%22164%22%20y%3D%22140%22%20width%3D%228%22%20height%3D%2286%22%2F%3E%3Crect%20x%3D%22161%22%20y%3D%22136%22%20width%3D%2214%22%20height%3D%225%22%2F%3E%3Crect%20x%3D%22161%22%20y%3D%22221%22%20width%3D%2214%22%20height%3D%225%22%2F%3E%3Cpath%20d%3D%22M36%20200%20A15.82%2015.82%200%200%201%2041.6%20171.79%20A10.07%2010.07%200%200%201%2047.2%20154.35%20A3.08%203.08%200%200%201%2052.8%20154.35%20A10.07%2010.07%200%200%201%2058.4%20171.79%20A15.82%2015.82%200%200%201%2064%20200%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M48%20144%20L50%20138%20L52%20144%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M72%20200%20A16.7%2016.7%200%200%201%2083.2%20171.79%20A11.4%2011.4%200%200%201%2094.4%20154.35%20A6.16%206.16%200%200%201%20105.6%20154.35%20A11.4%2011.4%200%200%201%20116.8%20171.79%20A16.7%2016.7%200%200%201%20128%20200%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M98%20144%20L100%20138%20L102%20144%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M136%20200%20A15.82%2015.82%200%200%201%20141.6%20171.79%20A10.07%2010.07%200%200%201%20147.2%20154.35%20A3.08%203.08%200%200%201%20152.8%20154.35%20A10.07%2010.07%200%200%201%20158.4%20171.79%20A15.82%2015.82%200%200%201%20164%20200%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M148%20144%20L150%20138%20L152%20144%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M0%20136%20L200%20136%20L184%20118%20L16%20118Z%22%2F%3E%3Cpath%20d%3D%22M8%20128%20L192%20128%22%20fill%3D%22none%22%20opacity%3D%220.5%22%2F%3E%3Crect%20x%3D%2244%22%20y%3D%22104%22%20width%3D%22112%22%20height%3D%2214%22%2F%3E%3Cpath%20d%3D%22M50%20104%20Q56%2096%2062%20104%22%20fill%3D%22none%22%20opacity%3D%220.6%22%2F%3E%3Cpath%20d%3D%22M62%20104%20Q68%2096%2074%20104%22%20fill%3D%22none%22%20opacity%3D%220.6%22%2F%3E%3Cpath%20d%3D%22M74%20104%20Q80%2096%2086%20104%22%20fill%3D%22none%22%20opacity%3D%220.6%22%2F%3E%3Cpath%20d%3D%22M86%20104%20Q92%2096%2098%20104%22%20fill%3D%22none%22%20opacity%3D%220.6%22%2F%3E%3Cpath%20d%3D%22M98%20104%20Q104%2096%20110%20104%22%20fill%3D%22none%22%20opacity%3D%220.6%22%2F%3E%3Cpath%20d%3D%22M110%20104%20Q116%2096%20122%20104%22%20fill%3D%22none%22%20opacity%3D%220.6%22%2F%3E%3Cpath%20d%3D%22M122%20104%20Q128%2096%20134%20104%22%20fill%3D%22none%22%20opacity%3D%220.6%22%2F%3E%3Cpath%20d%3D%22M134%20104%20Q140%2096%20146%20104%22%20fill%3D%22none%22%20opacity%3D%220.6%22%2F%3E%3Cpath%20d%3D%22M146%20104%20Q152%2096%20158%20104%22%20fill%3D%22none%22%20opacity%3D%220.6%22%2F%3E%3Cpath%20d%3D%22M48%20104%20C48%2050%20152%2050%20152%20104Z%22%2F%3E%3Cpath%20d%3D%22M68.8%20104%20Q82%2066%20100%2058%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20d%3D%22M84.4%20104%20Q91%2066%20100%2058%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20d%3D%22M100%20104%20Q100%2066%20100%2058%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20d%3D%22M115.6%20104%20Q109%2066%20100%2058%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20d%3D%22M131.2%20104%20Q118%2066%20100%2058%22%20fill%3D%22none%22%20opacity%3D%220.45%22%2F%3E%3Cpath%20d%3D%22M86%2060%20Q100%2046%20114%2060Z%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2244%22%20r%3D%226%22%2F%3E%3Cpath%20d%3D%22M100%2038%20L100%2020%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%22100%22%20cy%3D%2228%22%20r%3D%222.4%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(176%2098)%20scale(0.8%200.8)%22%20stroke%3D%22rgb(62%2C96%2C44)%22%20stroke-width%3D%221.13%22%20stroke-opacity%3D%220.7%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M10%2020%20C18%2034%2026%2050%2038%2066%20C30%2052%2020%2036%2014%2022Z%22%20fill%3D%22rgba(120%2C170%2C90%2C0.3)%22%2F%3E%3Cpath%20d%3D%22M12%2021%20C20%2038%2030%2054%2044%2070%22%20fill%3D%22none%22%20opacity%3D%220.6%22%2F%3E%3Cpath%20d%3D%22M-4%20-6%20C-10%204%20-6%2018%208%2024%20C16%2020%2018%208%2012%20-2%20C8%20-8%200%20-10%20-4%20-6Z%22%20fill%3D%22rgba(120%2C170%2C90%2C0.3)%22%2F%3E%3Cpath%20d%3D%22M2%200%20C10%202%2016%2010%2014%2020%20C10%2014%204%208%202%200Z%22%20fill%3D%22rgba(120%2C170%2C90%2C0.3)%22%20opacity%3D%220.9%22%2F%3E%3Cpath%20d%3D%22M4%204%20C9%207%2012%2011%2013%2016%20M5%208%20C9%2010%2011%2013%2012%2017%22%20fill%3D%22none%22%20opacity%3D%220.5%22%2F%3E%3Ccircle%20cx%3D%22-4%22%20cy%3D%22-10%22%20r%3D%226.5%22%20fill%3D%22rgba(120%2C170%2C90%2C0.3)%22%2F%3E%3Cpath%20d%3D%22M-9%20-6%20C-6%20-2%200%20-2%203%20-6%22%20fill%3D%22none%22%20stroke%3D%22rgb(196%2C110%2C130)%22%20stroke-opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M-10%20-12%20C-15%20-12%20-16%20-7%20-13%20-5%20C-12%20-7%20-11%20-8%20-9.5%20-8Z%22%20fill%3D%22rgba(192%2C80%2C74%2C0.8)%22%20stroke%3D%22rgb(150%2C60%2C52)%22%2F%3E%3Ccircle%20cx%3D%22-5.5%22%20cy%3D%22-11.5%22%20r%3D%220.9%22%20fill%3D%22rgb(40%2C40%2C30)%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M2%2023%20L0%2027%20M6%2024%20L6%2028%22%20fill%3D%22none%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    /* /MOTIFS */
+  }
+}
+
+@layer components {
+  [data-theme="pichwai"] .paper {
+    background-image: var(--pw-corner-tl), var(--pw-corner-tr), var(--pw-corner-br), var(--pw-corner-bl);
+    background-position:
+      11px 11px,
+      calc(100% - 11px) 11px,
+      calc(100% - 11px) calc(100% - 11px),
+      11px calc(100% - 11px);
+    background-size: 20px 20px;
+    background-repeat: no-repeat;
+    /* A hairline frame just inside the edge. An outline, so it never moves
+       anything inside the card. */
+    outline: 1px solid rgba(127, 148, 102, 0.42);
+    outline-offset: -8px;
+  }
+
+  /* A story slide: the arch over the top, with room made for it. */
+  [data-theme="pichwai"] [role="dialog"].paper {
+    background-image:
+      var(--pw-crest),
+      var(--pw-corner-tl), var(--pw-corner-tr), var(--pw-corner-br), var(--pw-corner-bl);
+    background-position:
+      center 12px,
+      11px 11px,
+      calc(100% - 11px) 11px,
+      calc(100% - 11px) calc(100% - 11px),
+      11px calc(100% - 11px);
+    background-size: min(250px, 72%) auto, 20px 20px, 20px 20px, 20px 20px, 20px 20px;
+  }
+
+  /* The ground: a lotus pond in the lower left, a chhatri in the lower
+     right, held to the screen while the page scrolls under them. */
+  [data-theme="pichwai"] .desk:not(.landing)::before,
+  [data-theme="pichwai"] .control-room-wash::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.42;
+    background-image: var(--pw-pond), var(--pw-chhatri);
+    background-position: left -24px bottom -12px, right 3% bottom 0;
+    background-size: min(440px, 62vw) auto, min(220px, 30vw) auto;
+    background-repeat: no-repeat;
+  }
+}
+
+@layer utilities {
+  [data-theme="pichwai"] [role="dialog"].paper {
+    padding-top: 6.25rem;
+  }
+}

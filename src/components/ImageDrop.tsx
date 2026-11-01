@@ -61,7 +61,7 @@ export default function ImageDrop({
             : "border-[var(--th-label)]/60 bg-[var(--th-field)]/25"
         }`}
       >
-        <div className="h-16 w-16 shrink-0 border border-[var(--th-label)]/50 bg-[#2f2a22]">
+        <div className="h-16 w-16 shrink-0 border border-[var(--th-label)]/50 bg-[var(--th-ink-soft)]">
           {value ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={value} alt="" className="h-full w-full object-cover" />

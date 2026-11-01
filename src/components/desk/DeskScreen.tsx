@@ -23,6 +23,7 @@ import type {
   Place,
   Player,
 } from "@/lib/types";
+import { useScreenLoading } from "@/lib/screenReady";
 
 /**
  * The desk, or one place on the map.
@@ -418,6 +419,8 @@ export default function DeskScreen({ placeId }: { placeId: string | null }) {
     (place ? place.has_requests : !(mapOn && places.some((p) => p.has_requests)));
 
   const busy = sessionLoading || (loading && !!session);
+  // Modern India's train waits for this before it shows the desk.
+  useScreenLoading(busy);
 
   /**
    * Everything above this line is the desk's data: what has been released,

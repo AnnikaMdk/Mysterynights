@@ -107,7 +107,7 @@ function LoginForm() {
       ) : (
         <div
           aria-hidden
-          className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,#241b14_0%,#0d0b09_55%,#040303_100%)]"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,var(--th-entry-wash-a)_0%,var(--th-room)_55%,var(--th-entry-wash-c)_100%)]"
         />
       )}
       <div aria-hidden className="vignette pointer-events-none absolute inset-0" />
@@ -175,7 +175,7 @@ function LoginForm() {
             </p>
           )}
           {notice && (
-            <p className="mt-4 font-mono text-[13px] leading-relaxed text-[#4a6b2f]">
+            <p className="mt-4 font-mono text-[13px] leading-relaxed text-[var(--th-ink-ok)]">
               {notice}
             </p>
           )}

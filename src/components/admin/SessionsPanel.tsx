@@ -1758,7 +1758,7 @@ export default function SessionsPanel() {
                                           grantAttempts(m, l.id, l.title)
                                         }
                                         title="Give this player more attempts"
-                                        className="typewriter text-[9px] text-[var(--th-brass-lit)] underline hover:text-[#ffe9bd]"
+                                        className="typewriter text-[9px] text-[var(--th-brass-lit)] underline hover:text-[var(--th-lit-cream)]"
                                       >
                                         +3
                                       </button>
@@ -1829,7 +1829,7 @@ export default function SessionsPanel() {
                               [session.id]: e.target.value,
                             }))
                           }
-                          className="typewriter mt-2 w-full max-w-xs border border-[var(--th-panel)] bg-[#0d0b09] px-2 py-1.5 text-[11px] text-[var(--th-brass-lit)] focus:outline-none"
+                          className="typewriter mt-2 w-full max-w-xs border border-[var(--th-panel)] bg-[var(--th-room)] px-2 py-1.5 text-[11px] text-[var(--th-brass-lit)] focus:outline-none"
                         >
                           <option value="">Pick a player…</option>
                           {members.map((m) => (
@@ -2245,7 +2245,7 @@ function ReleasePersonalGrid({
             <li key={item.id}>
               <label
                 className={`flex items-center justify-between gap-3 border px-3 py-2 ${
-                  group ? "border-[#2a2218] opacity-45" : "border-[var(--th-panel-dark)]"
+                  group ? "border-[var(--th-rule-dark)] opacity-45" : "border-[var(--th-panel-dark)]"
                 }`}
               >
                 <span className="typewriter min-w-0 flex-1 text-[12px] leading-tight tracking-[0.06em] text-[var(--th-brass-lit)]">
@@ -2271,7 +2271,7 @@ function ReleasePersonalGrid({
                   <span
                     className={`block h-5 w-5 rounded-full transition-transform ${
                       solo
-                        ? "translate-x-[1.9rem] bg-[#ffe9bd]"
+                        ? "translate-x-[1.9rem] bg-[var(--th-lit-cream)]"
                         : "translate-x-1 bg-[var(--th-mute)]"
                     }`}
                   />

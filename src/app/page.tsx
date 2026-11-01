@@ -5,11 +5,20 @@ import { useRouter, useSearchParams } from "next/navigation";
 import SettingsMenu from "@/components/SettingsMenu";
 import ClassicNoirLanding from "@/components/ClassicNoirLanding";
 import CyberCiaLanding from "@/components/CyberCiaLanding";
+import IndianLanding from "@/components/IndianLanding";
 import { useSettings } from "@/lib/settings";
 import { useSession } from "@/components/SessionProvider";
 import { supabase } from "@/lib/supabase/client";
 import { useTheme } from "@/components/ThemeProvider";
-import { applyTheme, isTheme, type Theme } from "@/lib/theme";
+import { applyTheme, arrivalOf, isTheme, THEMES, type Theme } from "@/lib/theme";
+
+/** What the manager's preview switch says it is showing. */
+const PREVIEW_NAMES: Record<Theme, string> = {
+  noir: "1947 NOIR",
+  cyber_cia: "CIA TERMINAL",
+  pichwai: "OLD INDIA",
+  bazaar: "MODERN INDIA",
+};
 
 export default function StartScreen() {
   const router = useRouter();
@@ -40,7 +49,7 @@ export default function StartScreen() {
     preview ?? (isTheme(paramTheme) ? paramTheme : resolvedTheme);
 
   function togglePreview() {
-    const next: Theme = activeTheme === "noir" ? "cyber_cia" : "noir";
+    const next: Theme = THEMES[(THEMES.indexOf(activeTheme) + 1) % THEMES.length];
     setPreview(next);
     // The tokens have to move with it or the other entrance draws in this
     // one's colours — but persist:false, so the cookie is left alone and the
@@ -128,7 +137,7 @@ export default function StartScreen() {
           >
             <span className="opacity-60">PREVIEW</span>
             <span className="font-bold text-[var(--th-text)]">
-              {activeTheme === "cyber_cia" ? "CIA TERMINAL" : "1947 NOIR"}
+              {PREVIEW_NAMES[activeTheme]}
             </span>
             <span className="text-[12px] opacity-75">⇄</span>
           </button>
@@ -137,7 +146,18 @@ export default function StartScreen() {
 
       {/* The Landing View */}
       <div className="transition-opacity duration-500">
-        {activeTheme === "cyber_cia" ? (
+        {arrivalOf(activeTheme) !== "fog" ? (
+          <IndianLanding
+            theme={activeTheme}
+            onEnter={enterGame}
+            onQuit={quitGame}
+            user={user}
+            player={player}
+            session={session}
+            loading={loading}
+            settings={settings}
+          />
+        ) : activeTheme === "cyber_cia" ? (
           <CyberCiaLanding
             onEnter={enterGame}
             onQuit={quitGame}

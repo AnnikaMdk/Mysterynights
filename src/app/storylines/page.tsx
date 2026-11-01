@@ -8,6 +8,7 @@ import FogBackground from "@/components/FogBackground";
 import { useSettings } from "@/lib/settings";
 import { useSession } from "@/components/SessionProvider";
 import type { Storyline } from "@/lib/types";
+import { useScreenLoading } from "@/lib/screenReady";
 
 export default function StorylinesPage() {
   const router = useRouter();
@@ -25,6 +26,7 @@ export default function StorylinesPage() {
 
   const [storylines, setStorylines] = useState<Storyline[]>([]);
   const [loading, setLoading] = useState(true);
+  useScreenLoading(loading);
   const [chosen, setChosen] = useState<Storyline | null>(null);
   const [justJoined, setJustJoined] = useState(false);
   const [code, setCode] = useState("");

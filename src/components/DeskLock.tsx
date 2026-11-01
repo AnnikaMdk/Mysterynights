@@ -42,10 +42,10 @@ export default function DeskLock({
 
       <div className="relative transition-transform duration-300 ease-out group-hover:-translate-y-2 group-focus-visible:-translate-y-2">
         <div
-          className="relative h-[9.75rem] rounded-md border-2 border-[#6d5122] shadow-[0_10px_30px_rgba(0,0,0,.7)] transition-shadow duration-300 group-hover:shadow-[0_18px_44px_rgba(0,0,0,.8)]"
+          className="relative h-[9.75rem] rounded-md border-2 border-[var(--th-box-edge)] shadow-[0_10px_30px_rgba(0,0,0,.7)] transition-shadow duration-300 group-hover:shadow-[0_18px_44px_rgba(0,0,0,.8)]"
           style={{
             background:
-              "linear-gradient(160deg, #3b2f16 0%, #241c11 55%, #16110a 100%)",
+              "linear-gradient(160deg, var(--th-box) 0%, var(--th-box-deep) 55%, var(--th-box-deepest) 100%)",
           }}
         >
           {/* Hinges */}
@@ -57,7 +57,7 @@ export default function DeskLock({
             className={`absolute right-3 top-1/2 h-8 w-6 -translate-y-1/2 rounded-sm border-2 ${
               solved
                 ? "border-[var(--th-ok)] bg-[var(--th-ok)]/25"
-                : "border-[var(--th-accent)] bg-[#3b2f16]"
+                : "border-[var(--th-accent)] bg-[var(--th-box)]"
             }`}
           >
             <div

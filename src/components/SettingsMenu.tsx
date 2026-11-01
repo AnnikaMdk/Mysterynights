@@ -41,7 +41,7 @@ export default function SettingsMenu() {
         onClick={() => setOpen((o) => !o)}
         aria-label="Menu and settings"
         aria-expanded={open}
-        className="fixed top-4 right-4 z-[60] grid h-11 w-11 place-items-center rounded-full border border-[var(--th-brass)] bg-gradient-to-br from-[#4a3a1c] to-[#221909] text-[var(--th-brass-lit)] shadow-[0_2px_10px_rgba(0,0,0,.7)] transition hover:from-[#5d4823] hover:text-[#f0d59a] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--th-brass-lit)] sm:top-5 sm:right-5"
+        className="fixed top-4 right-4 z-[60] grid h-11 w-11 place-items-center rounded-full border border-[var(--th-brass)] bg-gradient-to-br from-[var(--th-kit)] to-[var(--th-kit-deep)] text-[var(--th-brass-lit)] shadow-[0_2px_10px_rgba(0,0,0,.7)] transition hover:from-[var(--th-kit-lit)] hover:text-[var(--th-kit-hi)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--th-brass-lit)] sm:top-5 sm:right-5"
       >
         <svg
           viewBox="0 0 24 24"

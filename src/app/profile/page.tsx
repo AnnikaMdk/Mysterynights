@@ -158,7 +158,7 @@ export default function ProfilePage() {
             {/* Paperclip */}
             <div
               aria-hidden
-              className="absolute -top-3 left-8 z-20 h-10 w-5 rounded-full border-[3px] border-[#9a9083] border-b-transparent shadow-[0_2px_4px_rgba(0,0,0,.6)]"
+              className="absolute -top-3 left-8 z-20 h-10 w-5 rounded-full border-[3px] border-[var(--th-rim)] border-b-transparent shadow-[0_2px_4px_rgba(0,0,0,.6)]"
             />
             <div
               aria-hidden
@@ -204,7 +204,7 @@ export default function ProfilePage() {
                           : "Add an ID photograph"
                       }
                       className={`group relative block w-full cursor-pointer border-[6px] shadow-[0_5px_14px_rgba(0,0,0,.5)] transition ${
-                        dragging ? "border-[var(--th-mark)]" : "border-[#efe6cf]"
+                        dragging ? "border-[var(--th-mark)]" : "border-[var(--th-page-light)]"
                       }`}
                     >
                       {player?.avatar_url ? (
@@ -215,7 +215,7 @@ export default function ProfilePage() {
                           className="h-36 w-full object-cover grayscale"
                         />
                       ) : (
-                        <div className="grid h-36 w-full place-items-center bg-[#2f2a22]">
+                        <div className="grid h-36 w-full place-items-center bg-[var(--th-ink-soft)]">
                           <span className="typewriter text-6xl text-[var(--th-label)]">
                             {(player?.name ?? "?").charAt(0).toUpperCase()}
                           </span>

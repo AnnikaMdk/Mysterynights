@@ -155,7 +155,7 @@ export default function FileBook({
                 {/* faint ghost of the ink bleeding through the back */}
                 <div
                   aria-hidden
-                  className="absolute inset-6 opacity-[0.06] [background-image:repeating-linear-gradient(0deg,#2c231a_0,#2c231a_1px,transparent_1px,transparent_9px)]"
+                  className="absolute inset-6 opacity-[0.06] [background-image:repeating-linear-gradient(0deg,var(--th-rule)_0,var(--th-rule)_1px,transparent_1px,transparent_9px)]"
                 />
               </div>
               <div
