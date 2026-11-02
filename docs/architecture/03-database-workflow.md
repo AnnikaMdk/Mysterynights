@@ -12,7 +12,7 @@ A throwaway Postgres 15 in Docker. It never touches Supabase.
 | Command | What it does | Time |
 |---|---|---|
 | `npm run db:reset` | Builds the test database from nothing: Supabase stubs, every migration, the Falling Star seed. | ~25 s |
-| `npm run db:golden` | Reset, play the scripted night, run the leak test, compare with the expected result. | ~100 s |
+| `npm run db:golden` | Reset, play the scripted night, run the leak test and the parity check, compare with the expected result. | ~110 s |
 | `npm run db:accept` | Makes the last run the new expected result. Only after a change **on purpose**. | instant |
 
 Docker Desktop must be running. Nothing else needs installing.
@@ -26,6 +26,7 @@ Docker Desktop must be running. Nothing else needs installing.
 | `scripts/db/seed-prep.sql` | Test-only. See §4, problem 2. |
 | `scripts/db/golden-run.mjs` | The scripted night. |
 | `scripts/db/leak-test.mjs` | Checks a player cannot read any answer. |
+| `scripts/db/parity.mjs` | Checks the item tables from schema-v65 say exactly what the old access tables say. |
 | `scripts/db/compare.mjs` | Says where this run differs from the expected one. |
 | `scripts/db/golden/expected.json` | The agreed result. Committed. |
 | `scripts/db/golden/latest.json` | The last run. Not committed. |
@@ -171,10 +172,11 @@ in `advance_session()`. Opening the next room moves the manager out, so
 only the last room each night is affected. Possible fixes: do not seat a
 manager when they open a room, or leave admins out of these counts.
 
-**5. Restarting a room leaves its bag full.**
+**5. Restarting a room leaves its bag full. Fixed in `schema-v65.sql`, not
+yet run in production.**
 Found 2 November 2026 by step 13. `restart_session()` clears every other
 thing a room has, but the bag came later (v62) and was never added to it.
 After a restart, the team still has what they carried, before any of it has
 been released to them again. The fix is one line in `restart_session()`:
-`delete from public.session_bag where session_id = p_session_id;`. Phase 2
-rewrites that function anyway, so it goes in there.
+`delete from public.session_bag where session_id = p_session_id;`, now in
+v65.

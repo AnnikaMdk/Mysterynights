@@ -454,7 +454,7 @@
       },
       "a_player_may_not_restart": "Only the game manager can restart a case.",
       "after": {
-        "session_bag": 1,
+        "session_bag": 0,
         "player_hotspot_attempts": 0,
         "session_ready": 0,
         "session_beats": 6,

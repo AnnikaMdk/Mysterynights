@@ -87,6 +87,20 @@ for (const [view, col] of views) {
 }
 // Nothing has released a device to Cara's room, so she sees none of them.
 checks.push({ what: "devices_public (none released)", sql: `select count(*) from public.devices_public`, only: CARA });
+// The item list (schema-v65) shows a player only what their room or they
+// were given: nothing from another room.
+checks.push({
+  what: "story_items not released to my room or me",
+  sql: `select count(*) from public.story_items i
+        where not exists (select 1 from public.session_item_access a
+                          where a.item_id = i.id and a.session_id = public.current_session_id())
+          and not exists (select 1 from public.player_item_access a
+                          where a.item_id = i.id and a.player_id = public.current_player_id())`,
+});
+checks.push({
+  what: "session_item_access of another room",
+  sql: `select count(*) from public.session_item_access where session_id <> public.current_session_id()`,
+});
 // Cara's room is not settled, so the verdict must not be readable to her.
 checks.push({ what: "session_verdict (unsettled room)", sql: `select count(*) from public.session_verdict`, only: CARA });
 // An interview asked for in an earlier arc shows as askable again, with the
