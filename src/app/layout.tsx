@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
-import { Special_Elite, Courier_Prime, Tiro_Devanagari_Hindi, Noto_Serif, Yatra_One, Mukta, Teko } from "next/font/google";
+import { Special_Elite, Courier_Prime, Tiro_Devanagari_Hindi, Noto_Serif, Yatra_One, Mukta, Teko, Rozha_One } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import SessionProvider from "@/components/SessionProvider";
 import FogTransition from "@/components/FogTransition";
@@ -66,6 +66,15 @@ const teko = Teko({
   preload: false,
 });
 
+// Old India's front-door title: a high-contrast display face drawn for
+// Devanagari and Latin alike.
+const rozha = Rozha_One({
+  variable: "--font-rozha",
+  weight: "400",
+  subsets: ["latin", "devanagari"],
+  preload: false,
+});
+
 export const metadata: Metadata = {
   title: "Mystery Nights",
   description: "An investigation. Bring your own conclusions.",
@@ -123,7 +132,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-theme={theme}
-      className={`${specialElite.variable} ${courierPrime.variable} ${tiro.variable} ${notoSerif.variable} ${yatra.variable} ${mukta.variable} ${teko.variable} h-full antialiased`}
+      className={`${specialElite.variable} ${courierPrime.variable} ${tiro.variable} ${notoSerif.variable} ${yatra.variable} ${mukta.variable} ${teko.variable} ${rozha.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-[var(--th-night)]">
         <SessionProvider>

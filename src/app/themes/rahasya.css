@@ -161,3 +161,32 @@
     opacity: 1;
   }
 }
+
+/* Old India's door: the temple walk at dusk. The name in Rozha One,
+   warm ivory lit by lamp gold. */
+@layer components {
+  .rn-temple .rn-hero-name {
+    font: 400 clamp(2.2rem, 8.6vw, 7.2rem)/1 var(--font-rozha), serif;
+    letter-spacing: 0.03em;
+    color: #fff1d6;
+    text-shadow: 0 0 12px rgba(255, 190, 110, 0.6), 0 0 40px rgba(220, 140, 60, 0.35);
+  }
+
+  .rn-temple .rn-hero-line {
+    font-family: var(--font-noto-serif), serif;
+    font-weight: 400;
+    color: #f4e2c4;
+  }
+
+  .rn-temple .rn-hero-letter {
+    padding-right: 0.02em;
+  }
+}
+
+@layer utilities {
+  /* The signed-in line, readable over the lit gate. */
+  .rn-temple .rn-hero-way .typewriter {
+    color: #f4e2c4;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+  }
+}

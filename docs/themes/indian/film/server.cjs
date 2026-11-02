@@ -5,9 +5,10 @@ http.createServer((req, res) => {
   if (req.method === "POST" && u.pathname === "/save") {
     const name = path.basename(u.searchParams.get("name") || "x.png");
     const chunks = []; req.on("data", (c) => chunks.push(c));
-    req.on("end", () => { fs.mkdirSync(path.join(__dirname, "out"), { recursive: true }); fs.writeFileSync(path.join(__dirname, "out", name), Buffer.concat(chunks)); res.end("saved " + name); });
+    req.on("end", () => { fs.writeFileSync(path.join(__dirname, "out", name), Buffer.concat(chunks)); res.end("saved " + name); });
     return;
   }
+  if (u.pathname.startsWith("/p/")) { const f = "E:/Mysterynights/assets-src/pichwai/" + path.basename(decodeURIComponent(u.pathname)); res.setHeader("content-type", "model/gltf-binary"); fs.createReadStream(f).pipe(res); return; }
   if (u.pathname.startsWith("/a/")) { const f = "E:/Mysterynights/assets-src/bazaar/" + path.basename(decodeURIComponent(u.pathname)); res.setHeader("content-type", "model/gltf-binary"); fs.createReadStream(f).pipe(res); return; }
   if (u.pathname === "/station.glb") { res.setHeader("content-type", "model/gltf-binary"); fs.createReadStream("E:/Mysterynights/assets-src/bazaar/indian_railway_station.glb").pipe(res); return; }
   if (u.pathname === "/model.glb") { res.setHeader("content-type", "model/gltf-binary"); fs.createReadStream(GLB).pipe(res); return; }

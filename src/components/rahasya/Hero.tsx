@@ -7,15 +7,18 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * The opening, played by the scroll. Standing by the line at night in the
- * rain: a signal glows red, clears to green; a headlamp far down the line;
- * the WAM-4 comes on and the coaches rush past, close; the signal drops
- * back to red. Then you walk along the line, past the signal, and up onto
- * the platform, and stand at its edge looking down the line, waiting for
- * the next train. The front door comes up there: the same words and
- * buttons as every other theme's.
+ * A theme's opening, played by the scroll, ending on the front door: the
+ * same words and buttons as every other theme's.
  *
- * The shot is a run of frames rendered from 3D models (credited in
+ * Modern India (RAHASYA_NAGAR): standing by the line at night in the rain,
+ * a signal goes red then green, a WAM-4 and its coaches rush past, and you
+ * walk onto the platform to wait for the next train.
+ *
+ * Old India (TEMPLE_WALK): at dusk under a banyan, through a stone
+ * gateway, past a lotus pond with floating diyas and a peacock, to stand
+ * before a temple's bell gate. Leaves drift down the whole way.
+ *
+ * Each shot is a run of frames rendered from 3D models (credited in
  * docs/themes/indian/README.md), drawn to a canvas that sticks to the
  * screen while the tall section scrolls under it. Frames load a few at a
  * time, the first and then a spread across the shot, so scrolling works
@@ -24,21 +27,21 @@ gsap.registerPlugin(ScrollTrigger);
  * Reduced motion: the last frame, still, with the name and the buttons.
  */
 
-const DIR = "/themes/bazaar/rahasya/opening/";
-const FRAMES = 208;
-// The train has gone by this far through the scroll.
-const CLEAR = 0.62;
-// And here you are waiting on the platform: the front door comes up.
-const ARRIVE = 0.93;
+/** A filmed shot: where its frames are, how many, and how far through the
+ * scroll the front door comes up. */
+export type Film = { dir: string; prefix: string; frames: number; arrive: number };
 
-const src = (i: number) => `${DIR}f${String(i).padStart(3, "0")}.webp`;
+export const RAHASYA_NAGAR: Film = { dir: "/themes/bazaar/rahasya/opening/", prefix: "f", frames: 208, arrive: 0.93 };
+export const TEMPLE_WALK: Film = { dir: "/themes/pichwai/opening/", prefix: "pw", frames: 210, arrive: 0.92 };
 
 export default function Hero({
+  film,
   enter,
   signedIn,
   onEnter,
   onQuit,
 }: {
+  film: Film;
   enter: string;
   signedIn: string;
   onEnter: () => void;
@@ -57,16 +60,16 @@ export default function Hero({
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    const imgs: (HTMLImageElement | null)[] = new Array(FRAMES).fill(null);
-    let want = reduce ? FRAMES - 1 : 0;
+    const imgs: (HTMLImageElement | null)[] = new Array(film.frames).fill(null);
+    let want = reduce ? film.frames - 1 : 0;
     let shown = -1;
     let alive = true;
 
     // The nearest frame that has arrived, drawn to cover the screen.
     const nearest = () => {
-      for (let k = 0; k < FRAMES; k++) {
+      for (let k = 0; k < film.frames; k++) {
         if (want - k >= 0 && imgs[want - k]) return want - k;
-        if (want + k < FRAMES && imgs[want + k]) return want + k;
+        if (want + k < film.frames && imgs[want + k]) return want + k;
       }
       return -1;
     };
@@ -94,7 +97,7 @@ export default function Hero({
     // Load order: the frame needed now, then every 16th, every 4th, the rest.
     const order: number[] = [want];
     for (const step of [16, 4, 1])
-      for (let i = 0; i < FRAMES; i += step)
+      for (let i = 0; i < film.frames; i += step)
         if (!order.includes(i)) order.push(i);
     let next = 0;
     const pull = () => {
@@ -110,7 +113,7 @@ export default function Hero({
         pull();
       };
       im.onerror = pull;
-      im.src = src(i);
+      im.src = `${film.dir}${film.prefix}${String(i).padStart(3, "0")}.webp`;
     };
     for (let k = 0; k < 4; k++) pull();
 
@@ -119,7 +122,7 @@ export default function Hero({
 
     const ctx = gsap.context(() => {
       if (reduce) {
-        el.classList.add("rn-clear", "rn-arrived");
+        el.classList.add("rn-arrived");
         return;
       }
       ScrollTrigger.create({
@@ -129,11 +132,10 @@ export default function Hero({
         scrub: 0.7,
         onUpdate: (self) => {
           const p = self.progress;
-          want = Math.min(FRAMES - 1, Math.round(p * (FRAMES - 1)));
+          want = Math.min(film.frames - 1, Math.round(p * (film.frames - 1)));
           draw();
           el.classList.toggle("rn-moving", p > 0.01);
-          el.classList.toggle("rn-clear", p >= CLEAR);
-          el.classList.toggle("rn-arrived", p >= ARRIVE);
+          el.classList.toggle("rn-arrived", p >= film.arrive);
         },
       });
     }, el);
@@ -143,7 +145,7 @@ export default function Hero({
       ctx.revert();
       window.removeEventListener("resize", size);
     };
-  }, []);
+  }, [film]);
 
   return (
     <section ref={root} className="rn-hero">

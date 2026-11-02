@@ -20,7 +20,7 @@ Between screens, a deep band of leaves blows across from the left and covers the
 - The breeze gusts. Each leaf speeds up and slows down, sways, turns, and flips over.
 - At its thickest, the band covers about 88% of the screen, on a phone, a laptop and a large monitor.
 
-On the landing page a few leaves drift slowly instead. This follows the field kit's fog switch.
+The front door is a filmed walk to a temple at dusk, played by the scroll. You start under a banyan and pass through a stone gateway. You walk straight up a cobbled path, past a peacock and a lotus pond with floating diyas. You stop before the temple's bell gate, where the front door comes up. Peepal leaves drift down the whole way. It is 210 frames, in `public/themes/pichwai/opening/`.
 
 ### The drawings
 
@@ -84,6 +84,20 @@ Rahasya Nagar's landing is filmed from these models. The models themselves are k
 5. "Rain drops circles" by VRA, CC-BY-4.0. Its ripple map is used on the wet ground.
 
 Also in `assets-src/bazaar/` but not used yet: "Indian railway station" by PRISMA MOVIES (CC-BY-4.0), "Indian Railway Station Stand Alone Shop" by Tonmoy Dey (CC-BY-4.0), and "Indian Railways Station Name Board" by imran.creates (Sketchfab Standard).
+
+Old India's opening is filmed from these, kept in `assets-src/pichwai/`:
+
+1. "Hindu temple" by Amagi_Arts, CC-BY-4.0.
+2. "Temple arch-3DView" by Er.B.Nijithkumar, CC-BY-4.0. Painted sandstone.
+3. "Pond with waterfalls" by reramil, CC-BY-4.0.
+4. "Chinese Banyan (Ficus Microcarpa)" by Valery.Li, CC-BY-4.0.
+5. "LOTUS" by Amagi_Arts, CC-BY-4.0.
+6. "Diya in Blender" by meenuchan, CC-BY-4.0.
+7. "Indian Peacock – Fanned Tail Bird" by Pigcraft, CC-BY-4.0.
+8. "Stone Path Kotor" by wimwouters, CC-BY-4.0. Laid level and trimmed to a 4 m path.
+9. "Qwantani Dusk 2 (Pure Sky)" from Poly Haven, CC0. No credit needed.
+
+Also there but not used: "Low Poly Tree Scene Free" by Nicholas-3D, "River Tree Scene" by Jagobo and "River Environnement" by Johndoh, all CC-BY-4.0.
 
 CC-BY needs this credit to be visible to players somewhere, for example on a credits screen.
 
