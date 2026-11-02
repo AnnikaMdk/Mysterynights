@@ -501,6 +501,15 @@ const final = {
     select status, accusation_stage, interview_round, interview_picks_allowed,
            beats_released, beats_released_used
     from sessions where id = ${q(SESSION)}`),
+  // How many rows each screen's table shows a player. The leak test catches
+  // a rule that shows too much; this catches one that shows too little.
+  what_players_can_read: Object.fromEntries([["Alice", ALICE], ["Dan", DAN]].map(([name, uid]) => [
+    name,
+    Object.fromEntries([
+      "folders", "folder_pages", "evidence", "floor_plans", "interview_questions",
+      "interview_replies", "locks_public", "devices_public", "floor_plan_hotspots_public",
+    ].map((t) => [t, one(uid, `select count(*)::int as n from public.${t}`).n])),
+  ])),
 };
 
 const out = join(HERE, "golden", "latest.json");

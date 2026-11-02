@@ -655,6 +655,30 @@
       "accusation_stage": "settled",
       "beats_released_used": 5,
       "interview_picks_allowed": 2
+    },
+    "what_players_can_read": {
+      "Alice": {
+        "folders": 8,
+        "folder_pages": 12,
+        "evidence": 6,
+        "floor_plans": 0,
+        "interview_questions": 0,
+        "interview_replies": 0,
+        "locks_public": 6,
+        "devices_public": 2,
+        "floor_plan_hotspots_public": 0
+      },
+      "Dan": {
+        "folders": 1,
+        "folder_pages": 4,
+        "evidence": 0,
+        "floor_plans": 0,
+        "interview_questions": 0,
+        "interview_replies": 0,
+        "locks_public": 1,
+        "devices_public": 0,
+        "floor_plan_hotspots_public": 0
+      }
     }
   }
 }
