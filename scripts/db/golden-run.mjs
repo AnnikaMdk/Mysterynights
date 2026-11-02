@@ -18,6 +18,8 @@ import { HERE, psql } from "./lib.mjs";
 const MANAGER = "00000000-0000-4000-8000-0000000000aa";
 const ALICE = "00000000-0000-4000-8000-0000000000a1";
 const BEN = "00000000-0000-4000-8000-0000000000b2";
+// Plays the third room, the one that is restarted.
+const DAN = "00000000-0000-4000-8000-0000000000d4";
 
 // --- Falling Star's fixed ids, from case-02-seed.sql -------------------------
 
@@ -32,6 +34,12 @@ const LOCK = {
 const PHONE = id("0008", 1);
 const LAPTOP = id("0008", 2);
 const FOLDER = { reed: id("0002", 5), carter: id("0002", 6), cole: id("0002", 7) };
+const PLACE = { agency: id("0010", 1), house: id("0010", 2), cabin: id("0010", 3) };
+
+// Falling Star has no scenes, so the run brings one of its own. The manager
+// adds it the way the Control Room would. Test database only.
+const SCENE = "00f00000-0000-4000-8000-000000000001";
+const SPOT = { wrong: "00f00000-0000-4000-8000-000000000002", right: "00f00000-0000-4000-8000-000000000003" };
 const REQUEST = {
   coleFile: id("000a", 13),
   coleSuspended: id("000a", 1),
@@ -80,8 +88,8 @@ function refused(uid, query) {
 
 let SESSION = null;
 
-function state() {
-  const s = q(SESSION);
+function state(session = SESSION) {
+  const s = q(session);
   return {
     slides: rows(null, `
       select b.sort_order as n, b.title
@@ -124,14 +132,14 @@ function arrived() {
  * Both players read every slide as soon as it lands, and their browsers poll
  * — the fastest a room can go. Stops when nothing more will land on its own.
  */
-function readEverything() {
+function readEverything(uid = ALICE, session = SESSION) {
   for (let guard = 0; guard < 50; guard++) {
-    const fired = one(ALICE, `select public.advance_session(${q(SESSION)}, false) as n`).n;
+    const fired = one(uid, `select public.advance_session(${q(session)}, false) as n`).n;
     const last = one(null, `
       select b.id from session_beats sb join storyline_beats b on b.id = sb.beat_id
-      where sb.session_id = ${q(SESSION)} order by b.sort_order desc, b.created_at desc limit 1`);
+      where sb.session_id = ${q(session)} order by b.sort_order desc, b.created_at desc limit 1`);
     const next = last
-      ? one(ALICE, `select public.next_slide(${q(SESSION)}, ${q(last.id)}) as n`).n
+      ? one(uid, `select public.next_slide(${q(session)}, ${q(last.id)}) as n`).n
       : 0;
     if (!fired && !next) return;
   }
@@ -175,15 +183,17 @@ function ask(text) {
 // A second run without a reset must give the same file, so first clear away
 // whatever the last run left behind.
 psql(`
-  delete from public.sessions where name in ('Golden room', 'Next room');
-  delete from auth.users where id in (${q(MANAGER)}, ${q(ALICE)}, ${q(BEN)});
+  delete from public.sessions where name in ('Golden room', 'Next room', 'Restart room');
+  delete from auth.users where id in (${q(MANAGER)}, ${q(ALICE)}, ${q(BEN)}, ${q(DAN)});
+  delete from public.floor_plans where id = ${q(SCENE)};
 `);
 
 psql(`
   insert into auth.users (id, email, raw_user_meta_data) values
     (${q(MANAGER)}, 'manager@test.local', '{"full_name":"Manager"}'),
     (${q(ALICE)},   'alice@test.local',   '{"full_name":"Alice"}'),
-    (${q(BEN)},     'ben@test.local',     '{"full_name":"Ben"}');
+    (${q(BEN)},     'ben@test.local',     '{"full_name":"Ben"}'),
+    (${q(DAN)},     'dan@test.local',     '{"full_name":"Dan"}');
   insert into public.admins (user_id, note) values (${q(MANAGER)}, 'golden run');
 `);
 
@@ -365,6 +375,102 @@ step("11. The standings", () => ({
     select room, locks_opened, scenes_found, named_right, adjustment, score, is_mine
     from public.leaderboard()`),
 }));
+
+// 12 and 13 play a third room, so the golden room stays as the night left it
+// for the leak test. They cover what phase 2 moves: places, the bag, a
+// scene, and restarting a room.
+let RESTART = null;
+
+step("12. A third room: the map, the bag and a scene", () => {
+  // The manager sets the case up, as on the MAP and SWITCHES tabs.
+  exec(MANAGER, `
+    update public.storylines set features = features || '{"bag": true}'
+     where id = ${q(STORY)};
+    update public.folders set carryable = true
+     where storyline_id = ${q(STORY)} and title = 'Three days of the President';
+    update public.locks set place_id = ${q(PLACE.house)} where id = ${q(LOCK.door)};
+    insert into public.floor_plans (id, storyline_id, title, place_id)
+      values (${q(SCENE)}, ${q(STORY)}, 'Test scene (golden run only)', ${q(PLACE.house)});
+    insert into public.floor_plan_hotspots (id, floor_plan_id, label, is_correct, response_text, sort_order)
+      values (${q(SPOT.wrong)}, ${q(SCENE)}, 'The sofa', false, 'Nothing under the cushions.', 0),
+             (${q(SPOT.right)}, ${q(SCENE)}, 'The desk', true, 'A key, taped under the drawer.', 1)`);
+
+  const room = one(MANAGER, `select * from public.start_session(${q(STORY)}, 'Restart room', true)`);
+  RESTART = room.id;
+  one(DAN, `select (public.join_session(${q(room.join_code)})).id`);
+  one(MANAGER, `select (public.set_case_status(${q(RESTART)}, 'open')).status`);
+  // The manager has moved on to this room, so they are seated here and must
+  // press READY too. See 03-database-workflow.md, problem 4.
+  one(DAN, `select public.mark_ready(${q(RESTART)}, true)`);
+  one(MANAGER, `select public.mark_ready(${q(RESTART)}, true)`);
+  readEverything(DAN, RESTART);
+  const trace = tryLock(DAN, LOCK.trace, "203.0.113.47");
+  readEverything(DAN, RESTART);
+
+  // The scene is released by hand, from CASES IN PLAY.
+  exec(MANAGER, `insert into public.session_floor_plan_access (session_id, floor_plan_id)
+                 values (${q(RESTART)}, ${q(SCENE)})`);
+
+  // The map, as Dan's screen reads it.
+  const map = rows(DAN, `
+    select p.title, p.has_interviews, p.has_requests,
+      (select coalesce(jsonb_agg(l.title order by l.title), '[]') from public.locks_public l where l.place_id = p.id) as locks,
+      (select coalesce(jsonb_agg(f.title order by f.title), '[]') from public.floor_plans f where f.place_id = p.id) as scenes,
+      (select coalesce(jsonb_agg(f.title order by f.title), '[]') from public.folders f where f.place_id = p.id) as files
+    from public.places p where p.storyline_id = ${q(STORY)} order by p.sort_order`);
+
+  const folder = one(null, `select id from folders where storyline_id = ${q(STORY)}
+                            and title = 'Three days of the President'`).id;
+  const putFolder = refused(DAN, `select public.bag_put('folder', ${q(folder)})::text as done`);
+  const putDoor = refused(DAN, `select public.bag_put('lock', ${q(LOCK.door)})::text as done`);
+
+  const search = (spot) => one(DAN, `select is_correct, response_text from public.search_hotspot(${q(spot)})`);
+  return {
+    trace,
+    room_has: state(RESTART),
+    map,
+    // The scene screen reads the view. Which spot is right stays hidden.
+    spots_dan_sees: one(DAN, `select count(*)::int as n from public.floor_plan_hotspots_public`).n,
+    answers_dan_can_read: one(DAN, `select count(*)::int as n from public.floor_plan_hotspots`).n,
+    bag_put_carryable_file: putFolder ?? "ok",
+    bag_put_door_lock: putDoor ?? "ok",
+    bag: rows(DAN, `select b.item_kind, f.title from public.session_bag b
+                    left join public.folders f on f.id = b.item_id
+                    order by 1, 2`),
+    scene_wrong: search(SPOT.wrong),
+    scene_right: search(SPOT.right),
+    dan_lock_tries: rows(null, `
+      select l.title, g.attempts_used as tries, g.solved
+      from player_lock_progress g join players p on p.id = g.player_id
+      join locks l on l.id = g.lock_id where p.user_id = ${q(DAN)} order by l.sort_order`),
+  };
+});
+
+step("13. The manager restarts the third room", () => {
+  const r = q(RESTART);
+  const count = (table) => one(null, `select count(*)::int as n from public.${table} where session_id = ${r}`).n;
+  const left = () => ({
+    session_bag: count("session_bag"),
+    player_hotspot_attempts: count("player_hotspot_attempts"),
+    session_ready: count("session_ready"),
+    session_beats: count("session_beats"),
+    dan_lock_progress: one(null, `
+      select count(*)::int as n from player_lock_progress g join players p on p.id = g.player_id
+      where p.user_id = ${q(DAN)}`).n,
+  });
+  const beforeRestart = left();
+  const refusedForPlayer = refused(DAN, `select public.restart_session(${r})::text as done`);
+  one(MANAGER, `select public.restart_session(${r})::text as done`);
+  return {
+    before: beforeRestart,
+    a_player_may_not_restart: refusedForPlayer,
+    after: left(),
+    room_has_after: state(RESTART),
+    room_after: one(null, `
+      select status, accusation_stage, interview_round, interview_picks_allowed
+      from sessions where id = ${r}`),
+  };
+});
 
 // --- The whole room at the end -----------------------------------------------
 

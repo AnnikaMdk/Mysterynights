@@ -50,13 +50,24 @@ signed-in user, so the policies are tested and not skipped.
 9. Everyone interviewed is now closed, with their summary.
 10. Accusations: Alice names Carter, Ben names Reed. Revealed, settled.
 11. The standings.
+12. A third room, played by Dan. The manager turns the bag on, makes one file
+    carryable, puts the door in "The house" on the map, and adds a test scene
+    there (Falling Star has none of its own). Dan reads the map, puts the
+    file in the bag, fails to put the door in it, and searches the scene:
+    wrong spot, then right.
+13. The manager restarts Dan's room. A player trying it first is refused.
+
+Steps 12 and 13 use their own room, so the golden room stays as the night
+left it, for the leak test.
 
 It records what arrived after each step, every lock's tries, the devices,
 interview picks, requests, verdicts and the score. It records order, never
 clock times, so two runs give the same file.
 
-**Not covered:** scenes, because Falling Star has none. The pinboard, the bag
-and the map places, because they are new and not in the night's path yet.
+**Not covered:**
+- The pinboard.
+- Slides that fire after a set time (`elapsed`). The run does not wait, so
+  it cannot reach them. That is a blind spot, not a bug.
 
 ### The leak test
 
@@ -159,3 +170,11 @@ The golden run shows the first. The second comes from the same player count
 in `advance_session()`. Opening the next room moves the manager out, so
 only the last room each night is affected. Possible fixes: do not seat a
 manager when they open a room, or leave admins out of these counts.
+
+**5. Restarting a room leaves its bag full.**
+Found 2 November 2026 by step 13. `restart_session()` clears every other
+thing a room has, but the bag came later (v62) and was never added to it.
+After a restart, the team still has what they carried, before any of it has
+been released to them again. The fix is one line in `restart_session()`:
+`delete from public.session_bag where session_id = p_session_id;`. Phase 2
+rewrites that function anyway, so it goes in there.

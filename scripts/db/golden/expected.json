@@ -356,6 +356,135 @@
         }
       ],
       "arrived": {}
+    },
+    {
+      "step": "12. A third room: the map, the bag and a scene",
+      "trace": {
+        "correct": true,
+        "attempts_left": 998
+      },
+      "room_has": {
+        "slides": [
+          "1. The building",
+          "2. The call",
+          "3. Room 2-C",
+          "4. The four",
+          "5. Find his location",
+          "6. The badge",
+          "7. The address",
+          "8. The ridge"
+        ],
+        "files": [
+          "Three days of the President"
+        ],
+        "locks": [
+          "The door",
+          "The trace"
+        ],
+        "devices": [],
+        "scenes": [
+          "Test scene (golden run only)"
+        ]
+      },
+      "map": [
+        {
+          "files": [],
+          "locks": [],
+          "title": "The Agency",
+          "scenes": [],
+          "has_requests": true,
+          "has_interviews": true
+        },
+        {
+          "files": [],
+          "locks": [
+            "The door"
+          ],
+          "title": "The house",
+          "scenes": [
+            "Test scene (golden run only)"
+          ],
+          "has_requests": false,
+          "has_interviews": false
+        },
+        {
+          "files": [],
+          "locks": [],
+          "title": "The cabin",
+          "scenes": [],
+          "has_requests": false,
+          "has_interviews": false
+        }
+      ],
+      "spots_dan_sees": 2,
+      "answers_dan_can_read": 0,
+      "bag_put_carryable_file": "ok",
+      "bag_put_door_lock": "That cannot go in the bag.",
+      "bag": [
+        {
+          "title": "Three days of the President",
+          "item_kind": "folder"
+        }
+      ],
+      "scene_wrong": {
+        "is_correct": false,
+        "response_text": "Nothing under the cushions."
+      },
+      "scene_right": {
+        "is_correct": true,
+        "response_text": "A key, taped under the drawer."
+      },
+      "dan_lock_tries": [
+        {
+          "title": "The trace",
+          "tries": 1,
+          "solved": true
+        }
+      ],
+      "arrived": {}
+    },
+    {
+      "step": "13. The manager restarts the third room",
+      "before": {
+        "session_bag": 1,
+        "player_hotspot_attempts": 2,
+        "session_ready": 0,
+        "session_beats": 8,
+        "dan_lock_progress": 1
+      },
+      "a_player_may_not_restart": "Only the game manager can restart a case.",
+      "after": {
+        "session_bag": 1,
+        "player_hotspot_attempts": 0,
+        "session_ready": 0,
+        "session_beats": 6,
+        "dan_lock_progress": 0
+      },
+      "room_has_after": {
+        "slides": [
+          "1. The building",
+          "2. The call",
+          "3. Room 2-C",
+          "4. The four",
+          "5. Find his location",
+          "6. The badge"
+        ],
+        "files": [
+          "Three days of the President"
+        ],
+        "locks": [
+          "The trace"
+        ],
+        "devices": [],
+        "scenes": []
+      },
+      "room_after": {
+        "status": "open",
+        "interview_round": 1,
+        "accusation_stage": "closed",
+        "interview_picks_allowed": 1
+      },
+      "arrived": {}
     }
   ],
   "final": {
