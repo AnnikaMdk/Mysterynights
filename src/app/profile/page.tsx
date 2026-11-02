@@ -73,9 +73,10 @@ export default function ProfilePage() {
     (async () => {
       const [folders, pins, threads] = await Promise.all([
         supabase
-          .from("player_access")
-          .select("*", { count: "exact", head: true })
-          .eq("player_id", player.id),
+          .from("player_item_access")
+          .select("item_id, story_items!inner(module_id)", { count: "exact", head: true })
+          .eq("player_id", player.id)
+          .eq("story_items.module_id", "files"),
         supabase
           .from("pins")
           .select("*", { count: "exact", head: true })

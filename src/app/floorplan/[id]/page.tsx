@@ -32,24 +32,12 @@ export default function FloorPlanPage() {
 
     (async () => {
       const [
-        { data: groupGrant },
-        { data: personalGrant },
+        { data: released },
         { data: planRow },
         { data: hotspotRows },
         { data: attemptRows },
       ] = await Promise.all([
-        supabase
-          .from("session_floor_plan_access")
-          .select("floor_plan_id")
-          .eq("session_id", session.id)
-          .eq("floor_plan_id", id)
-          .maybeSingle(),
-        supabase
-          .from("player_floor_plan_access")
-          .select("floor_plan_id")
-          .eq("player_id", player.id)
-          .eq("floor_plan_id", id)
-          .maybeSingle(),
+        supabase.rpc("item_released", { p_item: id }),
         supabase.from("floor_plans").select("*").eq("id", id).maybeSingle(),
         supabase
           .from("floor_plan_hotspots_public")
@@ -68,7 +56,7 @@ export default function FloorPlanPage() {
       if (cancelled) return;
 
       // Released to the whole case, or handed to this player alone.
-      if (!groupGrant && !personalGrant) {
+      if (!released) {
         setState("denied");
         return;
       }

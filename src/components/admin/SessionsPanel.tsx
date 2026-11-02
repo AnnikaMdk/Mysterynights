@@ -132,33 +132,27 @@ export default function SessionsPanel() {
       storyRes,
       folderRes,
       planRes,
-      folderAccessRes,
-      folderPersonalRes,
-      planAccessRes,
-      planPersonalRes,
+      roomGrantRes,
+      playerGrantRes,
       lockRes,
-      lockAccessRes,
-      lockPersonalRes,
       lockProgressRes,
       playersRes,
       foundRes,
       accusationRes,
       evidenceRes,
       deviceRes,
-      deviceAccessRes,
       picksRes,
     ] = await Promise.all([
       supabase.from("sessions").select("*").order("created_at", { ascending: false }),
       supabase.from("storylines").select("*"),
       supabase.from("folders").select("*").order("sort_order"),
       supabase.from("floor_plans").select("*").order("sort_order"),
-      supabase.from("session_access").select("session_id, folder_id"),
-      supabase.from("player_access").select("player_id, folder_id"),
-      supabase.from("session_floor_plan_access").select("session_id, floor_plan_id"),
-      supabase.from("player_floor_plan_access").select("player_id, floor_plan_id"),
+      // Every grant of every kind, to a room or to one player (schema-v65).
+      // The switches below still write the old tables, which stay the truth;
+      // triggers copy each change here before the write returns.
+      supabase.from("session_item_access").select("session_id, item_id"),
+      supabase.from("player_item_access").select("player_id, item_id"),
       supabase.from("locks_public").select("*").order("sort_order"),
-      supabase.from("session_lock_access").select("session_id, lock_id"),
-      supabase.from("player_lock_access").select("player_id, lock_id"),
       supabase.from("player_lock_progress").select("*"),
       supabase.from("players").select("*"),
       // Who has a correct attempt, per scene — pacing info only, nothing here
@@ -171,7 +165,6 @@ export default function SessionsPanel() {
       // Admin reads all evidence regardless of RLS (is_admin() is true here).
       supabase.from("evidence").select("id, folder_id, title, sort_order").order("sort_order"),
       supabase.from("devices_public").select("*").order("sort_order"),
-      supabase.from("session_device_access").select("session_id, device_id"),
       supabase.from("session_interview_picks").select("session_id, folder_id, picked_by"),
     ]);
 
@@ -180,8 +173,8 @@ export default function SessionsPanel() {
       storyRes.error ??
       folderRes.error ??
       planRes.error ??
-      folderAccessRes.error ??
-      planAccessRes.error;
+      roomGrantRes.error ??
+      playerGrantRes.error;
     if (firstError) {
       setError(firstError.message);
       setLoading(false);
@@ -220,52 +213,31 @@ export default function SessionsPanel() {
         members: membersBySession.get(s.id) ?? [],
       })),
     );
+    // An item's id is never shared between kinds, so one set of room grants
+    // and one of player grants serve the files, scenes, locks and devices
+    // alike: each list only ever asks about its own ids.
+    const roomGrants = new Set(
+      ((roomGrantRes.data ?? []) as { session_id: string; item_id: string }[]).map((r) =>
+        key(r.session_id, r.item_id),
+      ),
+    );
+    const playerGrants = new Set(
+      ((playerGrantRes.data ?? []) as { player_id: string; item_id: string }[]).map((r) =>
+        key(r.player_id, r.item_id),
+      ),
+    );
+
     setFolders((folderRes.data ?? []) as Folder[]);
     setPlans((planRes.data ?? []) as FloorPlan[]);
 
-    setFolderAccess(
-      new Set(
-        (folderAccessRes.data ?? []).map(
-          (r: { session_id: string; folder_id: string }) =>
-            key(r.session_id, r.folder_id),
-        ),
-      ),
-    );
-    setFolderPersonal(
-      new Set(
-        (folderPersonalRes.data ?? []).map(
-          (r: { player_id: string; folder_id: string }) =>
-            key(r.player_id, r.folder_id),
-        ),
-      ),
-    );
-    setPlanAccess(
-      new Set(
-        (planAccessRes.data ?? []).map(
-          (r: { session_id: string; floor_plan_id: string }) =>
-            key(r.session_id, r.floor_plan_id),
-        ),
-      ),
-    );
-    setPlanPersonal(
-      new Set(
-        (planPersonalRes.data ?? []).map(
-          (r: { player_id: string; floor_plan_id: string }) =>
-            key(r.player_id, r.floor_plan_id),
-        ),
-      ),
-    );
+    setFolderAccess(roomGrants);
+    setFolderPersonal(playerGrants);
+    setPlanAccess(roomGrants);
+    setPlanPersonal(playerGrants);
 
     setLocks((lockRes.data ?? []) as LockPublic[]);
     setDevices(deviceRes.error ? [] : ((deviceRes.data ?? []) as DevicePublic[]));
-    setDeviceAccess(
-      new Set(
-        (deviceAccessRes.error ? [] : deviceAccessRes.data ?? []).map(
-          (r: { session_id: string; device_id: string }) =>
-            key(r.session_id, r.device_id),
-        ),
-      ),
-    );
+    setDeviceAccess(roomGrants);
     const picks = (picksRes.error ? [] : picksRes.data ?? []) as {
       session_id: string;
       folder_id: string;
@@ -277,22 +249,8 @@ export default function SessionsPanel() {
         picks.filter((r) => r.picked_by).map((r) => key(r.session_id, r.folder_id)),
       ),
     );
-    setLockAccess(
-      new Set(
-        (lockAccessRes.data ?? []).map(
-          (r: { session_id: string; lock_id: string }) =>
-            key(r.session_id, r.lock_id),
-        ),
-      ),
-    );
-    setLockPersonal(
-      new Set(
-        (lockPersonalRes.data ?? []).map(
-          (r: { player_id: string; lock_id: string }) =>
-            key(r.player_id, r.lock_id),
-        ),
-      ),
-    );
+    setLockAccess(roomGrants);
+    setLockPersonal(playerGrants);
     setLockProgress(
       Object.fromEntries(
         ((lockProgressRes.data ?? []) as PlayerLockProgress[]).map((g) => [

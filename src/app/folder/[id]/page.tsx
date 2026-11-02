@@ -31,23 +31,11 @@ export default function FolderViewerPage() {
 
     (async () => {
       const [
-        { data: groupGrant },
-        { data: personalGrant },
+        { data: released },
         { data: folderRow },
         { data: pageRows },
       ] = await Promise.all([
-          supabase
-            .from("session_access")
-            .select("folder_id")
-            .eq("session_id", session.id)
-            .eq("folder_id", id)
-            .maybeSingle(),
-          supabase
-            .from("player_access")
-            .select("folder_id")
-            .eq("player_id", player.id)
-            .eq("folder_id", id)
-            .maybeSingle(),
+          supabase.rpc("item_released", { p_item: id }),
           supabase.from("folders").select("*").eq("id", id).maybeSingle(),
           supabase
             .from("folder_pages")
@@ -61,7 +49,7 @@ export default function FolderViewerPage() {
       // RLS hides ungranted folders outright, so "not found" and "not yours"
       // arrive the same way. The access row tells them apart.
       // Released to the whole case, or handed to this player alone.
-      if (!groupGrant && !personalGrant) {
+      if (!released) {
         setState("denied");
         return;
       }

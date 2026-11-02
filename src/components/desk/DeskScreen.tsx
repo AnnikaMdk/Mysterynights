@@ -68,96 +68,35 @@ export default function DeskScreen({ placeId }: { placeId: string | null }) {
 
   /**
    * Anything on the desk reaches it two ways: released to the whole case, or
-   * handed to this player alone. Either is enough, so each object type is a
-   * union of its two grant tables, and the desk is those two lists merged.
+   * handed to this player alone. desk_items() (schema-v67) merges the two and
+   * returns each thing as the row its screen reads: folders and floor_plans
+   * as they are, locks_public and devices_public for the rest, so no answer
+   * or password ever reaches the desk.
    */
-  const loadDesk = useCallback(async (sessionId: string, playerId: string) => {
-    const [
-      folderGroup,
-      folderPersonal,
-      planGroup,
-      planPersonal,
-      lockGroup,
-      lockPersonal,
-      lockProgress,
-      deviceGroup,
-      deviceProgress,
-    ] = await Promise.all([
-        supabase
-          .from("session_access")
-          .select("folder:folders(*)")
-          .eq("session_id", sessionId),
-        supabase
-          .from("player_access")
-          .select("folder:folders(*)")
-          .eq("player_id", playerId),
-        supabase
-          .from("session_floor_plan_access")
-          .select("floor_plan:floor_plans(*)")
-          .eq("session_id", sessionId),
-        supabase
-          .from("player_floor_plan_access")
-          .select("floor_plan:floor_plans(*)")
-          .eq("player_id", playerId),
-        supabase
-          .from("session_lock_access")
-          .select("lock:locks_public(*)")
-          .eq("session_id", sessionId),
-        supabase
-          .from("player_lock_access")
-          .select("lock:locks_public(*)")
-          .eq("player_id", playerId),
-        supabase
-          .from("player_lock_progress")
-          .select("lock_id, solved")
-          .eq("player_id", playerId),
-        // Devices are released to the whole case only; there is no personal
-        // grant for them. devices_public, never devices: the password column
-        // is not the desk's business.
-        supabase
-          .from("session_device_access")
-          .select("device:devices_public(*)")
-          .eq("session_id", sessionId),
-        supabase
-          .from("player_device_progress")
-          .select("device_id, unlocked")
-          .eq("player_id", playerId),
-      ]);
+  // The room comes from the player's own record now; the id stays in the
+  // signature because every caller passes it.
+  const loadDesk = useCallback(async (_sessionId: string, playerId: string) => {
+    const [released, lockProgress, deviceProgress] = await Promise.all([
+      supabase.rpc("desk_items"),
+      supabase
+        .from("player_lock_progress")
+        .select("lock_id, solved")
+        .eq("player_id", playerId),
+      supabase
+        .from("player_device_progress")
+        .select("device_id, unlocked")
+        .eq("player_id", playerId),
+    ]);
 
-    const failure =
-      folderGroup.error ??
-      folderPersonal.error ??
-      planGroup.error ??
-      planPersonal.error ??
-      lockGroup.error ??
-      lockPersonal.error;
-    if (failure) {
-      setError(failure.message);
+    if (released.error) {
+      setError(released.error.message);
       setLoading(false);
       return;
     }
 
-    const folderRows = [
-      ...(folderGroup.data ?? []),
-      ...(folderPersonal.data ?? []),
-    ] as unknown as { folder: Folder | null }[];
-    const uniqueFolders = new Map<string, Folder>();
-    for (const r of folderRows) if (r.folder) uniqueFolders.set(r.folder.id, r.folder);
-
-    const planRows = [
-      ...(planGroup.data ?? []),
-      ...(planPersonal.data ?? []),
-    ] as unknown as { floor_plan: FloorPlan | null }[];
-    const uniquePlans = new Map<string, FloorPlan>();
-    for (const r of planRows) if (r.floor_plan) uniquePlans.set(r.floor_plan.id, r.floor_plan);
-
-    // A database without schema-v25 has no device tables at all. That is a
-    // case with no devices, not a broken desk, so its error is not fatal.
-    const deviceRows = (deviceGroup.error ? [] : deviceGroup.data ?? []) as unknown as {
-      device: DevicePublic | null;
-    }[];
-    const uniqueDevices = new Map<string, DevicePublic>();
-    for (const r of deviceRows) if (r.device) uniqueDevices.set(r.device.id, r.device);
+    const rows = (released.data ?? []) as { module_id: string; item: unknown }[];
+    const of = <T,>(module: string) =>
+      rows.filter((r) => r.module_id === module).map((r) => r.item as T);
 
     setOpenedDevices(
       new Set(
@@ -170,13 +109,6 @@ export default function DeskScreen({ placeId }: { placeId: string | null }) {
       ),
     );
 
-    const lockRows = [
-      ...(lockGroup.data ?? []),
-      ...(lockPersonal.data ?? []),
-    ] as unknown as { lock: LockPublic | null }[];
-    const uniqueLocks = new Map<string, LockPublic>();
-    for (const r of lockRows) if (r.lock) uniqueLocks.set(r.lock.id, r.lock);
-
     setSolvedLocks(
       new Set(
         ((lockProgress.data ?? []) as { lock_id: string; solved: boolean }[])
@@ -186,16 +118,16 @@ export default function DeskScreen({ placeId }: { placeId: string | null }) {
     );
 
     const next: DeskItem[] = [
-      ...[...uniqueFolders.values()].map(
+      ...of<Folder>("files").map(
         (data): DeskItem => ({ kind: "folder", sortOrder: data.sort_order, data }),
       ),
-      ...[...uniquePlans.values()].map(
+      ...of<FloorPlan>("scenes").map(
         (data): DeskItem => ({ kind: "floorplan", sortOrder: data.sort_order, data }),
       ),
-      ...[...uniqueLocks.values()].map(
+      ...of<LockPublic>("locks").map(
         (data): DeskItem => ({ kind: "lock", sortOrder: data.sort_order, data }),
       ),
-      ...[...uniqueDevices.values()].map(
+      ...of<DevicePublic>("devices").map(
         (data): DeskItem => ({ kind: "device", sortOrder: data.sort_order, data }),
       ),
     ].sort((a, b) => a.sortOrder - b.sortOrder);
@@ -270,7 +202,7 @@ export default function DeskScreen({ placeId }: { placeId: string | null }) {
     loadDesk(session.id, player.id);
     loadAccusation(session.id, player.id);
 
-    // Refetch on any grant change rather than patching state by hand — four
+    // Refetch on any grant change rather than patching state by hand: two
     // sources feeding one list makes incremental updates easy to get wrong.
     const channel = supabase
       .channel(`desk:${session.id}:${player.id}`)
@@ -279,7 +211,7 @@ export default function DeskScreen({ placeId }: { placeId: string | null }) {
         {
           event: "*",
           schema: "public",
-          table: "session_access",
+          table: "session_item_access",
           filter: `session_id=eq.${session.id}`,
         },
         () => loadDesk(session.id, player.id),
@@ -289,58 +221,8 @@ export default function DeskScreen({ placeId }: { placeId: string | null }) {
         {
           event: "*",
           schema: "public",
-          table: "player_access",
+          table: "player_item_access",
           filter: `player_id=eq.${player.id}`,
-        },
-        () => loadDesk(session.id, player.id),
-      )
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "session_floor_plan_access",
-          filter: `session_id=eq.${session.id}`,
-        },
-        () => loadDesk(session.id, player.id),
-      )
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "player_floor_plan_access",
-          filter: `player_id=eq.${player.id}`,
-        },
-        () => loadDesk(session.id, player.id),
-      )
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "session_lock_access",
-          filter: `session_id=eq.${session.id}`,
-        },
-        () => loadDesk(session.id, player.id),
-      )
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "player_lock_access",
-          filter: `player_id=eq.${player.id}`,
-        },
-        () => loadDesk(session.id, player.id),
-      )
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "session_device_access",
-          filter: `session_id=eq.${session.id}`,
         },
         () => loadDesk(session.id, player.id),
       )

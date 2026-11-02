@@ -132,7 +132,12 @@ export default function InterviewsPage() {
       .channel(`interviews:${session.id}`)
       .on(
         "postgres_changes",
-        { event: "*", schema: "public", table: "session_access" },
+        {
+          event: "*",
+          schema: "public",
+          table: "session_item_access",
+          filter: `session_id=eq.${session.id}`,
+        },
         () => load(),
       )
       // A teammate choosing, or the manager granting, changes the roster.

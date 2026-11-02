@@ -66,36 +66,28 @@ export default function BagButton({
     setBag(((data ?? []) as { item_kind: Kind; item_id: string }[]).map((r) => ({ kind: r.item_kind, id: r.item_id })));
   }, []);
 
-  const loadThings = useCallback(async (sessionId: string, playerId: string) => {
-    const pick = "id, title, place_id, carryable";
-    const [fG, fP, lG, lP, dG] = await Promise.all([
-      supabase.from("session_access").select(`x:folders(${pick})`).eq("session_id", sessionId),
-      supabase.from("player_access").select(`x:folders(${pick})`).eq("player_id", playerId),
-      supabase.from("session_lock_access").select(`x:locks_public(${pick})`).eq("session_id", sessionId),
-      supabase.from("player_lock_access").select(`x:locks_public(${pick})`).eq("player_id", playerId),
-      supabase.from("session_device_access").select("x:devices_public(id, label, place_id, carryable)").eq("session_id", sessionId),
-    ]);
+  const loadThings = useCallback(async () => {
+    const { data, error: e } = await supabase.rpc("desk_items");
+    if (e) return;
 
-    const seen = new Map<string, Carryable>();
-    const add = (kind: Kind, rows: unknown) => {
-      for (const r of (rows ?? []) as {
-        x: { id: string; title?: string; label?: string; place_id: string | null; carryable?: boolean } | null;
-      }[]) {
-        if (!r.x || !r.x.carryable) continue;
-        seen.set(`${kind}:${r.x.id}`, {
-          kind,
-          id: r.x.id,
-          name: r.x.title ?? r.x.label ?? "Untitled",
-          place_id: r.x.place_id,
-        });
-      }
-    };
-    if (!fG.error) add("folder", fG.data);
-    if (!fP.error) add("folder", fP.data);
-    if (!lG.error) add("lock", lG.data);
-    if (!lP.error) add("lock", lP.data);
-    if (!dG.error) add("device", dG.data);
-    setThings([...seen.values()]);
+    // The bag speaks in the old kinds, as bag_put() and session_bag do.
+    const KIND: Record<string, Kind> = { files: "folder", locks: "lock", devices: "device" };
+    setThings(
+      ((data ?? []) as {
+        item_id: string;
+        module_id: string;
+        title: string;
+        place_id: string | null;
+        carryable: boolean;
+      }[])
+        .filter((r) => r.carryable && KIND[r.module_id])
+        .map((r) => ({
+          kind: KIND[r.module_id],
+          id: r.item_id,
+          name: r.title || "Untitled",
+          place_id: r.place_id,
+        })),
+    );
   }, []);
 
   useEffect(() => {
@@ -119,8 +111,7 @@ export default function BagButton({
   // every time the bag is opened rather than kept live.
   useEffect(() => {
     if (!open || !session || !player) return;
-    const ids = [session.id, player.id] as const;
-    void Promise.resolve().then(() => loadThings(...ids));
+    void Promise.resolve().then(() => loadThings());
   }, [open, session, player, loadThings]);
 
   async function put(t: Carryable) {

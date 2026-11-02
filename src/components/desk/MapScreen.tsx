@@ -51,25 +51,17 @@ export default function MapScreen() {
       }
       const rows = (placeRes.data ?? []) as Place[];
 
-      // Where everything released so far is. Only the place is needed, so
-      // only the place is asked for.
-      const [fG, fP, pG, pP, lG, lP, dG, roster, menu] = await Promise.all([
-        supabase.from("session_access").select("x:folders(place_id)").eq("session_id", sessionId),
-        supabase.from("player_access").select("x:folders(place_id)").eq("player_id", playerId),
-        supabase.from("session_floor_plan_access").select("x:floor_plans(place_id)").eq("session_id", sessionId),
-        supabase.from("player_floor_plan_access").select("x:floor_plans(place_id)").eq("player_id", playerId),
-        supabase.from("session_lock_access").select("x:locks_public(place_id)").eq("session_id", sessionId),
-        supabase.from("player_lock_access").select("x:locks_public(place_id)").eq("player_id", playerId),
-        supabase.from("session_device_access").select("x:devices_public(place_id)").eq("session_id", sessionId),
+      // Where everything released so far is.
+      const [items, roster, menu] = await Promise.all([
+        supabase.rpc("desk_items"),
         supabase.rpc("interview_roster"),
         supabase.rpc("request_menu"),
       ]);
 
       const released = new Set<string>();
-      for (const res of [fG, fP, pG, pP, lG, lP, dG]) {
-        if (res.error) continue;
-        for (const r of (res.data ?? []) as unknown as { x: { place_id: string | null } | null }[]) {
-          if (r.x?.place_id) released.add(r.x.place_id);
+      if (!items.error) {
+        for (const r of (items.data ?? []) as { place_id: string | null }[]) {
+          if (r.place_id) released.add(r.place_id);
         }
       }
       const interviewsOpen = !roster.error && ((roster.data ?? []) as unknown[]).length > 0;

@@ -48,23 +48,11 @@ export default function LockPage() {
 
     (async () => {
       const [
-        { data: groupGrant },
-        { data: personalGrant },
+        { data: released },
         { data: lockRow },
         { data: progressRow },
       ] = await Promise.all([
-        supabase
-          .from("session_lock_access")
-          .select("lock_id")
-          .eq("session_id", session.id)
-          .eq("lock_id", id)
-          .maybeSingle(),
-        supabase
-          .from("player_lock_access")
-          .select("lock_id")
-          .eq("player_id", player.id)
-          .eq("lock_id", id)
-          .maybeSingle(),
+        supabase.rpc("item_released", { p_item: id }),
         supabase.from("locks_public").select("*").eq("id", id).maybeSingle(),
         supabase
           .from("player_lock_progress")
@@ -76,7 +64,7 @@ export default function LockPage() {
 
       if (cancelled) return;
 
-      if (!groupGrant && !personalGrant) {
+      if (!released) {
         setState("denied");
         return;
       }
