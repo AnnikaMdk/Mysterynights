@@ -6,6 +6,8 @@ import { supabase } from "@/lib/supabase/client";
 import { useSettings } from "@/lib/settings";
 import { useSession } from "@/components/SessionProvider";
 import { useTheme } from "@/components/ThemeProvider";
+import TempleDesk from "@/components/desk/TempleDesk";
+import StationDesk from "@/components/desk/StationDesk";
 import NoirDesk from "@/components/desk/NoirDesk";
 import WaitingRoom from "@/components/desk/WaitingRoom";
 import CyberDesk from "@/components/desk/CyberDesk";
@@ -538,6 +540,10 @@ export default function DeskScreen({ placeId }: { placeId: string | null }) {
       )}
       {theme === "cyber_cia" ? (
         <CyberDesk {...deskProps} />
+      ) : theme === "bazaar" ? (
+        <StationDesk {...deskProps} />
+      ) : theme === "pichwai" ? (
+        <TempleDesk {...deskProps} />
       ) : (
         <NoirDesk {...deskProps} />
       )}

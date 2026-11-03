@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
-import { Special_Elite, Courier_Prime, Tiro_Devanagari_Hindi, Noto_Serif, Yatra_One, Mukta, Teko, Rozha_One } from "next/font/google";
+import { Special_Elite, Courier_Prime, Tiro_Devanagari_Hindi, Noto_Serif, Yatra_One, Mukta, Teko, Rozha_One, Kalam } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import SessionProvider from "@/components/SessionProvider";
 import FogTransition from "@/components/FogTransition";
@@ -14,6 +14,8 @@ import "./globals.css";
 import "./themes/indian.css";
 import "./themes/bazaar.css";
 import "./themes/rahasya.css";
+import "./themes/station.css";
+import "./themes/temple.css";
 
 const specialElite = Special_Elite({
   variable: "--font-special-elite",
@@ -75,6 +77,14 @@ const rozha = Rozha_One({
   preload: false,
 });
 
+// Handwriting on the Indian desks: a hand written across files and tags.
+const kalam = Kalam({
+  variable: "--font-kalam",
+  weight: ["400", "700"],
+  subsets: ["latin", "devanagari"],
+  preload: false,
+});
+
 export const metadata: Metadata = {
   title: "Mystery Nights",
   description: "An investigation. Bring your own conclusions.",
@@ -132,7 +142,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-theme={theme}
-      className={`${specialElite.variable} ${courierPrime.variable} ${tiro.variable} ${notoSerif.variable} ${yatra.variable} ${mukta.variable} ${teko.variable} ${rozha.variable} h-full antialiased`}
+      className={`${specialElite.variable} ${courierPrime.variable} ${tiro.variable} ${notoSerif.variable} ${yatra.variable} ${mukta.variable} ${teko.variable} ${rozha.variable} ${kalam.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-[var(--th-night)]">
         <SessionProvider>

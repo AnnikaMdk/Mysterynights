@@ -13,9 +13,12 @@ import FileBook from "@/components/FileBook";
 import NoirBeatCard from "@/components/beats/NoirBeatCard";
 import ImageLightbox from "@/components/ImageLightbox";
 import FeaturesEditor from "@/components/admin/FeaturesEditor";
+import StationDesk from "@/components/desk/StationDesk";
+import TempleDesk from "@/components/desk/TempleDesk";
+import type { DeskProps } from "@/components/desk/types";
 import { useSettings } from "@/lib/settings";
 import { applyTheme, arrivalOf, THEME_LABELS, type Theme } from "@/lib/theme";
-import type { FloorPlan, Folder, FolderPage, LockPublic, StorylineBeat } from "@/lib/types";
+import type { DevicePublic, DeskItem, FloorPlan, Folder, FolderPage, LockPublic, StorylineBeat } from "@/lib/types";
 
 /**
  * Every surface of the game in one theme, with no sign-in and no database.
@@ -82,6 +85,53 @@ const BEAT: StorylineBeat = {
   opens_accusation: false,
   supersedes_beat_id: null,
   created_at: "",
+};
+
+const DEVICE: DevicePublic = {
+  id: "p-device",
+  storyline_id: null,
+  kind: "phone",
+  label: "THE GUARD'S PHONE",
+  owner_name: "R. Iyer",
+  lock_hint: null,
+  is_locked: true,
+  max_attempts: 5,
+  sort_order: 0,
+  created_at: "",
+};
+
+/** A desk with one of everything on it, for the themes with their own desk. */
+const DESK_ITEMS: DeskItem[] = [
+  { kind: "folder", sortOrder: 0, data: FOLDER },
+  { kind: "folder", sortOrder: 1, data: { ...FOLDER, id: "p-folder-2", kind: "topic", is_suspect: false, cover_label: null, title: "THE LAST LOCAL" } },
+  { kind: "floorplan", sortOrder: 2, data: PLAN },
+  { kind: "lock", sortOrder: 3, data: LOCK },
+  { kind: "lock", sortOrder: 4, data: { ...LOCK, id: "p-lock-2", title: "THE BRASS BOX" } },
+  { kind: "device", sortOrder: 5, data: DEVICE },
+];
+
+const DESK: DeskProps = {
+  player: null,
+  session: null,
+  items: DESK_ITEMS,
+  solvedLocks: new Set(["p-lock-2"]),
+  openedDevices: new Set(),
+  justArrived: new Set(),
+  briefingUnread: 0,
+  stage: "closed",
+  filed: false,
+  waitingOn: [],
+  live: true,
+  busy: false,
+  error: null,
+  isAdmin: false,
+  grain: false,
+  place: null,
+  hasMap: false,
+  showInterviews: false,
+  showRequests: false,
+  showEvidence: false,
+  showStandings: false,
 };
 
 /** A pretend screen that takes `ms` to load, for watching the wait on board. */
@@ -172,6 +222,18 @@ export default function ThemePreview() {
         loading={false}
         settings={settings}
       />
+
+      {/* The whole desk, for a theme that has one of its own. In the game it
+          is its own page, /table; here it follows the landing (/) so both
+          can be seen at once. */}
+      {(theme === "bazaar" || theme === "pichwai") && (
+        <>
+          <p className="typewriter border-y border-[var(--th-line)] bg-[var(--th-night-soft)] px-4 py-3 text-center text-[12px] tracking-[0.14em] text-[var(--th-text-dim)]">
+            ABOVE: THE LANDING PAGE (/) · BELOW: THE DESK (/table)
+          </p>
+          {theme === "bazaar" ? <StationDesk {...DESK} /> : <TempleDesk {...DESK} />}
+        </>
+      )}
 
       <div className="desk relative">
         <div className="relative z-10 mx-auto max-w-5xl space-y-16 px-4 py-16 sm:px-6">
