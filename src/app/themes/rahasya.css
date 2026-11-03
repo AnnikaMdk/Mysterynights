@@ -184,6 +184,58 @@
 }
 
 @layer utilities {
+  /* The two buttons on the temple door: glass over the gate, not solid
+     paint. A lamp-gold edge on the way in, a thin ivory one on the way
+     out, carved capitals in Marcellus. The blur keeps the words readable
+     whatever the film is passing behind them. Scoped to the door, so the
+     rest of Old India keeps its own buttons. */
+  .rn-temple .rn-hero-way .btn {
+    font-family: var(--font-marcellus), var(--font-noto-serif), serif;
+    font-weight: 400;
+    font-size: 0.95rem;
+    letter-spacing: 0.22em;
+    border-width: 1px;
+    border-radius: 2px;
+    color: #fff1d6;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+    -webkit-backdrop-filter: blur(6px) saturate(1.2);
+    backdrop-filter: blur(6px) saturate(1.2);
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.3s ease;
+  }
+
+  .rn-temple .rn-hero-way .btn-primary {
+    background: rgba(48, 22, 8, 0.32);
+    border-color: rgba(242, 190, 110, 0.9);
+    box-shadow: inset 0 0 0 1px rgba(255, 214, 150, 0.12), 0 0 18px rgba(220, 140, 60, 0.18);
+  }
+
+  .rn-temple .rn-hero-way .btn-primary:hover:not(:disabled) {
+    background: rgba(196, 112, 38, 0.38);
+    border-color: #ffd27a;
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px rgba(255, 214, 150, 0.2), 0 0 26px rgba(240, 160, 70, 0.4);
+  }
+
+  .rn-temple .rn-hero-way .btn-ghost {
+    background: rgba(255, 241, 214, 0.06);
+    border-color: rgba(255, 241, 214, 0.5);
+  }
+
+  .rn-temple .rn-hero-way .btn-ghost:hover:not(:disabled) {
+    background: rgba(255, 241, 214, 0.16);
+    border-color: rgba(255, 241, 214, 0.85);
+    color: #ffffff;
+  }
+
+  .rn-temple .rn-hero-way .btn:focus-visible {
+    outline: 2px solid #ffd27a;
+    outline-offset: 3px;
+  }
+
   /* The signed-in line, readable over the lit gate. */
   .rn-temple .rn-hero-way .typewriter {
     color: #f4e2c4;

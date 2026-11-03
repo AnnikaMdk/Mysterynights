@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
-import { Special_Elite, Courier_Prime, Tiro_Devanagari_Hindi, Noto_Serif, Yatra_One, Mukta, Teko, Rozha_One, Kalam } from "next/font/google";
+import { Special_Elite, Courier_Prime, Tiro_Devanagari_Hindi, Noto_Serif, Yatra_One, Mukta, Teko, Rozha_One, Kalam, Marcellus } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import SessionProvider from "@/components/SessionProvider";
 import FogTransition from "@/components/FogTransition";
@@ -85,6 +85,15 @@ const kalam = Kalam({
   preload: false,
 });
 
+// The buttons on Old India's front door: carved capitals, like a temple
+// inscription, readable over the lit gate.
+const marcellus = Marcellus({
+  variable: "--font-marcellus",
+  weight: "400",
+  subsets: ["latin"],
+  preload: false,
+});
+
 export const metadata: Metadata = {
   title: "Mystery Nights",
   description: "An investigation. Bring your own conclusions.",
@@ -142,7 +151,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-theme={theme}
-      className={`${specialElite.variable} ${courierPrime.variable} ${tiro.variable} ${notoSerif.variable} ${yatra.variable} ${mukta.variable} ${teko.variable} ${rozha.variable} ${kalam.variable} h-full antialiased`}
+      className={`${specialElite.variable} ${courierPrime.variable} ${tiro.variable} ${notoSerif.variable} ${yatra.variable} ${mukta.variable} ${teko.variable} ${rozha.variable} ${kalam.variable} ${marcellus.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-[var(--th-night)]">
         <SessionProvider>

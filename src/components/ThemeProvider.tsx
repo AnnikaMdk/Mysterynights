@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo } from "react";
+import { usePathname } from "next/navigation";
 import { useSession } from "@/components/SessionProvider";
 import { applyTheme, resolveTheme, type Theme } from "@/lib/theme";
 import CaseLook from "@/components/CaseLook";
@@ -51,10 +52,16 @@ export default function ThemeProvider({
   const { storylineTheme, isAdmin } = useSession();
 
   const theme = resolveTheme(storylineTheme, houseTheme, initialTheme);
+  const pathname = usePathname();
 
+  // Again on every new page, not only when the theme changes. The front
+  // door's preview and /preview/theme repaint <html> without saving it, and
+  // with [theme] alone nothing painted the real theme back when the player
+  // moved on: RESUME CASE after previewing Old India drew the CIA desk in
+  // Old India's colours, cream text on cream paper.
   useEffect(() => {
     applyTheme(theme);
-  }, [theme]);
+  }, [theme, pathname]);
 
   const value = useMemo(
     () => ({ theme, canPreview: isAdmin }),
