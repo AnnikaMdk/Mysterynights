@@ -17,6 +17,9 @@
 --   * desk_items() returned only the four kinds. A thing of any other
 --     module now comes back too, as its story_items row, and the module's
 --     own screen reads the rest under can_see_item().
+--   * restart_session() cleared only the four kinds. It now clears every
+--     grant, and counts up sessions.restart_count for modules to listen to.
+--   * check_story() called anything it did not know a scene.
 --
 -- Nothing changes for the four kinds there were.
 --
@@ -186,5 +189,133 @@ begin
   -- Pins and threads are deliberately untouched: that is their thinking.
 
   perform public.advance_session(p_session_id);
+end;
+$function$;
+
+-- ---------------------------------------------------------------------------
+-- 5. The story checker names a thing of any module by its module
+--
+-- schema-v72's check_story(), which called anything it did not know a
+-- scene. Only that line changed.
+-- ---------------------------------------------------------------------------
+
+CREATE OR REPLACE FUNCTION public.check_story(p_story uuid)
+ RETURNS TABLE(level text, problem text, ref uuid)
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+declare
+  v_mode text;
+begin
+  if not public.is_admin() then
+    raise exception 'Only the game manager can do that.';
+  end if;
+
+  select coalesce(c.mode, 'one_culprit') into v_mode
+  from (select 1) one left join public.accusation_config c on c.story_id = p_story;
+
+  -- Things handed out by something: a slide, a request, or one of the
+  -- story's own rules.
+  if to_regclass('pg_temp._given') is null then
+    create temporary table _given (item_id uuid) on commit drop;
+  end if;
+  delete from _given;
+  insert into _given
+    select folder_id from public.beat_folder_releases r join public.storyline_beats b on b.id = r.beat_id where b.storyline_id = p_story
+    union select lock_id from public.beat_lock_releases r join public.storyline_beats b on b.id = r.beat_id where b.storyline_id = p_story
+    union select device_id from public.beat_device_releases r join public.storyline_beats b on b.id = r.beat_id where b.storyline_id = p_story
+    union select floor_plan_id from public.beat_plan_releases r join public.storyline_beats b on b.id = r.beat_id where b.storyline_id = p_story
+    union select folder_id from public.request_folder_releases r join public.storyline_requests q on q.id = r.request_id where q.storyline_id = p_story
+    union select lock_id from public.request_lock_releases r join public.storyline_requests q on q.id = r.request_id where q.storyline_id = p_story
+    union select device_id from public.request_device_releases r join public.storyline_requests q on q.id = r.request_id where q.storyline_id = p_story
+    union select (x #>> '{}')::uuid from public.story_rules sr
+            cross join lateral jsonb_array_elements(sr.actions) a
+            cross join lateral jsonb_array_elements(a -> 'release') x
+          where sr.story_id = p_story and sr.enabled and a ? 'release';
+
+  -- No slides at all.
+  if not exists (select 1 from public.storyline_beats where storyline_id = p_story) then
+    return query select 'stop', 'The case has no slides yet, so nothing happens when a room starts.', null::uuid;
+  end if;
+
+  -- Nothing starts it.
+  if exists (select 1 from public.storyline_beats where storyline_id = p_story)
+     and not exists (select 1 from public.storyline_beats
+                      where storyline_id = p_story and trigger_kind = 'start') then
+    return query select 'stop', 'No slide shows when the room starts, so the players begin with a blank screen.', null::uuid;
+  end if;
+
+  -- A slide waiting for a lock that is not in the case, or never handed out.
+  return query
+    select 'stop', 'Slide ' || b.sort_order || ' (' || b.title || ') waits for a lock that is not in this case.', b.id
+    from public.storyline_beats b
+    where b.storyline_id = p_story and b.trigger_kind = 'lock_solved'
+      and not exists (select 1 from public.locks l where l.id = b.trigger_lock_id and l.storyline_id = p_story);
+  return query
+    select 'stop', 'Slide ' || b.sort_order || ' (' || b.title || ') waits for ' || l.title
+                   || ', but nothing ever hands that lock out.', b.id
+    from public.storyline_beats b
+    join public.locks l on l.id = b.trigger_lock_id and l.storyline_id = p_story
+    where b.storyline_id = p_story and b.trigger_kind = 'lock_solved'
+      and l.id not in (select item_id from _given);
+
+  -- Things in the case that nothing hands out.
+  return query
+    select 'note', initcap(case i.module_id when 'files' then 'file' when 'locks' then 'lock'
+                                             when 'devices' then 'device' when 'scenes' then 'scene'
+                                             else replace(i.module_id, '_', ' ') end)
+                   || ' "' || i.title || '" is never handed out by a slide, a request or a rule.', i.id
+    from public.story_items i
+    where i.story_id = p_story and i.id not in (select item_id from _given)
+      -- A person can be met in the interview rooms without their file.
+      and not exists (select 1 from public.characters c where c.id = i.id);
+
+  -- A lock that cannot be opened.
+  return query
+    select 'stop', 'Lock "' || l.title || '" has no answer.', l.id
+    from public.locks l where l.storyline_id = p_story and coalesce(btrim(l.solution), '') = '';
+
+  -- A rule that names something that is not in the case.
+  return query
+    select 'stop', 'Rule "' || sr.name || '" hands out something that is not in this case.', sr.id
+    from public.story_rules sr
+    where sr.story_id = p_story and sr.enabled and sr.source = 'author'
+      and exists (select 1 from jsonb_array_elements(sr.actions) a
+                   cross join lateral jsonb_array_elements(coalesce(a -> 'release', a -> 'revoke')) x
+                   where (a ? 'release' or a ? 'revoke')
+                     and not exists (select 1 from public.story_items i
+                                      where i.id = (x #>> '{}')::uuid and i.story_id = p_story));
+  return query
+    select 'stop', 'Rule "' || sr.name || '" shows a slide that is not in this case.', sr.id
+    from public.story_rules sr
+    where sr.story_id = p_story and sr.enabled and sr.source = 'author'
+      and exists (select 1 from jsonb_array_elements(sr.actions) a
+                   where a ? 'show_slide'
+                     and not exists (select 1 from public.storyline_beats b
+                                      where b.id = (a ->> 'show_slide')::uuid and b.storyline_id = p_story));
+
+  -- A rule waiting on something nothing sends.
+  return query
+    select 'note', 'Rule "' || sr.name || '" waits for "' || sr.on_event
+                   || '", which nothing in this case sends. It will never run.', sr.id
+    from public.story_rules sr
+    where sr.story_id = p_story and sr.enabled and sr.source = 'author'
+      and sr.on_event not in ('session.advance', 'slide.shown', 'request.granted', 'lock.solved', 'timeline.completed', 'timeline.failed')
+      and not exists (select 1 from public.story_rules o
+                       cross join lateral jsonb_array_elements(o.actions) a
+                       where o.story_id = p_story and a ? 'emit' and a -> 'emit' ->> 'type' = sr.on_event);
+
+  -- No ending.
+  if v_mode <> 'none' then
+    if not exists (select 1 from public.storyline_beats
+                    where storyline_id = p_story and opens_accusation) then
+      return query select 'stop', 'No slide opens the accusation, so the case never ends. Mark the slide that should, or set the accusation to none.', null::uuid;
+    end if;
+    if not exists (select 1 from public.accusation_config c
+                    where c.story_id = p_story and jsonb_array_length(c.answers) > 0) then
+      return query select 'stop', 'Nobody is marked as the right answer, so every accusation will be left unjudged.', null::uuid;
+    end if;
+  end if;
 end;
 $function$;
