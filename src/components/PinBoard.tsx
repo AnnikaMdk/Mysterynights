@@ -12,6 +12,7 @@ import type {
   Player,
   Session,
 } from "@/lib/types";
+import { useScreenLoading } from "@/lib/screenReady";
 
 const PIN_W = 184;
 
@@ -41,6 +42,7 @@ export default function PinBoard({
   const [connections, setConnections] = useState<PinConnection[]>([]);
   const [members, setMembers] = useState<Player[]>([]);
   const [loading, setLoading] = useState(true);
+  useScreenLoading(loading);
   const [error, setError] = useState<string | null>(null);
   const [live, setLive] = useState(false);
   /** Everyone with this board open right now, and what they're holding. */

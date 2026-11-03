@@ -6,6 +6,8 @@ import { supabase } from "@/lib/supabase/client";
 import { useSettings } from "@/lib/settings";
 import { useSession } from "@/components/SessionProvider";
 import { useTheme } from "@/components/ThemeProvider";
+import TempleDesk from "@/components/desk/TempleDesk";
+import StationDesk from "@/components/desk/StationDesk";
 import NoirDesk from "@/components/desk/NoirDesk";
 import WaitingRoom from "@/components/desk/WaitingRoom";
 import CyberDesk from "@/components/desk/CyberDesk";
@@ -23,6 +25,7 @@ import type {
   Place,
   Player,
 } from "@/lib/types";
+import { useScreenLoading } from "@/lib/screenReady";
 
 /**
  * The desk, or one place on the map.
@@ -300,6 +303,8 @@ export default function DeskScreen({ placeId }: { placeId: string | null }) {
     (place ? place.has_requests : !(mapOn && places.some((p) => p.has_requests)));
 
   const busy = sessionLoading || (loading && !!session);
+  // Modern India's train waits for this before it shows the desk.
+  useScreenLoading(busy);
 
   /**
    * Everything above this line is the desk's data: what has been released,
@@ -417,6 +422,10 @@ export default function DeskScreen({ placeId }: { placeId: string | null }) {
       )}
       {theme === "cyber_cia" ? (
         <CyberDesk {...deskProps} />
+      ) : theme === "bazaar" ? (
+        <StationDesk {...deskProps} />
+      ) : theme === "pichwai" ? (
+        <TempleDesk {...deskProps} />
       ) : (
         <NoirDesk {...deskProps} />
       )}

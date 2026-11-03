@@ -169,16 +169,16 @@ export default function LockCase({
 
       {/* The case */}
       <div
-        className={`mt-6 w-full rounded-md border-2 border-[#6d5122] p-5 shadow-[0_24px_60px_rgba(0,0,0,.85)] ${
+        className={`mt-6 w-full rounded-md border-2 border-[var(--th-box-edge)] p-5 shadow-[0_24px_60px_rgba(0,0,0,.85)] ${
           shake ? "animate-[lockShake_.5s_ease-in-out]" : ""
         }`}
         style={{
           background:
-            "linear-gradient(160deg, #3b2f16 0%, #241c11 55%, #16110a 100%)",
+            "linear-gradient(160deg, var(--th-box) 0%, var(--th-box-deep) 55%, var(--th-box-deepest) 100%)",
         }}
       >
         {/* Readout */}
-        <div className="rounded-sm border border-[#6d5122] bg-[var(--th-night)] px-4 py-3 text-center">
+        <div className="rounded-sm border border-[var(--th-box-edge)] bg-[var(--th-night)] px-4 py-3 text-center">
           <p
             className={`font-mono text-2xl tracking-[0.18em] ${
               solved ? "text-[var(--th-ok-lit)]" : "text-[var(--th-brass-lit)]"
@@ -247,7 +247,7 @@ export default function LockCase({
               maxLength={80}
               autoComplete="off"
               placeholder="Write the answer"
-              className="typewriter w-full rounded-sm border border-[#6d5122] bg-[var(--th-night)] px-3 py-2 text-center text-lg text-[var(--th-text-bright)] placeholder:text-[var(--th-panel)] focus:border-[var(--th-brass-lit)] focus:outline-none"
+              className="typewriter w-full rounded-sm border border-[var(--th-box-edge)] bg-[var(--th-night)] px-3 py-2 text-center text-lg text-[var(--th-text-bright)] placeholder:text-[var(--th-panel)] focus:border-[var(--th-brass-lit)] focus:outline-none"
             />
             <button
               type="submit"

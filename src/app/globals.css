@@ -141,6 +141,56 @@
     /* Ruled lines, scanlines, and anything else that overlays the ground. */
     --th-scan: rgba(0, 0, 0, 0.35);
 
+    /* Objects. The manila folders, the lock boxes, the leather notebook,
+       the rolled plans and the Control Room walls were drawn in fixed 1947
+       colours. They are tokens so a third world can repaint them; set here
+       on :root, they keep exactly the colours they had under noir and the
+       terminal, and only the Indian themes change them. */
+    --th-kit-deep: #221909;
+    --th-folder-tab: #cbab6f;
+    --th-folder: #e3d7bd;
+    --th-folder-shade: #d6c8ab;
+    --th-folder-edge: #e0c88f;
+    --th-folder-glow: #ffdca4;
+    --th-box-edge: #6d5122;
+    --th-box: #3b2f16;
+    --th-box-deep: #241c11;
+    --th-box-deepest: #16110a;
+    --th-leather: #4a3a2a;
+    --th-leather-mid: #33271c;
+    --th-leather-deep: #221a12;
+    --th-page: #f3ead3;
+    --th-page-shade: #e4d7b8;
+    --th-page-light: #efe6cf;
+    --th-page-edge: #cbbd9a;
+    --th-page-tab: #cbb98f;
+    --th-page-border: #b9a684;
+    --th-roll: #c9b98a;
+    --th-roll-deep: #8f7f52;
+    --th-roll-edge: #4a3a1e;
+    --th-blueprint: #1c3a52;
+    --th-blueprint-deep: #14293a;
+    --th-blueprint-deepest: #0e1e2b;
+    --th-plan-ink: #eaf2f8;
+    --th-plan-mute: #7ea3bd;
+    --th-plan-glow: #bcdcf0;
+    --th-rule: #2c231a;
+    --th-rim: #9a9083;
+    --th-ink-soft: #2f2a22;
+    --th-room: #0d0b09;
+    --th-room-wash-a: #241c14;
+    --th-room-wash-b: #0c0a08;
+    --th-room-wash-c: #050403;
+    --th-entry-wash-a: #241b14;
+    --th-entry-wash-c: #040303;
+    --th-ink-ok: #4a6b2f;
+    --th-ink-mute: #a1917a;
+    --th-kit: #4a3a1c;
+    --th-kit-lit: #5d4823;
+    --th-kit-hi: #f0d59a;
+    --th-lit-cream: #ffe9bd;
+    --th-rule-dark: #2a2218;
+
     --th-font-display: var(--font-typewriter);
     --th-font-body: var(--font-dossier);
   }

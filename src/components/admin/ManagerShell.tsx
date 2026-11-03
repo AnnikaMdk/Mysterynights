@@ -48,10 +48,10 @@ export default function ManagerShell({ email }: { email: string }) {
   const Editor = isModuleTab(tab) ? MODULE_EDITORS[tab] : null;
 
   return (
-    <main className="relative min-h-screen bg-[#0d0b09] px-4 py-8 sm:px-5 sm:py-10">
+    <main className="relative min-h-screen bg-[var(--th-room)] px-4 py-8 sm:px-5 sm:py-10">
       <div
         aria-hidden
-        className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_50%_0%,#241c14_0%,#0c0a08_60%,#050403_100%)]"
+        className="control-room-wash pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_50%_0%,var(--th-room-wash-a)_0%,var(--th-room-wash-b)_60%,var(--th-room-wash-c)_100%)]"
       />
 
       <div className="relative z-10 mx-auto max-w-6xl">

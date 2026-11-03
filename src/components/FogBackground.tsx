@@ -23,9 +23,9 @@ export default function FogBackground() {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    // Nothing to load for the terminal — see the note above. Bailing here
+    // Nothing to load outside 1947 — see the note above. Bailing here
     // rather than at the top of the component keeps the hook order stable.
-    if (theme === "cyber_cia") return;
+    if (theme !== "noir") return;
 
     let cancelled = false;
 
@@ -87,8 +87,9 @@ export default function FogBackground() {
     };
   }, [theme]);
 
-  // The terminal's ground: a still, cold gradient, no cloud in it.
-  if (theme === "cyber_cia") {
+  // The other worlds' ground: a still gradient in their own colours, no
+  // cloud in it. The Indian themes have their own weather (leaves, rain).
+  if (theme !== "noir") {
     return (
       <div
         aria-hidden

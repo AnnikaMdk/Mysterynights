@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
-import { Special_Elite, Courier_Prime } from "next/font/google";
+import { Special_Elite, Courier_Prime, Tiro_Devanagari_Hindi, Noto_Serif, Yatra_One, Mukta, Teko, Rozha_One, Kalam } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import SessionProvider from "@/components/SessionProvider";
 import FogTransition from "@/components/FogTransition";
@@ -10,6 +10,12 @@ import ThemeProvider from "@/components/ThemeProvider";
 import { coerceTheme, DEFAULT_THEME, THEME_COOKIE } from "@/lib/theme";
 import { createClient } from "@/lib/supabase/server";
 import "./globals.css";
+// After globals.css on purpose: same layers, so at equal specificity it wins.
+import "./themes/indian.css";
+import "./themes/bazaar.css";
+import "./themes/rahasya.css";
+import "./themes/station.css";
+import "./themes/temple.css";
 
 const specialElite = Special_Elite({
   variable: "--font-special-elite",
@@ -21,6 +27,62 @@ const courierPrime = Courier_Prime({
   variable: "--font-courier-prime",
   weight: ["400", "700"],
   subsets: ["latin"],
+});
+
+// The Indian themes' faces. Not preloaded: most nights are played in the
+// other two worlds, and a font nobody uses should not cost the first paint.
+// Each one covers Devanagari as well as Latin.
+const tiro = Tiro_Devanagari_Hindi({
+  variable: "--font-tiro",
+  weight: "400",
+  subsets: ["latin", "devanagari"],
+  preload: false,
+});
+
+const notoSerif = Noto_Serif({
+  variable: "--font-noto-serif",
+  subsets: ["latin"],
+  preload: false,
+});
+
+// Modern India's headings: the hand-painted lettering of a shop sign.
+const yatra = Yatra_One({
+  variable: "--font-yatra",
+  weight: "400",
+  subsets: ["latin", "devanagari"],
+  preload: false,
+});
+
+const mukta = Mukta({
+  variable: "--font-mukta",
+  weight: ["400", "600"],
+  subsets: ["latin", "devanagari"],
+  preload: false,
+});
+
+// Rahasya Nagar's title: the tall, narrow letters of a railway sign.
+const teko = Teko({
+  variable: "--font-teko",
+  weight: ["500", "600"],
+  subsets: ["latin", "devanagari"],
+  preload: false,
+});
+
+// Old India's front-door title: a high-contrast display face drawn for
+// Devanagari and Latin alike.
+const rozha = Rozha_One({
+  variable: "--font-rozha",
+  weight: "400",
+  subsets: ["latin", "devanagari"],
+  preload: false,
+});
+
+// Handwriting on the Indian desks: a hand written across files and tags.
+const kalam = Kalam({
+  variable: "--font-kalam",
+  weight: ["400", "700"],
+  subsets: ["latin", "devanagari"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -80,7 +142,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-theme={theme}
-      className={`${specialElite.variable} ${courierPrime.variable} h-full antialiased`}
+      className={`${specialElite.variable} ${courierPrime.variable} ${tiro.variable} ${notoSerif.variable} ${yatra.variable} ${mukta.variable} ${teko.variable} ${rozha.variable} ${kalam.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-[var(--th-night)]">
         <SessionProvider>

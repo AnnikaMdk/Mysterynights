@@ -1,0 +1,579 @@
+/* ==========================================================================
+   Modern India (bazaar): a railway station at night, in the monsoon
+
+   Wet dark platforms, deep plum, sodium-orange streetlight as the one bright
+   colour. Headings in the hand-painted lettering of a shop sign (Yatra One),
+   body in Mukta, printed matter in Courier Prime. Files and cards are
+   tickets: white card stock with a terracotta band, a pale seal repeated
+   behind the print.
+
+   Laid out like 1947: the ground is dark and the paper on it is light, so
+   the text tokens split the same way — the "text" ones are for the dark
+   ground, "ink" and "label" are for paper.
+
+   Screens arrive behind a local train (src/components/train/TrainPass.tsx)
+   under a rain that never stops (MonsoonRain.tsx). If a screen is slow you
+   wait on board, in the coach below.
+
+   Loaded after globals.css and indian.css, into the same layers, so at
+   equal specificity these win.
+   ========================================================================== */
+
+@layer base {
+  [data-theme="bazaar"],
+  [data-theme="bazaar"] .paper-noir {
+    color-scheme: dark;
+
+    /* Ground — the platform at night. */
+    --th-night: #120a10;
+    --th-night-soft: #1d1119;
+    --th-surface: #fbf8f1;
+    --th-surface-edge: #d8cdbb;
+
+    /* Type on the dark ground. */
+    --th-text: #f2e6d4;
+    --th-text-dim: #c4b098;
+    --th-text-faint: #a8937c;
+    --th-text-on-surface: #2a2420;
+    --th-text-bright: #fff6e8;
+
+    /* Marks. Sodium orange is the one bright colour. Red only warns. */
+    --th-accent: #ff9a3c;
+    --th-accent-soft: #c46a1c;
+    --th-danger: #e0483a;
+    --th-mark: #ffb062;
+    --th-thread: #ff9a3c;
+    --th-line: rgba(255, 154, 60, 0.22);
+
+    --th-glow: rgba(255, 154, 60, 0.12);
+    --th-glow-strong: rgba(255, 154, 60, 0.26);
+    --th-glow-signal: rgba(255, 179, 71, 0.14);
+    --th-glow-danger: rgba(224, 72, 58, 0.3);
+    --th-lamp: #ff9a3c;
+    --th-lamp-glow: rgba(255, 154, 60, 0.16);
+
+    /* Roles, for the dark ground. Tickets re-declare the ones that would
+       be read on them; see "Text on a ticket" below. */
+    --th-label: #d9a070;
+    --th-ink: #2a2420;
+    --th-mute: #a8937c;
+    --th-mute-warm: #c4b098;
+    --th-brass: #6b4a3c;
+    --th-brass-lit: #ffb062;
+    --th-hairline: #4a3436;
+    --th-panel: #2a1c22;
+    --th-panel-dark: #1d1119;
+    --th-field: #fffdf8;
+    --th-ok: #5fbf6a;
+    --th-ok-lit: #9be0a0;
+    --th-err: #ff8a7a;
+    --th-err-lit: #ffb3a8;
+    --th-danger-lit: #ff6a5a;
+    --th-info: #8fd0c8;
+
+    /* The badge: a printed card, light, with dark ink. */
+    --th-card: #2a2420;
+    --th-card-edge: #b65a2c;
+    --th-card-dim: #6a5a4c;
+    --th-card-text: #5a4c40;
+    --th-card-ink: #2a2420;
+    --th-card-mount: #e8dfd0;
+
+    /* The notepad. */
+    --th-note: #fffdf6;
+    --th-note-edge: #d8cdbb;
+    --th-note-rule: #ece3d2;
+    --th-well: #3a2228;
+    --th-well-deep: #1d1119;
+    --th-well-lit: #5a3238;
+    --th-brass-hi: #ffd7b0;
+    --th-torch: rgba(255, 210, 150, 0.35);
+    --th-torch-edge: rgba(255, 154, 60, 0.1);
+    --th-scan: rgba(0, 0, 0, 0.4);
+
+    /* Objects on the desk. Folders are buff card; lock boxes are painted
+       plum steel, dark, with lit lettering, as in 1947. */
+    --th-folder-tab: #d9b88a;
+    --th-folder: #f1e6cf;
+    --th-folder-shade: #e6d6b6;
+    --th-folder-edge: #c99a5a;
+    --th-folder-glow: #ffd7a0;
+    --th-box-edge: #6b4a3c;
+    --th-box: #3a1e2a;
+    --th-box-deep: #2a131d;
+    --th-box-deepest: #1a0c13;
+    --th-leather: #1f3d4a;
+    --th-leather-mid: #18323d;
+    --th-leather-deep: #112630;
+    --th-page: #fbf8f1;
+    --th-page-shade: #efe8da;
+    --th-page-light: #fffdf6;
+    --th-page-edge: #d8cdbb;
+    --th-page-tab: #d9b88a;
+    --th-page-border: #c9b89a;
+    --th-roll: #e8dcc4;
+    --th-roll-deep: #a98a62;
+    --th-roll-edge: #5a3a22;
+    --th-blueprint: #173f3c;
+    --th-blueprint-deep: #10302e;
+    --th-blueprint-deepest: #0a2120;
+    --th-plan-ink: #e6f4f1;
+    --th-plan-mute: #8fc0b8;
+    --th-plan-glow: #bfe8e0;
+    --th-rule: #b65a2c;
+    --th-rim: #8a6a4a;
+    --th-ink-soft: #2a2420;
+    --th-room: #120a10;
+    --th-room-wash-a: #24141c;
+    --th-room-wash-b: #120a10;
+    --th-room-wash-c: #0b0609;
+    --th-entry-wash-a: #24141c;
+    --th-entry-wash-c: #0b0609;
+    --th-ink-ok: #24622e;
+    --th-ink-mute: #a8937c;
+    --th-kit: #3a2228;
+    --th-kit-deep: #1d1119;
+    --th-kit-lit: #5a3238;
+    --th-kit-hi: #ffd7b0;
+    --th-lit-cream: #fff6e8;
+    --th-rule-dark: #2a1c22;
+
+    --th-font-display: var(--font-yatra), "Mukta", serif;
+    --th-font-body: var(--font-mukta), system-ui, sans-serif;
+    --th-font-print: var(--font-courier-prime), "Courier New", monospace;
+
+    /* Our seal, repeated faintly behind the print on every ticket. */
+    --bz-seal: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g fill='none' stroke='%23b65a2c' stroke-opacity='0.14'><circle cx='32' cy='32' r='22' stroke-width='1.5'/><circle cx='32' cy='32' r='17'/><path d='M22 38 L22 26 L32 34 L42 26 L42 38' stroke-width='2'/></g></svg>");
+  }
+
+  /* Text on a ticket. The ground is dark and a ticket is white, so the
+     tokens that are light for the ground are set dark again inside one.
+     Everything in a ticket — a file, a dialog, a slide, a form — reads them
+     without knowing. The desk folder, the notepad's pages and notes are
+     card too, but are painted with their own tokens rather than .paper, so
+     they are picked out by the token their face is filled with. */
+  [data-theme="bazaar"] :is(.paper, .id-card, [class*="var(--th-folder)"], [class*="var(--th-page"], [class*="bg-[var(--th-note)]"]) {
+    --th-text: #2a2420;
+    --th-text-dim: #5a4c40;
+    --th-text-faint: #6a5a4c;
+    --th-text-bright: #1a1410;
+    --th-label: #8a4520;
+    --th-mute: #6a5a4c;
+    --th-mute-warm: #5a4c40;
+    --th-accent: #9a4a16;
+    --th-mark: #9a4a16;
+    --th-brass-lit: #8a4520;
+    --th-err: #a8221b;
+    --th-err-lit: #8e1c16;
+    --th-ok: #24622e;
+    --th-ok-lit: #1e5226;
+    --th-info: #1d5a6a;
+    --th-line: rgba(42, 36, 32, 0.2);
+  }
+
+  [data-theme="bazaar"] ::selection {
+    background: rgba(255, 154, 60, 0.35);
+    color: #fff6e8;
+  }
+
+  [data-theme="bazaar"] :is(input, select, textarea) {
+    accent-color: #c46a1c;
+    caret-color: #c46a1c;
+  }
+
+  [data-theme="bazaar"] option {
+    background: #fffdf8;
+    color: #2a2420;
+  }
+}
+
+@layer components {
+  /* ---- Type ------------------------------------------------------------
+
+     Labels in Mukta. Headings in hand-painted lettering, with the drop
+     shadow a sign painter gives them, in sodium orange. */
+
+  [data-theme="bazaar"] .typewriter {
+    font-family: var(--th-font-body);
+    letter-spacing: 0.04em;
+  }
+
+  [data-theme="bazaar"] :is(h1, h2, h3).typewriter {
+    font-family: var(--th-font-display);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-shadow: 2px 2px 0 rgba(196, 106, 28, 0.55);
+  }
+
+  [data-theme="bazaar"] .dossier-body {
+    font-family: var(--th-font-body);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  /* ---- Cards: tickets ---------------------------------------------
+
+     White card stock with a terracotta band along the top and the seal
+     behind the print. Each one comes out of the slot as it appears. */
+
+  [data-theme="bazaar"] .paper {
+    background-color: var(--th-surface);
+    background-image: var(--bz-seal);
+    background-size: 64px 64px;
+    color: var(--th-ink);
+    border-top: 5px solid #b65a2c;
+    border-radius: 3px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    animation: bz-ticket 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  [data-theme="bazaar"] .paper::before {
+    opacity: 0.12;
+  }
+
+  [data-theme="bazaar"] .grain::after {
+    opacity: 0.12;
+    mix-blend-mode: multiply;
+  }
+
+  [data-theme="bazaar"] .redacted {
+    background: #2a2420;
+  }
+
+  /* The numbering stamp's purple. */
+  [data-theme="bazaar"] .stamp {
+    font-family: var(--th-font-print);
+    font-weight: 700;
+    color: #6b3f8f;
+    border: 2px solid #6b3f8f;
+    letter-spacing: 0.1em;
+    opacity: 0.85;
+    box-shadow: none;
+  }
+
+  [data-theme="bazaar"] .tape {
+    background: rgba(217, 184, 138, 0.75);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    border-left: 1px dashed rgba(42, 36, 32, 0.3);
+    border-right: 1px dashed rgba(42, 36, 32, 0.3);
+  }
+
+  [data-theme="bazaar"] .id-card {
+    background: var(--th-surface);
+    background-image: var(--bz-seal);
+    background-size: 64px 64px;
+    color: var(--th-card);
+    border: 1px solid #d8cdbb;
+    border-top: 6px solid #b65a2c;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.6);
+  }
+
+  [data-theme="bazaar"] .id-card::after {
+    opacity: 0.3;
+  }
+
+  [data-theme="bazaar"] .id-card .btn-primary {
+    background: #2a2420;
+    border-color: #2a2420;
+    color: #ffb062;
+  }
+
+  [data-theme="bazaar"] .lightbox-frame {
+    background: var(--th-night-soft);
+    border: 1px solid var(--th-line);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+  }
+
+  /* ---- Buttons ------------------------------------------------------ */
+
+  [data-theme="bazaar"] .btn {
+    font-family: var(--th-font-body);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    border-width: 1.5px;
+    border-radius: 4px;
+    box-shadow: none;
+  }
+
+  [data-theme="bazaar"] .btn:focus-visible {
+    outline: 2px solid #ffd7b0;
+    outline-offset: 3px;
+  }
+
+  [data-theme="bazaar"] .btn-primary {
+    background: #ff9a3c;
+    border-color: #ff9a3c;
+    color: #1a0f0a;
+  }
+
+  [data-theme="bazaar"] .btn-primary:hover:not(:disabled) {
+    background: #ffb062;
+    border-color: #ffb062;
+    color: #1a0f0a;
+  }
+
+  [data-theme="bazaar"] .btn-go {
+    background: #ffb347;
+    border-color: #ffb347;
+    color: #1a0f0a;
+  }
+
+  [data-theme="bazaar"] .btn-go:hover:not(:disabled) {
+    background: #ffc670;
+  }
+
+  [data-theme="bazaar"] .btn-danger {
+    background: #c4302a;
+    border-color: #c4302a;
+    color: #fff6f4;
+  }
+
+  [data-theme="bazaar"] .btn-danger:hover:not(:disabled) {
+    background: #d8423a;
+    border-color: #d8423a;
+  }
+
+  [data-theme="bazaar"] .btn-ghost {
+    background: rgba(18, 10, 16, 0.6);
+    border-color: #6b4a3c;
+    color: #f2e6d4;
+  }
+
+  [data-theme="bazaar"] .btn-ghost:hover:not(:disabled) {
+    border-color: #ff9a3c;
+    color: #ffd7b0;
+  }
+
+  /* On a ticket, a quiet button is ink on card. */
+  [data-theme="bazaar"] .paper .btn-ghost {
+    background: transparent;
+    border-color: #2a2420;
+    color: #2a2420;
+  }
+
+  [data-theme="bazaar"] .paper .btn-ghost:hover:not(:disabled) {
+    background: rgba(182, 90, 44, 0.08);
+    border-color: #b65a2c;
+    color: #2a2420;
+  }
+
+  /* ---- Grounds ------------------------------------------------------
+
+     The platform: wet stone under the roof lights, in tiles, with pools
+     of lamp light. */
+
+  [data-theme="bazaar"] .desk {
+    background-color: var(--th-night);
+    background-image:
+      radial-gradient(ellipse 30% 22% at 22% 0%, rgba(255, 230, 190, 0.1), transparent 70%),
+      radial-gradient(ellipse 30% 22% at 70% 0%, rgba(255, 230, 190, 0.08), transparent 70%),
+      radial-gradient(ellipse 45% 30% at 80% 100%, rgba(255, 154, 60, 0.08), transparent 70%),
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 90px),
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 90px),
+      linear-gradient(180deg, #2a2226 0%, #221a1e 60%, #1b1418 100%);
+    box-shadow: inset 0 0 200px rgba(0, 0, 0, 0.55);
+  }
+
+  /* The yellow line at the platform's edge, along the foot of the screen. */
+  [data-theme="bazaar"] .desk::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 10px;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0 2px, transparent 2px 9px),
+      linear-gradient(180deg, #c99a26 0 60%, #6a5f58 60% 100%);
+    opacity: 0.85;
+  }
+
+  [data-theme="bazaar"] .board {
+    background-color: #2a1c22;
+    background-image:
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.12) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 4px);
+    box-shadow: inset 0 0 160px rgba(0, 0, 0, 0.6);
+  }
+
+  [data-theme="bazaar"] .lamp-glow {
+    background: radial-gradient(ellipse 60% 40% at 50% 8%, rgba(255, 236, 200, 0.12), transparent 72%);
+  }
+
+  [data-theme="bazaar"] .vignette {
+    background: radial-gradient(ellipse at center, transparent 45%, rgba(8, 4, 6, 0.6) 100%);
+  }
+
+  [data-theme="bazaar"] .beat-scanlines::after {
+    display: none;
+  }
+
+  /* The front door's title is the station's name board: yellow, black
+     lettering, on two posts. */
+  [data-theme="bazaar"] .landing h1.typewriter {
+    font-family: var(--th-font-body);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #141010;
+    text-shadow: none;
+    background: #f2c230;
+    padding: 0.18em 0.7em 0.22em;
+    border: 4px solid #1a1414;
+    border-radius: 3px;
+    box-shadow: 0 0 0 2px #f2c230, 0 18px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  [data-theme="bazaar"] .paper-noir .paper {
+    background-color: var(--th-surface);
+    color: var(--th-ink);
+  }
+
+  [data-theme="bazaar"] .paper-noir .typewriter {
+    font-family: var(--th-font-body);
+  }
+
+  /* No fog here: screens arrive behind the train. */
+  [data-theme="bazaar"] .fog-wipe {
+    display: none;
+  }
+
+  /* ---- Waiting on board ----------------------------------------------
+
+     The inside of a coach, faint, warmed into the night, rocking a little.
+     The coach's own display at the top. Above the train, below the rain. */
+
+  .bz-aboard {
+    position: fixed;
+    inset: 0;
+    z-index: 72;
+    background: #0b0709;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 300ms ease, visibility 0s linear 300ms;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(40px, 12vh, 120px) 16px 0;
+  }
+
+  .bz-aboard.on {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 300ms ease;
+  }
+
+  .bz-aboard-photo {
+    position: absolute;
+    inset: -12px;
+    background: url("/themes/bazaar/coach-interior.webp") center / cover no-repeat;
+    opacity: 0.22;
+    filter: saturate(0.55) brightness(0.8) blur(0.6px);
+    animation: bz-rock 1.9s ease-in-out infinite alternate;
+  }
+
+  .bz-aboard::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 12%, rgba(255, 190, 110, 0.12), transparent 70%),
+      radial-gradient(ellipse at center, transparent 35%, rgba(18, 10, 16, 0.85) 100%),
+      linear-gradient(180deg, rgba(42, 16, 30, 0.35), rgba(18, 10, 16, 0.55));
+  }
+
+  .bz-aboard-display {
+    position: relative;
+    z-index: 2;
+    background: #0a0608;
+    border: 5px solid #2a2024;
+    border-radius: 6px;
+    box-shadow: inset 0 0 24px #000, 0 18px 40px rgba(0, 0, 0, 0.6);
+    padding: 12px 22px;
+    width: min(560px, 100%);
+    text-align: center;
+  }
+
+  .bz-aboard-line {
+    font: 700 22px/1.5 var(--font-courier-prime), monospace;
+    color: #ffb347;
+    text-shadow: 0 0 6px rgba(255, 179, 71, 0.6);
+    /* a dot grid over the letters, so they read as lamps */
+    -webkit-mask: radial-gradient(circle, #000 58%, transparent 62%) 0 0 / 3px 3px;
+    mask: radial-gradient(circle, #000 58%, transparent 62%) 0 0 / 3px 3px;
+  }
+
+  /* Devanagari at this size breaks up under the dots: amber and glow only. */
+  .bz-aboard-hi {
+    font: 700 16px/1.5 var(--font-mukta), sans-serif;
+    color: #d6a45a;
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  .bz-aboard-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .bz-aboard-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ffb347;
+    box-shadow: 0 0 8px #ffb347;
+    animation: bz-dot 1.4s ease-in-out infinite;
+  }
+
+  .bz-aboard-slow {
+    position: relative;
+    z-index: 2;
+    margin-top: 22px;
+    color: #f2e6d4;
+    font: 16px/1.5 var(--font-mukta), sans-serif;
+    text-align: center;
+  }
+}
+
+@layer utilities {
+  /* Fields, codes and refs are set in the ticket printer's face. */
+  [data-theme="bazaar"] .font-mono {
+    font-family: var(--th-font-print);
+  }
+}
+
+@keyframes bz-ticket {
+  from {
+    opacity: 0;
+    translate: 0 -28px;
+    scale: 1 0.6;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes bz-rock {
+  from {
+    transform: translate(-3px, 1px) rotate(-0.15deg);
+  }
+  to {
+    transform: translate(3px, -1px) rotate(0.15deg);
+  }
+}
+
+@keyframes bz-dot {
+  50% {
+    opacity: 0.2;
+  }
+}

@@ -13,6 +13,7 @@ import type {
   InterviewRosterRow,
 } from "@/lib/types";
 import { useFeatureGate } from "@/lib/caseSettings";
+import { useScreenLoading } from "@/lib/screenReady";
 
 /**
  * One person, in the chair.
@@ -37,6 +38,7 @@ export default function InterviewPage() {
   const [chosen, setChosen] = useState<InterviewReply | null>(null);
   const [heard, setHeard] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
+  useScreenLoading(loading);
   const [error, setError] = useState<string | null>(null);
   /** The last thing they typed, and what came back. */
   const [typed, setTyped] = useState<{ asked: string; result: AskResult } | null>(

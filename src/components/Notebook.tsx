@@ -148,7 +148,7 @@ export default function Notebook({
                 className="absolute inset-0 z-30 rounded-[3px] border border-black/50 [animation:coverLift_.55s_cubic-bezier(.4,.05,.2,1)_forwards] [backface-visibility:hidden] [transform-origin:top_center]"
                 style={{
                   background:
-                    "linear-gradient(158deg,#4a3a2a 0%,#33271c 55%,#221a12 100%)",
+                    "linear-gradient(158deg,var(--th-leather) 0%,var(--th-leather-mid) 55%,var(--th-leather-deep) 100%)",
                 }}
               >
                 <div className="absolute inset-x-10 top-14 rotate-[-0.8deg] border border-[var(--th-note-edge)]/50 bg-[var(--th-note)] px-4 py-3 shadow-[0_2px_6px_rgba(0,0,0,.5)]">
@@ -177,7 +177,7 @@ export default function Notebook({
 
             <div
               className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[3px]"
-              style={{ background: "linear-gradient(170deg,#f3ead3,#e4d7b8)" }}
+              style={{ background: "linear-gradient(170deg,var(--th-page),var(--th-page-shade))" }}
             >
               <header className="flex items-start justify-between gap-3 px-5 pt-6 pb-2">
                 <div>

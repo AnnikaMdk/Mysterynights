@@ -60,7 +60,7 @@ export default function DeskAccusation({
       className={`group mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-2 px-4 py-3.5 transition sm:px-5 ${
         loud
           ? "animate-[riseIn_.6s_ease-out] border-[var(--th-thread)] bg-[var(--th-danger)]/20 hover:bg-[var(--th-danger)]/30"
-          : "border-[var(--th-brass)]/70 bg-[#241c11]/50 hover:border-[var(--th-brass-lit)] hover:bg-[#241c11]/80"
+          : "border-[var(--th-brass)]/70 bg-[var(--th-box-deep)]/50 hover:border-[var(--th-brass-lit)] hover:bg-[var(--th-box-deep)]/80"
       }`}
     >
       <div className="flex min-w-0 items-center gap-3.5">
@@ -82,7 +82,7 @@ export default function DeskAccusation({
           >
             {copy.eyebrow}
           </p>
-          <p className="typewriter mt-1 text-[13px] leading-snug tracking-[0.06em] text-[#a1917a]">
+          <p className="typewriter mt-1 text-[13px] leading-snug tracking-[0.06em] text-[var(--th-ink-mute)]">
             {copy.line}
           </p>
         </div>

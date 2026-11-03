@@ -47,7 +47,7 @@ export default function DeskNotepad({
         {/* The leaves underneath, just showing past the cover's edge */}
         <div
           aria-hidden
-          className="absolute inset-x-[3px] top-[3px] bottom-[-3px] rounded-[3px] bg-[#e4d7b8] shadow-[0_2px_0_#cbbd9a]"
+          className="absolute inset-x-[3px] top-[3px] bottom-[-3px] rounded-[3px] bg-[var(--th-page-shade)] shadow-[0_2px_0_var(--th-page-edge)]"
         />
 
         {/* Wire binding along the top */}
@@ -55,7 +55,7 @@ export default function DeskNotepad({
           {RINGS.map((i) => (
             <span
               key={i}
-              className="h-3.5 w-1.5 rounded-full bg-gradient-to-b from-[#cbb98f] to-[var(--th-label)] shadow-[0_1px_2px_rgba(0,0,0,.8)]"
+              className="h-3.5 w-1.5 rounded-full bg-gradient-to-b from-[var(--th-page-tab)] to-[var(--th-label)] shadow-[0_1px_2px_rgba(0,0,0,.8)]"
             />
           ))}
         </div>
@@ -65,7 +65,7 @@ export default function DeskNotepad({
           className="relative h-[9.75rem] overflow-hidden rounded-[3px] border border-black/50 shadow-[0_10px_30px_rgba(0,0,0,.7)] transition-shadow duration-300 group-hover:shadow-[0_18px_44px_rgba(0,0,0,.8)]"
           style={{
             background:
-              "linear-gradient(158deg,#4a3a2a 0%,#33271c 55%,#221a12 100%)",
+              "linear-gradient(158deg,var(--th-leather) 0%,var(--th-leather-mid) 55%,var(--th-leather-deep) 100%)",
           }}
         >
           {/* Mottling, so the board isn't a flat brown rectangle */}
@@ -79,7 +79,7 @@ export default function DeskNotepad({
           />
 
           {/* Pasted label */}
-          <div className="absolute inset-x-6 top-9 rotate-[-0.8deg] border border-[#b9a684]/50 bg-[#efe6cf] px-3 py-2.5 shadow-[0_2px_6px_rgba(0,0,0,.5)]">
+          <div className="absolute inset-x-6 top-9 rotate-[-0.8deg] border border-[var(--th-page-border)]/50 bg-[var(--th-page-light)] px-3 py-2.5 shadow-[0_2px_6px_rgba(0,0,0,.5)]">
             <p className="typewriter text-[11px] tracking-[0.12em] text-[var(--th-label)]">
               YOURS ALONE
             </p>

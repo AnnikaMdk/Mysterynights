@@ -6,16 +6,29 @@
  * (`var(--th-accent)`) and never branch on the theme themselves. Adding a
  * third theme should be a block of CSS and a string here.
  */
-export type Theme = "noir" | "cyber_cia";
+export type Theme = "noir" | "cyber_cia" | "pichwai" | "bazaar";
 
-export const THEMES: Theme[] = ["noir", "cyber_cia"];
+export const THEMES: Theme[] = ["noir", "cyber_cia", "pichwai", "bazaar"];
 
 export const DEFAULT_THEME: Theme = "noir";
 
 export const THEME_LABELS: Record<Theme, string> = {
   noir: "1947 · PAPER AND FOG",
   cyber_cia: "CIA · TERMINAL",
+  pichwai: "OLD INDIA · PICHWAI",
+  bazaar: "MODERN INDIA · BAZAAR",
 };
+
+/**
+ * How a screen arrives. The two older worlds come out of fog. Old India
+ * arrives behind a pass of falling leaves (src/components/leaves); modern
+ * India behind a local train rushing past (src/components/train).
+ */
+export function arrivalOf(theme: Theme): "fog" | "leaves" | "train" {
+  if (theme === "pichwai") return "leaves";
+  if (theme === "bazaar") return "train";
+  return "fog";
+}
 
 /**
  * The cookie is not the source of truth — the storyline is. It exists so the
@@ -26,7 +39,7 @@ export const THEME_LABELS: Record<Theme, string> = {
 export const THEME_COOKIE = "mn_theme";
 
 export function isTheme(value: unknown): value is Theme {
-  return value === "noir" || value === "cyber_cia";
+  return typeof value === "string" && (THEMES as string[]).includes(value);
 }
 
 /** Anything unrecognised — an old cookie, a hand-typed query — reads as noir. */

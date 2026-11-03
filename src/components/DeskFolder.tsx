@@ -41,14 +41,14 @@ export default function DeskFolder({
 
       <div className="relative transition-transform duration-300 ease-out group-hover:-translate-y-2 group-focus-visible:-translate-y-2">
         {/* Tab */}
-        <div className="absolute -top-4 right-5 h-5 w-24 rounded-t-[6px] bg-gradient-to-b from-[#cbab6f] to-[var(--th-accent)] shadow-[0_-1px_2px_rgba(0,0,0,.4)]" />
+        <div className="absolute -top-4 right-5 h-5 w-24 rounded-t-[6px] bg-gradient-to-b from-[var(--th-folder-tab)] to-[var(--th-accent)] shadow-[0_-1px_2px_rgba(0,0,0,.4)]" />
 
         {/* Paper peeking out */}
-        <div className="absolute -top-1.5 left-4 right-6 h-[9.5rem] rounded-sm bg-[#e3d7bd] shadow-inner transition-transform duration-300 group-hover:-translate-y-1" />
-        <div className="absolute -top-0.5 left-6 right-4 h-[9.5rem] rotate-[0.6deg] rounded-sm bg-[#d6c8ab] transition-transform duration-300 group-hover:-translate-y-0.5" />
+        <div className="absolute -top-1.5 left-4 right-6 h-[9.5rem] rounded-sm bg-[var(--th-folder)] shadow-inner transition-transform duration-300 group-hover:-translate-y-1" />
+        <div className="absolute -top-0.5 left-6 right-4 h-[9.5rem] rotate-[0.6deg] rounded-sm bg-[var(--th-folder-shade)] transition-transform duration-300 group-hover:-translate-y-0.5" />
 
         {/* Front leaf */}
-        <div className="paper relative h-[9.75rem] rounded-sm border-t border-[#e0c88f]/40 shadow-[0_10px_30px_rgba(0,0,0,.7)] transition-shadow duration-300 group-hover:shadow-[0_18px_44px_rgba(0,0,0,.8)]">
+        <div className="paper relative h-[9.75rem] rounded-sm border-t border-[var(--th-folder-edge)]/40 shadow-[0_10px_30px_rgba(0,0,0,.7)] transition-shadow duration-300 group-hover:shadow-[0_18px_44px_rgba(0,0,0,.8)]">
           <div className="relative z-10 flex h-full flex-col justify-between p-4">
             <div>
               <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
@@ -72,7 +72,7 @@ export default function DeskFolder({
           {/* Lamplight catching the paper on hover */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 rounded-sm bg-gradient-to-br from-[#ffdca4]/0 to-[#ffdca4]/0 opacity-0 transition-opacity duration-300 group-hover:from-[#ffdca4]/25 group-hover:opacity-100"
+            className="pointer-events-none absolute inset-0 rounded-sm bg-gradient-to-br from-[var(--th-folder-glow)]/0 to-[var(--th-folder-glow)]/0 opacity-0 transition-opacity duration-300 group-hover:from-[var(--th-folder-glow)]/25 group-hover:opacity-100"
           />
         </div>
       </div>

@@ -15,6 +15,7 @@ import type {
   Player,
   SessionVerdict,
 } from "@/lib/types";
+import { useScreenLoading } from "@/lib/screenReady";
 
 /** Typed instead of picked. Kept out of the folder ids so it can't collide. */
 const SOMEONE_ELSE = "other";
@@ -32,6 +33,7 @@ export default function AccusationPage() {
   const [roster, setRoster] = useState<Pick<Player, "id" | "name">[]>([]);
   const [verdict, setVerdict] = useState<SessionVerdict | null>(null);
   const [loading, setLoading] = useState(true);
+  useScreenLoading(loading);
   const [error, setError] = useState<string | null>(null);
 
   // Draft. Null means "untouched", so the fields follow whatever is already
