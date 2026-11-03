@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { LockPublic } from "@/lib/types";
+import { useWords } from "@/lib/words";
 
 const ROTATIONS = [-1.4, 1.8, -0.6, 1.0];
 
@@ -11,6 +12,7 @@ const ROTATIONS = [-1.4, 1.8, -0.6, 1.0];
  * shackle lifts clear.
  */
 export default function BrassLock({ lock, index, isNew, solved }: { lock: LockPublic; index: number; isNew?: boolean; solved?: boolean }) {
+  const w = useWords();
   return (
     <Link
       href={`/lock/${lock.id}`}
@@ -43,7 +45,7 @@ export default function BrassLock({ lock, index, isNew, solved }: { lock: LockPu
         <div className="absolute inset-x-3 bottom-3">
           <div className="tr-label px-2.5 py-1">
             <p className="tr-print text-[11px] tracking-[0.12em]">
-              {solved ? "OPENED" : "LOCKED"} · {lock.kind === "text" ? "CIPHER" : `${lock.code_length} DIGITS`}
+              {solved ? "OPENED" : "LOCKED"} · {lock.kind === "text" ? w("lock_word") : `${lock.code_length} DIGITS`}
             </p>
             <p className="tr-hand line-clamp-1 text-[14px] leading-tight">{lock.title}</p>
           </div>

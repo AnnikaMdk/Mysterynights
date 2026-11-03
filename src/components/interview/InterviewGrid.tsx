@@ -5,6 +5,7 @@
    next/image would refuse them at runtime. Plain <img> is deliberate. */
 
 import type { Folder, InterviewRosterRow } from "@/lib/types";
+import { useWords } from "@/lib/words";
 
 export type InterviewGridProps = {
   people: Folder[];
@@ -68,6 +69,7 @@ export default function InterviewGrid({
   onAskAtDesk,
   onBack,
 }: InterviewGridProps) {
+  const w = useWords();
   const suspectCount = people.filter((p) => p.is_suspect).length;
 
   return (
@@ -88,10 +90,10 @@ export default function InterviewGrid({
                 className="inline-block h-2 w-2 rounded-full bg-[var(--th-accent)] shadow-[0_0_8px_var(--th-glow)]"
               />
               <span className="font-bold text-[var(--th-accent)]">
-                INTERROGATION WING // DETENTION FACILITY
+                {w("interviews_wing")}
               </span>
               <span className="text-[var(--th-text-faint)]">|</span>
-              <span>RESTRICTED ACCESS</span>
+              <span>{w("interviews_access")}</span>
             </div>
 
             <button
@@ -116,13 +118,13 @@ export default function InterviewGrid({
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="text-[12px] tracking-[0.18em] text-[var(--th-thread)]">
-                AVAILABLE SUBJECTS // DIRECT TESTIMONY
+                {w("interviews_kicker")}
               </p>
               <h1 className="mt-1 text-2xl font-extrabold tracking-[0.1em] text-[var(--th-text-bright)] sm:text-3xl">
-                INTERVIEW DIRECTORY
+                {w("interviews_title")}
               </h1>
               <p className="mt-1 text-xs text-[var(--th-text-dim)]">
-                Select an operative or person of interest to proceed to their interrogation room.
+                {w("interviews_intro")}
               </p>
               {/* An empty roster means nobody has been released yet, which is
                   not the same as having nothing left to spend. The count only
@@ -138,7 +140,7 @@ export default function InterviewGrid({
 
             {/* Counts readout */}
             <div className="flex items-center gap-4 rounded border border-[var(--th-line)] bg-[var(--th-surface)] px-3.5 py-2 text-[12px] tracking-widest text-[var(--th-text-dim)]">
-              <span>CLEARED: <strong className="text-[var(--th-text-bright)]">{people.length}</strong></span>
+              <span>{w("interviews_cleared")}: <strong className="text-[var(--th-text-bright)]">{people.length}</strong></span>
               <span className="text-[var(--th-text-faint)]">/</span>
               <span>SUSPECTS: <strong className="text-[var(--th-text-bright)]">{suspectCount}</strong></span>
             </div>
@@ -179,16 +181,14 @@ export default function InterviewGrid({
             <div className="flex flex-col items-center justify-center py-16 text-center">
               <div className="w-full max-w-lg rounded border border-[var(--th-line)] bg-[var(--th-surface)] p-8 text-left shadow-[0_0_24px_var(--th-scan)] sm:p-10">
                 <div className="flex items-center justify-between border-b border-[var(--th-line)] pb-2 text-[12px] tracking-widest text-[var(--th-text-dim)]">
-                  <span className="text-[var(--th-thread)]">DETENTION LOG // 0x00</span>
-                  <span>STATUS: EMPTY</span>
+                  <span className="text-[var(--th-thread)]">{w("interviews_log")}</span>
+                  <span>{w("interviews_empty")}</span>
                 </div>
                 <h2 className="mt-4 text-sm font-bold tracking-wider text-[var(--th-text-bright)]">
-                  NO SUBJECTS CURRENTLY RELEASED FOR INTERVIEW
+                  {w("interviews_none")}
                 </h2>
                 <p className="mt-2 text-xs leading-relaxed text-[var(--th-text-dim)]">
-                  The lead investigator or story directives have not cleared any persons of interest
-                  for questioning yet. As suspects and witnesses are identified, their rooms will appear
-                  in this roster.
+                  {w("interviews_none_text")}
                 </p>
                 <div className="mt-6 flex justify-start">
                   <button
@@ -196,7 +196,7 @@ export default function InterviewGrid({
                     onClick={onBack}
                     className="inline-flex items-center gap-2 rounded border border-[var(--th-accent)] bg-[var(--th-night-soft)] px-4 py-2 text-xs font-bold tracking-widest text-[var(--th-accent)] transition hover:bg-[var(--th-accent)] hover:text-[var(--th-night)]"
                   >
-                    RETURN TO INVESTIGATION DESK ›
+                    {w("interviews_back")}
                   </button>
                 </div>
               </div>
@@ -260,12 +260,12 @@ export default function InterviewGrid({
                             className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--th-thread)]"
                           />
                           {state === "open"
-                            ? "INTERVIEW CLEARED"
+                            ? w("interview_open")
                             : state === "closed"
                               ? "INTERVIEWED"
                               : "NOT YET GRANTED"}
                         </span>
-                        <span>{person.cover_label ?? "DOSSIER"}</span>
+                        <span>{person.cover_label ?? w("file_label")}</span>
                       </div>
 
                       {/* Portrait figure or atmospheric placeholder */}
@@ -323,7 +323,7 @@ export default function InterviewGrid({
 
                     {/* Card CTA footer */}
                     <div className="mt-4 flex items-center justify-between border-t border-[var(--th-line)] pt-2 text-[12px] text-[var(--th-text-dim)]">
-                      <span className="text-[var(--th-text-faint)]">STAGE: ADMISSIBLE</span>
+                      <span className="text-[var(--th-text-faint)]">{w("interview_stage")}</span>
                       <span className="font-bold text-[var(--th-accent)] transition-transform duration-150 group-hover:translate-x-1">
                         {state === "open"
                           ? "ENTER ROOM ›"
@@ -344,8 +344,8 @@ export default function InterviewGrid({
         {/* Footer telemetry */}
         <footer className="mt-12 border-t border-[var(--th-line)] pt-4 text-[12px] tracking-widest text-[var(--th-text-faint)]">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span>MYSTERY NIGHTS DETENTION FACILITY // RECORDING SYSTEM ACTIVE</span>
-            <span>EVIDENCE ADMISSIBLE UNDER MARTIAL JURISDICTION</span>
+            <span>{w("interviews_footer")}</span>
+            {w("interviews_law") && <span>{w("interviews_law")}</span>}
           </div>
         </footer>
       </div>

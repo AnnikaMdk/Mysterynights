@@ -2,6 +2,7 @@
 
 import { forwardRef } from "react";
 import type { Folder, FolderPage } from "@/lib/types";
+import { useWords } from "@/lib/words";
 
 const STAMPS = ["Confidential", "Eyes only", "Do not copy", "Restricted"];
 
@@ -49,6 +50,7 @@ const FilePage = forwardRef<HTMLDivElement, Props>(function FilePage(
   { page, folder, pageNumber, totalPages },
   ref,
 ) {
+  const w = useWords();
   const isCover = pageNumber === 1;
   const stamp = STAMPS[pageNumber % STAMPS.length];
 
@@ -59,7 +61,7 @@ const FilePage = forwardRef<HTMLDivElement, Props>(function FilePage(
         <header className="flex items-start justify-between gap-3 border-b-2 border-[var(--th-ink)]/60 pb-2">
           <div className="min-w-0">
             <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
-              {folder.kind === "person" ? "SUBJECT DOSSIER" : "CASE DOSSIER"}
+              {folder.kind === "person" ? w("file_person") : w("file_case")}
             </p>
             <h2 className="typewriter truncate text-sm tracking-[0.1em] text-[var(--th-ink)] sm:text-base">
               {page.heading ?? folder.title}

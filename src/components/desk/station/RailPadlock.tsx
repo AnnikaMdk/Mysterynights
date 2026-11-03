@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { LockPublic } from "@/lib/types";
+import { useWords } from "@/lib/words";
 
 const ROTATIONS = [-1.6, 2.0, -0.7, 1.2];
 
@@ -11,6 +12,7 @@ const ROTATIONS = [-1.6, 2.0, -0.7, 1.2];
  * the body.
  */
 export default function RailPadlock({ lock, index, isNew, solved }: { lock: LockPublic; index: number; isNew?: boolean; solved?: boolean }) {
+  const w = useWords();
   return (
     <Link
       href={`/lock/${lock.id}`}
@@ -51,7 +53,7 @@ export default function RailPadlock({ lock, index, isNew, solved }: { lock: Lock
           <span aria-hidden className="h-px flex-1 bg-[#d8c9a8]/60" />
           <div className="sm-tag rotate-[-2deg] px-2.5 py-1.5">
             <p className="sm-print text-[11px] tracking-[0.12em]">
-              {solved ? "OPENED" : "LOCKED"} · {lock.kind === "text" ? "CIPHER" : `${lock.code_length} DIGITS`}
+              {solved ? "OPENED" : "LOCKED"} · {lock.kind === "text" ? w("lock_word") : `${lock.code_length} DIGITS`}
             </p>
             <p className="sm-hand line-clamp-1 text-[14px] leading-tight">{lock.title}</p>
           </div>

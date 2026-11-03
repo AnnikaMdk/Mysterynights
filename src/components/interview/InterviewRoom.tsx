@@ -5,6 +5,7 @@
    next/image would refuse them at runtime. Plain <img> is deliberate. */
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useWords } from "@/lib/words";
 import type {
   AskResult,
   Folder,
@@ -219,6 +220,7 @@ export default function InterviewRoom({
   busy,
   error,
 }: InterviewRoomProps) {
+  const w = useWords();
   /** What the player is typing, before they put it to the room. */
   const [draft, setDraft] = useState("");
   // Modal accessibility refs: track last focused element to restore focus on close
@@ -367,7 +369,7 @@ export default function InterviewRoom({
               aria-hidden="true"
               className="inline-block h-2 w-2 animate-pulse rounded-full bg-[var(--th-text-dim)]"
             />
-            <span className="font-bold">REC · LIVE CHAMBER</span>
+            <span className="font-bold">{w("room_live")}</span>
           </div>
         </div>
       </header>
@@ -390,7 +392,7 @@ export default function InterviewRoom({
           role="alert"
           className="relative z-30 mx-4 mt-3 rounded border border-[var(--th-danger)] bg-[var(--th-night-soft)] p-3 text-xs text-[var(--th-danger)] shadow-[0_0_20px_var(--th-glow-danger)] sm:mx-6"
         >
-          <strong className="tracking-wider">AUDIO WIRE INTERCEPTION FAULT:</strong> {error}
+          <strong className="tracking-wider">{w("room_fault")}</strong> {error}
         </div>
       )}
 
@@ -478,7 +480,7 @@ export default function InterviewRoom({
 
             {/* Overall status badge */}
             <div className="mt-2.5 flex items-center justify-between rounded border border-[var(--th-line)] bg-[var(--th-night)] px-3 py-1.5 text-[12px] tracking-wider">
-              <span className="text-[var(--th-text-dim)]">TESTIMONY RECORD</span>
+              <span className="text-[var(--th-text-dim)]">{w("room_record")}</span>
               {allAsked ? (
                 <span className="font-bold text-[var(--th-accent)]">
                   ✓ ALL LINES EXHAUSTED
@@ -648,7 +650,7 @@ export default function InterviewRoom({
                       {/* Bottom action prompt */}
                       <div className="mt-3 flex items-center justify-between border-t border-[var(--th-line)] pt-2 text-[12px]">
                         <span className="text-[var(--th-text-faint)]">
-                          {isAsked ? "STATEMENT ON FILE" : "SUBJECT UNDER OATH"}
+                          {isAsked ? w("room_asked") : w("room_waiting")}
                         </span>
                         <span
                           className={`font-bold transition-transform duration-150 group-hover:translate-x-1 ${

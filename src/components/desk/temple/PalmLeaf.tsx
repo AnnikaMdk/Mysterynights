@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { Folder } from "@/lib/types";
+import { useWords } from "@/lib/words";
 
 const ROTATIONS = [-2.0, 1.4, -0.8, 2.4, -1.6, 0.6];
 
@@ -11,6 +12,7 @@ const ROTATIONS = [-2.0, 1.4, -0.8, 2.4, -1.6, 0.6];
  * the holes, its title written on the top leaf.
  */
 export default function PalmLeaf({ folder, index, isNew }: { folder: Folder; index: number; isNew?: boolean }) {
+  const w = useWords();
   return (
     <Link
       href={`/folder/${folder.id}`}
@@ -34,7 +36,7 @@ export default function PalmLeaf({ folder, index, isNew }: { folder: Folder; ind
         <span aria-hidden className="tr-string" />
         <div className="absolute inset-x-2 bottom-0 flex items-end justify-between">
           <span className="tr-print text-[11px] tracking-[0.1em]">REF/{folder.id.slice(0, 6).toUpperCase()}</span>
-          <span className="tr-seal">{folder.kind === "person" ? "Classified" : "Sealed"}</span>
+          <span className="tr-seal">{folder.kind === "person" ? w("seal_person") : "Sealed"}</span>
         </div>
       </div>
     </Link>
