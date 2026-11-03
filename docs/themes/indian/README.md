@@ -97,7 +97,7 @@ Old India's opening is filmed from these, kept in `assets-src/pichwai/`:
 8. "Stone Path Kotor" by wimwouters, CC-BY-4.0. Laid level and trimmed to a 3.5 m path.
 9. "Qwantani Dusk 2 (Pure Sky)" from Poly Haven, CC0. No credit needed.
 
-Also there but not used: "Pond with waterfalls" by reramil, "Low Poly Tree Scene Free" by Nicholas-3D, "River Tree Scene" by Jagobo and "River Environnement" by Johndoh, all CC-BY-4.0.
+Also there but not used: "Pond with waterfalls" by reramil, "Georgeville Beach, NS" by geoScotia, "Low Poly Tree Scene Free" by Nicholas-3D, "River Tree Scene" by Jagobo and "River Environnement" by Johndoh, all CC-BY-4.0.
 
 CC-BY needs this credit to be visible to players somewhere, for example on a credits screen.
 
