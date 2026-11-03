@@ -56,6 +56,12 @@ const SECRETS = {
   // Off unless the manager turns the prepared questions on (schema-v48).
   interview_questions: ["*"],
   interview_replies: ["response"],
+  // The rules give the story away, and the log says what is coming (v68).
+  story_rules: ["*"],
+  session_events: ["*"],
+  session_rules_fired: ["*"],
+  // The right answers (v70).
+  accusation_config: ["*"],
 };
 
 // The same names, looked for in every view.

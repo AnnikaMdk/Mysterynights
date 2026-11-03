@@ -29,6 +29,7 @@ Docker Desktop must be running. Nothing else needs installing.
 | `scripts/db/parity.mjs` | Checks the item tables from schema-v65 say exactly what the old access tables say. |
 | `scripts/db/rules-test.mjs` | The rules engine where the night cannot reach: a loop, code in a rule, a player's own flag, the log. |
 | `scripts/db/points-test.mjs` | The points ledger: it agrees with the old sum for every room, pays nothing twice, and follows a story's own numbers. |
+| `scripts/db/accusation-test.mjs` | Characters match their files; a case with several right answers, or none, settles as it should. |
 | `scripts/db/compare.mjs` | Says where this run differs from the expected one. |
 | `scripts/db/golden/expected.json` | The agreed result. Committed. |
 | `scripts/db/golden/latest.json` | The last run. Not committed. |
