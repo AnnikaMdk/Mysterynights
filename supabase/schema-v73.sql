@@ -251,7 +251,11 @@ begin
     select 'stop', 'Slide ' || b.sort_order || ' (' || b.title || ') waits for a lock that is not in this case.', b.id
     from public.storyline_beats b
     where b.storyline_id = p_story and b.trigger_kind = 'lock_solved'
-      and not exists (select 1 from public.locks l where l.id = b.trigger_lock_id and l.storyline_id = p_story);
+      and not exists (select 1 from public.locks l where l.id = b.trigger_lock_id and l.storyline_id = p_story)
+      and not exists (select 1 from public.story_rules sr
+                       cross join lateral jsonb_array_elements(sr.actions) a
+                       where sr.story_id = p_story and sr.enabled and sr.source = 'author'
+                         and a ->> 'show_slide' = b.id::text);
   return query
     select 'stop', 'Slide ' || b.sort_order || ' (' || b.title || ') waits for ' || l.title
                    || ', but nothing ever hands that lock out.', b.id
