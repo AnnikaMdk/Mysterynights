@@ -12,21 +12,28 @@ const OLD_ITEMS = `
   union all select id, storyline_id, 'locks', kind, title, place_id, carryable, sort_order from public.locks
   union all select id, storyline_id, 'devices', kind, label, place_id, carryable, sort_order from public.devices
   union all select id, storyline_id, 'scenes', 'scene', title, place_id, false, sort_order from public.floor_plans`;
+// Only the four kinds that have old tables. A module added later (the
+// timeline, schema-v74) keeps its things and grants in the new tables alone,
+// so there is nothing old to compare them with.
+const OLD_KINDS = `('files', 'locks', 'devices', 'scenes')`;
 const NEW_ITEMS = `
-  select id, story_id, module_id, kind, title, place_id, carryable, sort_order from public.story_items`;
+  select id, story_id, module_id, kind, title, place_id, carryable, sort_order from public.story_items
+  where module_id in ${OLD_KINDS}`;
 
 const OLD_SESSION = `
   select session_id, folder_id as item_id from public.session_access
   union all select session_id, lock_id from public.session_lock_access
   union all select session_id, device_id from public.session_device_access
   union all select session_id, floor_plan_id from public.session_floor_plan_access`;
-const NEW_SESSION = `select session_id, item_id from public.session_item_access`;
+const NEW_SESSION = `select a.session_id, a.item_id from public.session_item_access a
+  join public.story_items i on i.id = a.item_id where i.module_id in ${OLD_KINDS}`;
 
 const OLD_PLAYER = `
   select player_id, folder_id as item_id from public.player_access
   union all select player_id, lock_id from public.player_lock_access
   union all select player_id, floor_plan_id from public.player_floor_plan_access`;
-const NEW_PLAYER = `select player_id, item_id from public.player_item_access`;
+const NEW_PLAYER = `select a.player_id, a.item_id from public.player_item_access a
+  join public.story_items i on i.id = a.item_id where i.module_id in ${OLD_KINDS}`;
 
 const checks = [
   ["items: in the module tables, missing from story_items", OLD_ITEMS, NEW_ITEMS],
