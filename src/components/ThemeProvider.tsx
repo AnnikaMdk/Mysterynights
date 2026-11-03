@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useMemo } from "react";
 import { useSession } from "@/components/SessionProvider";
 import { applyTheme, resolveTheme, type Theme } from "@/lib/theme";
+import CaseLook from "@/components/CaseLook";
 
 type ThemeValue = {
   /** The theme in force: the case's, or the house setting at the front door. */
@@ -60,5 +61,11 @@ export default function ThemeProvider({
     [theme, isAdmin],
   );
 
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={value}>
+      {/* A case's own colours and fonts over its preset, if it has any. */}
+      <CaseLook />
+      {children}
+    </ThemeContext.Provider>
+  );
 }

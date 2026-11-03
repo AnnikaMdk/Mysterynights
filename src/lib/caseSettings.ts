@@ -8,8 +8,9 @@ import { isOn, type FeatureKey, type FeatureMap } from "@/lib/features";
 
 /**
  * The parts of a case a player's screens need: the map picture, the bag's
- * size, and which tools the game manager has switched on. See schema-v62.sql
- * and src/lib/features.ts.
+ * size, which tools the game manager has switched on, and the case's own
+ * look if it has one. See schema-v62.sql, schema-v71.sql and
+ * src/lib/features.ts.
  *
  * Read through case_settings() rather than the storylines table, because a
  * player cannot read an unpublished case's row and a case can be played
@@ -19,9 +20,24 @@ import { isOn, type FeatureKey, type FeatureMap } from "@/lib/features";
  * window comes back into focus — so a switch flipped mid-game reaches each
  * player the next time they look, without every client polling.
  */
-type Row = { map_image_url: string | null; bag_size: number; features: FeatureMap };
+/**
+ * A case's own look over its preset (schema-v71): colours, fonts and words.
+ * Null for a case painted in a preset as it is, which is every case so far.
+ */
+export type CaseLook = {
+  tokens: Record<string, string>;
+  fonts: { family: string; url: string; as: string }[];
+  words: Record<string, string>;
+};
 
-const NONE: Row = { map_image_url: null, bag_size: 3, features: {} };
+type Row = {
+  map_image_url: string | null;
+  bag_size: number;
+  features: FeatureMap;
+  look: CaseLook | null;
+};
+
+const NONE: Row = { map_image_url: null, bag_size: 3, features: {}, look: null };
 
 // Shared across every component on the screen: the first one to ask reads,
 // the rest wait for the same answer.
@@ -37,7 +53,12 @@ function read(sessionId: string, force = false): Promise<Row> {
     // No schema-v62 here: no map picture, and every tool at its default.
     const raw = error ? null : ((Array.isArray(data) ? data[0] : data) as Row | null);
     const row: Row = raw
-      ? { map_image_url: raw.map_image_url, bag_size: raw.bag_size ?? 3, features: raw.features ?? {} }
+      ? {
+          map_image_url: raw.map_image_url,
+          bag_size: raw.bag_size ?? 3,
+          features: raw.features ?? {},
+          look: raw.look ?? null,
+        }
       : NONE;
     cache = { sessionId, row };
     inFlight = null;
@@ -79,7 +100,17 @@ export function useCaseSettings() {
     loaded: row !== null,
     /** Whether this case has the tool. Defaults apply until the read lands. */
     on: (key: FeatureKey) => isOn(current.features, key),
+    look: current.look,
   };
+}
+
+/**
+ * A word the case's look may replace: "agency", "director", and so on. The
+ * screen passes the word it uses today, and gets it back unless the look
+ * has its own. A key the look does not have is never an error.
+ */
+export function useWord(key: string, usual: string): string {
+  return useCaseSettings().look?.words?.[key] ?? usual;
 }
 
 /**
