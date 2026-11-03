@@ -136,6 +136,7 @@ export const config = {
     "/map/:path*",
     "/place/:path*",
     "/accusation/:path*",
+    "/timeline/:path*",
     "/profile/:path*",
     "/manager/:path*",
     "/preview/:path*",

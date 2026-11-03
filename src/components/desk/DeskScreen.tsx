@@ -11,6 +11,7 @@ import StationDesk from "@/components/desk/StationDesk";
 import NoirDesk from "@/components/desk/NoirDesk";
 import WaitingRoom from "@/components/desk/WaitingRoom";
 import CyberDesk from "@/components/desk/CyberDesk";
+import OtherThings, { type OtherThing } from "@/components/desk/OtherThings";
 import HouseRules from "@/components/desk/HouseRules";
 import { BEATS_READ_EVENT, countUnread } from "@/lib/beats";
 import { useCaseSettings } from "@/lib/caseSettings";
@@ -66,6 +67,8 @@ export default function DeskScreen({ placeId }: { placeId: string | null }) {
   const [error, setError] = useState<string | null>(null);
   const [live, setLive] = useState(false);
   const [justArrived, setJustArrived] = useState<Set<string>>(new Set());
+  // Things from a module the desks do not draw themselves (schema-v73).
+  const [others, setOthers] = useState<OtherThing[]>([]);
   const seenRef = useRef<Set<string>>(new Set());
   const firstLoad = useRef(true);
 
@@ -97,7 +100,12 @@ export default function DeskScreen({ placeId }: { placeId: string | null }) {
       return;
     }
 
-    const rows = (released.data ?? []) as { module_id: string; item: unknown }[];
+    const rows = (released.data ?? []) as { module_id: string; item: unknown; item_id: string; title: string }[];
+    setOthers(
+      rows
+        .filter((r) => !["files", "scenes", "locks", "devices"].includes(r.module_id))
+        .map((r) => ({ item_id: r.item_id, module_id: r.module_id, title: r.title })),
+    );
     const of = <T,>(module: string) =>
       rows.filter((r) => r.module_id === module).map((r) => r.item as T);
 
@@ -429,6 +437,7 @@ export default function DeskScreen({ placeId }: { placeId: string | null }) {
       ) : (
         <NoirDesk {...deskProps} />
       )}
+      <OtherThings things={others} />
     </>
   );
 }

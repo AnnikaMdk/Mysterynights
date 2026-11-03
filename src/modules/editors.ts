@@ -15,6 +15,7 @@ import { FloorPlanEditor } from "./scenes/manager";
 import { LockEditor } from "./locks/manager";
 import { DeviceEditor } from "./devices/manager";
 import { PlacesEditor } from "./map/manager";
+import { TimelineEditor } from "./timeline/manager";
 
 export const MODULE_EDITORS: Record<TabModule["id"], ComponentType> = {
   files: FolderEditor,
@@ -24,4 +25,5 @@ export const MODULE_EDITORS: Record<TabModule["id"], ComponentType> = {
   locks: LockEditor,
   devices: DeviceEditor,
   map: PlacesEditor,
+  timeline: TimelineEditor,
 };
