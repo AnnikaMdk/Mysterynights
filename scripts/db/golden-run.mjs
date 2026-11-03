@@ -188,13 +188,18 @@ psql(`
   delete from public.floor_plans where id = ${q(SCENE)};
 `);
 
-// Which engine moves the story (schema-v68): `--engine=v1` plays the night on
-// the old one. Both must give the same file. A database from before v68 has
-// only the old one, and no setting.
+// Which engines run the night: `--engine=v1` plays it on the old ones, the
+// old advance_session (schema-v68) and the old standings sum (v69); the
+// default plays it on the rules and the ledger. Both must give the same
+// file. A database from before v68 has only the old ones, and no setting.
 const ENGINE = (process.argv.find((a) => a.startsWith("--engine=")) ?? "--engine=rules").split("=")[1];
-const hasEngine = psql(`select count(*) from information_schema.columns
-                        where table_name = 'app_settings' and column_name = 'progression_engine'`).trim() === "1";
+const settingExists = (column) => psql(`select count(*) from information_schema.columns
+  where table_name = 'app_settings' and column_name = ${q(column)}`).trim() === "1";
+const hasEngine = settingExists("progression_engine");
 if (hasEngine) psql(`update public.app_settings set progression_engine = ${q(ENGINE)}`);
+if (settingExists("scoring_engine")) {
+  psql(`update public.app_settings set scoring_engine = ${q(ENGINE === "v1" ? "v1" : "ledger")}`);
+}
 
 psql(`
   insert into auth.users (id, email, raw_user_meta_data) values
@@ -509,6 +514,11 @@ const final = {
     select status, accusation_stage, interview_round, interview_picks_allowed,
            beats_released, beats_released_used
     from sessions where id = ${q(SESSION)}`),
+  // The standings line by line (schema-v69). A database before it has none.
+  points: rows(null, `select to_regclass('public.session_points') is not null as has`)[0].has
+    ? rows(null, `select source, points, reason from session_points
+                  where session_id = ${q(SESSION)} order by source, reason`)
+    : null,
   // How many rows each screen's table shows a player. The leak test catches
   // a rule that shows too much; this catches one that shows too little.
   what_players_can_read: Object.fromEntries([["Alice", ALICE], ["Dan", DAN]].map(([name, uid]) => [

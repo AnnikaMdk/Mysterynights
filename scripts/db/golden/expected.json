@@ -656,6 +656,28 @@
       "beats_released_used": 5,
       "interview_picks_allowed": 2
     },
+    "points": [
+      {
+        "points": 25,
+        "reason": "Alice named Daniel Carter",
+        "source": "accusation"
+      },
+      {
+        "points": 10,
+        "reason": "Opened The cabin in 1 try",
+        "source": "locks"
+      },
+      {
+        "points": 7,
+        "reason": "Opened The cuttings in 2 tries",
+        "source": "locks"
+      },
+      {
+        "points": 10,
+        "reason": "Opened The trace in 1 try",
+        "source": "locks"
+      }
+    ],
     "what_players_can_read": {
       "Alice": {
         "folders": 8,
