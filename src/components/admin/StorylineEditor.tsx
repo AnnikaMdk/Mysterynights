@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase/client";
 import { coerceTheme, THEMES, THEME_LABELS, type Theme } from "@/lib/theme";
 import ImageDrop from "@/components/ImageDrop";
+import { useSession } from "@/components/SessionProvider";
 import type { Folder, Storyline, StorylineSolution } from "@/lib/types";
 
 /**
@@ -13,6 +14,7 @@ import type { Folder, Storyline, StorylineSolution } from "@/lib/types";
  */
 export default function StorylineEditor() {
   const router = useRouter();
+  const { refreshPlayer } = useSession();
   const [items, setItems] = useState<Storyline[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -165,6 +167,26 @@ export default function StorylineEditor() {
     }
 
     setSavingId(null);
+  }
+
+  /**
+   * A case's world saves the moment it is picked, like the front door's.
+   * It used to wait for the case's SAVE button, so a world picked and left
+   * looked chosen and was never written: the case stayed in the terminal.
+   * Then the session reads it again, so this screen and the desk repaint now
+   * rather than on the next reload. Other rooms on the case get it the next
+   * time they load a page.
+   */
+  async function saveTheme(id: string, next: Theme) {
+    const previous = items.find((s) => s.id === id)?.theme;
+    edit(id, { theme: next });
+    const { error } = await supabase.from("storylines").update({ theme: next }).eq("id", id);
+    if (error) {
+      if (previous) edit(id, { theme: previous });
+      setError(error.message);
+      return;
+    }
+    await refreshPlayer();
   }
 
   async function saveLandingTheme(next: Theme) {
@@ -322,7 +344,7 @@ export default function StorylineEditor() {
                 <select
                   value={item.theme}
                   onChange={(e) =>
-                    edit(item.id, { theme: e.target.value as Theme })
+                    void saveTheme(item.id, e.target.value as Theme)
                   }
                   className="dossier-body mt-1 w-full border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 focus:border-[var(--th-danger)] focus:outline-none"
                 >
