@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { CASE_ROUTES, PROTECTED_ROUTES, unmatchedRoutes } from "@/modules/registry";
+import { FRONT_DOOR_HEADER } from "@/lib/theme";
 
 /** Everything behind the front door. From src/modules. */
 const PROTECTED = PROTECTED_ROUTES;
@@ -13,6 +14,16 @@ const NEEDS_CASE = CASE_ROUTES;
  * visitors out of the game, and keeps non-admins out of the authoring area.
  */
 export async function proxy(request: NextRequest) {
+  // The front door is in the house theme, whatever case the visitor is on,
+  // and the root layout has to know that before it paints the first frame.
+  // It cannot read the path itself, so it is told. Nothing else happens on
+  // the front door: no sign-in check, so it costs no round trip.
+  if (request.nextUrl.pathname === "/") {
+    const headers = new Headers(request.headers);
+    headers.set(FRONT_DOOR_HEADER, "1");
+    return NextResponse.next({ request: { headers } });
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -124,6 +135,7 @@ export async function proxy(request: NextRequest) {
 // below names any screen that is missing.
 export const config = {
   matcher: [
+    "/",
     "/table/:path*",
     "/interviews/:path*",
     "/requests/:path*",

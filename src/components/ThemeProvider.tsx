@@ -51,17 +51,25 @@ export default function ThemeProvider({
 }) {
   const { storylineTheme, isAdmin } = useSession();
 
-  const theme = resolveTheme(storylineTheme, houseTheme, initialTheme);
   const pathname = usePathname();
+  // The front door is the house setting's, even for a player on a case: the
+  // manager picks it on purpose, and it should not settle back to the case's
+  // world a moment after it loads. The case's world starts at the desk.
+  const frontDoor = pathname === "/";
+  const theme = frontDoor ? houseTheme : resolveTheme(storylineTheme, houseTheme, initialTheme);
 
   // Again on every new page, not only when the theme changes. The front
   // door's preview and /preview/theme repaint <html> without saving it, and
   // with [theme] alone nothing painted the real theme back when the player
   // moved on: RESUME CASE after previewing Old India drew the CIA desk in
   // Old India's colours, cream text on cream paper.
+  //
+  // The cookie remembers the game's theme for the next first frame, so the
+  // front door does not write it: the server paints the front door from the
+  // house setting anyway.
   useEffect(() => {
-    applyTheme(theme);
-  }, [theme, pathname]);
+    applyTheme(theme, { persist: !frontDoor });
+  }, [theme, pathname, frontDoor]);
 
   const value = useMemo(
     () => ({ theme, canPreview: isAdmin }),

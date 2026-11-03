@@ -38,6 +38,12 @@ export function arrivalOf(theme: Theme): "fog" | "leaves" | "train" {
  */
 export const THEME_COOKIE = "mn_theme";
 
+/**
+ * Set by proxy.ts on a request for the front door, so the root layout paints
+ * the house theme there rather than the case's. See layout.tsx.
+ */
+export const FRONT_DOOR_HEADER = "x-mn-front-door";
+
 export function isTheme(value: unknown): value is Theme {
   return typeof value === "string" && (THEMES as string[]).includes(value);
 }

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { Special_Elite, Courier_Prime, Tiro_Devanagari_Hindi, Noto_Serif, Yatra_One, Mukta, Teko, Rozha_One, Kalam, Marcellus } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import SessionProvider from "@/components/SessionProvider";
@@ -7,7 +7,7 @@ import FogTransition from "@/components/FogTransition";
 import Ambience from "@/components/Ambience";
 import BadgeIntake from "@/components/BadgeIntake";
 import ThemeProvider from "@/components/ThemeProvider";
-import { coerceTheme, DEFAULT_THEME, THEME_COOKIE } from "@/lib/theme";
+import { coerceTheme, DEFAULT_THEME, FRONT_DOOR_HEADER, THEME_COOKIE } from "@/lib/theme";
 import { createClient } from "@/lib/supabase/server";
 import "./globals.css";
 // After globals.css on purpose: same layers, so at equal specificity it wins.
@@ -117,7 +117,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   // visitor with no cookie — a first arrival, the projector at an event —
   // gets the manager's entrance on the first frame instead of a flash of
   // noir. It is a public row, so this works signed out.
-  const [cookieStore, supabase] = await Promise.all([cookies(), createClient()]);
+  const [cookieStore, headerStore, supabase] = await Promise.all([cookies(), headers(), createClient()]);
 
   const { data: house, error: houseError } = await supabase
     .from("app_settings")
@@ -140,12 +140,22 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     );
   }
 
-  // The cookie is the fallback, not the answer: it is a mirror of whatever
-  // was resolved last time, and only matters while app_settings is
-  // unreadable.
+  // The first frame is the theme this browser resolved last time, which is
+  // the case's theme for a player on a case. Painting the house setting
+  // first instead flashed the front door's world on every reload: a player
+  // on a CIA case with Modern India as the house setting got the train,
+  // then the terminal. The cookie can no longer be pinned by a preview
+  // (previews never write it), and ThemeProvider writes it again on every
+  // page, so a changed house setting shows from the next frame for anyone
+  // not on a case. A first arrival, with no cookie, gets the house setting.
+  //
+  // The front door itself is always the house setting: that is what the
+  // manager picks for it, and a player on a case gets the case's world from
+  // the desk on. proxy.ts marks a request for the front door.
   const cookieTheme = cookieStore.get(THEME_COOKIE)?.value;
-  const houseTheme = house?.landing_theme ?? cookieTheme ?? DEFAULT_THEME;
-  const theme = coerceTheme(houseTheme);
+  const houseTheme = coerceTheme(house?.landing_theme ?? cookieTheme ?? DEFAULT_THEME);
+  const frontDoor = headerStore.get(FRONT_DOOR_HEADER) === "1";
+  const theme = frontDoor ? houseTheme : coerceTheme(cookieTheme ?? houseTheme);
 
   return (
     <html
@@ -155,7 +165,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-[var(--th-night)]">
         <SessionProvider>
-          <ThemeProvider initialTheme={theme} houseTheme={coerceTheme(house?.landing_theme ?? theme)}>
+          <ThemeProvider initialTheme={theme} houseTheme={houseTheme}>
             <Ambience />
             <BadgeIntake />
             <FogTransition>{children}</FogTransition>
