@@ -18,6 +18,14 @@ import MonsoonRain from "@/components/train/MonsoonRain";
 let wentBack = false;
 
 /**
+ * Whether Modern India's local train runs past on each new screen. Off since
+ * 3 November 2026: it ran on every page and every reload. Modern India
+ * arrives out of the fog instead, with its rain. Set true to bring it back;
+ * nothing else needs changing.
+ */
+const PLAY_TRAIN = false;
+
+/**
  * Every screen arrives out of the fog: a haze sits over the new route and
  * clears, while the content itself rises into place. Keyed on the pathname so
  * it replays on each navigation.
@@ -64,7 +72,7 @@ export default function FogTransition({
     );
   }
 
-  if (arrival === "train") {
+  if (arrival === "train" && PLAY_TRAIN) {
     return (
       <>
         {rain}
@@ -85,6 +93,8 @@ export default function FogTransition({
 
   return (
     <>
+      {/* Modern India's rain, now that it arrives out of the fog. */}
+      {rain}
       {/* A wrapper element here would break the pages' own min-h-screen
           layouts, so the haze is a sibling and the content is untouched. */}
       <div
