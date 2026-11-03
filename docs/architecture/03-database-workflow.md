@@ -32,6 +32,7 @@ Docker Desktop must be running. Nothing else needs installing.
 | `scripts/db/accusation-test.mjs` | Characters match their files; a case with several right answers, or none, settles as it should. |
 | `scripts/db/themes-test.mjs` | Looks as data: a look reaches the players of its case, and a look that tries to carry code or a strange font is refused. |
 | `scripts/db/builder-test.mjs` | The story checker finds each kind of problem in a broken story; test rooms stay out of the standings. |
+| `scripts/db/timeline-test.mjs` | The timeline module played through: handed out by a rule, wrong and right orders, its points, its events, a restart. |
 | `scripts/db/compare.mjs` | Says where this run differs from the expected one. |
 | `scripts/db/golden/expected.json` | The agreed result. Committed. |
 | `scripts/db/golden/latest.json` | The last run. Not committed. |

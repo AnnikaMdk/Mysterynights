@@ -138,9 +138,11 @@ begin
   end if;
   v_cfg := public.story_scoring(v_story);
 
-  create temporary table if not exists _points (
-    player_id uuid, source text, ref_id uuid, points integer, reason text
-  ) on commit drop;
+  if to_regclass('pg_temp._points') is null then
+    create temporary table _points (
+      player_id uuid, source text, ref_id uuid, points integer, reason text
+    ) on commit drop;
+  end if;
   delete from _points;
 
   -- Every lock somebody in the room has opened.

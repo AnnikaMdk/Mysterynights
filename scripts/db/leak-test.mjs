@@ -62,6 +62,8 @@ const SECRETS = {
   session_rules_fired: ["*"],
   // The right answers (v70).
   accusation_config: ["*"],
+  // A timeline's true order (v74).
+  timeline_events: ["*"],
 };
 
 // The same names, looked for in every view.
