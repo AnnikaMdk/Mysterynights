@@ -20,7 +20,7 @@ Between screens, a deep band of leaves blows across from the left and covers the
 - The breeze gusts. Each leaf speeds up and slows down, sways, turns, and flips over.
 - At its thickest, the band covers about 88% of the screen, on a phone, a laptop and a large monitor.
 
-The front door is a filmed walk to a temple at dusk, played by the scroll. You start under a banyan and pass through a stone gateway. You walk straight up a cobbled path, past a peacock and a lotus pond with floating diyas. You stop before the temple's bell gate, where the front door comes up. Peepal leaves drift down the whole way. It is 210 frames, in `public/themes/pichwai/opening/`.
+The front door is a filmed walk to a temple at dusk, played by the scroll. You start under a banyan and pass through a stone gateway. You walk straight up a cobbled path between two lotus ponds with floating diyas, past a peacock. You stop before the temple's bell gate, with the sea behind it, where the front door comes up. Peepal leaves drift down the whole way. It is 210 frames, in `public/themes/pichwai/opening/`.
 
 ### The drawings
 
@@ -89,15 +89,15 @@ Old India's opening is filmed from these, kept in `assets-src/pichwai/`:
 
 1. "Hindu temple" by Amagi_Arts, CC-BY-4.0.
 2. "Temple arch-3DView" by Er.B.Nijithkumar, CC-BY-4.0. Painted sandstone.
-3. "Pond with waterfalls" by reramil, CC-BY-4.0.
+3. "Sea Waves In The Ball" by UJJWAL CHAUHAN, CC-BY-4.0. Only its water is used, as the sea behind the temple. https://sketchfab.com/3d-models/sea-waves-in-the-ball-a0415e54f5864c1a92e6a1e5db9c3c37
 4. "Chinese Banyan (Ficus Microcarpa)" by Valery.Li, CC-BY-4.0.
 5. "LOTUS" by Amagi_Arts, CC-BY-4.0.
 6. "Diya in Blender" by meenuchan, CC-BY-4.0.
 7. "Indian Peacock – Fanned Tail Bird" by Pigcraft, CC-BY-4.0.
-8. "Stone Path Kotor" by wimwouters, CC-BY-4.0. Laid level and trimmed to a 4 m path.
+8. "Stone Path Kotor" by wimwouters, CC-BY-4.0. Laid level and trimmed to a 3.5 m path.
 9. "Qwantani Dusk 2 (Pure Sky)" from Poly Haven, CC0. No credit needed.
 
-Also there but not used: "Low Poly Tree Scene Free" by Nicholas-3D, "River Tree Scene" by Jagobo and "River Environnement" by Johndoh, all CC-BY-4.0.
+Also there but not used: "Pond with waterfalls" by reramil, "Low Poly Tree Scene Free" by Nicholas-3D, "River Tree Scene" by Jagobo and "River Environnement" by Johndoh, all CC-BY-4.0.
 
 CC-BY needs this credit to be visible to players somewhere, for example on a credits screen.
 

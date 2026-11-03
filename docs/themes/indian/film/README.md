@@ -31,7 +31,7 @@ await T.P.stillsPW(T, 1280, 720, 210);
 Then copy `out/pw000.webp` to `out/pw209.webp` into `public/themes/pichwai/opening/`.
 
 - `pw-load.js` loads the models, and puts back the colours of the ones in the old spec-gloss format (the banyan, the diya).
-- `pw-build.js` lays out the banyan, the gateway, the pond, the temple and the peacock.
+- `pw-build.js` lays out the banyan, the gateway, the two ponds, the temple, the peacock and the sea.
 - `pw-dress.js` adds the earth, lotuses, diyas and dusk light.
-- `pw-finish.js` sets the dusk levels, fog, water and reeds.
+- `pw-finish.js` sets the dusk levels, fog and water.
 - `pw-film.js` is the walk and the falling peepal leaves.

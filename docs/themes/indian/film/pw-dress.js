@@ -1,10 +1,10 @@
-// Dresses the Old India scene: earth, lotuses and diyas on the pond, diyas
+// Dresses the Old India scene: earth, lotuses and diyas on the ponds, diyas
 // along the path and the temple steps, and dusk light with the sunset
 // behind the temple.
 
 export async function dressPW(T) {
   const { THREE, scene, L } = T;
-  const WATER = 0.05;
+  const WATER = 0.08;
 
   // The sunset sits behind the temple (+x): find the sky's brightest
   // column and turn the sky so it faces there.
@@ -21,6 +21,7 @@ export async function dressPW(T) {
   scene.backgroundRotation = new THREE.Euler(0, turn, 0);
   scene.environmentRotation = new THREE.Euler(0, turn, 0);
   T.skyTurn = turn;
+  if (T.seaMat) T.seaMat.envMapRotation = new THREE.Euler(0, turn, 0);
 
   // Earth: dusty ground with patches of dry grass, painted once and tiled.
   const c = document.createElement("canvas"); c.width = c.height = 512;
@@ -33,17 +34,21 @@ export async function dressPW(T) {
     g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
   }
   const tex = new THREE.CanvasTexture(c);
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(90, 90); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const ground = scene.children.find((o) => o.isMesh && o.geometry.type === "PlaneGeometry");
+  // One tile every 6.7 m, whatever the ground's size.
+  tex.repeat.set(ground.geometry.parameters.width / 6.67, ground.geometry.parameters.height / 6.67);
   ground.material.map = tex; ground.material.color.set(0xffffff); ground.material.needsUpdate = true;
 
   // Lotuses on the water.
   const lotus = await L.loadModel(T, "lotus.glb");
   lotus.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; } });
-  const spots = [[31, -8], [34, -11], [37, -7.5], [40, -13], [30.5, -14], [42.5, -9], [35.5, -15.5], [38.5, -10.5]];
+  // Scattered over each pond, never quite the same on both sides.
+  const spots = [];
+  for (const p of T.ponds) for (let i = 0; i < 7; i++) spots.push([p.x0 + 2 + Math.random() * (p.x1 - p.x0 - 4), p.zc + (Math.random() - 0.5) * 5]);
   for (const [x, z] of spots) {
     const l = lotus.clone(true);
-    l.scale.setScalar(0.9 + Math.random() * 0.5); l.rotation.y = Math.random() * Math.PI * 2;
+    l.scale.setScalar(1.6 + Math.random() * 0.6); l.rotation.y = Math.random() * Math.PI * 2;
     l.updateMatrixWorld(true);
     const b = new THREE.Box3().setFromObject(l);
     l.position.set(x - (b.min.x + b.max.x) / 2, WATER - b.min.y - 0.01, z - (b.min.z + b.max.z) / 2);
@@ -68,10 +73,16 @@ export async function dressPW(T) {
     scene.add(d); T.diyas.push(d);
     if (light) { const p = new THREE.PointLight(0xff9a40, light, 7, 1.6); p.position.set(x, y + 0.35, z); scene.add(p); }
   };
-  // On the water, among the lotuses.
-  for (const [x, z] of [[32.5, -9.5], [36, -12.5], [39.5, -8.5], [33, -13.5], [41, -11.5], [37.5, -6.5]]) putDiya(x, WATER, z, 2.2);
-  // Along the path, every few slabs, both sides, from the gateway on.
-  for (let x = 19; x < 64; x += 4) { putDiya(x, 0.07, -1.25, x % 8 < 4 ? 2.5 : 0); putDiya(x + 2, 0.07, 1.25, x % 8 < 4 ? 0 : 2.5); }
+  // On the water, among the lotuses. They give no light of their own:
+  // on water this still, a lamp's reflection shows as a hard square.
+  for (const p of T.ponds) for (let i = 0; i < 5; i++) putDiya(p.x0 + 3 + i * 5.5 + Math.random() * 1.5, WATER, p.zc + (Math.random() - 0.5) * 4, 0);
+  // Along the path, every few slabs, both sides, from the gateway on;
+  // by the ponds they stand on the kerbs.
+  const edge = (x) => (x > 20.5 && x < 49.5 ? [2.8 - 0.225, 0.28] : [T.PATH_HALF + 0.25, 0.04]);
+  for (let x = 19; x < 64; x += 4) {
+    const [za, ya] = edge(x), [zb, yb] = edge(x + 2);
+    putDiya(x, ya, -za, x % 8 < 4 ? 2.5 : 0); putDiya(x + 2, yb, zb, x % 8 < 4 ? 0 : 2.5);
+  }
   // On the temple steps.
   const tb = T.templeBox;
   for (let k = -3; k <= 3; k++) putDiya(tb.min.x + 1.2, 0.25, k * 0.9, k % 2 ? 0 : 3);
@@ -80,7 +91,9 @@ export async function dressPW(T) {
   // warm lamp inside the sanctum.
   scene.add(new THREE.HemisphereLight(0x8a6a9a, 0x2a1810, 0.35));
   const sun = new THREE.DirectionalLight(0xff8a50, 1.1);
-  sun.position.set(140, 18, 20); sun.castShadow = true;
+  // Straight behind the temple, so its glint on the water falls on the
+  // path and never on the ponds.
+  sun.position.set(140, 18, 0); sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 40, bottom: -40, near: 1, far: 300 });
   sun.target.position.set(40, 0, 0); scene.add(sun); scene.add(sun.target);

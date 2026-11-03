@@ -78,6 +78,7 @@ export function posePW(T, t) {
   const ly = mix(1.9, 3.0, up) + roots * 4.5;
   cam.lookAt(lx, ly, lz);
   leavesAt(T, t);
+  T.showSea?.(t);
 }
 
 export function framePW(T, out, t, sub = 4) {
