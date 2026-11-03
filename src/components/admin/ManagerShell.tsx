@@ -6,12 +6,13 @@ import { useRouter } from "next/navigation";
 import StorylineEditor from "./StorylineEditor";
 import SessionsPanel from "./SessionsPanel";
 import FeaturesEditor from "./FeaturesEditor";
+import StoryBuilder from "./builder/StoryBuilder";
 import { useSession } from "@/components/SessionProvider";
 import { MODULES, type TabModule } from "@/modules/registry";
 import { MODULE_EDITORS } from "@/modules/editors";
 
 type ModuleTabId = TabModule["id"];
-type TabId = "storylines" | ModuleTabId | "switches" | "sessions";
+type TabId = "storylines" | ModuleTabId | "builder" | "switches" | "sessions";
 
 // The tools' tabs come from src/modules, in their declared order, between
 // the case list and the switches.
@@ -24,6 +25,11 @@ const TABS: readonly { id: TabId; label: string; hint: string }[] = [
   ...MODULES.filter((m): m is TabModule => "managerTab" in m)
     .sort((a, b) => a.managerTab.order - b.managerTab.order)
     .map((m) => ({ id: m.id, label: m.managerTab.label, hint: m.managerTab.hint })),
+  {
+    id: "builder",
+    label: "BUILDER",
+    hint: "Slides, requests, rules, the look, the points and the ending",
+  },
   {
     id: "switches",
     label: "SWITCHES",
@@ -108,6 +114,7 @@ export default function ManagerShell({ email }: { email: string }) {
 
         {tab === "storylines" && <StorylineEditor />}
         {Editor && <Editor />}
+        {tab === "builder" && <StoryBuilder />}
         {tab === "switches" && <FeaturesEditor />}
         {tab === "sessions" && <SessionsPanel />}
       </div>
