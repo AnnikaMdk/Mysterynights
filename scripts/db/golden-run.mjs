@@ -188,6 +188,14 @@ psql(`
   delete from public.floor_plans where id = ${q(SCENE)};
 `);
 
+// Which engine moves the story (schema-v68): `--engine=v1` plays the night on
+// the old one. Both must give the same file. A database from before v68 has
+// only the old one, and no setting.
+const ENGINE = (process.argv.find((a) => a.startsWith("--engine=")) ?? "--engine=rules").split("=")[1];
+const hasEngine = psql(`select count(*) from information_schema.columns
+                        where table_name = 'app_settings' and column_name = 'progression_engine'`).trim() === "1";
+if (hasEngine) psql(`update public.app_settings set progression_engine = ${q(ENGINE)}`);
+
 psql(`
   insert into auth.users (id, email, raw_user_meta_data) values
     (${q(MANAGER)}, 'manager@test.local', '{"full_name":"Manager"}'),
@@ -515,4 +523,4 @@ const final = {
 const out = join(HERE, "golden", "latest.json");
 mkdirSync(join(HERE, "golden"), { recursive: true });
 writeFileSync(out, JSON.stringify({ story: "Falling Star", steps: log, final }, null, 2) + "\n");
-console.log(`Golden run played: ${log.length} steps, ${final.slides.length} slides landed.`);
+console.log(`Golden run played on the ${hasEngine ? ENGINE : "v1"} engine: ${log.length} steps, ${final.slides.length} slides landed.`);

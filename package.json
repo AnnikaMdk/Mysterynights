@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "db:reset": "node scripts/db/reset.mjs",
-    "db:golden": "node scripts/db/reset.mjs && node scripts/db/golden-run.mjs && node scripts/db/leak-test.mjs && node scripts/db/parity.mjs && node scripts/db/compare.mjs",
+    "db:golden": "node scripts/db/reset.mjs && node scripts/db/golden-run.mjs --engine=v1 && node scripts/db/compare.mjs && node scripts/db/golden-run.mjs --engine=rules && node scripts/db/leak-test.mjs && node scripts/db/parity.mjs && node scripts/db/rules-test.mjs && node scripts/db/compare.mjs",
     "db:accept": "node scripts/db/compare.mjs --accept"
   },
   "dependencies": {

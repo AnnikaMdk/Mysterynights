@@ -12,7 +12,7 @@ A throwaway Postgres 15 in Docker. It never touches Supabase.
 | Command | What it does | Time |
 |---|---|---|
 | `npm run db:reset` | Builds the test database from nothing: Supabase stubs, every migration, the Falling Star seed. | ~25 s |
-| `npm run db:golden` | Reset, play the scripted night, run the leak test and the parity check, compare with the expected result. | ~110 s |
+| `npm run db:golden` | Reset, play the scripted night on the old engine and on the rules engine, run the leak test, the parity check and the rules test, compare each night with the expected result. | ~3 min |
 | `npm run db:accept` | Makes the last run the new expected result. Only after a change **on purpose**. | instant |
 
 Docker Desktop must be running. Nothing else needs installing.
@@ -27,6 +27,7 @@ Docker Desktop must be running. Nothing else needs installing.
 | `scripts/db/golden-run.mjs` | The scripted night. |
 | `scripts/db/leak-test.mjs` | Checks a player cannot read any answer. |
 | `scripts/db/parity.mjs` | Checks the item tables from schema-v65 say exactly what the old access tables say. |
+| `scripts/db/rules-test.mjs` | The rules engine where the night cannot reach: a loop, code in a rule, a player's own flag, the log. |
 | `scripts/db/compare.mjs` | Says where this run differs from the expected one. |
 | `scripts/db/golden/expected.json` | The agreed result. Committed. |
 | `scripts/db/golden/latest.json` | The last run. Not committed. |
@@ -64,6 +65,9 @@ left it, for the leak test.
 It records what arrived after each step, every lock's tries, the devices,
 interview picks, requests, verdicts and the score. It records order, never
 clock times, so two runs give the same file.
+
+Since schema-v68 the night is played twice, once on each engine
+(`--engine=v1` and `--engine=rules`). Both must give the same file.
 
 **Not covered:**
 - The pinboard.
