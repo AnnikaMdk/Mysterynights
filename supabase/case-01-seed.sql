@@ -24,7 +24,7 @@ values ($t$0c1a0001-0000-4000-8000-000000000001$t$::uuid,
         true, 1)
 on conflict (id) do update set
   title = excluded.title, blurb = excluded.blurb,
-  is_published = excluded.is_published, sort_order = excluded.sort_order;
+  sort_order = excluded.sort_order;
 
 -- 2. Folders and their pages -----------------------------------------
 -- Ashgrove House — the winding room  (01-crime-scene.md, 4 pages)

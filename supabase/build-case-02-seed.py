@@ -1161,7 +1161,10 @@ def main() -> None:
     w("        false, 2, 'cyber_cia', 1, 1)")
     w("on conflict (id) do update set")
     w("  title = excluded.title, blurb = excluded.blurb,")
-    w("  is_published = excluded.is_published, sort_order = excluded.sort_order,")
+    # Never unpublish a case that is already on the menu. Re-running the seed
+    # to fix a line of dialogue used to take Falling Star away from players,
+    # because start_session() refuses an unpublished story.
+    w("  sort_order = excluded.sort_order,")
     w("  theme = excluded.theme,")
     w("  interview_picks_per_round = excluded.interview_picks_per_round,")
     w("  file_picks_per_round = excluded.file_picks_per_round;")

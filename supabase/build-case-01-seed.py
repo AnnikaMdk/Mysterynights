@@ -370,7 +370,8 @@ def main() -> None:
     w("        true, 1)")
     w("on conflict (id) do update set")
     w("  title = excluded.title, blurb = excluded.blurb,")
-    w("  is_published = excluded.is_published, sort_order = excluded.sort_order;")
+    # Same as case 02: re-seeding must not take a live case off the menu.
+    w("  sort_order = excluded.sort_order;")
     w("")
 
     # Folders and pages ----------------------------------------------------

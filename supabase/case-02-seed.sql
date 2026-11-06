@@ -20,7 +20,7 @@ values ('0c2a0001-0000-4000-8000-000000000001'::uuid,
         false, 2, 'cyber_cia', 1, 1)
 on conflict (id) do update set
   title = excluded.title, blurb = excluded.blurb,
-  is_published = excluded.is_published, sort_order = excluded.sort_order,
+  sort_order = excluded.sort_order,
   theme = excluded.theme,
   interview_picks_per_round = excluded.interview_picks_per_round,
   file_picks_per_round = excluded.file_picks_per_round;
