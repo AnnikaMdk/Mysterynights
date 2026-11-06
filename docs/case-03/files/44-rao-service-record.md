@@ -3,7 +3,7 @@
 - **Title:** Rao's service record
 - **Subject:** Personnel file, GRP headquarters, Egmore
 - **Kind:** record
-- **Cover label:** PERSONNEL · GRP · INSP-04
+- **Cover label:** Rao's service record
 
 A personnel file, by request from Act 3. It holds the knee and the year,
 which is the phone PIN (1999).

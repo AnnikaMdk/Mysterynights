@@ -3,7 +3,7 @@
 - **Title:** Station records, 9 November
 - **Subject:** GRP duty register and the train running sheet
 - **Kind:** record
-- **Cover label:** MAS · LOGS
+- **Cover label:** Duty register and running sheet
 
 ---
 

@@ -3,7 +3,7 @@
 - **Title:** Babu
 - **Subject:** Tea stall, Platform 1
 - **Kind:** person
-- **Cover label:** WITNESS · VENDOR LICENCE 077-PF1
+- **Cover label:** Babu, the tea seller
 - **Suspect:** no
 - **Interview group:** chennai
 - **Figure image:** ⟨OPEN: Babu figure image⟩

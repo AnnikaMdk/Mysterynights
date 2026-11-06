@@ -3,7 +3,7 @@
 - **Title:** Venkat's trade file
 - **Subject:** Commercial Taxes, Chennai
 - **Kind:** record
-- **Cover label:** PERSONNEL · TRADE · SOWCARPET
+- **Cover label:** Venkat's trade file
 
 A personnel file, by request from Act 1.
 

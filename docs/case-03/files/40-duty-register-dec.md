@@ -3,7 +3,7 @@
 - **Title:** Duty register, December
 - **Subject:** GRP Chennai Central: leave, and the rain-cape kit register
 - **Kind:** record
-- **Cover label:** GRP · LEAVE RECORD
+- **Cover label:** Duty register, December
 
 ---
 

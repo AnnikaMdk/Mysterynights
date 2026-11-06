@@ -3,7 +3,7 @@
 - **Title:** Locker 114
 - **Subject:** Deccan Commercial Bank, MG Road, Bengaluru
 - **Kind:** place
-- **Cover label:** EVIDENCE · LOCKER 114
+- **Cover label:** Locker 114
 
 ---
 

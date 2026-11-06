@@ -3,7 +3,7 @@
 - **Title:** Deepak's service record
 - **Subject:** Personnel file, Southern Railway
 - **Kind:** record
-- **Cover label:** PERSONNEL · SR · TTE
+- **Cover label:** Deepak's service record
 
 A personnel file, by request from Act 1. It backs up the suspicion on
 Deepak: the quota complaints were never looked into.

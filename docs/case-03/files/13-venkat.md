@@ -3,7 +3,7 @@
 - **Title:** Iyer, Venkat
 - **Subject:** Gold trader, Sowcarpet
 - **Kind:** person
-- **Cover label:** CIVILIAN · TRADER
+- **Cover label:** Venkat Iyer, gold trader
 - **Suspect:** yes
 - **Interview group:** chennai
 - **Figure image:** ⟨OPEN: Venkat figure image⟩

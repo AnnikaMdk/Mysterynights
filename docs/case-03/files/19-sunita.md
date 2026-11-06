@@ -3,7 +3,7 @@
 - **Title:** Kulkarni, Sunita
 - **Subject:** Branch manager, Deccan Commercial Bank, MG Road
 - **Kind:** person
-- **Cover label:** BANK OFFICIAL · DCB-MGR
+- **Cover label:** Sunita Kulkarni, bank manager
 - **Suspect:** yes
 - **Interview group:** bengaluru
 - **Figure image:** ⟨OPEN: Sunita figure image⟩

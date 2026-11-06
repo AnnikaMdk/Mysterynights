@@ -19,7 +19,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000001'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Rao, Prakash', 'Inspector, GRP Chennai Central',
-  'person', 'GRP · MAS OUTPOST · INSP-04', true,
+  'person', 'Inspector Prakash Rao', true,
   'chennai', 'Rao pours two cups of tea from a flask before you''ve sat down. "Raj. Still on this? Sit, sit. Ask."', null,
   array[]::text[], 1)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -46,7 +46,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000002'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Pillai, Meenakshi', 'Wife of the deceased, school teacher',
-  'person', 'NEXT OF KIN · FIR 211', true,
+  'person', 'Meenakshi Pillai, the wife', true,
   'chennai', 'She is holding a steel tumbler of coffee she hasn''t touched. "Are you the one handling Arun''s case? Please. I need to know what happened."', null,
   array[]::text[], 2)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -75,7 +75,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000003'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Nair, Deepak', 'TTE, Cauvery Night Mail',
-  'person', 'RAILWAY STAFF · TTE', true,
+  'person', 'Deepak Nair, the TTE', true,
   'chennai', 'Deepak keeps his black coat on, buttoned, though the room is warm. "I found him, sir. I''ve given my statement already."', null,
   array[]::text[], 3)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -104,7 +104,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000004'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Iyer, Venkat', 'Gold trader, Sowcarpet',
-  'person', 'CIVILIAN · TRADER', true,
+  'person', 'Venkat Iyer, gold trader', true,
   'chennai', 'Venkat waves you past the glass counters to a back room with a fan and a Ganesha calendar. "Come, come, Sub-Inspector. Coffee? This is a respectable shop."', null,
   array[]::text[], 4)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -130,7 +130,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000005'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Farhan', 'Licensed porter, Platform 9',
-  'person', 'WITNESS · PORTER BADGE 0912', true,
+  'person', 'Farhan, the porter', true,
   'chennai', 'Farhan stands with his red shirt soaked through, brass badge on his arm. "Saab, I already told the constable. I only carry bags."', null,
   array[]::text[], 5)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -155,7 +155,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000006'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Narayan, Dr. Lakshmi', 'Police surgeon',
-  'person', 'MEDICAL · POLICE SURGEON', false,
+  'person', 'Dr. Lakshmi, police surgeon', false,
   'chennai', 'Dr. Lakshmi doesn''t look up from her report. "Sub-Inspector. Ask quickly, I have three more on the table tonight."', null,
   array[]::text[], 6)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -183,7 +183,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000007'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Iqbal', 'CCTV night operator, Chennai Central',
-  'person', 'RAILWAY STAFF · CONTROL ROOM', false,
+  'person', 'Iqbal, CCTV operator', false,
   'chennai', 'Iqbal sits in a dark room lit by sixteen screens, a cold samosa beside the keyboard. "Control room, sir. What footage do you need?"', null,
   array[]::text[], 7)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -209,7 +209,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000008'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Babu', 'Tea stall, Platform 1',
-  'person', 'WITNESS · VENDOR LICENCE 077-PF1', false,
+  'person', 'Babu, the tea seller', false,
   'chennai', 'Babu pours tea from arm''s height into a glass without spilling a drop. "Tea, saar? One minute."', null,
   array[]::text[], 8)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -229,7 +229,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000009'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Pillai, Rekha', 'Sister of the deceased, Bengaluru',
-  'person', 'NEXT OF KIN · BENGALURU', false,
+  'person', 'Rekha Pillai, the sister', false,
   'bengaluru', 'The line crackles. "Who is this? How did you get this number?"', null,
   array[]::text[], 9)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -249,7 +249,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000010'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Kulkarni, Sunita', 'Branch manager, Deccan Commercial Bank, MG Road',
-  'person', 'BANK OFFICIAL · DCB-MGR', true,
+  'person', 'Sunita Kulkarni, bank manager', true,
   'bengaluru', 'Four hundred people are queued outside her glass cabin. "I have four hundred people outside, Sub-Inspector. Five minutes."', null,
   array[]::text[], 10)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -274,7 +274,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000011'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Ramulu', 'Night watchman, Secunderabad godown',
-  'person', 'WITNESS · SECUNDERABAD', false,
+  'person', 'Ramulu, the watchman', false,
   'secunderabad', 'Ramulu is on a cot by the gate, very obviously pretending to be asleep. "Ayyo, police? I''m only the watchman, sir."', null,
   array[]::text[], 11)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -294,7 +294,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000012'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'D''Souza, Anjali', 'Investigative journalist, Mumbai',
-  'person', 'PRESS · FREELANCE', false,
+  'person', 'Anjali D''Souza, journalist', false,
   'mumbai', 'An Irani café near Fort. She has a corner table and a notebook full of numbers. "You''re the Chennai sub-inspector. Good. Sit with your back to the wall."', null,
   array[]::text[], 12)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -315,7 +315,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000013'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Menon, K.', 'Joint Director, Income Tax Investigation, Chennai',
-  'person', 'IT DEPT · JD (INV)', true,
+  'person', 'Joint Director K. Menon', true,
   'mumbai', 'A hotel lobby at Nariman Point. Menon checks his watch before you sit. "Sub-Inspector. I have twenty minutes. I hope this isn''t about the Pillai robbery."', null,
   array[]::text[], 13)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -335,7 +335,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000014'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Pillai, Arun', 'The deceased (travelling as "Ravi Kumar")',
-  'person', 'DECEASED · FIR 211/2016', false,
+  'person', 'Arun Pillai, the dead man', false,
   null, null, null,
   array[]::text[], 14)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -361,7 +361,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000015'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'FIR 211/2016', 'First Information Report, GRP Chennai Central',
-  'topic', 'GRP · FIR 211/2016', false,
+  'topic', 'FIR 211/2016', false,
   null, null, null,
   array[]::text[], 15)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -391,7 +391,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000016'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Coach H1, Coupe C', 'The crime scene and the reservation chart',
-  'topic', 'SCENE · PF9 · H1-C', false,
+  'topic', 'Coach H1, Coupe C', false,
   null, null, null,
   array[]::text[], 16)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -423,7 +423,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000017'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Station records, 9 November', 'GRP duty register and the train running sheet',
-  'topic', 'MAS · LOGS', false,
+  'topic', 'Duty register and running sheet', false,
   null, null, null,
   array[]::text[], 17)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -452,7 +452,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000018'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'The timetable page', 'Found inside the briefcase',
-  'topic', 'EVIDENCE · BRIEFCASE CONTENTS', false,
+  'topic', 'The timetable page', false,
   null, null, null,
   array[]::text[], 18)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -494,7 +494,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000019'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Weapon recovery memo', 'Found in the drain by the staff exit, 11 November',
-  'topic', 'EVIDENCE · EXHIBIT 4', false,
+  'topic', 'The spanner in the drain', false,
   null, null, null,
   array[]::text[], 19)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -521,7 +521,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000020'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Sri Lakshmi Jewellers receipts', 'Venkat Iyer''s sales, 5–7 November',
-  'topic', 'EVIDENCE · SEIZED 12 NOV', false,
+  'topic', 'Venkat''s gold receipts', false,
   null, null, null,
   array[]::text[], 20)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -550,7 +550,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000021'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Locker 114', 'Deccan Commercial Bank, MG Road, Bengaluru',
-  'topic', 'EVIDENCE · LOCKER 114', false,
+  'topic', 'Locker 114', false,
   null, null, null,
   array[]::text[], 21)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -588,7 +588,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000022'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Sunita''s statement', 'Approver statement, 18 November',
-  'topic', 'STATEMENT · APPROVER', false,
+  'topic', 'Sunita''s statement', false,
   null, null, null,
   array[]::text[], 22)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -615,7 +615,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000023'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Godown No. 6', 'Behind Secunderabad goods yard',
-  'topic', 'SCENE · SC · LOT 2', false,
+  'topic', 'Godown No. 6', false,
   null, null, null,
   array[]::text[], 23)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -643,7 +643,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000024'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Duty register, December', 'GRP Chennai Central: leave, and the rain-cape kit register',
-  'topic', 'GRP · LEAVE RECORD', false,
+  'topic', 'Duty register, December', false,
   null, null, null,
   array[]::text[], 24)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -680,7 +680,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000025'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Anjali''s file', 'Income Tax staff directory page and two photographs',
-  'topic', 'PRESS · OFF THE RECORD', false,
+  'topic', 'Anjali''s envelope', false,
   null, null, null,
   array[]::text[], 25)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -725,7 +725,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000026'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'If something happens', 'Arun''s locked note, from his phone',
-  'topic', 'EVIDENCE · PHONE NOTE (LOCKED)', false,
+  'topic', 'If something happens', false,
   null, null, null,
   array[]::text[], 26)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -748,7 +748,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000027'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'PF1 maintenance log', 'Platform 1 main clock, 9 and 10 November',
-  'topic', 'MAS · ELECTRICAL', false,
+  'topic', 'Platform 1 clock log', false,
   null, null, null,
   array[]::text[], 27)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -772,7 +772,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000028'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Rao''s service record', 'Personnel file, GRP headquarters, Egmore',
-  'topic', 'PERSONNEL · GRP · INSP-04', false,
+  'topic', 'Rao''s service record', false,
   null, null, null,
   array[]::text[], 28)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -806,7 +806,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000029'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Deepak''s service record', 'Personnel file, Southern Railway',
-  'topic', 'PERSONNEL · SR · TTE', false,
+  'topic', 'Deepak''s service record', false,
   null, null, null,
   array[]::text[], 29)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -838,7 +838,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000030'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Venkat''s trade file', 'Commercial Taxes, Chennai',
-  'topic', 'PERSONNEL · TRADE · SOWCARPET', false,
+  'topic', 'Venkat''s trade file', false,
   null, null, null,
   array[]::text[], 30)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -866,7 +866,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000031'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Arun''s service record', 'Personnel file, Income Tax Department, Chennai',
-  'topic', 'PERSONNEL · IT DEPT · INV', false,
+  'topic', 'Arun''s service record', false,
   null, null, null,
   array[]::text[], 31)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -898,7 +898,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000032'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Sunita''s staff file', 'Personnel file, Deccan Commercial Bank',
-  'topic', 'PERSONNEL · DCB · MGR', false,
+  'topic', 'Sunita''s staff file', false,
   null, null, null,
   array[]::text[], 32)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
@@ -925,7 +925,7 @@ insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
   interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000033'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Menon''s officer profile', 'Personnel file, Income Tax Department',
-  'topic', 'PERSONNEL · IT DEPT · JD', false,
+  'topic', 'Menon''s officer profile', false,
   null, null, null,
   array[]::text[], 33)
 on conflict (id) do update set storyline_id = excluded.storyline_id,

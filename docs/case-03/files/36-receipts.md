@@ -3,7 +3,7 @@
 - **Title:** Sri Lakshmi Jewellers receipts
 - **Subject:** Venkat Iyer's sales, 5–7 November
 - **Kind:** record
-- **Cover label:** EVIDENCE · SEIZED 12 NOV
+- **Cover label:** Venkat's gold receipts
 
 ---
 

@@ -3,7 +3,7 @@
 - **Title:** Iqbal
 - **Subject:** CCTV night operator, Chennai Central
 - **Kind:** person
-- **Cover label:** RAILWAY STAFF · CONTROL ROOM
+- **Cover label:** Iqbal, CCTV operator
 - **Suspect:** no
 - **Interview group:** chennai
 - **Figure image:** ⟨OPEN: Iqbal figure image⟩

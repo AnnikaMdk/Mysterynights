@@ -3,7 +3,7 @@
 - **Title:** Sunita's staff file
 - **Subject:** Personnel file, Deccan Commercial Bank
 - **Kind:** record
-- **Cover label:** PERSONNEL · DCB · MGR
+- **Cover label:** Sunita's staff file
 
 A personnel file, by request from Act 2.
 

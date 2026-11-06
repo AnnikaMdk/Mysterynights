@@ -3,7 +3,7 @@
 - **Title:** PF1 maintenance log
 - **Subject:** Platform 1 main clock, 9 and 10 November
 - **Kind:** record
-- **Cover label:** MAS · ELECTRICAL
+- **Cover label:** Platform 1 clock log
 
 Released at slide 16 (Act 3). It's what breaks Rao's alibi, so it must not
 arrive in Act 1.

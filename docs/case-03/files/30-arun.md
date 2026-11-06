@@ -3,7 +3,7 @@
 - **Title:** Pillai, Arun
 - **Subject:** The deceased (travelling as "Ravi Kumar")
 - **Kind:** person
-- **Cover label:** DECEASED · FIR 211/2016
+- **Cover label:** Arun Pillai, the dead man
 - **Suspect:** no
 - **Figure image:** ⟨OPEN: Arun photo⟩
 

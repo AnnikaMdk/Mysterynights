@@ -3,7 +3,7 @@
 - **Title:** Nair, Deepak
 - **Subject:** TTE, Cauvery Night Mail
 - **Kind:** person
-- **Cover label:** RAILWAY STAFF · TTE
+- **Cover label:** Deepak Nair, the TTE
 - **Suspect:** yes
 - **Interview group:** chennai
 - **Figure image:** ⟨OPEN: Deepak figure image⟩

@@ -3,7 +3,7 @@
 - **Title:** D'Souza, Anjali
 - **Subject:** Investigative journalist, Mumbai
 - **Kind:** person
-- **Cover label:** PRESS · FREELANCE
+- **Cover label:** Anjali D'Souza, journalist
 - **Suspect:** no
 - **Interview group:** mumbai
 - **Figure image:** ⟨OPEN: Anjali figure image⟩

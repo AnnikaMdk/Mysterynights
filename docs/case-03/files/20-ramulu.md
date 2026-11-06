@@ -3,7 +3,7 @@
 - **Title:** Ramulu
 - **Subject:** Night watchman, Secunderabad godown
 - **Kind:** person
-- **Cover label:** WITNESS · SECUNDERABAD
+- **Cover label:** Ramulu, the watchman
 - **Suspect:** no
 - **Interview group:** secunderabad
 - **Figure image:** ⟨OPEN: Ramulu figure image⟩

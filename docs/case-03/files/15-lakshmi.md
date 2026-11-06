@@ -3,7 +3,7 @@
 - **Title:** Narayan, Dr. Lakshmi
 - **Subject:** Police surgeon
 - **Kind:** person
-- **Cover label:** MEDICAL · POLICE SURGEON
+- **Cover label:** Dr. Lakshmi, police surgeon
 - **Suspect:** no
 - **Interview group:** chennai
 - **Figure image:** ⟨OPEN: Dr. Lakshmi figure image⟩

@@ -3,7 +3,7 @@
 - **Title:** The timetable page
 - **Subject:** Found inside the briefcase
 - **Kind:** record
-- **Cover label:** EVIDENCE · BRIEFCASE CONTENTS
+- **Cover label:** The timetable page
 
 The only thing in the briefcase. Carries the margin cipher (Caesar, back
 5), the circled-station map, and the index for the laptop cipher.

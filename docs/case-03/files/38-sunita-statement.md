@@ -3,7 +3,7 @@
 - **Title:** Sunita's statement
 - **Subject:** Approver statement, 18 November
 - **Kind:** record
-- **Cover label:** STATEMENT · APPROVER
+- **Cover label:** Sunita's statement
 
 ---
 

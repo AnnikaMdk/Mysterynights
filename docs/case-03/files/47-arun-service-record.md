@@ -3,7 +3,7 @@
 - **Title:** Arun's service record
 - **Subject:** Personnel file, Income Tax Department, Chennai
 - **Kind:** record
-- **Cover label:** PERSONNEL · IT DEPT · INV
+- **Cover label:** Arun's service record
 
 A personnel file, by request from Act 2. The name of his boss is blacked
 out, so it points at a "JD" without naming Menon.

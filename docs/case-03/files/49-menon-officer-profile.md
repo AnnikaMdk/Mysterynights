@@ -3,7 +3,7 @@
 - **Title:** Menon's officer profile
 - **Subject:** Personnel file, Income Tax Department
 - **Kind:** record
-- **Cover label:** PERSONNEL · IT DEPT · JD
+- **Cover label:** Menon's officer profile
 
 A personnel file, by request from Act 4.
 

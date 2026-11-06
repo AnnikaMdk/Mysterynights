@@ -3,7 +3,7 @@
 - **Title:** Weapon recovery memo
 - **Subject:** Found in the drain by the staff exit, 11 November
 - **Kind:** record
-- **Cover label:** EVIDENCE · EXHIBIT 4
+- **Cover label:** The spanner in the drain
 
 ---
 

@@ -3,7 +3,7 @@
 - **Title:** Pillai, Rekha
 - **Subject:** Sister of the deceased, Bengaluru
 - **Kind:** person
-- **Cover label:** NEXT OF KIN · BENGALURU
+- **Cover label:** Rekha Pillai, the sister
 - **Suspect:** no
 - **Interview group:** bengaluru
 - **Figure image:** ⟨OPEN: Rekha figure image⟩

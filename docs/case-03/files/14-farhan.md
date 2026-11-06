@@ -3,7 +3,7 @@
 - **Title:** Farhan
 - **Subject:** Licensed porter, Platform 9
 - **Kind:** person
-- **Cover label:** WITNESS · PORTER BADGE 0912
+- **Cover label:** Farhan, the porter
 - **Suspect:** yes
 - **Interview group:** chennai
 - **Figure image:** ⟨OPEN: Farhan figure image⟩

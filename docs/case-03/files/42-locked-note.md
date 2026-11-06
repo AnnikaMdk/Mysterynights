@@ -3,7 +3,7 @@
 - **Title:** If something happens
 - **Subject:** Arun's locked note, from his phone
 - **Kind:** record
-- **Cover label:** EVIDENCE · PHONE NOTE (LOCKED)
+- **Cover label:** If something happens
 
 Released when the lock "Arun's locked note" opens. Kept as a folder so it
 works whether or not devices can lock a single note.

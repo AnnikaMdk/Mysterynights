@@ -3,7 +3,7 @@
 - **Title:** Anjali's file
 - **Subject:** Income Tax staff directory page and two photographs
 - **Kind:** record
-- **Cover label:** PRESS · OFF THE RECORD
+- **Cover label:** Anjali's envelope
 
 The directory is the lock "Who is M": the team finds the number from
 Arun's phone (M) and Rao's phone (JD) in this list. Some numbers look alike

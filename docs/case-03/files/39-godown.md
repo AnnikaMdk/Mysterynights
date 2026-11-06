@@ -3,7 +3,7 @@
 - **Title:** Godown No. 6
 - **Subject:** Behind Secunderabad goods yard
 - **Kind:** place
-- **Cover label:** SCENE · SC · LOT 2
+- **Cover label:** Godown No. 6
 
 ---
 

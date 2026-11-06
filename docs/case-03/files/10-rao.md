@@ -3,7 +3,7 @@
 - **Title:** Rao, Prakash
 - **Subject:** Inspector, GRP Chennai Central
 - **Kind:** person
-- **Cover label:** GRP · MAS OUTPOST · INSP-04
+- **Cover label:** Inspector Prakash Rao
 - **Suspect:** yes
 - **Interview group:** chennai
 - **Figure image:** ⟨OPEN: Rao figure image⟩

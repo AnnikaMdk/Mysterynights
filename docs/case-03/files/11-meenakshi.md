@@ -3,7 +3,7 @@
 - **Title:** Pillai, Meenakshi
 - **Subject:** Wife of the deceased, school teacher
 - **Kind:** person
-- **Cover label:** NEXT OF KIN · FIR 211
+- **Cover label:** Meenakshi Pillai, the wife
 - **Suspect:** yes
 - **Interview group:** chennai
 - **Figure image:** ⟨OPEN: Meenakshi figure image⟩

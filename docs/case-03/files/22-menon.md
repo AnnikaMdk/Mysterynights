@@ -3,7 +3,7 @@
 - **Title:** Menon, K.
 - **Subject:** Joint Director, Income Tax Investigation, Chennai
 - **Kind:** person
-- **Cover label:** IT DEPT · JD (INV)
+- **Cover label:** Joint Director K. Menon
 - **Suspect:** yes
 - **Interview group:** mumbai
 - **Figure image:** ⟨OPEN: Menon figure image⟩

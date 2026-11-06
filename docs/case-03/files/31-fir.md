@@ -3,7 +3,7 @@
 - **Title:** FIR 211/2016
 - **Subject:** First Information Report, GRP Chennai Central
 - **Kind:** record
-- **Cover label:** GRP · FIR 211/2016
+- **Cover label:** FIR 211/2016
 
 ---
 
