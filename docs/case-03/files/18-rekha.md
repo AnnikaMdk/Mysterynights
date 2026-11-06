@@ -6,7 +6,7 @@
 - **Cover label:** Rekha Pillai, the sister
 - **Suspect:** no
 - **Interview group:** bengaluru
-- **Figure image:** ⟨OPEN: Rekha figure image⟩
+- **Room image:** /interview/case-03/rekha.webp
 
 Two interviews. In Act 1 Raj phones her (slide 5): she gives Marina for the
 locked note, and won't talk about the envelope on the phone. In Act 2 he

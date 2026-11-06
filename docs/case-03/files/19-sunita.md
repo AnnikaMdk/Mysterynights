@@ -6,7 +6,7 @@
 - **Cover label:** Sunita Kulkarni, bank manager
 - **Suspect:** yes
 - **Interview group:** bengaluru
-- **Figure image:** ⟨OPEN: Sunita figure image⟩
+- **Room image:** /interview/case-03/sunita.webp
 
 Turns approver. Her daughter answer is the laptop password (Ananya2010).
 

@@ -6,7 +6,7 @@
 - **Cover label:** Dr. Lakshmi, police surgeon
 - **Suspect:** no
 - **Interview group:** chennai
-- **Figure image:** ⟨OPEN: Dr. Lakshmi figure image⟩
+- **Room image:** /interview/case-03/lakshmi.webp
 
 ---
 

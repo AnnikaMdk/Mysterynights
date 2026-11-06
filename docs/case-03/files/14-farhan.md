@@ -6,7 +6,7 @@
 - **Cover label:** Farhan, the porter
 - **Suspect:** yes
 - **Interview group:** chennai
-- **Figure image:** ⟨OPEN: Farhan figure image⟩
+- **Room image:** /interview/case-03/farhan.webp
 
 Key witness. The limp and the beating only open in Act 3 (flag act3),
 when Raj phones him in hospital.
@@ -15,7 +15,7 @@ when Raj phones him in hospital.
 
 ## Page 1 — Porter licence
 
-Farhan, 47. Licensed porter (coolie), Chennai Central, badge 0912. Twelve
+Farhan, 47. Licensed porter (coolie), Chennai Central, badge 3147. Twelve
 years on Platforms 7 to 9. Licence renewed each year by GRP outpost.
 
 ## Page 2 — Hospital note, 30 November

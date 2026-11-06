@@ -7,8 +7,7 @@ read this file.
 
 **The picture:** an ordinary map of India, close up on the south and west,
 with the railway line drawn from Chennai to Bengaluru, Secunderabad and
-Mumbai. Use a free source (OpenStreetMap, or Natural Earth) and put its
-credit on the credits screen. ⟨OPEN: make the map image⟩
+Mumbai. Done: `public/case-03/railway-map.webp`, generated, so it needs no credit.
 
 The four circled stations sit on it as pins, in order:
 
@@ -21,6 +20,17 @@ The four circled stations sit on it as pins, in order:
 
 A team that follows the circles in order ends at CSTM: "where the boy's map
 ends".
+
+The picture is `public/case-03/railway-map.webp`; the seed sets it as the
+case's map. In the MAP tab, the pins sit about here (percent from the top
+left of the picture):
+
+| Station | Across | Down |
+|---|---|---|
+| Mumbai, CSTM | 19 | 29 |
+| Secunderabad | 52 | 42 |
+| Bengaluru | 41 | 73 |
+| Chennai Central | 57 | 75 |
 
 ### Places
 

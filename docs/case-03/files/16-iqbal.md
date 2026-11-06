@@ -6,7 +6,7 @@
 - **Cover label:** Iqbal, CCTV operator
 - **Suspect:** no
 - **Interview group:** chennai
-- **Figure image:** ⟨OPEN: Iqbal figure image⟩
+- **Room image:** /interview/case-03/iqbal.webp
 
 ---
 

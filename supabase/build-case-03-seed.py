@@ -34,6 +34,7 @@ STORYLINE_ID = "0c3a0001-0000-4000-8000-000000000001"
 TITLE = "Platform 9"
 BLURB = "Chennai Central, the night the money died. A man in Coupe C, a briefcase on his wrist, and a case nobody wants solved."
 THEME = "bazaar"
+MAP_IMAGE = "/case-03/railway-map.webp"
 SORT_ORDER = 3
 FAILURE_TEXT = "Nothing happens."
 CULPRIT = "Rao, Prakash"
@@ -108,6 +109,7 @@ def parse_folder(path: Path):
     meta = {k.lower().replace(" ", "_"): v.strip() for k, v in META.findall(text)}
     kind = meta.get("kind", "topic")
     figure = meta.get("figure_image")
+    room = meta.get("room_image")
     folder = {
         "title": meta.get("title", path.stem),
         "subject": meta.get("subject"),
@@ -117,6 +119,9 @@ def parse_folder(path: Path):
         "is_suspect": meta.get("suspect", "no").lower() == "yes",
         "interview_group": meta.get("interview_group"),
         "figure": None if (figure and OPEN.search(figure)) else figure,
+        # A whole photograph of them where they are. The room shows it full,
+        # in place of the drawn chamber and a cut-out.
+        "room": None if (room and OPEN.search(room)) else room,
         "intro": intro,
         "declines": declines,
         "questions": questions,
@@ -189,6 +194,27 @@ def parse_requests():
             "response": response.strip(),
         })
     return requests
+
+
+EVIDENCE = re.compile(r"^## Evidence\s*—\s*(.+?)\s*$", re.MULTILINE)
+EFIELD = re.compile(r"^- \*\*(File|Kind|Image):\*\*\s*(.+)$", re.MULTILINE)
+
+
+def parse_evidence():
+    path = DOCS / "04-evidence.md"
+    if not path.exists():
+        return []
+    text = path.read_text(encoding="utf-8")
+    marks = list(EVIDENCE.finditer(text))
+    out = []
+    for i, m in enumerate(marks):
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
+        head, _, body = text[m.end():end].partition("\n---\n")
+        f = {k.lower(): v.strip() for k, v in EFIELD.findall(head)}
+        out.append({"title": m.group(1).strip(), "file": f.get("file"),
+                    "kind": f.get("kind", "clue"), "image": f.get("image"),
+                    "body": body.strip() or None})
+    return out
 
 
 def parse_locks():
@@ -303,10 +329,12 @@ def main() -> None:
     w("")
 
     w("-- 1. The storyline")
-    w("insert into public.storylines (id, title, blurb, is_published, sort_order, theme)")
-    w(f"values ({q(STORYLINE_ID)}::uuid, {q(TITLE)}, {q(BLURB)}, false, {SORT_ORDER}, {q(THEME)})")
+    w("insert into public.storylines (id, title, blurb, is_published, sort_order, theme, map_image_url)")
+    w(f"values ({q(STORYLINE_ID)}::uuid, {q(TITLE)}, {q(BLURB)}, false, {SORT_ORDER}, {q(THEME)},")
+    w(f"  {q(MAP_IMAGE)})")
     w("on conflict (id) do update set title = excluded.title, blurb = excluded.blurb,")
-    w("  sort_order = excluded.sort_order, theme = excluded.theme;")
+    w("  sort_order = excluded.sort_order, theme = excluded.theme,")
+    w("  map_image_url = excluded.map_image_url;")
     w("")
 
     # Ids first, so a Needs line can name anything in the case.
@@ -327,16 +355,17 @@ def main() -> None:
         w(f"-- {f['title']}  (files/{path.name})")
         w("insert into public.folders (id, storyline_id, title, subject, kind, cover_label,")
         w("  is_suspect, interview_group, interview_intro, interview_figure_url,")
-        w("  interview_declines, sort_order)")
+        w("  interview_room_url, interview_declines, sort_order)")
         w(f"values ({q(fid)}::uuid, {q(STORYLINE_ID)}::uuid, {q(f['title'])}, {q(f['subject'])},")
         w(f"  {q(f['kind'])}, {q(f['cover_label'])}, {'true' if f['is_suspect'] else 'false'},")
-        w(f"  {q(f['interview_group'])}, {q(f['intro'])}, {q(f['figure'])},")
+        w(f"  {q(f['interview_group'])}, {q(f['intro'])}, {q(f['figure'])}, {q(f['room'])},")
         w(f"  array[{', '.join(q(d) for d in f['declines'])}]::text[], {n})")
         w("on conflict (id) do update set storyline_id = excluded.storyline_id,")
         w("  title = excluded.title, subject = excluded.subject, kind = excluded.kind,")
         w("  cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,")
         w("  interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,")
         w("  interview_figure_url = excluded.interview_figure_url,")
+        w("  interview_room_url = excluded.interview_room_url,")
         w("  interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;")
         for p in pages:
             pid = uid("0003", n * 100 + p["order"])
@@ -464,6 +493,25 @@ def main() -> None:
             n_q += 1
         w(f"delete from public.interview_questions where folder_id = {q(fid)}::uuid"
           f" and sort_order > {len(f['questions'])};")
+    w("")
+
+    w("-- 5b. Evidence: clues and photos, each hung off its file")
+    evidence = parse_evidence()
+    ev_ids = [uid("000b", n) for n in range(1, len(evidence) + 1)]
+    fids = ", ".join(f"{q(v)}::uuid" for v in folder_ids.values())
+    keep = ", ".join(f"{q(e)}::uuid" for e in ev_ids) or "null"
+    w(f"delete from public.evidence where folder_id in ({fids}) and id not in ({keep});")
+    for n, e in enumerate(evidence, start=1):
+        if e["file"] not in folder_ids:
+            sys.exit(f"Evidence {e['title']!r} hangs off {e['file']!r}, which is no file.")
+        if e["kind"] not in ("photo", "clue", "note"):
+            sys.exit(f"Evidence {e['title']!r}: kind must be photo, clue or note.")
+        w("insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)")
+        w(f"values ({q(ev_ids[n - 1])}::uuid, {q(folder_ids[e['file']])}::uuid, {q(e['title'])},")
+        w(f"  {q(e['body'])}, {q(e['image'])}, {q(e['kind'])}, {n})")
+        w("on conflict (id) do update set folder_id = excluded.folder_id, title = excluded.title,")
+        w("  body = excluded.body, image_url = excluded.image_url, kind = excluded.kind,")
+        w("  sort_order = excluded.sort_order;")
     w("")
 
     w("-- 6. Who did it")

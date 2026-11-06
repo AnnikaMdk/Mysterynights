@@ -6,7 +6,7 @@
 - **Cover label:** Anjali D'Souza, journalist
 - **Suspect:** no
 - **Interview group:** mumbai
-- **Figure image:** ⟨OPEN: Anjali figure image⟩
+- **Room image:** /interview/case-03/anjali.webp
 
 Gives the Mumbai file (directory page and photos) through the request desk.
 

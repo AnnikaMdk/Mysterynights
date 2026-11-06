@@ -6,7 +6,7 @@
 - **Cover label:** Inspector Prakash Rao
 - **Suspect:** yes
 - **Interview group:** chennai
-- **Figure image:** ⟨OPEN: Rao figure image⟩
+- **Room image:** /interview/case-03/rao.webp
 
 The killer. Friendly, fatherly, always pushing "robbery". His listed answers
 are the cover story. The held questions break him only once a team has the

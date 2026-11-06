@@ -6,7 +6,7 @@
 - **Cover label:** Deepak Nair, the TTE
 - **Suspect:** yes
 - **Interview group:** chennai
-- **Figure image:** ⟨OPEN: Deepak figure image⟩
+- **Room image:** /interview/case-03/deepak.webp
 
 Found the body. Guilty of berth fraud, not murder. He's the Act 1 suspect:
 he holds the coupe key, and his tickets leave 19 minutes empty (23:05 to

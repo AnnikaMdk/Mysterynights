@@ -6,7 +6,7 @@
 - **Cover label:** Meenakshi Pillai, the wife
 - **Suspect:** yes
 - **Interview group:** chennai
-- **Figure image:** ⟨OPEN: Meenakshi figure image⟩
+- **Room image:** /interview/case-03/meenakshi.webp
 
 Red herring for "M" (she is saved as "Meenu"). Gives two lock clues:
 the briefcase habit (247) and the night of the 8th (0811). Marina is

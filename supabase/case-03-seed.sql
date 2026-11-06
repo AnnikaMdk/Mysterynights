@@ -8,25 +8,28 @@
 begin;
 
 -- 1. The storyline
-insert into public.storylines (id, title, blurb, is_published, sort_order, theme)
-values ('0c3a0001-0000-4000-8000-000000000001'::uuid, 'Platform 9', 'Chennai Central, the night the money died. A man in Coupe C, a briefcase on his wrist, and a case nobody wants solved.', false, 3, 'bazaar')
+insert into public.storylines (id, title, blurb, is_published, sort_order, theme, map_image_url)
+values ('0c3a0001-0000-4000-8000-000000000001'::uuid, 'Platform 9', 'Chennai Central, the night the money died. A man in Coupe C, a briefcase on his wrist, and a case nobody wants solved.', false, 3, 'bazaar',
+  '/case-03/railway-map.webp')
 on conflict (id) do update set title = excluded.title, blurb = excluded.blurb,
-  sort_order = excluded.sort_order, theme = excluded.theme;
+  sort_order = excluded.sort_order, theme = excluded.theme,
+  map_image_url = excluded.map_image_url;
 
 -- 2. Folders and their pages
 -- Rao, Prakash  (files/10-rao.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000001'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Rao, Prakash', 'Inspector, GRP Chennai Central',
   'person', 'Inspector Prakash Rao', true,
-  'chennai', 'Rao pours two cups of tea from a flask before you''ve sat down. "Raj. Still on this? Sit, sit. Ask."', null,
+  'chennai', 'Rao pours two cups of tea from a flask before you''ve sat down. "Raj. Still on this? Sit, sit. Ask."', null, '/interview/case-03/rao.webp',
   array[]::text[], 1)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000000101'::uuid, '0c3a0002-0000-4000-8000-000000000001'::uuid, 1, 'Service record', 'Prakash Rao. Inspector, Government Railway Police, Chennai Central outpost.
@@ -44,16 +47,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Pillai, Meenakshi  (files/11-meenakshi.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000002'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Pillai, Meenakshi', 'Wife of the deceased, school teacher',
   'person', 'Meenakshi Pillai, the wife', true,
-  'chennai', 'She is holding a steel tumbler of coffee she hasn''t touched. "Are you the one handling Arun''s case? Please. I need to know what happened."', null,
+  'chennai', 'She is holding a steel tumbler of coffee she hasn''t touched. "Are you the one handling Arun''s case? Please. I need to know what happened."', null, '/interview/case-03/meenakshi.webp',
   array[]::text[], 2)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000000201'::uuid, '0c3a0002-0000-4000-8000-000000000002'::uuid, 1, 'Statement summary', 'Meenakshi Pillai, 36. Teacher, Anna Nagar Government Higher Secondary
@@ -73,16 +77,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Nair, Deepak  (files/12-deepak.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000003'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Nair, Deepak', 'TTE, Cauvery Night Mail',
   'person', 'Deepak Nair, the TTE', true,
-  'chennai', 'Deepak keeps his black coat on, buttoned, though the room is warm. "I found him, sir. I''ve given my statement already."', null,
+  'chennai', 'Deepak keeps his black coat on, buttoned, though the room is warm. "I found him, sir. I''ve given my statement already."', null, '/interview/case-03/deepak.webp',
   array[]::text[], 3)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000000301'::uuid, '0c3a0002-0000-4000-8000-000000000003'::uuid, 1, 'Staff record', 'Deepak Nair, 41. Travelling Ticket Examiner, Southern Railway. Nine years on
@@ -102,16 +107,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Iyer, Venkat  (files/13-venkat.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000004'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Iyer, Venkat', 'Gold trader, Sowcarpet',
   'person', 'Venkat Iyer, gold trader', true,
-  'chennai', 'Venkat waves you past the glass counters to a back room with a fan and a Ganesha calendar. "Come, come, Sub-Inspector. Coffee? This is a respectable shop."', null,
+  'chennai', 'Venkat waves you past the glass counters to a back room with a fan and a Ganesha calendar. "Come, come, Sub-Inspector. Coffee? This is a respectable shop."', null, '/interview/case-03/venkat.webp',
   array[]::text[], 4)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000000401'::uuid, '0c3a0002-0000-4000-8000-000000000004'::uuid, 1, 'Trade licence', 'Venkat Iyer, 54. Proprietor, Sri Lakshmi Jewellers, Mint Street,
@@ -128,19 +134,20 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Farhan  (files/14-farhan.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000005'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Farhan', 'Licensed porter, Platform 9',
   'person', 'Farhan, the porter', true,
-  'chennai', 'Farhan stands with his red shirt soaked through, brass badge on his arm. "Saab, I already told the constable. I only carry bags."', null,
+  'chennai', 'Farhan stands with his red shirt soaked through, brass badge on his arm. "Saab, I already told the constable. I only carry bags."', null, '/interview/case-03/farhan.webp',
   array[]::text[], 5)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
-values ('0c3a0003-0000-4000-8000-000000000501'::uuid, '0c3a0002-0000-4000-8000-000000000005'::uuid, 1, 'Porter licence', 'Farhan, 47. Licensed porter (coolie), Chennai Central, badge 0912. Twelve
+values ('0c3a0003-0000-4000-8000-000000000501'::uuid, '0c3a0002-0000-4000-8000-000000000005'::uuid, 1, 'Porter licence', 'Farhan, 47. Licensed porter (coolie), Chennai Central, badge 3147. Twelve
 years on Platforms 7 to 9. Licence renewed each year by GRP outpost.')
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
   page_order = excluded.page_order;
@@ -153,16 +160,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Narayan, Dr. Lakshmi  (files/15-lakshmi.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000006'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Narayan, Dr. Lakshmi', 'Police surgeon',
   'person', 'Dr. Lakshmi, police surgeon', false,
-  'chennai', 'Dr. Lakshmi doesn''t look up from her report. "Sub-Inspector. Ask quickly, I have three more on the table tonight."', null,
+  'chennai', 'Dr. Lakshmi doesn''t look up from her report. "Sub-Inspector. Ask quickly, I have three more on the table tonight."', null, '/interview/case-03/lakshmi.webp',
   array[]::text[], 6)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000000601'::uuid, '0c3a0002-0000-4000-8000-000000000006'::uuid, 1, 'Postmortem report, PM 488/2016', 'Deceased: Arun Pillai (travelling as Ravi Kumar), 38, male.
@@ -181,16 +189,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Iqbal  (files/16-iqbal.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000007'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Iqbal', 'CCTV night operator, Chennai Central',
   'person', 'Iqbal, CCTV operator', false,
-  'chennai', 'Iqbal sits in a dark room lit by sixteen screens, a cold samosa beside the keyboard. "Control room, sir. What footage do you need?"', null,
+  'chennai', 'Iqbal sits in a dark room lit by sixteen screens, a cold samosa beside the keyboard. "Control room, sir. What footage do you need?"', null, '/interview/case-03/iqbal.webp',
   array[]::text[], 7)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000000701'::uuid, '0c3a0002-0000-4000-8000-000000000007'::uuid, 1, 'CCTV log, night of 9 November', '| Time | Camera | Note |
@@ -207,16 +216,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Babu  (files/17-babu.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000008'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Babu', 'Tea stall, Platform 1',
   'person', 'Babu, the tea seller', false,
-  'chennai', 'Babu pours tea from arm''s height into a glass without spilling a drop. "Tea, saar? One minute."', null,
+  'chennai', 'Babu pours tea from arm''s height into a glass without spilling a drop. "Tea, saar? One minute."', null, null,
   array[]::text[], 8)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000000801'::uuid, '0c3a0002-0000-4000-8000-000000000008'::uuid, 1, 'Vendor licence', 'Babu, 63. Licensed tea and snacks vendor, Platform 1, Chennai Central,
@@ -227,16 +237,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Pillai, Rekha  (files/18-rekha.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000009'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Pillai, Rekha', 'Sister of the deceased, Bengaluru',
   'person', 'Rekha Pillai, the sister', false,
-  'bengaluru', 'The line crackles. "Who is this? How did you get this number?"', null,
+  'bengaluru', 'The line crackles. "Who is this? How did you get this number?"', null, '/interview/case-03/rekha.webp',
   array[]::text[], 9)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000000901'::uuid, '0c3a0002-0000-4000-8000-000000000009'::uuid, 1, 'Address record', 'Rekha Pillai, 41. 14th Cross, Malleswaram, Bengaluru. Librarian.
@@ -247,16 +258,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Kulkarni, Sunita  (files/19-sunita.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000010'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Kulkarni, Sunita', 'Branch manager, Deccan Commercial Bank, MG Road',
   'person', 'Sunita Kulkarni, bank manager', true,
-  'bengaluru', 'Four hundred people are queued outside her glass cabin. "I have four hundred people outside, Sub-Inspector. Five minutes."', null,
+  'bengaluru', 'Four hundred people are queued outside her glass cabin. "I have four hundred people outside, Sub-Inspector. Five minutes."', null, '/interview/case-03/sunita.webp',
   array[]::text[], 10)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000001001'::uuid, '0c3a0002-0000-4000-8000-000000000010'::uuid, 1, 'Staff record', 'Sunita Kulkarni, 45. Branch manager, Deccan Commercial Bank, MG Road,
@@ -272,16 +284,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Ramulu  (files/20-ramulu.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000011'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Ramulu', 'Night watchman, Secunderabad godown',
   'person', 'Ramulu, the watchman', false,
-  'secunderabad', 'Ramulu is on a cot by the gate, very obviously pretending to be asleep. "Ayyo, police? I''m only the watchman, sir."', null,
+  'secunderabad', 'Ramulu is on a cot by the gate, very obviously pretending to be asleep. "Ayyo, police? I''m only the watchman, sir."', null, null,
   array[]::text[], 11)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000001101'::uuid, '0c3a0002-0000-4000-8000-000000000011'::uuid, 1, 'Watchman''s register', 'Godown No. 6, behind Secunderabad goods yard. Watchman: Ramulu, 11 years.
@@ -292,16 +305,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- D'Souza, Anjali  (files/21-anjali.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000012'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'D''Souza, Anjali', 'Investigative journalist, Mumbai',
   'person', 'Anjali D''Souza, journalist', false,
-  'mumbai', 'An Irani café near Fort. She has a corner table and a notebook full of numbers. "You''re the Chennai sub-inspector. Good. Sit with your back to the wall."', null,
+  'mumbai', 'An Irani café near Fort. She has a corner table and a notebook full of numbers. "You''re the Chennai sub-inspector. Good. Sit with your back to the wall."', null, '/interview/case-03/anjali.webp',
   array[]::text[], 12)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000001201'::uuid, '0c3a0002-0000-4000-8000-000000000012'::uuid, 1, 'Press card', 'Anjali D''Souza, 33. Freelance investigative reporter. Bylines in two
@@ -313,16 +327,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Menon, K.  (files/22-menon.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000013'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Menon, K.', 'Joint Director, Income Tax Investigation, Chennai',
   'person', 'Joint Director K. Menon', true,
-  'mumbai', 'A hotel lobby at Nariman Point. Menon checks his watch before you sit. "Sub-Inspector. I have twenty minutes. I hope this isn''t about the Pillai robbery."', null,
+  'mumbai', 'A hotel lobby at Nariman Point. Menon checks his watch before you sit. "Sub-Inspector. I have twenty minutes. I hope this isn''t about the Pillai robbery."', null, '/interview/case-03/menon.webp',
   array[]::text[], 13)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000001301'::uuid, '0c3a0002-0000-4000-8000-000000000013'::uuid, 1, 'Officer profile', 'K. Menon, 52. Joint Director (Investigation), Income Tax Department,
@@ -333,16 +348,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Pillai, Arun  (files/30-arun.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000014'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Pillai, Arun', 'The deceased (travelling as "Ravi Kumar")',
   'person', 'Arun Pillai, the dead man', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 14)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000001401'::uuid, '0c3a0002-0000-4000-8000-000000000014'::uuid, 1, 'Identity', 'Arun Pillai, 38. Inspector, Income Tax Department (Investigation),
@@ -359,16 +375,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- FIR 211/2016  (files/31-fir.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000015'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'FIR 211/2016', 'First Information Report, GRP Chennai Central',
   'topic', 'FIR 211/2016', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 15)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000001501'::uuid, '0c3a0002-0000-4000-8000-000000000015'::uuid, 1, 'First Information Report', 'Date: 9/10 November 2016. Police station: GRP Chennai Central.
@@ -389,16 +406,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Coach H1, Coupe C  (files/32-coach-h1.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000016'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Coach H1, Coupe C', 'The crime scene and the reservation chart',
   'topic', 'Coach H1, Coupe C', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 16)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000001601'::uuid, '0c3a0002-0000-4000-8000-000000000016'::uuid, 1, 'Reservation chart, H1, train 16247, 9 November', '| Coupe | Berth | Name | Age | Quota | Status |
@@ -421,16 +439,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Station records, 9 November  (files/33-station-records.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000017'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Station records, 9 November', 'GRP duty register and the train running sheet',
   'topic', 'Duty register and running sheet', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 17)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000001701'::uuid, '0c3a0002-0000-4000-8000-000000000017'::uuid, 1, 'GRP duty register, night of 9 November', '| Officer | In | Rounds | Back |
@@ -450,16 +469,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- The timetable page  (files/34-timetable.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000018'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'The timetable page', 'Found inside the briefcase',
   'topic', 'The timetable page', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 18)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000001801'::uuid, '0c3a0002-0000-4000-8000-000000000018'::uuid, 1, 'Front: pocket timetable, Southern Railway', 'A printed pocket-timetable page. Four station codes are circled in blue
@@ -492,16 +512,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Weapon recovery memo  (files/35-weapon.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000019'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Weapon recovery memo', 'Found in the drain by the staff exit, 11 November',
   'topic', 'The spanner in the drain', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 19)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000001901'::uuid, '0c3a0002-0000-4000-8000-000000000019'::uuid, 1, 'Recovery memo', 'Recovered 11 November, 07:15, from the storm drain beside the PF9 staff
@@ -519,16 +540,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Sri Lakshmi Jewellers receipts  (files/36-receipts.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000020'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Sri Lakshmi Jewellers receipts', 'Venkat Iyer''s sales, 5–7 November',
   'topic', 'Venkat''s gold receipts', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 20)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000002001'::uuid, '0c3a0002-0000-4000-8000-000000000020'::uuid, 1, 'Receipt book extract', '| Receipt | Date | Item | Paid |
@@ -548,16 +570,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Locker 114  (files/37-locker-114.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000021'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Locker 114', 'Deccan Commercial Bank, MG Road, Bengaluru',
   'topic', 'Locker 114', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 21)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000002101'::uuid, '0c3a0002-0000-4000-8000-000000000021'::uuid, 1, 'Arun''s note to Rekha', '"Don''t give this to anyone in uniform except the one who asks about the
@@ -586,16 +609,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Sunita's statement  (files/38-sunita-statement.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000022'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Sunita''s statement', 'Approver statement, 18 November',
   'topic', 'Sunita''s statement', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 22)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000002201'::uuid, '0c3a0002-0000-4000-8000-000000000022'::uuid, 1, 'Statement', 'I, Sunita Kulkarni, approved old-note exchanges using KYC copies I knew to
@@ -613,16 +637,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Godown No. 6  (files/39-godown.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000023'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Godown No. 6', 'Behind Secunderabad goods yard',
   'topic', 'Godown No. 6', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 23)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000002301'::uuid, '0c3a0002-0000-4000-8000-000000000023'::uuid, 1, 'Inside the godown', 'Six empty steel trunks. A few loose bundles of old ₹1000 notes, damp.
@@ -641,16 +666,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Duty register, December  (files/40-duty-register-dec.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000024'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Duty register, December', 'GRP Chennai Central: leave, and the rain-cape kit register',
   'topic', 'Duty register, December', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 24)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000002401'::uuid, '0c3a0002-0000-4000-8000-000000000024'::uuid, 1, 'Leave entries', '| Officer | Leave from | Leave to | Reason |
@@ -678,16 +704,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Anjali's file  (files/41-mumbai-file.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000025'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Anjali''s file', 'Income Tax staff directory page and two photographs',
   'topic', 'Anjali''s envelope', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 25)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000002501'::uuid, '0c3a0002-0000-4000-8000-000000000025'::uuid, 1, 'Income Tax Department staff directory, Chennai (extract)', '| Name | Post | Mobile |
@@ -723,16 +750,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- If something happens  (files/42-locked-note.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000026'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'If something happens', 'Arun''s locked note, from his phone',
   'topic', 'If something happens', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 26)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000002601'::uuid, '0c3a0002-0000-4000-8000-000000000026'::uuid, 1, 'Note, last edited 9 Nov, 21:58', '1. The GRP man is in the photo. The photo is in the locker.
@@ -746,16 +774,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- PF1 maintenance log  (files/43-pf1-maintenance-log.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000027'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'PF1 maintenance log', 'Platform 1 main clock, 9 and 10 November',
   'topic', 'Platform 1 clock log', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 27)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000002701'::uuid, '0c3a0002-0000-4000-8000-000000000027'::uuid, 1, 'Electrical maintenance log, Platform 1', '9 Nov, 22:40. PF1 main clock stopped. Water got in after heavy rain. Hands
@@ -770,16 +799,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Rao's service record  (files/44-rao-service-record.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000028'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Rao''s service record', 'Personnel file, GRP headquarters, Egmore',
   'topic', 'Rao''s service record', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 28)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000002801'::uuid, '0c3a0002-0000-4000-8000-000000000028'::uuid, 1, 'Service record', 'Prakash Rao. Born 1968. Joined Government Railway Police as a constable,
@@ -804,16 +834,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Deepak's service record  (files/45-deepak-service-record.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000029'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Deepak''s service record', 'Personnel file, Southern Railway',
   'topic', 'Deepak''s service record', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 29)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000002901'::uuid, '0c3a0002-0000-4000-8000-000000000029'::uuid, 1, 'Service record', 'Deepak Nair. Born 1975. Travelling Ticket Examiner since 2007. On the
@@ -836,16 +867,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Venkat's trade file  (files/46-venkat-trade-file.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000030'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Venkat''s trade file', 'Commercial Taxes, Chennai',
   'topic', 'Venkat''s trade file', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 30)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000003001'::uuid, '0c3a0002-0000-4000-8000-000000000030'::uuid, 1, 'Registrations', 'Sri Lakshmi Jewellers, Mint Street, Sowcarpet. Registered 1962 (father).
@@ -864,16 +896,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Arun's service record  (files/47-arun-service-record.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000031'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Arun''s service record', 'Personnel file, Income Tax Department, Chennai',
   'topic', 'Arun''s service record', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 31)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000003101'::uuid, '0c3a0002-0000-4000-8000-000000000031'::uuid, 1, 'Service record', 'Arun Pillai. Born 1978. Income Tax Inspector, Investigation Wing, Chennai,
@@ -896,16 +929,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Sunita's staff file  (files/48-sunita-staff-file.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000032'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Sunita''s staff file', 'Personnel file, Deccan Commercial Bank',
   'topic', 'Sunita''s staff file', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 32)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000003201'::uuid, '0c3a0002-0000-4000-8000-000000000032'::uuid, 1, 'Staff record', 'Sunita Kulkarni. Born 1971. Branch manager, MG Road, since 2010.
@@ -923,16 +957,17 @@ delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-00000
 -- Menon's officer profile  (files/49-menon-officer-profile.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
   is_suspect, interview_group, interview_intro, interview_figure_url,
-  interview_declines, sort_order)
+  interview_room_url, interview_declines, sort_order)
 values ('0c3a0002-0000-4000-8000-000000000033'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Menon''s officer profile', 'Personnel file, Income Tax Department',
   'topic', 'Menon''s officer profile', false,
-  null, null, null,
+  null, null, null, null,
   array[]::text[], 33)
 on conflict (id) do update set storyline_id = excluded.storyline_id,
   title = excluded.title, subject = excluded.subject, kind = excluded.kind,
   cover_label = excluded.cover_label, is_suspect = excluded.is_suspect,
   interview_group = excluded.interview_group, interview_intro = excluded.interview_intro,
   interview_figure_url = excluded.interview_figure_url,
+  interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
 insert into public.folder_pages (id, folder_id, page_order, heading, content)
 values ('0c3a0003-0000-4000-8000-000000003301'::uuid, '0c3a0002-0000-4000-8000-000000000033'::uuid, 1, 'Officer profile', 'K. Menon. Born 1964. Joint Director (Investigation), Chennai, since 2013.
@@ -2278,6 +2313,81 @@ delete from public.interview_questions where folder_id = '0c3a0002-0000-4000-800
 delete from public.interview_questions where folder_id = '0c3a0002-0000-4000-8000-000000000031'::uuid and sort_order > 0;
 delete from public.interview_questions where folder_id = '0c3a0002-0000-4000-8000-000000000032'::uuid and sort_order > 0;
 delete from public.interview_questions where folder_id = '0c3a0002-0000-4000-8000-000000000033'::uuid and sort_order > 0;
+
+-- 5b. Evidence: clues and photos, each hung off its file
+delete from public.evidence where folder_id in ('0c3a0002-0000-4000-8000-000000000001'::uuid, '0c3a0002-0000-4000-8000-000000000002'::uuid, '0c3a0002-0000-4000-8000-000000000003'::uuid, '0c3a0002-0000-4000-8000-000000000004'::uuid, '0c3a0002-0000-4000-8000-000000000005'::uuid, '0c3a0002-0000-4000-8000-000000000006'::uuid, '0c3a0002-0000-4000-8000-000000000007'::uuid, '0c3a0002-0000-4000-8000-000000000008'::uuid, '0c3a0002-0000-4000-8000-000000000009'::uuid, '0c3a0002-0000-4000-8000-000000000010'::uuid, '0c3a0002-0000-4000-8000-000000000011'::uuid, '0c3a0002-0000-4000-8000-000000000012'::uuid, '0c3a0002-0000-4000-8000-000000000013'::uuid, '0c3a0002-0000-4000-8000-000000000014'::uuid, '0c3a0002-0000-4000-8000-000000000015'::uuid, '0c3a0002-0000-4000-8000-000000000016'::uuid, '0c3a0002-0000-4000-8000-000000000017'::uuid, '0c3a0002-0000-4000-8000-000000000018'::uuid, '0c3a0002-0000-4000-8000-000000000019'::uuid, '0c3a0002-0000-4000-8000-000000000020'::uuid, '0c3a0002-0000-4000-8000-000000000021'::uuid, '0c3a0002-0000-4000-8000-000000000022'::uuid, '0c3a0002-0000-4000-8000-000000000023'::uuid, '0c3a0002-0000-4000-8000-000000000024'::uuid, '0c3a0002-0000-4000-8000-000000000025'::uuid, '0c3a0002-0000-4000-8000-000000000026'::uuid, '0c3a0002-0000-4000-8000-000000000027'::uuid, '0c3a0002-0000-4000-8000-000000000028'::uuid, '0c3a0002-0000-4000-8000-000000000029'::uuid, '0c3a0002-0000-4000-8000-000000000030'::uuid, '0c3a0002-0000-4000-8000-000000000031'::uuid, '0c3a0002-0000-4000-8000-000000000032'::uuid, '0c3a0002-0000-4000-8000-000000000033'::uuid) and id not in ('0c3a000b-0000-4000-8000-000000000001'::uuid, '0c3a000b-0000-4000-8000-000000000002'::uuid, '0c3a000b-0000-4000-8000-000000000003'::uuid, '0c3a000b-0000-4000-8000-000000000004'::uuid, '0c3a000b-0000-4000-8000-000000000005'::uuid, '0c3a000b-0000-4000-8000-000000000006'::uuid, '0c3a000b-0000-4000-8000-000000000007'::uuid, '0c3a000b-0000-4000-8000-000000000008'::uuid, '0c3a000b-0000-4000-8000-000000000009'::uuid, '0c3a000b-0000-4000-8000-000000000010'::uuid, '0c3a000b-0000-4000-8000-000000000011'::uuid, '0c3a000b-0000-4000-8000-000000000012'::uuid);
+insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)
+values ('0c3a000b-0000-4000-8000-000000000001'::uuid, '0c3a0002-0000-4000-8000-000000000021'::uuid, 'Rao and Venkat, 28 October',
+  'Outside Sri Lakshmi Jewellers, Sowcarpet. A cloth bag passes from Venkat Iyer to a man in Railway Police uniform. On the back, in Arun''s writing: "GRP. Chennai Central. Senior."', '/case-03/locker-photo.webp', 'photo', 1)
+on conflict (id) do update set folder_id = excluded.folder_id, title = excluded.title,
+  body = excluded.body, image_url = excluded.image_url, kind = excluded.kind,
+  sort_order = excluded.sort_order;
+insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)
+values ('0c3a000b-0000-4000-8000-000000000002'::uuid, '0c3a0002-0000-4000-8000-000000000025'::uuid, 'Menon and Venkat at the Gymkhana',
+  'Madras Gymkhana Club, card room, 3 November. Five days before the announcement. Venkat passes an envelope under the table.', '/case-03/gymkhana-photo.webp', 'photo', 2)
+on conflict (id) do update set folder_id = excluded.folder_id, title = excluded.title,
+  body = excluded.body, image_url = excluded.image_url, kind = excluded.kind,
+  sort_order = excluded.sort_order;
+insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)
+values ('0c3a000b-0000-4000-8000-000000000003'::uuid, '0c3a0002-0000-4000-8000-000000000006'::uuid, 'Khaki fibres',
+  'Khaki waterproof fibres under Arun''s right fingernails. He grabbed at something.', null, 'clue', 3)
+on conflict (id) do update set folder_id = excluded.folder_id, title = excluded.title,
+  body = excluded.body, image_url = excluded.image_url, kind = excluded.kind,
+  sort_order = excluded.sort_order;
+insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)
+values ('0c3a000b-0000-4000-8000-000000000004'::uuid, '0c3a0002-0000-4000-8000-000000000006'::uuid, 'A squared edge, about 3 cm',
+  'One blow, from heavy iron with a squared edge about three centimetres wide.', null, 'clue', 4)
+on conflict (id) do update set folder_id = excluded.folder_id, title = excluded.title,
+  body = excluded.body, image_url = excluded.image_url, kind = excluded.kind,
+  sort_order = excluded.sort_order;
+insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)
+values ('0c3a000b-0000-4000-8000-000000000005'::uuid, '0c3a0002-0000-4000-8000-000000000019'::uuid, 'Jaw width 3.1 cm',
+  'The fish-plate spanner from the drain. One is missing from the staff room since the 9th. The staff room opens with the GRP master key.', null, 'clue', 5)
+on conflict (id) do update set folder_id = excluded.folder_id, title = excluded.title,
+  body = excluded.body, image_url = excluded.image_url, kind = excluded.kind,
+  sort_order = excluded.sort_order;
+insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)
+values ('0c3a000b-0000-4000-8000-000000000006'::uuid, '0c3a0002-0000-4000-8000-000000000007'::uuid, 'Camera 14 went dark at 23:10',
+  'The staff corridor camera, logged as "rain". The rain was worse at nine, and it worked then. No camera covers the staff exit.', null, 'clue', 6)
+on conflict (id) do update set folder_id = excluded.folder_id, title = excluded.title,
+  body = excluded.body, image_url = excluded.image_url, kind = excluded.kind,
+  sort_order = excluded.sort_order;
+insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)
+values ('0c3a000b-0000-4000-8000-000000000007'::uuid, '0c3a0002-0000-4000-8000-000000000016'::uuid, 'Berth 6, kept empty',
+  'Booked through the TTE quota to "S. Kumar", who never came.', null, 'clue', 7)
+on conflict (id) do update set folder_id = excluded.folder_id, title = excluded.title,
+  body = excluded.body, image_url = excluded.image_url, kind = excluded.kind,
+  sort_order = excluded.sort_order;
+insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)
+values ('0c3a000b-0000-4000-8000-000000000008'::uuid, '0c3a0002-0000-4000-8000-000000000020'::uuid, 'A roll loaded on the 9th',
+  'Sales dated 5–7 November, printed on a roll first loaded on 9 November.', null, 'clue', 8)
+on conflict (id) do update set folder_id = excluded.folder_id, title = excluded.title,
+  body = excluded.body, image_url = excluded.image_url, kind = excluded.kind,
+  sort_order = excluded.sort_order;
+insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)
+values ('0c3a000b-0000-4000-8000-000000000009'::uuid, '0c3a0002-0000-4000-8000-000000000030'::uuid, 'V.I. Traders, registered 2 November',
+  'Six days before the announcement.', null, 'clue', 9)
+on conflict (id) do update set folder_id = excluded.folder_id, title = excluded.title,
+  body = excluded.body, image_url = excluded.image_url, kind = excluded.kind,
+  sort_order = excluded.sort_order;
+insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)
+values ('0c3a000b-0000-4000-8000-000000000010'::uuid, '0c3a0002-0000-4000-8000-000000000022'::uuid, 'A man with a bad knee',
+  'The cash came with a man from Chennai with a bad knee.', null, 'clue', 10)
+on conflict (id) do update set folder_id = excluded.folder_id, title = excluded.title,
+  body = excluded.body, image_url = excluded.image_url, kind = excluded.kind,
+  sort_order = excluded.sort_order;
+insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)
+values ('0c3a000b-0000-4000-8000-000000000011'::uuid, '0c3a0002-0000-4000-8000-000000000023'::uuid, 'Kit MAS-07',
+  'The rain-cape on the nail. Railway Police issue, Chennai Central outpost.', null, 'clue', 11)
+on conflict (id) do update set folder_id = excluded.folder_id, title = excluded.title,
+  body = excluded.body, image_url = excluded.image_url, kind = excluded.kind,
+  sort_order = excluded.sort_order;
+insert into public.evidence (id, folder_id, title, body, image_url, kind, sort_order)
+values ('0c3a000b-0000-4000-8000-000000000012'::uuid, '0c3a0002-0000-4000-8000-000000000033'::uuid, 'Raids that found nothing',
+  'Four raids in 2016, all called off or empty on arrival.', null, 'clue', 12)
+on conflict (id) do update set folder_id = excluded.folder_id, title = excluded.title,
+  body = excluded.body, image_url = excluded.image_url, kind = excluded.kind,
+  sort_order = excluded.sort_order;
 
 -- 6. Who did it
 insert into public.storyline_solutions (storyline_id, culprit_folder_id, closing_text)

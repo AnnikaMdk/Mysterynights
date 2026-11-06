@@ -6,7 +6,7 @@
 - **Cover label:** Venkat Iyer, gold trader
 - **Suspect:** yes
 - **Interview group:** chennai
-- **Figure image:** ⟨OPEN: Venkat figure image⟩
+- **Room image:** /interview/case-03/venkat.webp
 
 The money man (V.I. Traders, "VI" in Rao's phone). Not the killer.
 

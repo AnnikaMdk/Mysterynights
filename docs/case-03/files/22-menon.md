@@ -6,7 +6,7 @@
 - **Cover label:** Joint Director K. Menon
 - **Suspect:** yes
 - **Interview group:** mumbai
-- **Figure image:** ⟨OPEN: Menon figure image⟩
+- **Room image:** /interview/case-03/menon.webp
 
 The mastermind. Never confesses. His slip is the Vigilance answer: he
 claims he never saw Arun's report but knows what it asked for.
