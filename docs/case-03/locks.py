@@ -1,0 +1,111 @@
+# The locks of Platform 9, for build-case-03-seed.py.
+# Titles are exact: slides fire on them and release them by these names.
+# No prompt names its answer. Each needs at least two things found and put
+# together. Answers are matched without caring about case.
+LOCKS = [
+    {
+        "title": "The briefcase",
+        "solution": "247",
+        "max_attempts": 10,
+        "prompt": "A steel briefcase, cuffed to his wrist. Three brass dials.",
+        "success_text": "The lid lifts. No money. Just one folded timetable page.",
+    },
+    {
+        "title": "Arun's phone lock",
+        "solution": "0811",
+        "max_attempts": 10,
+        "prompt": "A phone, pushed deep into the seat cushion. The lock screen says: \"The night the money died.\" Four digits.",
+        "success_text": "The screen unlocks. Calls, chats, a voice note, and one locked note.",
+    },
+    {
+        "title": "The voice note",
+        "solution": "2314",
+        "max_attempts": 10,
+        "prompt": "The voice note was never sent, so it has no time on it. When did Arun record it? Four digits, 24-hour clock.",
+        "success_text": "23:14. Somebody slid the door open at 23:14.",
+    },
+    {
+        "title": "The empty berth",
+        "solution": "5000",
+        "max_attempts": 10,
+        "prompt": "Somebody kept a berth in Coupe C empty that night. What did it cost? Rupees, numbers only.",
+        "success_text": "₹5,000 a trip. Deepak Nair sells the coupes.",
+    },
+    {
+        "title": "Arun's locked note",
+        "solution": "MARINA",
+        "max_attempts": 10,
+        "prompt": "Note: \"If something happens\". Password hint: \"Where Meenu said yes.\"",
+        "success_text": "The note opens. Five lines.",
+    },
+    {
+        "title": "The pencil line",
+        "solution": "114",
+        "max_attempts": 10,
+        "prompt": "QTHPJW 114 IJHHFS GFSP RL WTFI PJD BNYM WJPMF. Decode the pencil line. Which locker?",
+        "success_text": "LOCKER 114 DECCAN BANK MG ROAD KEY WITH REKHA.",
+    },
+    {
+        "title": "Rekha's envelope",
+        "solution": "162475",
+        "max_attempts": 5,
+        "prompt": "Rekha keeps the chain on the door. \"He said you'd know his train and his seat.\" Six digits.",
+        "success_text": "She takes the chain off the door and hands Raj a small brass key, stamped 114.",
+    },
+    {
+        "title": "Arun's laptop lock",
+        "solution": "NOTEBANDI",
+        "max_attempts": 10,
+        "prompt": "Arun's laptop. The password box is empty. His notebook says: use the page I always carry.",
+        "success_text": "The desktop loads. One unsent email, addressed to JD.",
+    },
+    {
+        "title": "Sunita's laptop lock",
+        "solution": "ANANYA2010",
+        "max_attempts": 10,
+        "prompt": "A yellow sticky note on the screen: \"daughter + year she started school\".",
+        "success_text": "Sunita's inbox opens. V.I. Traders, over and over.",
+    },
+    {
+        "title": "The godown padlock",
+        "solution": "2314",
+        "max_attempts": 10,
+        "prompt": "Four brass dials on the godown door.",
+        "success_text": "The padlock drops open. The trunks are already empty.",
+    },
+    {
+        "title": "The tea stall",
+        "solution": "2250",
+        "max_attempts": 5,
+        "prompt": "Babu swears it was quarter past eleven when Rao came for tea. What time was it really? Four digits, 24-hour clock.",
+        "success_text": "22:50. The clock had stopped at 11:15. At 23:14, nobody knows where Rao was.",
+    },
+    {
+        "title": "The rain-cape",
+        "solution": "RAO",
+        "max_attempts": 3,
+        "prompt": "A Railway Police rain-cape on a nail in the godown. Whose is it? Surname.",
+        "success_text": "Kit MAS-07. Issued to Inspector P. Rao.",
+    },
+    {
+        "title": "Rao's phone lock",
+        "solution": "1999",
+        "max_attempts": 10,
+        "prompt": "Rao's phone, back from the cyber cell. The wallpaper is a framed certificate for bravery, Egmore station. The year is cracked away. Four digits.",
+        "success_text": "Unlocked. The deleted messages come back.",
+    },
+    {
+        "title": "Who is M",
+        "solution": "MENON",
+        "max_attempts": 3,
+        "prompt": "Arun saved him as M. Rao saved him as JD. Who is he? Surname.",
+        "success_text": "K. Menon. Joint Director, Income Tax Investigation. Arun's own boss.",
+    },
+    {
+        "title": "The last run",
+        "solution": "182340",
+        "max_attempts": 10,
+        "prompt": "JD's riddle on Rao's phone. Where, and when? Platform and time, six digits.",
+        "success_text": "CSTM, Platform 18, 23:40, 29 December. One day before the deadline.",
+    },
+]
