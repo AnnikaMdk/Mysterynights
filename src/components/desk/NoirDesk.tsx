@@ -16,6 +16,7 @@ import BagButton from "@/components/BagButton";
 import PinboardLink from "@/components/PinboardLink";
 import type { DeskItem } from "@/lib/types";
 import type { DeskProps } from "@/components/desk/types";
+import SlidesFirst from "@/components/desk/SlidesFirst";
 
 /**
  * The 1947 desk: manila folders on dark wood under a lamp, at slight
@@ -47,6 +48,7 @@ export default function NoirDesk({
   showInterviews,
   showEvidence,
   showStandings,
+  briefingUnread,
 }: DeskProps) {
   const [drawer, setDrawer] = useState(false);
 
@@ -158,6 +160,8 @@ export default function NoirDesk({
           <p className="typewriter mt-24 text-center text-xs tracking-[0.18em] text-[var(--th-mute)]">
             SEARCHING THE DRAWER…
           </p>
+        ) : briefingUnread > 0 ? (
+          <SlidesFirst count={briefingUnread} />
         ) : items.length === 0 ? (
           <div className="mt-20 flex flex-col items-center text-center">
             <div className="paper grain animate-[riseIn_.6s_ease-out] w-full max-w-md rotate-[-1deg] p-7 shadow-[0_20px_50px_rgba(0,0,0,.8)] sm:p-8">
