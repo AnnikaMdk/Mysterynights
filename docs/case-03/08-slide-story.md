@@ -9,7 +9,8 @@ Set out the way the builder reads it:
   `interview` (shown only by an interview answer that names this slide in
   its `Shows:` line).
 - `- **Releases:**` are folders, locks and devices, by their exact titles,
-  with ` · ` between them.
+  with ` · ` between them. People are not released by slides: each
+  person's file arrives when a team asks to interview them.
 - `- **Turns the round:** yes` opens an act. `- **Interviews:**` is that
   act's allowance.
 - `- **Opens the accusation:** yes` goes on the last slide.
@@ -22,7 +23,7 @@ No thoughts for Raj. Only what happens, and what people say.
 ## Slide 1 — Platform 9
 
 - **Fires:** start
-- **Releases:** FIR 211/2016 · Pillai, Arun · Coach H1, Coupe C · The briefcase · Narayan, Dr. Lakshmi · Iqbal · Farhan · Nair, Deepak
+- **Releases:** FIR 211/2016 · Coach H1, Coupe C · The briefcase
 - **Turns the round:** yes
 - **Interviews:** 5
 - **Status:** draft
@@ -54,7 +55,6 @@ Under the berth, something heavy used to sit. The space is empty.
 ## Slide 2 — Robbery, da
 
 - **Fires:** start
-- **Releases:** Rao, Prakash · Pillai, Meenakshi
 - **Status:** draft
 
 ---
@@ -104,7 +104,7 @@ Deep in the foam, there's a phone.
 ## Slide 5 — The phone wakes
 
 - **Fires:** lock: Arun's phone lock
-- **Releases:** Arun's phone · Arun's locked note · The voice note · Pillai, Rekha
+- **Releases:** Arun's phone · Arun's locked note · The voice note · Pillai, Arun
 - **Status:** draft
 
 ---
@@ -126,7 +126,7 @@ His last call this morning was to his sister, Rekha, in Bengaluru.
 ## Slide 6 — 23:14
 
 - **Fires:** lock: The voice note
-- **Releases:** Station records, 9 November · Babu · The empty berth
+- **Releases:** Station records, 9 November · The empty berth
 - **Status:** draft
 
 ---
@@ -145,7 +145,7 @@ Nothing in between.
 ## Slide 7 — Five thousand a trip
 
 - **Fires:** lock: The empty berth
-- **Releases:** Weapon recovery memo · Sri Lakshmi Jewellers receipts · Iyer, Venkat
+- **Releases:** Weapon recovery memo · Sri Lakshmi Jewellers receipts
 - **Status:** draft
 
 ---
@@ -209,7 +209,7 @@ Back at Chennai Central, someone picks up a phone.
 ## Slide 11 — Bengaluru
 
 - **Fires:** lock: The pencil line
-- **Releases:** Kulkarni, Sunita · Rekha's envelope
+- **Releases:** Rekha's envelope
 - **Turns the round:** yes
 - **Interviews:** 2
 - **Status:** draft
@@ -295,7 +295,7 @@ The third circle on the timetable says SC. Beside it: 2/12.
 ## Slide 16 — Two weeks of silence
 
 - **Fires:** interview
-- **Releases:** Ramulu · Duty register, December · PF1 maintenance log · The godown padlock · The tea stall
+- **Releases:** Duty register, December · PF1 maintenance log · The godown padlock · The tea stall
 - **Turns the round:** yes
 - **Interviews:** 3
 - **Status:** draft
@@ -365,7 +365,7 @@ On the waybill, soft from the rain, there's one more stop. CSTM. 29 December.
 ## Slide 20 — Mumbai
 
 - **Fires:** lock: The rain-cape
-- **Releases:** Rao's phone lock · D'Souza, Anjali · Menon, K.
+- **Releases:** Rao's phone lock
 - **Turns the round:** yes
 - **Interviews:** 3
 - **Status:** draft

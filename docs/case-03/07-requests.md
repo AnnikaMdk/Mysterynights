@@ -11,7 +11,9 @@ How the builder reads this file:
 - `- **After:** <label>` keeps it off the menu until that request is made.
 - `- **Interview:** <folder title>` makes it an interview.
 - `- **Counts as:** file` makes it a personnel file, one per act.
-- `- **Releases:**` folders, locks or devices, by exact title.
+- `- **Releases:**` folders, locks or devices, by exact title. Every
+  interview request releases that person's file, so it arrives when the
+  team chooses to talk to them.
 - Everything after `---` is what the desk says.
 
 People who come back (Rekha, Farhan, Babu, Rao) have a second request. This
@@ -26,6 +28,7 @@ needs the story's "interviews can repeat" switch on.
 - **Answer:** granted
 - **Available from:** Slide 1
 - **Interview:** Narayan, Dr. Lakshmi
+- **Releases:** Narayan, Dr. Lakshmi
 - **Status:** draft
 
 ---
@@ -37,6 +40,7 @@ She's at the mortuary until two. She has three more bodies tonight.
 - **Answer:** granted
 - **Available from:** Slide 1
 - **Interview:** Iqbal
+- **Releases:** Iqbal
 - **Status:** draft
 
 ---
@@ -48,6 +52,7 @@ Control room, first floor. He can't leave the screens.
 - **Answer:** granted
 - **Available from:** Slide 1
 - **Interview:** Farhan
+- **Releases:** Farhan
 - **Status:** draft
 
 ---
@@ -59,6 +64,7 @@ He's waiting by the parcel office, still wet.
 - **Answer:** granted
 - **Available from:** Slide 1
 - **Interview:** Nair, Deepak
+- **Releases:** Nair, Deepak
 - **Status:** draft
 
 ---
@@ -80,6 +86,7 @@ Two carbon copies, coach B2, train 16247: 23:05 and 23:24. Both in Deepak Nair's
 - **Answer:** granted
 - **Available from:** Slide 2
 - **Interview:** Rao, Prakash
+- **Releases:** Rao, Prakash
 - **Status:** draft
 
 ---
@@ -91,6 +98,7 @@ He's in the outpost with a flask of tea. "Send the boy in."
 - **Answer:** granted
 - **Available from:** Slide 2
 - **Interview:** Pillai, Meenakshi
+- **Releases:** Pillai, Meenakshi
 - **Status:** draft
 
 ---
@@ -102,6 +110,7 @@ She's on the bench outside. Her mother is with her.
 - **Answer:** granted
 - **Available from:** Slide 5
 - **Interview:** Pillai, Rekha
+- **Releases:** Pillai, Rekha
 - **Status:** draft
 
 ---
@@ -123,6 +132,7 @@ Cyber cell, Chennai. The number is a government line. We can't touch it without 
 - **Answer:** granted
 - **Available from:** Slide 6
 - **Interview:** Babu
+- **Releases:** Babu
 - **Status:** draft
 
 ---
@@ -134,6 +144,7 @@ He won't leave his stall. Go to him. He'll pour you tea.
 - **Answer:** granted
 - **Available from:** Slide 7
 - **Interview:** Iyer, Venkat
+- **Releases:** Iyer, Venkat
 - **Status:** draft
 
 ---
@@ -171,6 +182,7 @@ Commercial Taxes, Chennai. They want it back by Friday.
 - **Answer:** granted
 - **Available from:** Slide 11
 - **Interview:** Pillai, Rekha
+- **Releases:** Pillai, Rekha
 - **Status:** draft
 
 ---
@@ -182,6 +194,7 @@ Commercial Taxes, Chennai. They want it back by Friday.
 - **Answer:** granted
 - **Available from:** Slide 13
 - **Interview:** Kulkarni, Sunita
+- **Releases:** Kulkarni, Sunita
 - **Status:** draft
 
 ---
@@ -245,6 +258,7 @@ Deccan Commercial Bank, head office. Sent the same afternoon.
 - **Answer:** granted
 - **Available from:** Slide 16
 - **Interview:** Ramulu
+- **Releases:** Ramulu
 - **Status:** draft
 
 ---
@@ -256,6 +270,7 @@ He's on a cot by the gate. He opens one eye.
 - **Answer:** granted
 - **Available from:** Slide 16
 - **Interview:** Farhan
+- **Releases:** Farhan
 - **Status:** draft
 
 ---
@@ -267,6 +282,7 @@ Rajiv Gandhi Government General Hospital, Ward 6. The nurse holds the phone to h
 - **Answer:** granted
 - **Available from:** Slide 16
 - **Interview:** Babu
+- **Releases:** Babu
 - **Status:** draft
 
 ---
@@ -278,6 +294,7 @@ Platform 1. The clock above his stall is working again.
 - **Answer:** granted
 - **Available from:** Slide 16
 - **Interview:** Rao, Prakash
+- **Releases:** Rao, Prakash
 - **Status:** draft
 
 ---
@@ -333,6 +350,7 @@ GRP headquarters, Egmore. The clerk asks twice who wants it.
 - **Answer:** granted
 - **Available from:** Slide 20
 - **Interview:** D'Souza, Anjali
+- **Releases:** D'Souza, Anjali
 - **Status:** draft
 
 ---
@@ -344,6 +362,7 @@ An Irani café near Fort. She's at the corner table.
 - **Answer:** granted
 - **Available from:** Slide 20
 - **Interview:** Menon, K.
+- **Releases:** Menon, K.
 - **Status:** draft
 
 ---
@@ -355,6 +374,7 @@ A hotel lobby, Nariman Point. He has twenty minutes.
 - **Answer:** granted
 - **Available from:** Slide 21
 - **Interview:** Rao, Prakash
+- **Releases:** Rao, Prakash
 - **Status:** draft
 
 ---

@@ -128,6 +128,9 @@ costs Raj something:
 - "Fires on" is what makes the slide appear.
 - "Releases" is what lands on the desk with it.
 - Interviews are taken at the request desk. The allowance is per act.
+- **People are never handed out by a slide.** Each person's file arrives
+  when the team asks to interview them. So a room starts with only three
+  things on the desk.
 
 ### Personnel files
 
@@ -142,13 +145,13 @@ Teams can pull one personnel file per act at the request desk:
 
 | Slide | Title | Fires on | Releases |
 |---|---|---|---|
-| 1 | Platform 9 | start | FIR 211/2016 · Pillai, Arun · Coach H1, Coupe C · **lock: The briefcase** · Dr. Lakshmi · Iqbal · Farhan · Deepak. Opens Act 1 with 5 interviews. |
-| 2 | Robbery, da | start | Rao · Meenakshi. Ends `[ MEENAKSHI PILLAI IS WAITING OUTSIDE ]` |
+| 1 | Platform 9 | start | FIR 211/2016 · Coach H1, Coupe C · **lock: The briefcase**. Opens Act 1 with 5 interviews. |
+| 2 | Robbery, da | start | Nothing. Ends `[ MEENAKSHI PILLAI IS WAITING OUTSIDE ]` |
 | 3 | One folded page | The briefcase (247) | The timetable page · **lock: The pencil line** |
 | 4 | The seat cushion | The briefcase | **lock: Arun's phone lock** |
-| 5 | The phone wakes | Arun's phone lock (0811) | Arun's phone · **lock: Arun's locked note** · **lock: The voice note** · Rekha (by phone) |
-| 6 | 23:14 | The voice note (2314) | Station records, 9 November (duty register and running sheet only) · Babu · **lock: The empty berth** |
-| 7 | Five thousand a trip | The empty berth (5000) | Weapon recovery memo · Sri Lakshmi Jewellers receipts · Venkat · Timeline: "Murder night" (without the clock and the tea) |
+| 5 | The phone wakes | Arun's phone lock (0811) | Arun's phone · **lock: Arun's locked note** · **lock: The voice note** · Pillai, Arun |
+| 6 | 23:14 | The voice note (2314) | Station records, 9 November (duty register and running sheet only) · **lock: The empty berth** |
+| 7 | Five thousand a trip | The empty berth (5000) | Weapon recovery memo · Sri Lakshmi Jewellers receipts · Timeline: "Murder night" (without the clock and the tea) |
 | 8 | Five lines | Arun's locked note (MARINA) | If something happens |
 | 9 | The pencil line | The pencil line (114) | — |
 | 10 | End of Act One | The pencil line | — |
@@ -193,7 +196,7 @@ have:**
 
 | Slide | Title | Fires on | Releases |
 |---|---|---|---|
-| 11 | Bengaluru | The pencil line | Sunita · **lock: Rekha's envelope**. Opens Act 2 with 2 interviews. |
+| 11 | Bengaluru | The pencil line | **lock: Rekha's envelope**. Opens Act 2 with 2 interviews. |
 | 12 | The key | Rekha's envelope (162475) | Locker 114 · **lock: Arun's laptop lock** |
 | 13 | The draft | Arun's laptop lock (NOTEBANDI) | Arun's laptop |
 | 14 | The inbox | Sunita's laptop lock (ANANYA2010) | Sunita's laptop |
@@ -223,7 +226,7 @@ have:**
 
 | Slide | Title | Fires on | Releases |
 |---|---|---|---|
-| 16 | Two weeks of silence | Sunita's answer about Lot 2 | Ramulu · Duty register, December (with the rain-cape kit register) · PF1 maintenance log · **lock: The godown padlock** · **lock: The tea stall**. Opens Act 3 with 3 interviews. |
+| 16 | Two weeks of silence | Sunita's answer about Lot 2 | Duty register, December (with the rain-cape kit register) · PF1 maintenance log · **lock: The godown padlock** · **lock: The tea stall**. Opens Act 3 with 3 interviews. |
 | 17 | The godown | The godown padlock (2314) | Godown No. 6 · **lock: The rain-cape** |
 | 18 | The stopped clock (new) | The tea stall (2250) | — |
 | 19 | End of Act Three | The rain-cape (RAO) | — |
@@ -252,7 +255,7 @@ prove who gave him orders.
 
 | Slide | Title | Fires on | Releases |
 |---|---|---|---|
-| 20 | Mumbai | The rain-cape | **lock: Rao's phone lock** · Anjali · Menon. Opens Act 4 with 3 interviews. |
+| 20 | Mumbai | The rain-cape | **lock: Rao's phone lock**. Opens Act 4 with 3 interviews. |
 | 21 | JD | Rao's phone lock (1999) | Rao's phone · **lock: Who is M** |
 | 22 | M | Who is M (MENON) | **lock: The last run** |
 | 23 | Platform 18 | The last run (182340) | Opens the accusation |
