@@ -68,7 +68,6 @@ export default function TempleDesk({
 
   return (
     <main className="tr-room relative min-h-screen overflow-hidden">
-      <div aria-hidden className="tr-window pointer-events-none absolute inset-x-0 top-0" />
       <div aria-hidden className="tr-lamp pointer-events-none absolute inset-0" />
       {grain && (
         <div aria-hidden className="grain pointer-events-none absolute inset-0" />

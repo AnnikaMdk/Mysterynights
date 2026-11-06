@@ -10,7 +10,7 @@ export const input =
 export const area =
   "dossier-body mt-1 w-full resize-y border border-[var(--th-label)]/50 bg-[var(--th-field)]/40 p-2 focus:border-[var(--th-danger)] focus:outline-none";
 export const select =
-  "typewriter mt-1 w-full border border-[var(--th-panel)] bg-[#0d0b09] px-2 py-1.5 text-[12px] text-[var(--th-brass-lit)] focus:outline-none";
+  "typewriter mt-1 w-full border border-[var(--th-brass)]/70 bg-[var(--th-field)] px-2 py-1.5 text-[12px] text-[var(--th-ink)] focus:border-[var(--th-mark)] focus:outline-none";
 
 export type ModuleId = "files" | "locks" | "devices" | "scenes";
 

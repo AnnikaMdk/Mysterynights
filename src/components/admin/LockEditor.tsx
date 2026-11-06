@@ -151,7 +151,7 @@ export default function LockEditor() {
             <select
               value={storyFilter}
               onChange={(e) => setStoryFilter(e.target.value)}
-              className="typewriter border border-[var(--th-panel)] bg-[#0d0b09] px-2 py-1.5 text-[11px] text-[var(--th-brass-lit)] focus:outline-none"
+              className="typewriter border border-[var(--th-brass)]/70 bg-[var(--th-field)] px-2 py-1.5 text-[11px] text-[var(--th-ink)] focus:border-[var(--th-mark)] focus:outline-none"
             >
               <option value="all">All storylines</option>
               {storylines.map((s) => (

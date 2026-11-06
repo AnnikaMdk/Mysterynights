@@ -4,7 +4,7 @@
  */
 
 @layer components {
-  /* Sandstone walls, a window onto the temple, and a table spread with a
+  /* Sandstone walls, and a table spread with a
      cream temple cloth, its border woven in red and gold. */
   .tr-room {
     background:
@@ -13,31 +13,6 @@
       radial-gradient(ellipse 85% 60% at 50% 55%, #f6eedb 0%, #ece0c4 60%, #ddcca6 100%) 0 254px / 100% 100% no-repeat,
       linear-gradient(180deg, #d9c49c 0%, #cdb48a 210px);
     background-color: #e8dcbf;
-  }
-
-  /* An arched window in the middle of the wall, between the heading and
-     the buttons; on narrow screens there is no room for it. */
-  .tr-window {
-    left: 50% !important;
-    right: auto !important;
-    top: 18px !important;
-    translate: -50% 0;
-    width: 280px;
-    height: 182px;
-    background:
-      linear-gradient(180deg, rgba(40, 20, 10, 0.1), rgba(40, 20, 10, 0.35)),
-      url("/themes/pichwai/opening/pw209.webp") center 62% / cover no-repeat;
-    border: 8px solid #6a4a2a;
-    border-bottom-width: 12px;
-    border-radius: 50% 50% 0 0 / 38% 38% 0 0;
-    box-shadow: inset 0 0 30px rgba(40, 20, 10, 0.6), 0 4px 12px rgba(60, 30, 10, 0.35);
-    opacity: 0.95;
-  }
-
-  @media (max-width: 1023px) {
-    .tr-window {
-      display: none;
-    }
   }
 
   .tr-lamp {
