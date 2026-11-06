@@ -283,6 +283,17 @@ export default function InterviewGrid({
                               className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,var(--th-night)_100%)] opacity-40"
                             />
                           </div>
+                        ) : person.interview_room_url ? (
+                          /* A photograph of them where they are, cropped to
+                             the left, where the person stands. */
+                          <div className="relative h-48 w-full overflow-hidden rounded bg-[var(--th-night-soft)] sm:h-56">
+                            <img
+                              src={person.interview_room_url}
+                              alt={`Photograph of ${person.title}`}
+                              loading="lazy"
+                              className="h-full w-full object-cover object-left transition-transform duration-300 group-hover:scale-105"
+                            />
+                          </div>
                         ) : (
                           <FigurePlaceholder name={person.title} />
                         )}

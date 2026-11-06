@@ -221,6 +221,8 @@ export default function InterviewRoom({
   error,
 }: InterviewRoomProps) {
   const w = useWords();
+  /** A photograph of them, and no cut-out: the photograph is the whole scene. */
+  const photoScene = !person.interview_figure_url && !!person.interview_room_url;
   /** What the player is typing, before they put it to the room. */
   const [draft, setDraft] = useState("");
   // Modal accessibility refs: track last focused element to restore focus on close
@@ -402,15 +404,20 @@ export default function InterviewRoom({
             Left: The Interrogation Chamber Scene
             =================================================================== */}
         <div className="relative flex min-h-[420px] flex-1 flex-col items-center justify-end overflow-hidden lg:min-h-0">
-          {/* Wide backdrop photograph if supplied */}
+          {/* Wide backdrop photograph if supplied. With no cut-out figure, the
+              photograph IS the scene: the person where they were found (a
+              case like Platform 9), shown whole, with nothing drawn over them. */}
           {person.interview_room_url && (
             <img
               src={person.interview_room_url}
-              alt="Interrogation room backdrop"
-              className="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover opacity-60"
+              alt={photoScene ? `${person.title}` : "Interrogation room backdrop"}
+              className={`pointer-events-none absolute inset-0 h-full w-full object-cover ${
+                photoScene ? "z-20 object-left opacity-100" : "z-0 opacity-60"
+              }`}
             />
           )}
 
+          {!photoScene && (<>
           {/* Two-way mirror wall behind the subject */}
           <div
             aria-hidden="true"
@@ -453,6 +460,7 @@ export default function InterviewRoom({
 
           {/* Plain interrogation table in the foreground */}
           <div aria-hidden="true" className="interview-table relative z-20 h-16 w-full sm:h-20" />
+          </>)}
         </div>
 
         {/* ===================================================================
