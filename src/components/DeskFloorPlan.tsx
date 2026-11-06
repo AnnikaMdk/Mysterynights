@@ -69,7 +69,7 @@ export default function DeskFloorPlan({
 
             <div className="flex items-end justify-between gap-2">
               <span className="font-mono text-[12px] text-[var(--th-plan-mute)]">
-                REF/{plan.id.slice(0, 6).toUpperCase()}
+                REF/{plan.id.slice(-6).toUpperCase()}
               </span>
               <span className="border border-[var(--th-info)]/60 px-1.5 py-0.5 font-mono text-[10px] tracking-[0.1em] text-[var(--th-info)]">
                 BLUEPRINT

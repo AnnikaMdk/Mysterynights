@@ -22,7 +22,7 @@ export default function CyberDevice({
   opened?: boolean;
   index: number;
 }) {
-  const refCode = device.id.slice(0, 6).toUpperCase();
+  const refCode = device.id.slice(-6).toUpperCase();
   const locked = device.is_locked && !opened;
   const kindLabel = device.kind === "phone" ? "HANDSET" : "LAPTOP";
 

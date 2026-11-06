@@ -16,7 +16,7 @@ export default function CyberScene({
   isNew?: boolean;
   index: number;
 }) {
-  const refCode = plan.id.slice(0, 6).toUpperCase();
+  const refCode = plan.id.slice(-6).toUpperCase();
 
   return (
     <Link

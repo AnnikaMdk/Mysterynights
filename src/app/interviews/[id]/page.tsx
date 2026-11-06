@@ -49,14 +49,17 @@ export default function InterviewPage() {
   const [summary, setSummary] = useState<string | null>(null);
 
   const load = useCallback(
-    async (folderId: string, playerId: string) => {
-      const [folderRes, questionRes] = await Promise.all([
+    async (folderId: string, playerId: string, sessionId: string | null) => {
+      const [folderRes, questionRes, roomRes] = await Promise.all([
         supabase.from("folders").select("*").eq("id", folderId).maybeSingle(),
         supabase
           .from("interview_questions")
           .select("*")
           .eq("folder_id", folderId)
           .order("sort_order"),
+        sessionId
+          ? supabase.from("sessions").select("show_interview_questions").eq("id", sessionId).maybeSingle()
+          : Promise.resolve({ data: null }),
       ]);
 
       if (questionRes.error) {
@@ -65,7 +68,14 @@ export default function InterviewPage() {
         return;
       }
 
-      const rows = (questionRes.data ?? []) as InterviewQuestion[];
+      // The game manager can read every question, for writing them. Sitting
+      // in a room, they see what a player there would: the prepared lines only
+      // once the room has been handed them, and never one still waiting on
+      // evidence (schema-v76). For a player the database already does this.
+      const handedOver = !!(roomRes.data as { show_interview_questions?: boolean } | null)
+        ?.show_interview_questions;
+      const rows = ((questionRes.data ?? []) as (InterviewQuestion & { needs?: object })[])
+        .filter((r) => handedOver && (!r.needs || Object.keys(r.needs).length === 0));
 
       // An empty question list no longer means anything about access.
       //
@@ -146,9 +156,10 @@ export default function InterviewPage() {
     // in src/app/interviews/page.tsx.
     const folderId = params.id;
     const playerId = player.id;
+    const sessionId = player.current_session_id;
     let active = true;
     void Promise.resolve().then(() =>
-      active ? load(folderId, playerId) : undefined,
+      active ? load(folderId, playerId, sessionId) : undefined,
     );
 
     return () => {

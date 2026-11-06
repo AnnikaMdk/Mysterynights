@@ -151,8 +151,11 @@
      Everything in a ticket — a file, a dialog, a slide, a form — reads them
      without knowing. The desk folder, the notepad's pages and notes are
      card too, but are painted with their own tokens rather than .paper, so
-     they are picked out by the token their face is filled with. */
-  [data-theme="bazaar"] :is(.paper, .id-card, [class*="var(--th-folder)"], [class*="var(--th-page"], [class*="bg-[var(--th-note)]"]) {
+     they are picked out by the token their face is filled with. So are the
+     cards on the shared screens (the interview room, the request desk),
+     which are filled with the surface colour: they were drawn for the CIA
+     terminal, where that is dark. */
+  [data-theme="bazaar"] :is(.paper, .id-card, [class*="var(--th-folder)"], [class*="var(--th-page"], [class*="bg-[var(--th-note)]"], [class*="bg-[var(--th-surface)]"]) {
     --th-text: #2a2420;
     --th-text-dim: #5a4c40;
     --th-text-faint: #6a5a4c;
@@ -169,6 +172,17 @@
     --th-ok-lit: #1e5226;
     --th-info: #1d5a6a;
     --th-line: rgba(42, 36, 32, 0.2);
+  }
+
+  /* A dark badge or field inside a ticket ("PRIORITY SUSPECT", a request's
+     dropdown) is the ground again, so it gets the ground's light text back. */
+  [data-theme="bazaar"] [class*="bg-[var(--th-surface)]"] :is([class*="bg-[var(--th-night)]"], [class*="bg-[var(--th-night-soft)]"], [class*="bg-[var(--th-text-bright)]"]) {
+    --th-text: #f2e6d4;
+    --th-text-dim: #c4b098;
+    --th-text-faint: #a8937c;
+    --th-text-bright: #fff6e8;
+    --th-accent: #ff9a3c;
+    --th-brass-lit: #ffb062;
   }
 
   [data-theme="bazaar"] ::selection {

@@ -17,7 +17,7 @@ export default function CyberRecord({
   index: number;
 }) {
   const isPerson = folder.kind === "person";
-  const refCode = folder.id.slice(0, 6).toUpperCase();
+  const refCode = folder.id.slice(-6).toUpperCase();
 
   return (
     <Link

@@ -108,7 +108,7 @@ const FilePage = forwardRef<HTMLDivElement, Props>(function FilePage(
         {/* Footer */}
         <footer className="mt-3 flex items-end justify-between border-t border-[var(--th-label)]/40 pt-2">
           <span className="font-mono text-[11px] text-[var(--th-label)]">
-            REF/{folder.id.slice(0, 6).toUpperCase()}
+            REF/{folder.id.slice(-6).toUpperCase()}
           </span>
           <span className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
             {pageNumber} / {totalPages}

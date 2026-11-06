@@ -11,7 +11,7 @@ const ROTATIONS = [-2.4, 1.6, -0.9, 2.2, -1.8, 0.7, 2.8, -0.5];
  * squares up under the cursor, like the 1947 folders.
  */
 export default function RailFile({ folder, index, isNew }: { folder: Folder; index: number; isNew?: boolean }) {
-  const ref = folder.id.slice(0, 6).toUpperCase();
+  const ref = folder.id.slice(-6).toUpperCase();
   return (
     <Link
       href={`/folder/${folder.id}`}

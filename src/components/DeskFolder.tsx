@@ -61,7 +61,7 @@ export default function DeskFolder({
 
             <div className="flex items-end justify-between gap-2">
               <span className="font-mono text-[12px] text-[var(--th-label)]">
-                REF/{folder.id.slice(0, 6).toUpperCase()}
+                REF/{folder.id.slice(-6).toUpperCase()}
               </span>
               <span className="stamp rotate-[-8deg] text-[11px]">
                 {folder.kind === "person" ? "Classified" : "Sealed"}

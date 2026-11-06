@@ -18,7 +18,7 @@ export default function CyberCipher({
   solved?: boolean;
   index: number;
 }) {
-  const refCode = lock.id.slice(0, 6).toUpperCase();
+  const refCode = lock.id.slice(-6).toUpperCase();
   const isKeypad = lock.kind !== "text";
 
   return (

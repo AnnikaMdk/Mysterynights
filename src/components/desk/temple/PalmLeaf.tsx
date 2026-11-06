@@ -35,7 +35,7 @@ export default function PalmLeaf({ folder, index, isNew }: { folder: Folder; ind
         <span aria-hidden className="tr-board tr-board-top absolute inset-x-0 top-1 h-4" />
         <span aria-hidden className="tr-string" />
         <div className="absolute inset-x-2 bottom-0 flex items-end justify-between">
-          <span className="tr-print text-[11px] tracking-[0.1em]">REF/{folder.id.slice(0, 6).toUpperCase()}</span>
+          <span className="tr-print text-[11px] tracking-[0.1em]">REF/{folder.id.slice(-6).toUpperCase()}</span>
           <span className="tr-seal">{folder.kind === "person" ? w("seal_person") : "Sealed"}</span>
         </div>
       </div>

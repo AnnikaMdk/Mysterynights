@@ -39,7 +39,7 @@ export default function RailPlan({ plan, index, isNew }: { plan: FloorPlan; inde
           <p className="sm-print text-[11px] tracking-[0.14em]">FLOOR PLAN</p>
           <p className="sm-hand line-clamp-1 text-[15px] leading-tight">{plan.title}</p>
           <div className="mt-0.5 flex justify-between font-mono text-[11px] text-[#5a4a38]">
-            <span>REF/{plan.id.slice(0, 6).toUpperCase()}</span>
+            <span>REF/{plan.id.slice(-6).toUpperCase()}</span>
             <span>BLUEPRINT</span>
           </div>
         </div>

@@ -79,7 +79,7 @@ export default function DeskLock({
 
             <div className="flex items-end justify-between gap-2">
               <span className="font-mono text-[12px] text-[var(--th-mute-warm)]">
-                REF/{lock.id.slice(0, 6).toUpperCase()}
+                REF/{lock.id.slice(-6).toUpperCase()}
               </span>
               <span className="border border-[var(--th-accent)]/60 px-1.5 py-0.5 font-mono text-[10px] tracking-[0.1em] text-[var(--th-accent)]">
                 {lock.kind === "text" ? "CIPHER" : `${lock.code_length} DIGITS`}
