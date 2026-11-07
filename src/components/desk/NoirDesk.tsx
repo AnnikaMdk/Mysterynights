@@ -46,6 +46,7 @@ export default function NoirDesk({
   place,
   hasMap,
   showInterviews,
+  showRequests,
   showEvidence,
   showStandings,
   briefingUnread,
@@ -136,6 +137,11 @@ export default function NoirDesk({
             {showInterviews && (
               <Link href="/interviews" className="btn btn-ghost btn-sm">
                 INTERVIEW ROOM
+              </Link>
+            )}
+            {showRequests && (
+              <Link href="/requests" className="btn btn-ghost btn-sm">
+                REQUEST DESK
               </Link>
             )}
             {showStandings && (

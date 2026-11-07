@@ -46,6 +46,7 @@ export default function TempleDesk({
   place,
   hasMap,
   showInterviews,
+  showRequests,
   showEvidence,
   showStandings,
   briefingUnread,
@@ -135,6 +136,11 @@ export default function TempleDesk({
             {showInterviews && (
               <Link href="/interviews" className="btn btn-ghost btn-sm">
                 INTERVIEW ROOM
+              </Link>
+            )}
+            {showRequests && (
+              <Link href="/requests" className="btn btn-ghost btn-sm">
+                REQUEST DESK
               </Link>
             )}
             {showStandings && (
