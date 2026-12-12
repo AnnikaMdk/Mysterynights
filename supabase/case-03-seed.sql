@@ -31,18 +31,18 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000000101'::uuid, '0c3a0002-0000-4000-8000-000000000001'::uuid, 1, 'Service record', 'Prakash Rao. Inspector, Government Railway Police, Chennai Central outpost.
 22 years in service.
 
-In charge of night duty, Platforms 1–9.')
+In charge of night duty, Platforms 1–9.', '/case-03/file-photos/rao.webp')
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000000102'::uuid, '0c3a0002-0000-4000-8000-000000000001'::uuid, 2, 'Night of 9 November', 'Signed in 21:00. Logged "rounds PF1–PF5" 22:30 to 23:30. Back at outpost
-23:30. Assigned FIR 211/2016 to SI Raj at 00:20.')
+23:30. Assigned FIR 211/2016 to SI Raj at 00:20.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000001'::uuid and page_order > 2;
 -- Pillai, Meenakshi  (files/11-meenakshi.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -59,20 +59,20 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000000201'::uuid, '0c3a0002-0000-4000-8000-000000000002'::uuid, 1, 'Statement summary', 'Meenakshi Pillai, 36. Teacher, Anna Nagar Government Higher Secondary
 School. Married to Arun Pillai for 9 years. No children.
 
 Was at home on the night of 9 November, correcting test papers. Her mother
-was with her.')
+was with her.', '/case-03/file-photos/meenakshi.webp')
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000000202'::uuid, '0c3a0002-0000-4000-8000-000000000002'::uuid, 2, 'Family details', 'Husband: Arun Pillai, Income Tax Department, Chennai.
 Husband''s sister: Rekha Pillai, Malleswaram, Bengaluru.
-Home landline received repeated calls in early November asking for "Ravi".')
+Home landline received repeated calls in early November asking for "Ravi".', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000002'::uuid and page_order > 2;
 -- Nair, Deepak  (files/12-deepak.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -89,20 +89,20 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000000301'::uuid, '0c3a0002-0000-4000-8000-000000000003'::uuid, 1, 'Staff record', 'Deepak Nair, 41. Travelling Ticket Examiner, Southern Railway. Nine years on
-the Cauvery Night Mail (16247 / 16248).')
+the Cauvery Night Mail (16247 / 16248).', '/case-03/file-photos/deepak.webp')
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000000302'::uuid, '0c3a0002-0000-4000-8000-000000000003'::uuid, 2, 'Statement, 10 November', 'At 23:47 I knocked on Coupe C, H1, for ticket checking. The door was not
 locked. The passenger was lying across the lower berth with a briefcase
 cuffed to his wrist. I informed GRP at 23:49.
 
 Before that I was in coach B2 writing excess-fare tickets. Carbon copies
-attached: 23:05, 23:24.')
+attached: 23:05, 23:24.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000003'::uuid and page_order > 2;
 -- Iyer, Venkat  (files/13-venkat.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -119,17 +119,17 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000000401'::uuid, '0c3a0002-0000-4000-8000-000000000004'::uuid, 1, 'Trade licence', 'Venkat Iyer, 54. Proprietor, Sri Lakshmi Jewellers, Mint Street,
 Sowcarpet, Chennai. Third-generation gold and silver trader. Also
-registered as "V.I. Traders" (bullion and parcels).')
+registered as "V.I. Traders" (bullion and parcels).', '/case-03/file-photos/venkat.webp')
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000000402'::uuid, '0c3a0002-0000-4000-8000-000000000004'::uuid, 2, 'Notes from the visit, 12 November', 'Shop busy despite the cash ban. Owner offered coffee twice. Receipt book
-shows large cash gold sales on 5, 6 and 7 November.')
+shows large cash gold sales on 5, 6 and 7 November.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000004'::uuid and page_order > 2;
 -- Farhan  (files/14-farhan.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -146,16 +146,16 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000000501'::uuid, '0c3a0002-0000-4000-8000-000000000005'::uuid, 1, 'Porter licence', 'Farhan, 47. Licensed porter (coolie), Chennai Central, badge 3147. Twelve
-years on Platforms 7 to 9. Licence renewed each year by GRP outpost.')
+years on Platforms 7 to 9. Licence renewed each year by GRP outpost.', '/case-03/file-photos/farhan.webp')
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000000502'::uuid, '0c3a0002-0000-4000-8000-000000000005'::uuid, 2, 'Hospital note, 30 November', 'Admitted to Rajiv Gandhi Government General Hospital, 23:40. Bruising to
-ribs and face. States he "fell". Discharged 2 December.')
+ribs and face. States he "fell". Discharged 2 December.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000005'::uuid and page_order > 2;
 -- Narayan, Dr. Lakshmi  (files/15-lakshmi.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -172,7 +172,7 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000000601'::uuid, '0c3a0002-0000-4000-8000-000000000006'::uuid, 1, 'Postmortem report, PM 488/2016', 'Deceased: Arun Pillai (travelling as Ravi Kumar), 38, male.
 
 Cause of death: single blunt-force blow to the back of the skull.
@@ -182,9 +182,9 @@ Weapon: heavy iron object with a squared edge, approx. 3 cm wide.
 Time of death: between 23:00 and 23:30, 9 November 2016.
 
 Other findings: khaki waterproof fibres under the right fingernails. Steel
-handcuff on left wrist, locked, key in deceased''s pocket.')
+handcuff on left wrist, locked, key in deceased''s pocket.', '/case-03/file-photos/lakshmi.webp')
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000006'::uuid and page_order > 1;
 -- Iqbal  (files/16-iqbal.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -201,7 +201,7 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000000701'::uuid, '0c3a0002-0000-4000-8000-000000000007'::uuid, 1, 'CCTV log, night of 9 November', '| Time | Camera | Note |
 |---|---|---|
 | 23:05 | 9-B (H1 end) | Male, steel briefcase, boards H1 |
@@ -209,9 +209,9 @@ values ('0c3a0003-0000-4000-8000-000000000701'::uuid, '0c3a0002-0000-4000-8000-0
 | 23:11 | 9-A (concourse) | Figure in khaki rain-cape, hood up, toward H1 |
 | 23:47 | 9-B | TTE at Coupe C |
 
-No camera covers the staff exit.')
+No camera covers the staff exit.', '/case-03/file-photos/iqbal.webp')
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000007'::uuid and page_order > 1;
 -- Babu  (files/17-babu.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -228,11 +228,11 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000000801'::uuid, '0c3a0002-0000-4000-8000-000000000008'::uuid, 1, 'Vendor licence', 'Babu, 63. Licensed tea and snacks vendor, Platform 1, Chennai Central,
-since 1987. Stall faces the main platform clock.')
+since 1987. Stall faces the main platform clock.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000008'::uuid and page_order > 1;
 -- Pillai, Rekha  (files/18-rekha.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -249,11 +249,11 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000000901'::uuid, '0c3a0002-0000-4000-8000-000000000009'::uuid, 1, 'Address record', 'Rekha Pillai, 41. 14th Cross, Malleswaram, Bengaluru. Librarian.
-Received a registered post from Chennai on 11 November.')
+Received a registered post from Chennai on 11 November.', '/case-03/file-photos/rekha.webp')
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000009'::uuid and page_order > 1;
 -- Kulkarni, Sunita  (files/19-sunita.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -270,16 +270,16 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000001001'::uuid, '0c3a0002-0000-4000-8000-000000000010'::uuid, 1, 'Staff record', 'Sunita Kulkarni, 45. Branch manager, Deccan Commercial Bank, MG Road,
-Bengaluru, since 2010. One daughter.')
+Bengaluru, since 2010. One daughter.', '/case-03/file-photos/sunita.webp')
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000001002'::uuid, '0c3a0002-0000-4000-8000-000000000010'::uuid, 2, 'Branch exchange register, 10–16 November', 'Old-note exchanges processed: 4,118. Of these, 412 used KYC copies from a
-single village in Tumakuru district, all approved by the manager.')
+single village in Tumakuru district, all approved by the manager.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000010'::uuid and page_order > 2;
 -- Ramulu  (files/20-ramulu.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -296,11 +296,11 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000001101'::uuid, '0c3a0002-0000-4000-8000-000000000011'::uuid, 1, 'Watchman''s register', 'Godown No. 6, behind Secunderabad goods yard. Watchman: Ramulu, 11 years.
-Entry for 2 December: "Trucks 00:05. Gone 01:00." No owner signature.')
+Entry for 2 December: "Trucks 00:05. Gone 01:00." No owner signature.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000011'::uuid and page_order > 1;
 -- D'Souza, Anjali  (files/21-anjali.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -317,12 +317,12 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000001201'::uuid, '0c3a0002-0000-4000-8000-000000000012'::uuid, 1, 'Press card', 'Anjali D''Souza, 33. Freelance investigative reporter. Bylines in two
 national dailies. Has filed three RTI requests on old-note exchanges since
-10 November.')
+10 November.', '/case-03/file-photos/anjali.webp')
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000012'::uuid and page_order > 1;
 -- Menon, K.  (files/22-menon.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -339,11 +339,11 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000001301'::uuid, '0c3a0002-0000-4000-8000-000000000013'::uuid, 1, 'Officer profile', 'K. Menon, 52. Joint Director (Investigation), Income Tax Department,
-Chennai. 26 years in service. Supervised undercover Inspector Arun Pillai.')
+Chennai. 26 years in service. Supervised undercover Inspector Arun Pillai.', '/case-03/file-photos/menon.webp')
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000013'::uuid and page_order > 1;
 -- Pillai, Arun  (files/30-arun.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -360,17 +360,17 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000001401'::uuid, '0c3a0002-0000-4000-8000-000000000014'::uuid, 1, 'Identity', 'Arun Pillai, 38. Inspector, Income Tax Department (Investigation),
 Chennai. Identified by his wife on 10 November. Was carrying a railway
-ticket and ID in the name "Ravi Kumar".')
+ticket and ID in the name "Ravi Kumar".', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000001402'::uuid, '0c3a0002-0000-4000-8000-000000000014'::uuid, 2, 'Personal effects', 'Wallet (₹340 in new ₹100 notes). Railway ticket, H1 Coupe C berth 5.
-Steel handcuff key. Pencil stub. No phone found on the body.')
+Steel handcuff key. Pencil stub. No phone found on the body.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000014'::uuid and page_order > 2;
 -- FIR 211/2016  (files/31-fir.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -387,7 +387,7 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000001501'::uuid, '0c3a0002-0000-4000-8000-000000000015'::uuid, 1, 'First Information Report', 'Date: 9/10 November 2016. Police station: GRP Chennai Central.
 
 At 23:49 TTE Deepak Nair reported a male passenger dead in First AC coach
@@ -399,9 +399,9 @@ left wrist, locked. No cash found. Space under the lower berth empty.
 
 Investigating officer: SI Raj (arrived 23:52).
 Case assigned by: Inspector P. Rao, 00:20.
-Preliminary view (Insp. Rao): robbery.')
+Preliminary view (Insp. Rao): robbery.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000015'::uuid and page_order > 1;
 -- Coach H1, Coupe C  (files/32-coach-h1.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -418,7 +418,7 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000001601'::uuid, '0c3a0002-0000-4000-8000-000000000016'::uuid, 1, 'Reservation chart, H1, train 16247, 9 November', '| Coupe | Berth | Name | Age | Quota | Status |
 |---|---|---|---|---|---|
 | A | 1 | V. Raman | 61 | General | Boarded |
@@ -426,15 +426,15 @@ values ('0c3a0003-0000-4000-8000-000000001601'::uuid, '0c3a0002-0000-4000-8000-0
 | B | 3 | M. Thomas | 44 | General | Boarded |
 | B | 4 | (vacant) | — | — | — |
 | C | 5 | Ravi Kumar | 38 | TTE quota | Boarded |
-| C | 6 | S. Kumar | 40 | TTE quota | No-show |')
+| C | 6 | S. Kumar | 40 | TTE quota | No-show |', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000001602'::uuid, '0c3a0002-0000-4000-8000-000000000016'::uuid, 2, 'Scene notes, SI Raj', 'Window shut, rain on the glass. Upper berth folded. Sliding door unlatched.
 Lower berth seat cushion slit along one seam. Floor under the berth wet
-with footprints, now smeared.')
+with footprints, now smeared.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000016'::uuid and page_order > 2;
 -- Station records, 9 November  (files/33-station-records.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -451,20 +451,20 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000001701'::uuid, '0c3a0002-0000-4000-8000-000000000017'::uuid, 1, 'GRP duty register, night of 9 November', '| Officer | In | Rounds | Back |
 |---|---|---|---|
 | Insp. P. Rao | 21:00 | PF1–PF5, 22:30–23:30 | 23:30 |
 | SI Raj | 21:00 | Outpost desk | — |
-| HC Selvi | 21:00 | PF6–PF9, 22:00–23:00 | 23:05 |')
+| HC Selvi | 21:00 | PF6–PF9, 22:00–23:00 | 23:05 |', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000001702'::uuid, '0c3a0002-0000-4000-8000-000000000017'::uuid, 2, 'Train running sheet, PF9 and PF7', 'Rake of 16247 Cauvery Night Mail placed on PF9: 22:50.
 Scheduled departure: 23:55. Held after 23:49. Cancelled 01:30.
-PF7 announcement for train 12609: 23:13–23:14.')
+PF7 announcement for train 12609: 23:13–23:14.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000017'::uuid and page_order > 2;
 -- The timetable page  (files/34-timetable.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -481,7 +481,7 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000001801'::uuid, '0c3a0002-0000-4000-8000-000000000018'::uuid, 1, 'Front: pocket timetable, Southern Railway', 'A printed pocket-timetable page. Four station codes are circled in blue
 ink, each with a small number and a date:
 
@@ -492,10 +492,10 @@ ink, each with a small number and a date:
 
 In pencil, along the margin:
 
-**QTHPJW 114 IJHHFS GFSP RL WTFI PJD BNYM WJPMF**')
+**QTHPJW 114 IJHHFS GFSP RL WTFI PJD BNYM WJPMF**', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000001802'::uuid, '0c3a0002-0000-4000-8000-000000000018'::uuid, 2, 'Back: train index', '| Row | Train no. | Train name |
 |---|---|---|
 | 1 | 16247 | Cauvery Night Mail |
@@ -505,9 +505,9 @@ values ('0c3a0003-0000-4000-8000-000000001802'::uuid, '0c3a0002-0000-4000-8000-0
 | 5 | 12722 | Bidar Night Express |
 | 6 | 10105 | Konkan Dawn |
 | 7 | 17206 | Godavari Link |
-| 8 | 16340 | Arabian Coast Mail |')
+| 8 | 16340 | Arabian Coast Mail |', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000018'::uuid and page_order > 2;
 -- Weapon recovery memo  (files/35-weapon.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -524,18 +524,18 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000001901'::uuid, '0c3a0002-0000-4000-8000-000000000019'::uuid, 1, 'Recovery memo', 'Recovered 11 November, 07:15, from the storm drain beside the PF9 staff
 exit: one iron fish-plate spanner, approx. 2.4 kg. Jaw width 3.1 cm.
-Washed by rain. No usable prints.')
+Washed by rain. No usable prints.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000001902'::uuid, '0c3a0002-0000-4000-8000-000000000019'::uuid, 2, 'Staff room tool inventory', 'PF9 permanent-way staff room. One fish-plate spanner marked missing since
 9 November, night check. Staff room is opened with the GRP master key or
-the PWI key.')
+the PWI key.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000019'::uuid and page_order > 2;
 -- Sri Lakshmi Jewellers receipts  (files/36-receipts.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -552,20 +552,20 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002001'::uuid, '0c3a0002-0000-4000-8000-000000000020'::uuid, 1, 'Receipt book extract', '| Receipt | Date | Item | Paid |
 |---|---|---|---|
 | 4411 | 05-11-2016 | Gold bars, 1 kg | ₹29,80,000 cash |
 | 4412 | 05-11-2016 | Gold coins, 500 g | ₹14,95,000 cash |
 | 4417 | 06-11-2016 | Gold bars, 2 kg | ₹59,60,000 cash |
-| 4423 | 07-11-2016 | Gold bars, 1 kg | ₹29,80,000 cash |')
+| 4423 | 07-11-2016 | Gold bars, 1 kg | ₹29,80,000 cash |', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002002'::uuid, '0c3a0002-0000-4000-8000-000000000020'::uuid, 2, 'Printer roll', 'The thermal roll in the shop''s printer carries the supplier''s batch stamp
-"Loaded 09-11-16". Receipts 4411 to 4423 are printed on this roll.')
+"Loaded 09-11-16". Receipts 4411 to 4423 are printed on this roll.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000020'::uuid and page_order > 2;
 -- Locker 114  (files/37-locker-114.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -582,29 +582,29 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002101'::uuid, '0c3a0002-0000-4000-8000-000000000021'::uuid, 1, 'Arun''s note to Rekha', '"Don''t give this to anyone in uniform except the one who asks about the
-train."')
+train."', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002102'::uuid, '0c3a0002-0000-4000-8000-000000000021'::uuid, 2, 'Photograph, dated 28 Oct 2016', 'Outside Sri Lakshmi Jewellers, Sowcarpet. Inspector Prakash Rao (in
 uniform) and Venkat Iyer. A cloth bag is passing from Venkat''s hand to
-Rao''s. On the back, in Arun''s writing: "GRP. Chennai Central. Senior."')
+Rao''s. On the back, in Arun''s writing: "GRP. Chennai Central. Senior."', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002103'::uuid, '0c3a0002-0000-4000-8000-000000000021'::uuid, 3, 'Notebook page', '"Lap: 1-8 · 6-2 · 1-12 · 2-2 · 3-6 · 1-2 · 2-6 · 3-9 · 1-9"
 
-"Use the page I always carry."')
+"Use the page I always carry."', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002104'::uuid, '0c3a0002-0000-4000-8000-000000000021'::uuid, 4, 'List of branches', '1. DCB MG Road, Bengaluru (S.K.)
 2. SC godown, Lot 2
-3. Mumbai: "JD''s man at the parcel office"')
+3. Mumbai: "JD''s man at the parcel office"', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000021'::uuid and page_order > 4;
 -- Sunita's statement  (files/38-sunita-statement.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -621,7 +621,7 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002201'::uuid, '0c3a0002-0000-4000-8000-000000000022'::uuid, 1, 'Statement', 'I, Sunita Kulkarni, approved old-note exchanges using KYC copies I knew to
 be false. Instructions came by email from V.I. Traders. Cash was delivered
 by a man from Chennai with a bad knee.
@@ -630,9 +630,9 @@ I was told a senior officer, called JD, would make sure there were no
 raids. I never met him.
 
 Lot 2 is to go to a godown behind Secunderabad goods yard on 2 December.
-I never saw the money. I only signed.')
+I never saw the money. I only signed.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000022'::uuid and page_order > 1;
 -- Godown No. 6  (files/39-godown.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -649,19 +649,19 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002301'::uuid, '0c3a0002-0000-4000-8000-000000000023'::uuid, 1, 'Inside the godown', 'Six empty steel trunks. A few loose bundles of old ₹1000 notes, damp.
 A folded khaki rain-cape, Railway Police issue, on a nail. Stencilled
-inside the collar: "GRP MAS OUTPOST". Below it, in marker: "KIT MAS-07".')
+inside the collar: "GRP MAS OUTPOST". Below it, in marker: "KIT MAS-07".', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002302'::uuid, '0c3a0002-0000-4000-8000-000000000023'::uuid, 2, 'Railway parcel waybill', 'Consignor: V.I. Traders, Chennai.
 Destination: CSTM (Mumbai).
 Booking date: 29-12-2016. Packages: 3 steel trunks.
-Consignee: blank.')
+Consignee: blank.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000023'::uuid and page_order > 2;
 -- Duty register, December  (files/40-duty-register-dec.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -678,15 +678,15 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002401'::uuid, '0c3a0002-0000-4000-8000-000000000024'::uuid, 1, 'Leave entries', '| Officer | Leave from | Leave to | Reason |
 |---|---|---|---|
 | Insp. P. Rao | 1 Dec | 3 Dec | Family (Hyderabad) |
 | HC Selvi | — | — | — |
-| SI Raj | 14 Nov | 18 Nov | Personal |')
+| SI Raj | 14 Nov | 18 Nov | Personal |', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002402'::uuid, '0c3a0002-0000-4000-8000-000000000024'::uuid, 2, 'Rain-cape kit register, monsoon 2016', '| Kit | Issued to | Rank |
 |---|---|---|
 | MAS-01 | P. Selvi | Head Constable |
@@ -697,9 +697,9 @@ values ('0c3a0003-0000-4000-8000-000000002402'::uuid, '0c3a0002-0000-4000-8000-0
 | MAS-06 | A. Basha | Constable |
 | MAS-07 | P. Rao | Inspector |
 | MAS-08 | T. Kannan | Constable |
-| MAS-09 | (spare) | — |')
+| MAS-09 | (spare) | — |', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000024'::uuid and page_order > 2;
 -- Anjali's file  (files/41-mumbai-file.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -716,7 +716,7 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002501'::uuid, '0c3a0002-0000-4000-8000-000000000025'::uuid, 1, 'Income Tax Department staff directory, Chennai (extract)', '| Name | Post | Mobile |
 |---|---|---|
 | A. Krishnan | Deputy Director | 98401 31270 |
@@ -738,14 +738,14 @@ values ('0c3a0003-0000-4000-8000-000000002501'::uuid, '0c3a0002-0000-4000-8000-0
 | S. Thomas | Income Tax Officer | 97890 31207 |
 | T. Balaji | Inspector | 98401 30207 |
 | V. Anand | Assistant Director | 98401 31217 |
-| V. Gopal | Joint Director (Audit) | 98400 31207 |')
+| V. Gopal | Joint Director (Audit) | 98400 31207 |', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002502'::uuid, '0c3a0002-0000-4000-8000-000000000025'::uuid, 2, 'Photographs, 3 November 2016', 'Madras Gymkhana Club, card room. K. Menon and Venkat Iyer at the same
-table. In the second photo, Venkat passes Menon an envelope under the table.')
+table. In the second photo, Venkat passes Menon an envelope under the table.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000025'::uuid and page_order > 2;
 -- If something happens  (files/42-locked-note.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -762,14 +762,14 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002601'::uuid, '0c3a0002-0000-4000-8000-000000000026'::uuid, 1, 'Note, last edited 9 Nov, 21:58', '1. The GRP man is in the photo. The photo is in the locker.
 2. JD says wait. Every raid we plan finds an empty shop. Four times now.
 3. Pencil notes on my timetable: shift back by my berth.
 4. Locker key goes to Rekha. Only for the one who asks about the train.
-5. Meenu, if you read this, I''m sorry about the lies.')
+5. Meenu, if you read this, I''m sorry about the lies.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000026'::uuid and page_order > 1;
 -- PF1 maintenance log  (files/43-pf1-maintenance-log.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -786,15 +786,15 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002701'::uuid, '0c3a0002-0000-4000-8000-000000000027'::uuid, 1, 'Electrical maintenance log, Platform 1', '9 Nov, 22:40. PF1 main clock stopped. Water got in after heavy rain. Hands
 stuck at 11:15. Electrician informed.
 
 10 Nov, 09:30. PF1 clock dried out, repaired and reset.
 
-Signed: R. Mani, Electrical Fitter.')
+Signed: R. Mani, Electrical Fitter.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000027'::uuid and page_order > 1;
 -- Rao's service record  (files/44-rao-service-record.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -811,25 +811,25 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002801'::uuid, '0c3a0002-0000-4000-8000-000000000028'::uuid, 1, 'Service record', 'Prakash Rao. Born 1968. Joined Government Railway Police as a constable,
-1994. Head Constable 2001. Sub-Inspector 2006. Inspector 2012.')
+1994. Head Constable 2001. Sub-Inspector 2006. Inspector 2012.', '/case-03/file-photos/rao.webp')
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002802'::uuid, '0c3a0002-0000-4000-8000-000000000028'::uuid, 2, 'Commendations and injuries', '1999: Commendation for bravery. Chain-snatching arrest at Egmore station.
 Right knee injured in the struggle. Desk duty for six months.
 
 Medical note, 2014: "Old injury, right knee. Walks with a slight limp. Fit
-for duty."')
+for duty."', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002803'::uuid, '0c3a0002-0000-4000-8000-000000000028'::uuid, 3, 'Remarks', '2015: Asked to be in charge of night duty, Platforms 1–9. Request granted.
 
-2016: Trained Sub-Inspector S. Raj. "A good boy. Too honest for nights."')
+2016: Trained Sub-Inspector S. Raj. "A good boy. Too honest for nights."', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000028'::uuid and page_order > 3;
 -- Deepak's service record  (files/45-deepak-service-record.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -846,23 +846,23 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002901'::uuid, '0c3a0002-0000-4000-8000-000000000029'::uuid, 1, 'Service record', 'Deepak Nair. Born 1975. Travelling Ticket Examiner since 2007. On the
-Cauvery Night Mail (16247 / 16248) since 2007.')
+Cauvery Night Mail (16247 / 16248) since 2007.', '/case-03/file-photos/deepak.webp')
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000002902'::uuid, '0c3a0002-0000-4000-8000-000000000029'::uuid, 2, 'Complaints', 'March 2016: Passenger complaint. "TTE said First AC was full. Coupe C was
 empty all night." Closed: no action.
 
 September 2016: Passenger complaint. Same coupe, same answer. Closed: no
-action.')
+action.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
-values ('0c3a0003-0000-4000-8000-000000002903'::uuid, '0c3a0002-0000-4000-8000-000000000029'::uuid, 3, 'Keys held', 'Master key, First AC coupes, coach H1. Signed out every night.')
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
+values ('0c3a0003-0000-4000-8000-000000002903'::uuid, '0c3a0002-0000-4000-8000-000000000029'::uuid, 3, 'Keys held', 'Master key, First AC coupes, coach H1. Signed out every night.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000029'::uuid and page_order > 3;
 -- Venkat's trade file  (files/46-venkat-trade-file.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -879,19 +879,19 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000003001'::uuid, '0c3a0002-0000-4000-8000-000000000030'::uuid, 1, 'Registrations', 'Sri Lakshmi Jewellers, Mint Street, Sowcarpet. Registered 1962 (father).
 
 V.I. Traders, "bullion and parcels", same address. Registered 2 November
-2016. Six days before the announcement.')
+2016. Six days before the announcement.', '/case-03/file-photos/venkat.webp')
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000003002'::uuid, '0c3a0002-0000-4000-8000-000000000030'::uuid, 2, 'Tax returns', 'Gold sales, 2015–16: ₹1.4 crore for the whole year.
 
-Gold sales, 5 to 7 November 2016: ₹1.34 crore in three days.')
+Gold sales, 5 to 7 November 2016: ₹1.34 crore in three days.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000030'::uuid and page_order > 2;
 -- Arun's service record  (files/47-arun-service-record.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -908,23 +908,23 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000003101'::uuid, '0c3a0002-0000-4000-8000-000000000031'::uuid, 1, 'Service record', 'Arun Pillai. Born 1978. Income Tax Inspector, Investigation Wing, Chennai,
-since 2009.')
+since 2009.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000003102'::uuid, '0c3a0002-0000-4000-8000-000000000031'::uuid, 2, 'Special duty', 'June 2016: Placed on special duty. Details restricted.
 
 Reports to: ████████, Joint Director (Investigation).
 
-Contact by: the reporting officer only.')
+Contact by: the reporting officer only.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
-values ('0c3a0003-0000-4000-8000-000000003103'::uuid, '0c3a0002-0000-4000-8000-000000000031'::uuid, 3, 'Remarks', '"Careful. Patient. Will not let a thing go." (2015)')
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
+values ('0c3a0003-0000-4000-8000-000000003103'::uuid, '0c3a0002-0000-4000-8000-000000000031'::uuid, 3, 'Remarks', '"Careful. Patient. Will not let a thing go." (2015)', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000031'::uuid and page_order > 3;
 -- Sunita's staff file  (files/48-sunita-staff-file.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -941,18 +941,18 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000003201'::uuid, '0c3a0002-0000-4000-8000-000000000032'::uuid, 1, 'Staff record', 'Sunita Kulkarni. Born 1971. Branch manager, MG Road, since 2010.
 
-One daughter, Ananya, born 2006.')
+One daughter, Ananya, born 2006.', '/case-03/file-photos/sunita.webp')
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000003202'::uuid, '0c3a0002-0000-4000-8000-000000000032'::uuid, 2, 'Notes', '2015: Home loan, ₹62 lakh. Repayments behind by four months.
 
-October 2016: Loan paid off in full, in cash.')
+October 2016: Loan paid off in full, in cash.', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000032'::uuid and page_order > 2;
 -- Menon's officer profile  (files/49-menon-officer-profile.md)
 insert into public.folders (id, storyline_id, title, subject, kind, cover_label,
@@ -969,171 +969,171 @@ on conflict (id) do update set storyline_id = excluded.storyline_id,
   interview_figure_url = excluded.interview_figure_url,
   interview_room_url = excluded.interview_room_url,
   interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000003301'::uuid, '0c3a0002-0000-4000-8000-000000000033'::uuid, 1, 'Officer profile', 'K. Menon. Born 1964. Joint Director (Investigation), Chennai, since 2013.
 26 years in service.
 
-Supervises: special-duty officers, Investigation Wing.')
+Supervises: special-duty officers, Investigation Wing.', '/case-03/file-photos/menon.webp')
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
-insert into public.folder_pages (id, folder_id, page_order, heading, content)
+  page_order = excluded.page_order, image_url = excluded.image_url;
+insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)
 values ('0c3a0003-0000-4000-8000-000000003302'::uuid, '0c3a0002-0000-4000-8000-000000000033'::uuid, 2, 'Raids, 2016', '| Date | Place | Result |
 |---|---|---|
 | 14 Mar | Sowcarpet | Called off at short notice |
 | 2 Jun | T. Nagar | Shop empty on arrival |
 | 19 Aug | Sowcarpet | Shop empty on arrival |
-| 6 Oct | Parrys | Called off at short notice |')
+| 6 Oct | Parrys | Called off at short notice |', null)
 on conflict (id) do update set heading = excluded.heading, content = excluded.content,
-  page_order = excluded.page_order;
+  page_order = excluded.page_order, image_url = excluded.image_url;
 delete from public.folder_pages where folder_id = '0c3a0002-0000-4000-8000-000000000033'::uuid and page_order > 2;
 
 -- 3. Locks. Solutions never reach a player.
-insert into public.locks (id, storyline_id, title, prompt, kind, code_length, solution,
+insert into public.locks (id, storyline_id, title, prompt, image_url, kind, code_length, solution,
   case_sensitive, success_text, failure_text, max_attempts, sort_order)
-values ('0c3a0006-0000-4000-8000-000000000001'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'The briefcase', 'A steel briefcase, cuffed to his wrist. Three brass dials.',
+values ('0c3a0006-0000-4000-8000-000000000001'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'The briefcase', 'A steel briefcase, cuffed to his wrist. Three brass dials.', '/desk/station/briefcase.webp',
   'text', 3, '247', false, 'The lid lifts. No money. Just one folded timetable page.',
   'Nothing happens.', 10, 1)
-on conflict (id) do update set title = excluded.title, prompt = excluded.prompt,
+on conflict (id) do update set title = excluded.title, prompt = excluded.prompt, image_url = excluded.image_url,
   kind = excluded.kind, code_length = excluded.code_length, solution = excluded.solution,
   case_sensitive = excluded.case_sensitive, success_text = excluded.success_text,
   failure_text = excluded.failure_text, max_attempts = excluded.max_attempts,
   sort_order = excluded.sort_order;
-insert into public.locks (id, storyline_id, title, prompt, kind, code_length, solution,
+insert into public.locks (id, storyline_id, title, prompt, image_url, kind, code_length, solution,
   case_sensitive, success_text, failure_text, max_attempts, sort_order)
-values ('0c3a0006-0000-4000-8000-000000000002'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Arun''s phone lock', 'A phone, pushed deep into the seat cushion. The lock screen says: "The night the money died." Four digits.',
+values ('0c3a0006-0000-4000-8000-000000000002'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Arun''s phone lock', 'A phone, pushed deep into the seat cushion. The lock screen says: "The night the money died." Four digits.', null,
   'text', 4, '0811', false, 'The screen unlocks. Calls, chats, a voice note, and one locked note.',
   'Nothing happens.', 10, 2)
-on conflict (id) do update set title = excluded.title, prompt = excluded.prompt,
+on conflict (id) do update set title = excluded.title, prompt = excluded.prompt, image_url = excluded.image_url,
   kind = excluded.kind, code_length = excluded.code_length, solution = excluded.solution,
   case_sensitive = excluded.case_sensitive, success_text = excluded.success_text,
   failure_text = excluded.failure_text, max_attempts = excluded.max_attempts,
   sort_order = excluded.sort_order;
-insert into public.locks (id, storyline_id, title, prompt, kind, code_length, solution,
+insert into public.locks (id, storyline_id, title, prompt, image_url, kind, code_length, solution,
   case_sensitive, success_text, failure_text, max_attempts, sort_order)
-values ('0c3a0006-0000-4000-8000-000000000003'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'The voice note', 'The voice note was never sent, so it has no time on it. When did Arun record it? Four digits, 24-hour clock.',
+values ('0c3a0006-0000-4000-8000-000000000003'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'The voice note', 'The voice note was never sent, so it has no time on it. When did Arun record it? Four digits, 24-hour clock.', null,
   'text', 4, '2314', false, '23:14. Somebody slid the door open at 23:14.',
   'Nothing happens.', 10, 3)
-on conflict (id) do update set title = excluded.title, prompt = excluded.prompt,
+on conflict (id) do update set title = excluded.title, prompt = excluded.prompt, image_url = excluded.image_url,
   kind = excluded.kind, code_length = excluded.code_length, solution = excluded.solution,
   case_sensitive = excluded.case_sensitive, success_text = excluded.success_text,
   failure_text = excluded.failure_text, max_attempts = excluded.max_attempts,
   sort_order = excluded.sort_order;
-insert into public.locks (id, storyline_id, title, prompt, kind, code_length, solution,
+insert into public.locks (id, storyline_id, title, prompt, image_url, kind, code_length, solution,
   case_sensitive, success_text, failure_text, max_attempts, sort_order)
-values ('0c3a0006-0000-4000-8000-000000000004'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'The empty berth', 'Somebody kept a berth in Coupe C empty that night. What did it cost? Rupees, numbers only.',
+values ('0c3a0006-0000-4000-8000-000000000004'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'The empty berth', 'Somebody kept a berth in Coupe C empty that night. What did it cost? Rupees, numbers only.', null,
   'text', 4, '5000', false, '₹5,000 a trip. Deepak Nair sells the coupes.',
   'Nothing happens.', 10, 4)
-on conflict (id) do update set title = excluded.title, prompt = excluded.prompt,
+on conflict (id) do update set title = excluded.title, prompt = excluded.prompt, image_url = excluded.image_url,
   kind = excluded.kind, code_length = excluded.code_length, solution = excluded.solution,
   case_sensitive = excluded.case_sensitive, success_text = excluded.success_text,
   failure_text = excluded.failure_text, max_attempts = excluded.max_attempts,
   sort_order = excluded.sort_order;
-insert into public.locks (id, storyline_id, title, prompt, kind, code_length, solution,
+insert into public.locks (id, storyline_id, title, prompt, image_url, kind, code_length, solution,
   case_sensitive, success_text, failure_text, max_attempts, sort_order)
-values ('0c3a0006-0000-4000-8000-000000000005'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Arun''s locked note', 'Note: "If something happens". Password hint: "Where Meenu said yes."',
+values ('0c3a0006-0000-4000-8000-000000000005'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Arun''s locked note', 'Note: "If something happens". Password hint: "Where Meenu said yes."', null,
   'text', 6, 'MARINA', false, 'The note opens. Five lines.',
   'Nothing happens.', 10, 5)
-on conflict (id) do update set title = excluded.title, prompt = excluded.prompt,
+on conflict (id) do update set title = excluded.title, prompt = excluded.prompt, image_url = excluded.image_url,
   kind = excluded.kind, code_length = excluded.code_length, solution = excluded.solution,
   case_sensitive = excluded.case_sensitive, success_text = excluded.success_text,
   failure_text = excluded.failure_text, max_attempts = excluded.max_attempts,
   sort_order = excluded.sort_order;
-insert into public.locks (id, storyline_id, title, prompt, kind, code_length, solution,
+insert into public.locks (id, storyline_id, title, prompt, image_url, kind, code_length, solution,
   case_sensitive, success_text, failure_text, max_attempts, sort_order)
-values ('0c3a0006-0000-4000-8000-000000000006'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'The pencil line', 'QTHPJW 114 IJHHFS GFSP RL WTFI PJD BNYM WJPMF. Decode the pencil line. Which locker?',
+values ('0c3a0006-0000-4000-8000-000000000006'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'The pencil line', 'QTHPJW 114 IJHHFS GFSP RL WTFI PJD BNYM WJPMF. Decode the pencil line. Which locker?', null,
   'text', 3, '114', false, 'LOCKER 114 DECCAN BANK MG ROAD KEY WITH REKHA.',
   'Nothing happens.', 10, 6)
-on conflict (id) do update set title = excluded.title, prompt = excluded.prompt,
+on conflict (id) do update set title = excluded.title, prompt = excluded.prompt, image_url = excluded.image_url,
   kind = excluded.kind, code_length = excluded.code_length, solution = excluded.solution,
   case_sensitive = excluded.case_sensitive, success_text = excluded.success_text,
   failure_text = excluded.failure_text, max_attempts = excluded.max_attempts,
   sort_order = excluded.sort_order;
-insert into public.locks (id, storyline_id, title, prompt, kind, code_length, solution,
+insert into public.locks (id, storyline_id, title, prompt, image_url, kind, code_length, solution,
   case_sensitive, success_text, failure_text, max_attempts, sort_order)
-values ('0c3a0006-0000-4000-8000-000000000007'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Rekha''s envelope', 'Rekha keeps the chain on the door. "He said you''d know his train and his seat." Six digits.',
+values ('0c3a0006-0000-4000-8000-000000000007'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Rekha''s envelope', 'Rekha keeps the chain on the door. "He said you''d know his train and his seat." Six digits.', null,
   'text', 6, '162475', false, 'She takes the chain off the door and hands Raj a small brass key, stamped 114.',
   'Nothing happens.', 5, 7)
-on conflict (id) do update set title = excluded.title, prompt = excluded.prompt,
+on conflict (id) do update set title = excluded.title, prompt = excluded.prompt, image_url = excluded.image_url,
   kind = excluded.kind, code_length = excluded.code_length, solution = excluded.solution,
   case_sensitive = excluded.case_sensitive, success_text = excluded.success_text,
   failure_text = excluded.failure_text, max_attempts = excluded.max_attempts,
   sort_order = excluded.sort_order;
-insert into public.locks (id, storyline_id, title, prompt, kind, code_length, solution,
+insert into public.locks (id, storyline_id, title, prompt, image_url, kind, code_length, solution,
   case_sensitive, success_text, failure_text, max_attempts, sort_order)
-values ('0c3a0006-0000-4000-8000-000000000008'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Arun''s laptop lock', 'Arun''s laptop. The password box is empty. His notebook says: use the page I always carry.',
+values ('0c3a0006-0000-4000-8000-000000000008'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Arun''s laptop lock', 'Arun''s laptop. The password box is empty. His notebook says: use the page I always carry.', null,
   'text', 9, 'NOTEBANDI', false, 'The desktop loads. One unsent email, addressed to JD.',
   'Nothing happens.', 10, 8)
-on conflict (id) do update set title = excluded.title, prompt = excluded.prompt,
+on conflict (id) do update set title = excluded.title, prompt = excluded.prompt, image_url = excluded.image_url,
   kind = excluded.kind, code_length = excluded.code_length, solution = excluded.solution,
   case_sensitive = excluded.case_sensitive, success_text = excluded.success_text,
   failure_text = excluded.failure_text, max_attempts = excluded.max_attempts,
   sort_order = excluded.sort_order;
-insert into public.locks (id, storyline_id, title, prompt, kind, code_length, solution,
+insert into public.locks (id, storyline_id, title, prompt, image_url, kind, code_length, solution,
   case_sensitive, success_text, failure_text, max_attempts, sort_order)
-values ('0c3a0006-0000-4000-8000-000000000009'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Sunita''s laptop lock', 'A yellow sticky note on the screen: "daughter + year she started school".',
+values ('0c3a0006-0000-4000-8000-000000000009'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Sunita''s laptop lock', 'A yellow sticky note on the screen: "daughter + year she started school".', null,
   'text', 10, 'ANANYA2010', false, 'Sunita''s inbox opens. V.I. Traders, over and over.',
   'Nothing happens.', 10, 9)
-on conflict (id) do update set title = excluded.title, prompt = excluded.prompt,
+on conflict (id) do update set title = excluded.title, prompt = excluded.prompt, image_url = excluded.image_url,
   kind = excluded.kind, code_length = excluded.code_length, solution = excluded.solution,
   case_sensitive = excluded.case_sensitive, success_text = excluded.success_text,
   failure_text = excluded.failure_text, max_attempts = excluded.max_attempts,
   sort_order = excluded.sort_order;
-insert into public.locks (id, storyline_id, title, prompt, kind, code_length, solution,
+insert into public.locks (id, storyline_id, title, prompt, image_url, kind, code_length, solution,
   case_sensitive, success_text, failure_text, max_attempts, sort_order)
-values ('0c3a0006-0000-4000-8000-000000000010'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'The godown padlock', 'Four brass dials on the godown door.',
+values ('0c3a0006-0000-4000-8000-000000000010'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'The godown padlock', 'Four brass dials on the godown door.', null,
   'text', 4, '2314', false, 'The padlock drops open. The trunks are already empty.',
   'Nothing happens.', 10, 10)
-on conflict (id) do update set title = excluded.title, prompt = excluded.prompt,
+on conflict (id) do update set title = excluded.title, prompt = excluded.prompt, image_url = excluded.image_url,
   kind = excluded.kind, code_length = excluded.code_length, solution = excluded.solution,
   case_sensitive = excluded.case_sensitive, success_text = excluded.success_text,
   failure_text = excluded.failure_text, max_attempts = excluded.max_attempts,
   sort_order = excluded.sort_order;
-insert into public.locks (id, storyline_id, title, prompt, kind, code_length, solution,
+insert into public.locks (id, storyline_id, title, prompt, image_url, kind, code_length, solution,
   case_sensitive, success_text, failure_text, max_attempts, sort_order)
-values ('0c3a0006-0000-4000-8000-000000000011'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'The tea stall', 'Babu swears it was quarter past eleven when Rao came for tea. What time was it really? Four digits, 24-hour clock.',
+values ('0c3a0006-0000-4000-8000-000000000011'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'The tea stall', 'Babu swears it was quarter past eleven when Rao came for tea. What time was it really? Four digits, 24-hour clock.', null,
   'text', 4, '2250', false, '22:50. The clock had stopped at 11:15. At 23:14, nobody knows where Rao was.',
   'Nothing happens.', 5, 11)
-on conflict (id) do update set title = excluded.title, prompt = excluded.prompt,
+on conflict (id) do update set title = excluded.title, prompt = excluded.prompt, image_url = excluded.image_url,
   kind = excluded.kind, code_length = excluded.code_length, solution = excluded.solution,
   case_sensitive = excluded.case_sensitive, success_text = excluded.success_text,
   failure_text = excluded.failure_text, max_attempts = excluded.max_attempts,
   sort_order = excluded.sort_order;
-insert into public.locks (id, storyline_id, title, prompt, kind, code_length, solution,
+insert into public.locks (id, storyline_id, title, prompt, image_url, kind, code_length, solution,
   case_sensitive, success_text, failure_text, max_attempts, sort_order)
-values ('0c3a0006-0000-4000-8000-000000000012'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'The rain-cape', 'A Railway Police rain-cape on a nail in the godown. Whose is it? Surname.',
+values ('0c3a0006-0000-4000-8000-000000000012'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'The rain-cape', 'A Railway Police rain-cape on a nail in the godown. Whose is it? Surname.', null,
   'text', 3, 'RAO', false, 'Kit MAS-07. Issued to Inspector P. Rao.',
   'Nothing happens.', 3, 12)
-on conflict (id) do update set title = excluded.title, prompt = excluded.prompt,
+on conflict (id) do update set title = excluded.title, prompt = excluded.prompt, image_url = excluded.image_url,
   kind = excluded.kind, code_length = excluded.code_length, solution = excluded.solution,
   case_sensitive = excluded.case_sensitive, success_text = excluded.success_text,
   failure_text = excluded.failure_text, max_attempts = excluded.max_attempts,
   sort_order = excluded.sort_order;
-insert into public.locks (id, storyline_id, title, prompt, kind, code_length, solution,
+insert into public.locks (id, storyline_id, title, prompt, image_url, kind, code_length, solution,
   case_sensitive, success_text, failure_text, max_attempts, sort_order)
-values ('0c3a0006-0000-4000-8000-000000000013'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Rao''s phone lock', 'Rao''s phone, back from the cyber cell. The wallpaper is a framed certificate for bravery, Egmore station. The year is cracked away. Four digits.',
+values ('0c3a0006-0000-4000-8000-000000000013'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Rao''s phone lock', 'Rao''s phone, back from the cyber cell. The wallpaper is a framed certificate for bravery, Egmore station. The year is cracked away. Four digits.', null,
   'text', 4, '1999', false, 'Unlocked. The deleted messages come back.',
   'Nothing happens.', 10, 13)
-on conflict (id) do update set title = excluded.title, prompt = excluded.prompt,
+on conflict (id) do update set title = excluded.title, prompt = excluded.prompt, image_url = excluded.image_url,
   kind = excluded.kind, code_length = excluded.code_length, solution = excluded.solution,
   case_sensitive = excluded.case_sensitive, success_text = excluded.success_text,
   failure_text = excluded.failure_text, max_attempts = excluded.max_attempts,
   sort_order = excluded.sort_order;
-insert into public.locks (id, storyline_id, title, prompt, kind, code_length, solution,
+insert into public.locks (id, storyline_id, title, prompt, image_url, kind, code_length, solution,
   case_sensitive, success_text, failure_text, max_attempts, sort_order)
-values ('0c3a0006-0000-4000-8000-000000000014'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Who is M', 'Arun saved him as M. Rao saved him as JD. Who is he? Surname.',
+values ('0c3a0006-0000-4000-8000-000000000014'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'Who is M', 'Arun saved him as M. Rao saved him as JD. Who is he? Surname.', null,
   'text', 5, 'MENON', false, 'K. Menon. Joint Director, Income Tax Investigation. Arun''s own boss.',
   'Nothing happens.', 3, 14)
-on conflict (id) do update set title = excluded.title, prompt = excluded.prompt,
+on conflict (id) do update set title = excluded.title, prompt = excluded.prompt, image_url = excluded.image_url,
   kind = excluded.kind, code_length = excluded.code_length, solution = excluded.solution,
   case_sensitive = excluded.case_sensitive, success_text = excluded.success_text,
   failure_text = excluded.failure_text, max_attempts = excluded.max_attempts,
   sort_order = excluded.sort_order;
-insert into public.locks (id, storyline_id, title, prompt, kind, code_length, solution,
+insert into public.locks (id, storyline_id, title, prompt, image_url, kind, code_length, solution,
   case_sensitive, success_text, failure_text, max_attempts, sort_order)
-values ('0c3a0006-0000-4000-8000-000000000015'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'The last run', 'JD''s riddle on Rao''s phone. Where, and when? Platform and time, six digits.',
+values ('0c3a0006-0000-4000-8000-000000000015'::uuid, '0c3a0001-0000-4000-8000-000000000001'::uuid, 'The last run', 'JD''s riddle on Rao''s phone. Where, and when? Platform and time, six digits.', null,
   'text', 6, '182340', false, 'CSTM, Platform 18, 23:40, 29 December. One day before the deadline.',
   'Nothing happens.', 10, 15)
-on conflict (id) do update set title = excluded.title, prompt = excluded.prompt,
+on conflict (id) do update set title = excluded.title, prompt = excluded.prompt, image_url = excluded.image_url,
   kind = excluded.kind, code_length = excluded.code_length, solution = excluded.solution,
   case_sensitive = excluded.case_sensitive, success_text = excluded.success_text,
   failure_text = excluded.failure_text, max_attempts = excluded.max_attempts,

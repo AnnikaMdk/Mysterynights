@@ -4,6 +4,7 @@
 - **Subject:** Personnel file, Deccan Commercial Bank
 - **Kind:** record
 - **Cover label:** Sunita's staff file
+- **Photo:** /case-03/file-photos/sunita.webp
 
 A personnel file, by request from Act 2.
 

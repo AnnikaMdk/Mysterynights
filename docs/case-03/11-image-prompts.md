@@ -106,6 +106,13 @@ example `- **Figure image:** /interview/case-03/rao-figure.png`.
 > watch. Calm, polite, looking at his watch. Behind him, a blurred five-star
 > hotel lobby.
 
+**On their file, too.** Each person's photograph is also clipped to the first
+page of their file, as a portrait cut from the interview picture. The cuts
+are in `public/case-03/file-photos/`, one per person, with the same name. The
+seed builder finds them by that name. A file that is not a person's own (a
+service record, say) can show one with a line like
+`- **Photo:** /case-03/file-photos/rao.webp`.
+
 ---
 
 ## The map

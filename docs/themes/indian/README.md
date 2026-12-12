@@ -83,6 +83,13 @@ Rahasya Nagar's landing is filmed from these models. The models themselves are k
 4. "Railway Light Signals" by KolorowyAnanas, CC-BY-4.0. Repainted black and white.
 5. "Rain drops circles" by VRA, CC-BY-4.0. Its ripple map is used on the wet ground.
 
+The Modern India desk's locks are pictures rendered from these, kept in `assets-src/`:
+
+6. "Game-ready PBR padlock" by NollieInward, CC-BY-4.0. Shown shut and with the shackle up. https://sketchfab.com/3d-models/game-ready-pbr-padlock-ffa837e22c384798956385c1deefaa15
+7. "Briefcase / suitcase (low poly, game ready)" by TampaJoey, CC-BY-4.0. The closed one, repainted steel grey. https://sketchfab.com/3d-models/briefcase-suitcase-low-poly-game-ready-9490e77925934d199235030b1a4d32c9
+
+Also in `assets-src/` and kept for Old India: "Temple Ruins Asset Pack" by Bl4ckGh0st, CC-BY-4.0. https://sketchfab.com/3d-models/temple-ruins-asset-pack-d1e25cdbe51e467a87baf94ead0afa63. Not to be used: "Chest with padlock (Animated)" by Alazur is CC-BY-NC, non-commercial only.
+
 Also in `assets-src/bazaar/` but not used yet: "Indian railway station" by PRISMA MOVIES (CC-BY-4.0), "Indian Railway Station Stand Alone Shop" by Tonmoy Dey (CC-BY-4.0), and "Indian Railways Station Name Board" by imran.creates (Sketchfab Standard).
 
 Old India's opening is filmed from these, kept in `assets-src/pichwai/`:

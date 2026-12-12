@@ -4,6 +4,7 @@
 - **Subject:** Personnel file, GRP headquarters, Egmore
 - **Kind:** record
 - **Cover label:** Rao's service record
+- **Photo:** /case-03/file-photos/rao.webp
 
 A personnel file, by request from Act 3. It holds the knee and the year,
 which is the phone PIN (1999).

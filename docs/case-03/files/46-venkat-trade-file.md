@@ -4,6 +4,7 @@
 - **Subject:** Commercial Taxes, Chennai
 - **Kind:** record
 - **Cover label:** Venkat's trade file
+- **Photo:** /case-03/file-photos/venkat.webp
 
 A personnel file, by request from Act 1.
 

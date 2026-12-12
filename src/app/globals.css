@@ -509,6 +509,33 @@
     }
   }
 
+  /* A table typed into a file (a reservation chart, a duty roster): ruled
+     like a printed form, in the file's own ink and type. */
+  .file-table {
+    border-collapse: collapse;
+    font-family: var(--th-font-body, var(--font-dossier));
+    width: 100%;
+    font-size: 0.84rem;
+    line-height: 1.3;
+    color: var(--th-ink);
+  }
+
+  .file-table :is(th, td) {
+    padding: 0.3rem 0.5rem 0.3rem 0;
+    vertical-align: top;
+    text-align: left;
+    border-bottom: 1px dashed color-mix(in srgb, var(--th-ink) 30%, transparent);
+  }
+
+  .file-table th {
+    font-family: var(--th-font-print, var(--font-typewriter));
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--th-label);
+    border-bottom: 1.5px solid color-mix(in srgb, var(--th-ink) 60%, transparent);
+  }
+
   .dossier-body {
     font-family: var(--font-dossier);
     font-size: 0.9rem;

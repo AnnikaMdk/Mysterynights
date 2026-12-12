@@ -33,6 +33,79 @@ function RedactedPhoto({ seed }: { seed: number }) {
   );
 }
 
+/** A table row written the markdown way: `| a | b | c |`. */
+function cells(line: string) {
+  return line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+}
+
+/** The `|---|---|` line under a table's heading row. */
+const RULE = /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$/;
+
+/**
+ * A page's text, with any table in it drawn as a table.
+ *
+ * Pages are written as plain text, and plain text is shown as it was typed.
+ * The one exception is a table (a run of lines starting with `|`), which
+ * otherwise reads as a wall of bars.
+ */
+function PageText({ text }: { text: string }) {
+  const lines = text.split("\n");
+  const blocks: ({ kind: "text"; text: string } | { kind: "table"; head: string[] | null; rows: string[][] })[] = [];
+  let i = 0;
+  while (i < lines.length) {
+    if (lines[i].trim().startsWith("|")) {
+      const run: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) run.push(lines[i++]);
+      const hasHead = run.length > 1 && RULE.test(run[1].trim());
+      blocks.push({
+        kind: "table",
+        head: hasHead ? cells(run[0]) : null,
+        rows: (hasHead ? run.slice(2) : run).filter((l) => !RULE.test(l.trim())).map(cells),
+      });
+    } else {
+      const run: string[] = [];
+      while (i < lines.length && !lines[i].trim().startsWith("|")) run.push(lines[i++]);
+      blocks.push({ kind: "text", text: run.join("\n") });
+    }
+  }
+  return (
+    <>
+      {blocks.map((b, n) =>
+        b.kind === "text" ? (
+          b.text.trim() ? (
+            <p key={n} className="dossier-body file-body">
+              {b.text.replace(/^\n+|\n+$/g, "")}
+            </p>
+          ) : null
+        ) : (
+          <div key={n} className="my-3 overflow-x-auto">
+            <table className="file-table">
+              {b.head && (
+                <thead>
+                  <tr>
+                    {b.head.map((c, k) => (
+                      <th key={k}>{c}</th>
+                    ))}
+                  </tr>
+                </thead>
+              )}
+              <tbody>
+                {b.rows.map((r, k) => (
+                  <tr key={k}>
+                    {r.map((c, m) => (
+                      <td key={m}>{c}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ),
+      )}
+    </>
+  );
+}
+
 type Props = {
   page: FolderPage;
   folder: Folder;
@@ -99,9 +172,11 @@ const FilePage = forwardRef<HTMLDivElement, Props>(function FilePage(
           )}
 
           <div className="min-w-0 flex-1 overflow-y-auto pr-1">
-            <p className="dossier-body file-body">
-              {page.content ?? "— page intentionally blank —"}
-            </p>
+            {page.content ? (
+              <PageText text={page.content} />
+            ) : (
+              <p className="dossier-body file-body">— page intentionally blank —</p>
+            )}
           </div>
         </div>
 

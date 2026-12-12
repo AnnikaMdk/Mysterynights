@@ -4,6 +4,7 @@
 - **Subject:** Personnel file, Southern Railway
 - **Kind:** record
 - **Cover label:** Deepak's service record
+- **Photo:** /case-03/file-photos/deepak.webp
 
 A personnel file, by request from Act 1. It backs up the suspicion on
 Deepak: the quota complaints were never looked into.

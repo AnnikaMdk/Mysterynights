@@ -17,20 +17,22 @@ export default function RailFile({ folder, index, isNew }: { folder: Folder; ind
       href={`/folder/${folder.id}`}
       aria-label={`Open file: ${folder.cover_label ?? folder.title}`}
       style={{ "--tilt": `${ROTATIONS[index % ROTATIONS.length]}deg`, "--drift-delay": `${(index % 5) * 0.7}s` } as React.CSSProperties}
-      className={`drift sm-item group relative block w-[13.5rem] shrink-0 focus:outline-none sm:w-[15rem] ${isNew ? "sm-arrive" : ""}`}
+      className={`sm-item group relative block w-[13.5rem] shrink-0 rotate-[var(--tilt)] focus:outline-none sm:w-[15rem] ${isNew ? "sm-arrive" : ""}`}
     >
       <span aria-hidden className="sm-shadow" />
       <div className="sm-lift relative">
         {/* Sheets inside, a little out of true */}
         <div aria-hidden className="absolute inset-x-3 -top-1 h-full rotate-[0.8deg] rounded-[2px] bg-[#efe6cf] shadow-inner" />
         <div className="sm-file relative h-[9.75rem] rounded-[2px]">
-          <div className="relative z-10 flex h-full flex-col justify-between p-3.5 pr-11">
+          {/* The name is written along the top edge, so it still shows when
+              the file lies under others in a pile. */}
+          <div className="relative z-10 flex h-full flex-col justify-between p-3 pr-11">
             <div>
-              <p className="sm-print text-[11px] tracking-[0.14em]">
+              <p className="sm-hand line-clamp-2 text-[17px] leading-[1.15]">{folder.cover_label ?? folder.title}</p>
+              <p className="sm-print mt-2 text-[11px] tracking-[0.14em]">
                 {folder.kind === "person" ? "SUBJECT FILE" : "CASE FILE"}
               </p>
               <span className="sm-box mt-1 inline-block font-mono text-[11px]">No. RN/{ref}</span>
-              <p className="sm-hand mt-2 line-clamp-2 text-[16px] leading-tight">{folder.cover_label ?? folder.title}</p>
             </div>
             <div className="flex items-end justify-between gap-2">
               <span className="sm-print text-[11px] tracking-[0.1em]">REF/{ref}</span>

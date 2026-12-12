@@ -34,6 +34,7 @@ STORYLINE_ID = "0c3a0001-0000-4000-8000-000000000001"
 TITLE = "Platform 9"
 BLURB = "Chennai Central, the night the money died. A man in Coupe C, a briefcase on his wrist, and a case nobody wants solved."
 THEME = "bazaar"
+LOCK_IMAGES = {"The briefcase": "/desk/station/briefcase.webp"}
 MAP_IMAGE = "/case-03/railway-map.webp"
 SORT_ORDER = 3
 FAILURE_TEXT = "Nothing happens."
@@ -66,7 +67,7 @@ def split_dots(s: str) -> list[str]:
 
 META = re.compile(
     r"^- \*\*(Title|Subject|Kind|Cover label|Suspect|Interview group|"
-    r"Figure image|Room image):\*\*\s*(.+)$", re.MULTILINE)
+    r"Figure image|Room image|Photo):\*\*\s*(.+)$", re.MULTILINE)
 PAGE = re.compile(r"^## Page (\d+)\s*—\s*(.+?)\s*$", re.MULTILINE)
 QUESTION = re.compile(r"^### Q(\s*\(held\))?\s*—\s*(.+?)\s*$", re.MULTILINE)
 GATE = re.compile(r"^- (Needs|Priority|Shows|Gives|Keywords):\s*(.+)$")
@@ -102,6 +103,15 @@ def parse_interview(text: str):
     return (intro_m.group(1).strip() if intro_m else None), questions, declines
 
 
+def file_photo(room: str | None) -> str | None:
+    """The file-page portrait made from an interview photograph, if there is one."""
+    if not room or OPEN.search(room):
+        return None
+    name = Path(room).name
+    here = Path(__file__).resolve().parent.parent / "public" / "case-03" / "file-photos" / name
+    return f"/case-03/file-photos/{name}" if here.exists() else None
+
+
 def parse_folder(path: Path):
     text = path.read_text(encoding="utf-8")
     text, _, interview = text.partition("\n## Interview")
@@ -122,6 +132,10 @@ def parse_folder(path: Path):
         # A whole photograph of them where they are. The room shows it full,
         # in place of the drawn chamber and a cut-out.
         "room": None if (room and OPEN.search(room)) else room,
+        # The photograph clipped to the file's first page: its own Photo line,
+        # or else the portrait cut from the person's interview photograph
+        # (public/case-03/file-photos/, one per person, framed on them).
+        "photo": meta.get("photo") or file_photo(room),
         "intro": intro,
         "declines": declines,
         "questions": questions,
@@ -369,22 +383,26 @@ def main() -> None:
         w("  interview_declines = excluded.interview_declines, sort_order = excluded.sort_order;")
         for p in pages:
             pid = uid("0003", n * 100 + p["order"])
-            w("insert into public.folder_pages (id, folder_id, page_order, heading, content)")
-            w(f"values ({q(pid)}::uuid, {q(fid)}::uuid, {p['order']}, {q(p['heading'])}, {q(p['content'])})")
+            photo = f["photo"] if p["order"] == 1 and f["photo"] else None
+            w("insert into public.folder_pages (id, folder_id, page_order, heading, content, image_url)")
+            w(f"values ({q(pid)}::uuid, {q(fid)}::uuid, {p['order']}, {q(p['heading'])}, {q(p['content'])}, {q(photo) if photo else 'null'})")
             w("on conflict (id) do update set heading = excluded.heading, content = excluded.content,")
-            w("  page_order = excluded.page_order;")
+            w("  page_order = excluded.page_order, image_url = excluded.image_url;")
         w(f"delete from public.folder_pages where folder_id = {q(fid)}::uuid and page_order > {len(pages)};")
     w("")
 
     w("-- 3. Locks. Solutions never reach a player.")
     for n, lk in enumerate(locks, start=1):
         lid = lock_ids[lk["title"]]
-        w("insert into public.locks (id, storyline_id, title, prompt, kind, code_length, solution,")
+        # The picture a lock shows on the desk. Without one, the desk draws
+        # a padlock.
+        img = LOCK_IMAGES.get(lk["title"])
+        w("insert into public.locks (id, storyline_id, title, prompt, image_url, kind, code_length, solution,")
         w("  case_sensitive, success_text, failure_text, max_attempts, sort_order)")
-        w(f"values ({q(lid)}::uuid, {q(STORYLINE_ID)}::uuid, {q(lk['title'])}, {q(lk['prompt'])},")
+        w(f"values ({q(lid)}::uuid, {q(STORYLINE_ID)}::uuid, {q(lk['title'])}, {q(lk['prompt'])}, {q(img) if img else 'null'},")
         w(f"  'text', {len(lk['solution'])}, {q(lk['solution'])}, false, {q(lk['success_text'])},")
         w(f"  {q(FAILURE_TEXT)}, {lk['max_attempts']}, {n})")
-        w("on conflict (id) do update set title = excluded.title, prompt = excluded.prompt,")
+        w("on conflict (id) do update set title = excluded.title, prompt = excluded.prompt, image_url = excluded.image_url,")
         w("  kind = excluded.kind, code_length = excluded.code_length, solution = excluded.solution,")
         w("  case_sensitive = excluded.case_sensitive, success_text = excluded.success_text,")
         w("  failure_text = excluded.failure_text, max_attempts = excluded.max_attempts,")

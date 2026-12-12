@@ -4,6 +4,7 @@
 - **Subject:** Personnel file, Income Tax Department
 - **Kind:** record
 - **Cover label:** Menon's officer profile
+- **Photo:** /case-03/file-photos/menon.webp
 
 A personnel file, by request from Act 4.
 

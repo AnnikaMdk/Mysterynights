@@ -17,6 +17,22 @@ import PinboardLink from "@/components/PinboardLink";
 import type { DeskItem } from "@/lib/types";
 import type { DeskProps } from "@/components/desk/types";
 import SlidesFirst from "@/components/desk/SlidesFirst";
+import { DeskTable, Pile, Scatter } from "@/components/desk/DeskSpread";
+
+/** What a pile is, on a slip of paper taped down beside it. */
+function Slip({ heading, note, count, tilt }: { heading: string; note?: string; count?: number; tilt: number }) {
+  return (
+    <p className="sm-slip" style={{ "--slip-tilt": `${tilt}deg` } as React.CSSProperties}>
+      <span className="sm-hand text-[17px] leading-none">{heading}</span>
+      {note && (
+        <span className="sm-print text-[11px] tracking-[0.1em]">
+          {note}
+          {count !== undefined ? ` · ${count}` : ""}
+        </span>
+      )}
+    </p>
+  );
+}
 
 /**
  * Modern India's desk: the station master's office at night. The platform
@@ -62,6 +78,8 @@ export default function StationDesk({
   const locks = items.filter((i) => i.kind === "lock");
   const devices = items.filter((i) => i.kind === "device");
 
+  const others = plans.length + locks.length + devices.length > 0;
+
   const groups: { key: string; heading: string; note: string; of: DeskItem[] }[] = [
     { key: "folders", heading: "THE FILES", note: "READ THEM", of: folders },
     { key: "plans", heading: "THE SCENES", note: "SEARCH THEM", of: plans },
@@ -83,7 +101,7 @@ export default function StationDesk({
       <StoryBeats />
 
       <div className="relative z-10 mx-auto max-w-6xl px-4 py-12 pr-16 sm:px-6 sm:py-14 sm:pr-20">
-        <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--th-brass)]/30 pb-4">
+        <header className="flex flex-wrap items-start justify-between gap-6">
           <div>
             <p className="typewriter text-[12px] tracking-[0.18em] text-[var(--th-mute-warm)]">
               {place
@@ -99,57 +117,78 @@ export default function StationDesk({
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <span className="flex items-center gap-2 font-mono text-[12px] text-[var(--th-mute-warm)]">
-              <span
-                className={`inline-block h-2 w-2 rounded-full ${
-                  live ? "animate-pulse bg-[var(--th-ok)]" : "bg-[var(--th-danger)]"
-                }`}
-              />
-              {live ? "LIVE" : "OFFLINE"}
-            </span>
-            {place && (
-              <Link href="/table" className="btn btn-ghost btn-sm">
-                ‹ YOUR DESK
-              </Link>
-            )}
-            {hasMap && (
-              <Link href="/map" className="btn btn-primary btn-sm">
-                THE MAP
-              </Link>
-            )}
-            {isAdmin && (
-              <Link href="/manager" className="btn btn-danger btn-sm">
-                CONTROL ROOM
-              </Link>
-            )}
-            {showEvidence && (
-              <button
-                type="button"
-                onClick={() => setDrawer(true)}
-                className="btn btn-ghost btn-sm"
-              >
-                EVIDENCE
-              </button>
-            )}
-            <BagButton here={place?.id ?? null} className="btn btn-ghost btn-sm" />
-            <PinboardLink label="THE BOARD" className="btn btn-ghost btn-sm" />
-            {showInterviews && (
-              <Link href="/interviews" className="btn btn-ghost btn-sm">
-                INTERVIEW ROOM
-              </Link>
-            )}
-            {showRequests && (
-              <Link href="/requests" className="btn btn-ghost btn-sm">
-                REQUEST DESK
-              </Link>
-            )}
-            {showStandings && (
-              <Link href="/scoreboard" className="btn btn-ghost btn-sm">
-                STANDINGS
-              </Link>
-            )}
-          </div>
+          {/* Where to go from the desk: a chit pinned up by the window, not a
+              row of buttons. The words are the same as on every desk. */}
+          <nav aria-label="Leave the desk" className="sm-chit-wrap w-full max-w-[22rem] sm:w-auto">
+            <div className="sm-chit">
+              <span aria-hidden className="sm-chit-pin" />
+              <p className="flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-[#5a4630]">
+                <span
+                  className={`inline-block h-2 w-2 rounded-full ${
+                    live ? "animate-pulse bg-[#2f8a4a]" : "bg-[#a3221f]"
+                  }`}
+                />
+                {live ? "LIVE" : "OFFLINE"}
+              </p>
+              <ul className="mt-1 grid grid-cols-2 gap-x-6">
+                {place && (
+                  <li>
+                    <Link href="/table" className="sm-chit-link">
+                      ‹ YOUR DESK
+                    </Link>
+                  </li>
+                )}
+                {hasMap && (
+                  <li>
+                    <Link href="/map" className="sm-chit-link" data-ring>
+                      THE MAP
+                    </Link>
+                  </li>
+                )}
+                {isAdmin && (
+                  <li>
+                    <Link href="/manager" className="sm-chit-link" data-red>
+                      CONTROL ROOM
+                    </Link>
+                  </li>
+                )}
+                {showEvidence && (
+                  <li>
+                    <button type="button" onClick={() => setDrawer(true)} className="sm-chit-link">
+                      EVIDENCE
+                    </button>
+                  </li>
+                )}
+                <li>
+                  <BagButton here={place?.id ?? null} className="sm-chit-link" />
+                </li>
+                <li>
+                  <PinboardLink label="THE BOARD" className="sm-chit-link" />
+                </li>
+                {showInterviews && (
+                  <li>
+                    <Link href="/interviews" className="sm-chit-link">
+                      INTERVIEW ROOM
+                    </Link>
+                  </li>
+                )}
+                {showRequests && (
+                  <li>
+                    <Link href="/requests" className="sm-chit-link">
+                      REQUEST DESK
+                    </Link>
+                  </li>
+                )}
+                {showStandings && (
+                  <li>
+                    <Link href="/scoreboard" className="sm-chit-link">
+                      STANDINGS
+                    </Link>
+                  </li>
+                )}
+              </ul>
+            </div>
+          </nav>
         </header>
 
         {error && (
@@ -192,66 +231,67 @@ export default function StationDesk({
             </div>
           </div>
         ) : (
-          <div className="mt-10 flex flex-col gap-12 sm:mt-12 sm:gap-14">
-            {groups
-              .filter((g) => g.of.length > 0)
-              .map((group) => (
-                <section key={group.key}>
-                  <p className="typewriter flex items-baseline gap-3 border-b border-[var(--th-brass)]/20 pb-2 text-[12px] tracking-[0.12em] text-[var(--th-label)]">
-                    {group.heading}
-                    <span className="text-[12px] tracking-[0.1em] text-[var(--th-mute)]">
-                      {group.note} · {group.of.length}
-                    </span>
-                  </p>
+          <DeskTable className="mt-12 grid gap-x-12 gap-y-14 lg:grid-cols-2">
+            {/* The files in piles on one side; everything else set down on
+                the other. A slip by each says what it is. */}
+            {folders.length > 0 && (
+              <section className={others ? "" : "lg:col-span-2"}>
+                <Slip heading={groups[0].heading} note={groups[0].note} count={folders.length} tilt={-2.5} />
+                <div className="mt-6">
+                  <Pile
+                    items={folders.map((f, i) => ({
+                      id: f.data.id,
+                      node: <RailFile folder={f.data} index={i} isNew={justArrived.has(f.data.id)} />,
+                    }))}
+                  />
+                </div>
+              </section>
+            )}
 
-                  <div className="mt-8 flex flex-wrap items-start justify-center gap-x-8 gap-y-14 sm:justify-start sm:gap-x-10 sm:gap-y-16">
-                    {group.of.map((item: DeskItem, i: number) =>
-                      item.kind === "folder" ? (
-                        <RailFile
-                          key={item.data.id}
-                          folder={item.data}
-                          index={i}
-                          isNew={justArrived.has(item.data.id)}
-                        />
-                      ) : item.kind === "floorplan" ? (
-                        <RailPlan
-                          key={item.data.id}
-                          plan={item.data}
-                          index={i}
-                          isNew={justArrived.has(item.data.id)}
-                        />
-                      ) : item.kind === "device" ? (
-                        <RailPhone
-                          key={item.data.id}
-                          device={item.data}
-                          index={i}
-                          isNew={justArrived.has(item.data.id)}
-                          opened={openedDevices.has(item.data.id)}
-                        />
-                      ) : (
-                        <RailPadlock
-                          key={item.data.id}
-                          lock={item.data}
-                          index={i}
-                          isNew={justArrived.has(item.data.id)}
-                          solved={solvedLocks.has(item.data.id)}
-                        />
-                      ),
-                    )}
-                  </div>
-                </section>
-              ))}
+            {others && (
+              <div className="flex flex-col gap-12">
+                {groups.slice(1).filter((g) => g.of.length > 0).map((group, gi) => (
+                  <section key={group.key}>
+                    <Slip heading={group.heading} note={group.note} count={group.of.length} tilt={gi % 2 ? 1.8 : -1.2} />
+                    <div className="mt-5">
+                      <Scatter
+                        start={folders.length}
+                        items={group.of.map((item, i) => ({
+                          id: item.data.id,
+                          node:
+                            item.kind === "floorplan" ? (
+                              <RailPlan plan={item.data} index={i} isNew={justArrived.has(item.data.id)} />
+                            ) : item.kind === "device" ? (
+                              <RailPhone
+                                device={item.data}
+                                index={i}
+                                isNew={justArrived.has(item.data.id)}
+                                opened={openedDevices.has(item.data.id)}
+                              />
+                            ) : item.kind === "lock" ? (
+                              <RailPadlock
+                                lock={item.data}
+                                index={i}
+                                isNew={justArrived.has(item.data.id)}
+                                solved={solvedLocks.has(item.data.id)}
+                              />
+                            ) : null,
+                        }))}
+                      />
+                    </div>
+                  </section>
+                ))}
+              </div>
+            )}
 
-            {/* Yours, not theirs, and so not in any of the groups above. */}
-            <section>
-              <p className="typewriter border-b border-[var(--th-brass)]/20 pb-2 text-[12px] tracking-[0.12em] text-[var(--th-label)]">
-                YOUR OWN
-              </p>
-              <div className="mt-8 flex flex-wrap items-start justify-center gap-x-10 sm:justify-start">
-                <RailChart index={0} />
+            {/* Yours, not theirs, and so not with any of the others. */}
+            <section className="lg:col-span-2">
+              <Slip heading="YOUR OWN" tilt={1.5} />
+              <div className="mt-5">
+                <Scatter items={[{ id: "own-notepad", node: <RailChart index={0} /> }]} />
               </div>
             </section>
-          </div>
+          </DeskTable>
         )}
 
       </div>

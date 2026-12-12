@@ -155,6 +155,52 @@
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
   }
 
+  /* A thing set straight on the table, with no card under it: it lifts
+     without a box shadow, and casts its own from its outline. */
+  .sm-lift-free {
+    transition: transform 300ms ease-out;
+  }
+
+  .sm-item:hover .sm-lift-free,
+  .sm-item:focus-visible .sm-lift-free {
+    transform: translateY(-0.4rem);
+  }
+
+  .sm-item:focus-visible .sm-lift-free {
+    outline: 2px solid #ffb35c;
+    outline-offset: 4px;
+  }
+
+  .sm-object {
+    filter: drop-shadow(4px 10px 6px rgba(0, 0, 0, 0.6));
+    user-select: none;
+  }
+
+  .sm-contact {
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    filter: blur(7px);
+    transition: transform 300ms ease-out, opacity 300ms;
+  }
+
+  .sm-item:hover .sm-contact {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+
+  /* The punched hole in a luggage tag, with its brass ring. */
+  .sm-eyelet {
+    position: absolute;
+    top: 50%;
+    left: 6px;
+    width: 9px;
+    height: 9px;
+    translate: 0 -50%;
+    border-radius: 50%;
+    background: #1c2a1f;
+    box-shadow: 0 0 0 2px #b8913f;
+  }
+
   /* The evidence bag: clear plastic over the device, a red seal. */
   .sm-bag {
     background:
@@ -179,6 +225,103 @@
     border-radius: 4px;
     background: linear-gradient(180deg, #e2e4e6, #8f9398);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  /* A slip of paper stuck down by a pile, saying what the pile is, in the
+     station master's ballpoint. Takes the place of a heading and a rule. */
+  .sm-slip {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.35rem 0.8rem 0.3rem;
+    background: #f1e8cf;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+    rotate: var(--slip-tilt, -2deg);
+  }
+
+  /* A bit of brown tape holding it down. */
+  .sm-slip::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 46px;
+    height: 14px;
+    translate: -50% 0;
+    rotate: 3deg;
+    background: rgba(176, 138, 82, 0.72);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+
+  /* The chit pinned by the window: where to go from the desk, written as a
+     list on a page torn from a pad. Its top edge is the perforation. */
+  .sm-chit {
+    position: relative;
+    padding: 1.1rem 1.1rem 0.9rem 1.5rem;
+    background:
+      linear-gradient(90deg, transparent 0 1rem, rgba(170, 60, 60, 0.35) 1rem 1.07rem, transparent 1.07rem),
+      repeating-linear-gradient(180deg, transparent 0 1.55rem, rgba(60, 90, 140, 0.22) 1.55rem 1.6rem),
+      #f6f0de;
+    background-position: 0 0, 0 0.6rem, 0 0;
+    -webkit-mask: radial-gradient(circle 4px at 6px 0, transparent 98%, #000) -6px 0 / 12px 100% repeat-x;
+    mask: radial-gradient(circle 4px at 6px 0, transparent 98%, #000) -6px 0 / 12px 100% repeat-x;
+  }
+
+  /* The mask that tears the chit's top edge would cut off a box-shadow, so
+     the shadow and the tilt go on a wrapper. */
+  .sm-chit-wrap {
+    filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.6));
+    rotate: 1.2deg;
+  }
+
+  /* A brass drawing pin through the top. */
+  .sm-chit-pin {
+    position: absolute;
+    top: 0.35rem;
+    left: 50%;
+    width: 12px;
+    height: 12px;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ffe7a6, #c99a3a 55%, #6a4a12);
+    box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Each place on the list, in blue ballpoint. Underlined in a quick
+     scrawl when pointed at, as if someone ran a pen under it. */
+  .sm-chit-link {
+    display: inline-block;
+    font-family: var(--font-kalam), cursive;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.6rem;
+    letter-spacing: 0.04em;
+    color: #1f2a52;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5 C 20 2, 40 7, 60 4 S 100 2, 119 5' fill='none' stroke='%231f2a52' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")
+      left bottom 0.15rem / 0% 0.45rem no-repeat;
+    transition: background-size 220ms ease-out;
+    cursor: pointer;
+  }
+
+  .sm-chit-link:hover,
+  .sm-chit-link:focus-visible {
+    background-size: 100% 0.45rem;
+    outline: none;
+  }
+
+  /* The one to go to first is circled; the manager's is in red pen. */
+  .sm-chit-link[data-ring] {
+    padding: 0 0.45rem;
+    margin-left: -0.45rem;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath d='M8 16 C 6 6, 40 2, 70 3 S 99 10, 95 19 S 60 29, 30 27 S 2 22, 9 11' fill='none' stroke='%23b02a2a' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / 100% 100% no-repeat;
+  }
+
+  .sm-chit-link[data-red] {
+    color: #a3221f;
   }
 
   .sm-chart {
