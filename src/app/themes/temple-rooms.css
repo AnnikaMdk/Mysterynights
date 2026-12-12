@@ -1,0 +1,397 @@
+/*
+ * Old India's painted cloth, interview rooms and request desk
+ * (desk/TempleDesk.tsx, interview/temple/, requests/TempleCounter.tsx).
+ * The pictures are drawn by docs/themes/indian/cloth.mjs.
+ *
+ * Every colour here is a pigment of the pichwais: madder, indigo, leaf
+ * green, lotus, and gold for the lines.
+ */
+
+@layer components {
+  /* ---- Type ---- */
+
+  .tn-ink {
+    font-family: var(--font-tiro), "Noto Serif", serif;
+    color: #5a1a17;
+  }
+
+  .tn-read {
+    font-family: var(--font-noto-serif), Georgia, serif;
+    color: #2e2014;
+  }
+
+  /* ---- The desk: a stone room, and a painted cloth on its floor ---- */
+
+  .tn-wall {
+    background:
+      radial-gradient(ellipse 46% 90% at 50% 70%, rgba(255, 206, 140, 0.5), transparent 75%),
+      linear-gradient(180deg, #d6bd92, #c9a978);
+    border-bottom: 12px solid #7a4a32;
+    box-shadow: 0 3px 0 #a56a48;
+  }
+
+  .tn-floor {
+    background:
+      radial-gradient(ellipse 80% 40rem at 45% 0, rgba(255, 196, 128, 0.3), transparent 75%),
+      linear-gradient(90deg, rgba(60, 24, 14, 0.28) 0 2px, transparent 2px) 0 0 / 190px 100%,
+      linear-gradient(180deg, rgba(60, 24, 14, 0.28) 0 2px, transparent 2px) 0 0 / 100% 190px,
+      #94583f;
+  }
+
+  .tn-cloth {
+    border: 26px solid transparent;
+    border-image: url("/themes/pichwai/border.svg") 56 / 26px round;
+    background: url("/themes/pichwai/pond.svg") 50% 0 / 560px auto padding-box;
+    box-shadow: 0 4px 5px rgba(40, 14, 8, 0.5), 0 20px 40px rgba(40, 14, 8, 0.4);
+  }
+
+  @media (min-width: 640px) {
+    .tn-cloth {
+      border-width: 48px;
+      border-image-width: 48px;
+      background-size: 680px auto;
+    }
+  }
+
+  /* A label painted on the cloth: cream, pointed at both ends, with a fine
+     madder line inside. The shape is on ::before, so a focus ring still
+     shows all the way round. */
+  .tn-cart {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.75rem;
+    padding: 0.55rem 1.9rem 0.5rem;
+  }
+
+  .tn-cart::before,
+  .tn-cart::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #f4e6c3;
+    clip-path: polygon(0 50%, 12px 34%, 14px 0, calc(100% - 14px) 0, calc(100% - 12px) 34%, 100% 50%, calc(100% - 12px) 66%, calc(100% - 14px) 100%, 14px 100%, 12px 66%);
+  }
+
+  .tn-cart::before { inset: -2px -4px; background: #a8322a; }
+
+  a.tn-cart:hover::after,
+  button.tn-cart:hover::after { background: #fff6da; }
+
+  /* Where to go: palm-leaf strips on red threads. */
+  .tn-strips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.3rem 0.5rem;
+  }
+
+  .tn-strips > li { position: relative; }
+
+  .tn-strips > li::after {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: -0.3rem;
+    bottom: -0.3rem;
+    width: 2px;
+    background: #a8322a;
+    pointer-events: none;
+  }
+
+  .tn-strip {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0.9rem 0.45rem 1.7rem;
+    border-radius: 12px / 50%;
+    background:
+      repeating-linear-gradient(1deg, transparent 0 5px, rgba(120, 80, 30, 0.13) 5px 6px),
+      linear-gradient(180deg, #efdcaa, #dbbf82);
+    box-shadow: 0 2px 4px rgba(60, 30, 10, 0.45);
+    font-family: var(--font-noto-serif), serif;
+    font-weight: 600;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    text-align: left;
+    color: #4a1c12;
+    transition: translate 180ms ease-out;
+  }
+
+  .tn-strip:hover { translate: 5px 0; background-color: #fff3cc; color: #8c1f18; }
+  .tn-strip[data-red] { color: #9c1f18; }
+
+  /* ---- Garland over a doorway: marigolds and mango leaves ---- */
+
+  .tn-toran {
+    height: 58px;
+    background: url("/themes/pichwai/toran.svg") 50% 0 / auto 58px repeat-x;
+    filter: drop-shadow(0 5px 4px rgba(30, 10, 5, 0.4));
+  }
+
+  /* ---- The interview list: painted niches along a lime-washed wall ---- */
+
+  .tn-gallery {
+    background:
+      radial-gradient(ellipse 80% 34rem at 45% 14rem, rgba(255, 226, 176, 0.6), transparent 75%),
+      linear-gradient(180deg, #d39a78, #c08460);
+  }
+
+  .tn-person {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+
+  .tn-person:disabled { cursor: not-allowed; }
+  .tn-person:disabled img { filter: grayscale(0.9) brightness(0.62); }
+  .tn-person img { transition: scale 500ms ease-out; }
+  .tn-person:not(:disabled):hover img { scale: 1.045; }
+
+  .tn-person:focus-visible,
+  .tn-strip:focus-visible,
+  .tn-cart:focus-visible,
+  .tn-say:focus-visible,
+  .tn-press:focus-visible {
+    outline: 3px solid #1b4d63;
+    outline-offset: 3px;
+  }
+
+  /* One stone ledge running under every niche in the row. */
+  .tn-ledge {
+    position: relative;
+    height: 15px;
+    background: linear-gradient(180deg, #f2dcb4, #cfa777 45%, #8f5a3c);
+    box-shadow: 0 9px 12px rgba(70, 25, 12, 0.4);
+  }
+
+  .tn-flame {
+    transform-origin: 50% 100%;
+    transform-box: fill-box;
+    animation: tnFlame 2.6s ease-in-out infinite;
+  }
+
+  /* ---- The interview room: a scroll, unrolled between two rods ---- */
+
+  .tn-scroll {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    filter: drop-shadow(-8px 14px 22px rgba(0, 0, 0, 0.5));
+  }
+
+  .tn-scroll::before,
+  .tn-scroll::after {
+    content: "";
+    position: relative;
+    z-index: 2;
+    flex: none;
+    height: 16px;
+    margin: 0 -11px;
+    border-radius: 8px;
+    background:
+      linear-gradient(90deg, #f0c96c 0 5px, #9c6a1c 5px 9px, #e3b552 9px 14px, transparent 14px calc(100% - 14px), #e3b552 calc(100% - 14px) calc(100% - 9px), #9c6a1c calc(100% - 9px) calc(100% - 5px), #f0c96c calc(100% - 5px)),
+      linear-gradient(180deg, #a5673a, #512812);
+  }
+
+  .tn-sheet {
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+    border: solid transparent;
+    border-width: 0 13px;
+    background:
+      linear-gradient(180deg, rgba(90, 50, 20, 0.28), transparent 16px calc(100% - 16px), rgba(90, 50, 20, 0.28)) padding-box,
+      radial-gradient(ellipse 90% 60% at 50% 40%, #fbf0d3, #efdcb0) padding-box,
+      radial-gradient(circle at 50% 50%, #f0c96c 0 2px, transparent 2.6px) 0 0 / 13px 13px border-box,
+      #8c2a26 border-box;
+  }
+
+  .tn-line {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid #5a1a17;
+    padding: 0.35rem 0.1rem 0.15rem;
+    font-family: var(--font-tiro), serif;
+    font-size: 18px;
+    color: #5a1a17;
+    outline: none;
+  }
+
+  .tn-line::placeholder { color: #7a5a48; opacity: 1; }
+  .tn-line:focus { border-color: #1b4d63; box-shadow: 0 2px 0 #1b4d63; }
+
+  .tn-say {
+    display: grid;
+    grid-template-columns: 14px 1fr;
+    column-gap: 0.7rem;
+    width: 100%;
+    padding: 0.35rem 0;
+    text-align: left;
+    font-family: var(--font-tiro), serif;
+    font-size: 18px;
+    line-height: 1.4;
+    color: #5a1a17;
+  }
+
+  .tn-say:hover:not(:disabled) { color: #1b4d63; }
+  .tn-say:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* A lotus petal in the margin: outlined, then filled once it is used. */
+  .tn-petal {
+    width: 9px;
+    height: 15px;
+    margin-top: 4px;
+    border: 1.5px solid #a13b55;
+    border-radius: 90% 10% 90% 10% / 60% 40% 60% 40%;
+    rotate: 24deg;
+  }
+
+  .tn-petal[data-on] { background: #a13b55; }
+
+  .tn-press {
+    position: relative;
+    isolation: isolate;
+    padding: 0.6rem 1.6rem 0.55rem;
+    font-family: var(--font-noto-serif), serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: #fff0cc;
+  }
+
+  .tn-press::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #24503c;
+    clip-path: polygon(0 50%, 11px 0, calc(100% - 11px) 0, 100% 50%, calc(100% - 11px) 100%, 11px 100%);
+  }
+
+  .tn-press:hover:not(:disabled)::before { background: #2f6a50; }
+  .tn-press:disabled { color: #493a24; cursor: not-allowed; }
+  .tn-press:disabled::before { background: #c9b48a; }
+
+  /* ---- The request desk ---- */
+
+  /* The record shelf: a stone recess with the old papers in it, each lot
+     tied up in cloth. */
+  .tn-shelf {
+    position: relative;
+    height: 12.5rem;
+    border-bottom: 18px solid #b98a5e;
+    background:
+      radial-gradient(ellipse 45% 100% at 50% 30%, rgba(255, 206, 128, 0.42), transparent 80%),
+      linear-gradient(180deg, rgba(30, 10, 4, 0.75), transparent 45%),
+      url("/themes/pichwai/bundles.svg") 50% 100% / auto 118px repeat-x,
+      #5f3524;
+    box-shadow: 0 8px 16px rgba(10, 12, 35, 0.55);
+  }
+
+  /* An indigo dhurrie, striped across. */
+  .tn-dhurrie {
+    background:
+      radial-gradient(ellipse 70% 30rem at 42% 20rem, rgba(255, 214, 150, 0.16), transparent 75%),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(180deg, transparent 0 150px, #b9853a 150px 154px, #8c2a26 154px 172px, #b9853a 172px 176px, transparent 176px 190px, rgba(240, 220, 180, 0.35) 190px 193px),
+      #23335f;
+  }
+
+  /* A bahi-khata: the long account book in quilted red cloth, stitched
+     white. Its pages have folds for columns, not ruled lines. */
+  .tn-bahi {
+    position: relative;
+    padding: 26px 13px 13px;
+    border-radius: 5px;
+    background: #9a2620;
+    box-shadow: 0 3px 0 #5f120f, 0 22px 34px rgba(5, 8, 25, 0.6);
+  }
+
+  .tn-bahi::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 2px dashed #f6e6c8;
+    border-radius: 3px;
+    pointer-events: none;
+  }
+
+  .tn-bahi::after {
+    content: "";
+    position: absolute;
+    inset: 13px 8px auto;
+    border-top: 2px dashed #f6e6c8;
+    pointer-events: none;
+  }
+
+  .tn-pages {
+    position: relative;
+    background:
+      linear-gradient(90deg, transparent 3.1rem, rgba(120, 80, 40, 0.3) 3.1rem 3.16rem, rgba(255, 255, 255, 0.55) 3.16rem 3.3rem, transparent 3.3rem),
+      linear-gradient(90deg, transparent 66%, rgba(120, 80, 40, 0.13) 66% 66.3%, rgba(255, 255, 255, 0.4) 66.3% 66.8%, transparent 66.8%),
+      #f6eace;
+  }
+
+  .tn-entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.7rem 1fr;
+    align-items: baseline;
+    column-gap: 1.3rem;
+    padding: 0.5rem 1rem 0.5rem 0.8rem;
+    cursor: pointer;
+  }
+
+  .tn-entry:hover { background: rgba(214, 150, 60, 0.2); }
+  .tn-entry:has(:checked) { background: rgba(214, 150, 60, 0.36); }
+  .tn-entry:has(:focus-visible) { outline: 3px solid #1b4d63; outline-offset: -3px; }
+
+  /* Handmade paper. The edge is roughened by the #tn-rough filter the
+     component draws, on ::before so the writing stays sharp. */
+  .tn-paper {
+    position: relative;
+    isolation: isolate;
+    rotate: var(--tilt, 0deg);
+  }
+
+  .tn-paper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(ellipse 80% 80% at 50% 45%, #fbf1d8, #ecd8ac);
+    filter: url(#tn-rough) drop-shadow(0 8px 9px rgba(5, 8, 25, 0.5));
+  }
+
+  .tn-seal {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 5.4rem;
+    height: 5.4rem;
+    border-radius: 50%;
+    border: 2px solid currentColor;
+    outline: 4px dotted currentColor;
+    outline-offset: -11px;
+    font-family: var(--font-noto-serif), serif;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 0;
+    rotate: -10deg;
+  }
+}
+
+@keyframes tnFlame {
+  0%, 100% { transform: scale(1) skewX(0deg); }
+  35% { transform: scale(0.94, 1.07) skewX(-2deg); }
+  70% { transform: scale(1.04, 0.95) skewX(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tn-flame { animation: none; }
+  .tn-strip,
+  .tn-person img { transition: none; }
+}

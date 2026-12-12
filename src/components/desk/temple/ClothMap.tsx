@@ -18,8 +18,8 @@ export default function ClothMap({ plan, index, isNew }: { plan: FloorPlan; inde
     <Link
       href={`/floorplan/${plan.id}`}
       aria-label={`Open floor plan: ${plan.title}`}
-      style={{ "--tilt": `${ROTATIONS[index % ROTATIONS.length]}deg`, "--drift-delay": `${(index % 5) * 0.6}s` } as React.CSSProperties}
-      className={`drift tr-item group relative block w-[14rem] shrink-0 focus:outline-none sm:w-[16rem] ${isNew ? "tr-arrive" : ""}`}
+      style={{ "--tilt": `${ROTATIONS[index % ROTATIONS.length]}deg` } as React.CSSProperties}
+      className={`tr-item group relative block w-[14rem] shrink-0 focus:outline-none sm:w-[16rem] ${isNew ? "tr-arrive" : ""}`}
     >
       <span aria-hidden className="tr-shadow" />
       <div className="tr-lift relative h-[9.75rem] px-1">

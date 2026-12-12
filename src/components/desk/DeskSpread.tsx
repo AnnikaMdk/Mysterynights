@@ -124,13 +124,50 @@ function Movable({
   // must not open the file that was just being moved.
   const moved = useRef(false);
 
+  const self = useRef<HTMLDivElement>(null);
+  const tableRef = table?.ref;
+
+  // Put it where it was left, and again whenever the table changes size.
+  // Motion shifts dragged things itself on a resize, by a share of the old
+  // table, which set locks down on top of each other. A place saved on a
+  // wide screen is pulled back in on a narrow one.
   useEffect(() => {
-    const p = readPlace(id);
-    if (p) {
-      x.set(p.x);
-      y.set(p.y);
-    }
-  }, [id, x, y]);
+    const settle = () => {
+      if (moved.current) return;
+      const p = readPlace(id);
+      x.set(p?.x ?? 0);
+      y.set(p?.y ?? 0);
+      const el = self.current;
+      const on = tableRef?.current;
+      if (!p || !el || !on) return;
+      requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        const t = on.getBoundingClientRect();
+        const pull = (lo: number, hi: number, min: number, max: number) =>
+          hi > max ? Math.max(max - hi, min - lo) : lo < min ? min - lo : 0;
+        const dx = pull(r.left, r.right, t.left, t.right);
+        const dy = pull(r.top, r.bottom, t.top, t.bottom);
+        // A few pixels over is only the tilt, or the settling animation.
+        if (Math.abs(dx) > 24) x.set(p.x + dx);
+        if (Math.abs(dy) > 24) y.set(p.y + dy);
+      });
+    };
+    settle();
+    const on = tableRef?.current;
+    if (!on) return;
+    const ro = new ResizeObserver(settle);
+    ro.observe(on);
+    return () => ro.disconnect();
+  }, [id, x, y, tableRef]);
+
+  // Most of these are links, and a browser drags a link or a picture by
+  // itself, which cancels ours before it starts.
+  useEffect(() => {
+    const el = self.current;
+    const stop = (e: Event) => e.preventDefault();
+    el?.addEventListener("dragstart", stop);
+    return () => el?.removeEventListener("dragstart", stop);
+  }, []);
 
   const raise = () => {
     if (table) setZ(table.lift());
@@ -138,6 +175,7 @@ function Movable({
 
   return (
     <motion.div
+      ref={self}
       className={className}
       style={{ ...style, x, y, zIndex: z ?? style?.zIndex }}
       initial={reduce ? false : { opacity: 0, scale: 1.06 }}

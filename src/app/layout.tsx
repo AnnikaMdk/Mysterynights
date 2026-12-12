@@ -15,7 +15,9 @@ import "./themes/indian.css";
 import "./themes/bazaar.css";
 import "./themes/rahasya.css";
 import "./themes/station.css";
+import "./themes/station-rooms.css";
 import "./themes/temple.css";
+import "./themes/temple-rooms.css";
 
 const specialElite = Special_Elite({
   variable: "--font-special-elite",

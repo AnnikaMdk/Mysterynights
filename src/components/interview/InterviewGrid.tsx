@@ -5,6 +5,9 @@
    next/image would refuse them at runtime. Plain <img> is deliberate. */
 
 import type { Folder, InterviewRosterRow } from "@/lib/types";
+import { useTheme } from "@/components/ThemeProvider";
+import StationInterviews from "@/components/interview/station/StationInterviews";
+import TempleInterviews from "@/components/interview/temple/TempleInterviews";
 import { useWords } from "@/lib/words";
 
 export type InterviewGridProps = {
@@ -59,7 +62,15 @@ function FigurePlaceholder({ name }: { name: string }) {
   );
 }
 
-export default function InterviewGrid({
+/** The two Indian themes have their own; the others share this one. */
+export default function InterviewGrid(props: InterviewGridProps) {
+  const { theme } = useTheme();
+  if (theme === "bazaar") return <StationInterviews {...props} />;
+  if (theme === "pichwai") return <TempleInterviews {...props} />;
+  return <Directory {...props} />;
+}
+
+function Directory({
   people,
   roster = {},
   picksLeft = 0,

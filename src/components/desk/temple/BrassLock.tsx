@@ -1,97 +1,118 @@
-"use client";
+/* eslint-disable @next/next/no-img-element -- a lock's own picture may be a
+   remote Supabase Storage URL, which next/image is not configured for. */
 
 import Link from "next/link";
 import type { LockPublic } from "@/lib/types";
 import { useWords } from "@/lib/words";
 
-const ROTATIONS = [-1.4, 1.8, -0.6, 1.0];
+const ROTATIONS = [-4, 3.5, -2, 5];
+
+const petals = (n: number, d: string) =>
+  Array.from({ length: n }, (_, i) => <path key={i} d={d} transform={`rotate(${(360 / n) * i})`} />);
+
+/** The lock itself: a heavy brass temple lock, engraved with a lotus. */
+function TempleLock({ id, open }: { id: string; open?: boolean }) {
+  const body = "M30 92Q30 80 42 80H158Q170 80 170 92V124Q170 172 100 196Q30 172 30 124Z";
+  return (
+    <svg aria-hidden viewBox="0 0 200 204" className="h-full w-full overflow-visible">
+      <defs>
+        <linearGradient id={`${id}-b`} x1="0" x2="1" y1="0" y2="1">
+          <stop offset="0" stopColor="#ffe9a6" />
+          <stop offset=".3" stopColor="#dfae48" />
+          <stop offset=".7" stopColor="#b27a22" />
+          <stop offset="1" stopColor="#744710" />
+        </linearGradient>
+        <linearGradient id={`${id}-s`} x1="0" x2="1">
+          <stop offset="0" stopColor="#7d5117" />
+          <stop offset=".35" stopColor="#f8dc92" />
+          <stop offset="1" stopColor="#8a5a1a" />
+        </linearGradient>
+      </defs>
+
+      {/* The shackle: down in both holes, or swung up out of one. */}
+      <g transform={open ? "translate(0 -12) rotate(-24 56 84)" : undefined}>
+        <path d="M56 92V54a44 44 0 0 1 88 0V92" fill="none" stroke="#4d2d08" strokeWidth="21" />
+        <path d="M56 92V54a44 44 0 0 1 88 0V92" fill="none" stroke={`url(#${id}-s)`} strokeWidth="17" />
+        <path d="M51 88V54a49 49 0 0 1 36 -46" fill="none" stroke="#fff3c8" strokeWidth="2.5" opacity=".7" />
+      </g>
+
+      {/* The body, its collar and the two bosses the shackle runs through */}
+      <path d={body} fill={`url(#${id}-b)`} stroke="#4d2d08" strokeWidth="2.5" />
+      <path
+        d="M39 98Q39 90 47 90H153Q161 90 161 98V124Q161 164 100 186Q39 164 39 124Z"
+        fill="none"
+        stroke="#5f390b"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M39 98Q39 90 47 90H153Q161 90 161 98V124Q161 164 100 186Q39 164 39 124Z"
+        fill="none"
+        stroke="#fff0bd"
+        strokeWidth="4"
+        strokeDasharray="0 8"
+        strokeLinecap="round"
+        transform="translate(5.5 7) scale(.945)"
+      />
+      {[56, 144].map((x) => (
+        <rect key={x} x={x - 15} y="74" width="30" height="13" rx="4" fill={`url(#${id}-s)`} stroke="#4d2d08" strokeWidth="1.6" />
+      ))}
+
+      {/* An open lotus cut into the brass, the keyhole at its heart */}
+      <g transform="translate(100 131)" stroke="#5f390b" strokeWidth="1.3" strokeLinejoin="round">
+        <g fill="#c48c30">{petals(12, "M0 0C9 -14 8 -28 0 -37C-8 -28 -9 -14 0 0Z")}</g>
+        <g fill="#e9c066">{petals(8, "M0 0C9 -10 8 -20 0 -28C-8 -20 -9 -10 0 0Z")}</g>
+        <circle r="14.5" fill="#f4d98e" strokeWidth="1.8" />
+        <circle cy="-3" r="4.6" fill="#241203" stroke="none" />
+        <path d="M-2.4 -1L-4.4 9H4.4L2.4 -1Z" fill="#241203" stroke="none" />
+      </g>
+
+      {/* The key, left in it */}
+      {open && (
+        <g transform="translate(100 130) rotate(28)" stroke="#33200c" strokeWidth="1.6">
+          <path d="M-3 0H3V40H-3Z" fill="#8d8674" />
+          <path d="M0 38c13 0 17 8 17 15s-7 14 -17 14s-17 -7 -17 -14s4 -15 17 -15Zm0 8a7.5 7 0 1 0 .1 0Z" fill="#a39b86" fillRule="evenodd" />
+        </g>
+      )}
+    </svg>
+  );
+}
 
 /**
- * A lock in the temple record room: an old brass fish lock, scaled and
- * finned, hung from the hasp of a teak chest bound in brass. Opened, its
- * shackle lifts out of the fish's back.
+ * A lock in the temple record room: an old brass temple lock set down on
+ * the cloth, its name on a palm-leaf tag tied to it. If the lock has a
+ * picture of its own, that lies there instead. Opened, the shackle has
+ * swung free and the key is still in it.
  */
 export default function BrassLock({ lock, index, isNew, solved }: { lock: LockPublic; index: number; isNew?: boolean; solved?: boolean }) {
   const w = useWords();
-  const id = `tl-${lock.id}`;
   return (
     <Link
       href={`/lock/${lock.id}`}
       aria-label={`${solved ? "Opened" : "Locked"}: ${lock.title}`}
-      style={{ "--tilt": `${ROTATIONS[index % ROTATIONS.length]}deg`, "--drift-delay": `${(index % 5) * 0.8}s` } as React.CSSProperties}
-      className={`drift tr-item group relative block w-[14rem] shrink-0 focus:outline-none sm:w-[16rem] ${isNew ? "tr-arrive" : ""}`}
+      className={`tr-item group relative block w-[14rem] shrink-0 focus:outline-none sm:w-[16rem] ${isNew ? "tr-arrive" : ""}`}
     >
-      <span aria-hidden className="tr-shadow" />
-      <div className="tr-lift tr-box relative h-[9.75rem] overflow-hidden rounded-[3px]">
-        <svg aria-hidden viewBox="0 0 240 156" preserveAspectRatio="xMidYMin slice" className="absolute inset-0 h-full w-full">
-          <defs>
-            <linearGradient id={`${id}-b`} x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#f4d98e" />
-              <stop offset=".45" stopColor="#cc983c" />
-              <stop offset="1" stopColor="#7c5016" />
-            </linearGradient>
-            <linearGradient id={`${id}-s`} x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#e2c070" />
-              <stop offset="1" stopColor="#8a5c1c" />
-            </linearGradient>
-            <pattern id={`${id}-scale`} width="9" height="7" patternUnits="userSpaceOnUse">
-              <path d="M0 7 a4.5 4.5 0 0 1 9 0" fill="none" stroke="#7a4e14" strokeWidth=".8" opacity=".55" />
-            </pattern>
-            <clipPath id={`${id}-body`}>
-              <path d="M66 86 q22 -26 64 -24 q26 2 40 22 q-14 20 -40 22 q-42 2 -64 -20 z" />
-            </clipPath>
-          </defs>
-
-          {/* The chest: the lid's edge, brass bands with rivets */}
-          <path d="M0 24 h240" stroke="#3a1c08" strokeWidth="2" />
-          <path d="M0 26 h240" stroke="rgba(255,220,170,.12)" strokeWidth="1" />
-          {[26, 214].map((x) => (
-            <g key={x}>
-              <rect x={x - 7} y="0" width="14" height="156" fill={`url(#${id}-s)`} opacity=".85" />
-              {[14, 60, 106, 146].map((y) => (
-                <circle key={y} cx={x} cy={y} r="2.2" fill="#5a3608" />
-              ))}
-            </g>
-          ))}
-
-          {/* Hasp, shackle and fish sit high, clear of the label */}
-          <g transform="translate(0 -18)">
-          {/* The hasp: a plate down from the lid, and its staple */}
-          <path d="M108 20 h24 v30 q-12 8 -24 0 z" fill={`url(#${id}-s)`} stroke="#5a3608" />
-          <circle cx="114" cy="27" r="1.8" fill="#5a3608" />
-          <circle cx="126" cy="27" r="1.8" fill="#5a3608" />
-
-          {/* The shackle, down through the staple into the fish, or lifted */}
-          <path
-            d={solved ? "M109 70 V36 a11 11 0 0 1 22 0 V44" : "M109 70 V50 a11 11 0 0 1 22 0 V70"}
-            fill="none"
-            stroke="#9c7a3a"
-            strokeWidth="5"
-            strokeLinecap="round"
-          />
-          <rect x="114" y="46" width="12" height="8" rx="3" fill="none" stroke="#5a3608" strokeWidth="3" />
-
-          {/* The fish: body, scales, fins, tail, eye, keyhole */}
-          <path d="M168 84 l20 -16 q-4 16 0 32 z" fill={`url(#${id}-b)`} stroke="#5a3608" />
-          <path d="M100 64 q14 -12 34 -4 q-16 0 -22 6 z" fill={`url(#${id}-b)`} stroke="#5a3608" />
-          <path d="M108 104 q10 10 24 4 q-12 -2 -16 -6 z" fill={`url(#${id}-b)`} stroke="#5a3608" />
-          <path d="M66 86 q22 -26 64 -24 q26 2 40 22 q-14 20 -40 22 q-42 2 -64 -20 z" fill={`url(#${id}-b)`} stroke="#5a3608" strokeWidth="1.2" />
-          <rect x="60" y="56" width="120" height="56" fill={`url(#${id}-scale)`} clipPath={`url(#${id}-body)`} />
-          <path d="M88 70 q-6 16 0 32" fill="none" stroke="#7a4e14" strokeWidth="1.4" />
-          <path d="M72 76 q18 -12 62 -10" fill="none" stroke="rgba(255,244,210,.6)" strokeWidth="1.6" />
-          <circle cx="78" cy="82" r="3.4" fill="#fff0c8" stroke="#5a3608" />
-          <circle cx="78" cy="82" r="1.6" fill="#2a1804" />
-          <circle cx="132" cy="88" r="7" fill="#b48430" stroke="#5a3608" />
-          <circle cx="132" cy="86.5" r="2" fill="#2a1804" />
-          <path d="M131 87.5 h2 l1 5 h-4 z" fill="#2a1804" />
-          </g>
-        </svg>
-        <div className="absolute inset-x-6 bottom-2.5">
-          <div className="tr-label px-2.5 py-1">
-            <p className="tr-print text-[11px] tracking-[0.12em]">
+      <div className="tr-lift">
+        <div
+          className="mx-auto h-[10.5rem] w-[10.3rem] drop-shadow-[5px_10px_6px_rgba(0,0,0,.5)]"
+          style={{ rotate: `${ROTATIONS[index % ROTATIONS.length]}deg` }}
+        >
+          {lock.image_url ? (
+            <img src={lock.image_url} alt="" className="h-full w-full object-contain" />
+          ) : (
+            <TempleLock id={`tl-${lock.id}`} open={solved} />
+          )}
+        </div>
+        <div className="relative mx-auto mt-2 w-[13rem]">
+          {/* The thread from the lock to the hole in its tag */}
+          <svg aria-hidden viewBox="0 0 60 60" className="absolute -top-9 left-2 h-[3.9rem] w-16" fill="none">
+            <path d="M10 48Q6 18 50 4" stroke="#c23a2e" strokeWidth="2.4" strokeLinecap="round" />
+          </svg>
+          <div className="tr-leaf relative py-2 pr-4 pl-9">
+            <span aria-hidden className="tr-hole left-[0.9rem]" />
+            <p className="tr-print text-[11px] tracking-[0.1em]">
               {solved ? "OPENED" : "LOCKED"} · {lock.kind === "text" ? w("lock_word") : `${lock.code_length} DIGITS`}
             </p>
-            <p className="tr-hand line-clamp-1 text-[14px] leading-tight">{lock.title}</p>
+            <p className="tr-hand line-clamp-2 text-[17px] leading-tight">{lock.title}</p>
           </div>
         </div>
       </div>

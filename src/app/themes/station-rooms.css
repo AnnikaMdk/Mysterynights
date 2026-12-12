@@ -1,0 +1,250 @@
+/*
+ * Modern India's waiting room, interview room and request desk
+ * (src/components/interview/station/ and requests/StationCounter.tsx).
+ * They share the desk's slips and ballpoint: see station.css.
+ */
+
+@layer components {
+  /* The waiting room: cream distemper gone yellow under one lamp, and a
+     maroon dado with a black line, as in any railway building. */
+  .sr-wall {
+    background:
+      linear-gradient(180deg, transparent 0 calc(100% - 9rem), #140d0a calc(100% - 9rem) calc(100% - 8.6rem), #43201c calc(100% - 8.6rem), #2a1311 100%),
+      radial-gradient(ellipse 75% 34rem at 42% 8rem, rgba(255, 214, 140, 0.42), transparent 75%),
+      radial-gradient(ellipse 30rem 12rem at 88% 70%, rgba(40, 36, 20, 0.35), transparent 70%),
+      #6b6447;
+    box-shadow: inset 0 0 14rem rgba(12, 10, 6, 0.75);
+  }
+
+  /* The name board every Indian station has: yellow enamel, black letters.
+     Hung from the ceiling on two chains. */
+  .sr-board {
+    position: relative;
+    display: inline-block;
+    padding: 0.5rem 1.6rem 0.45rem;
+    background: linear-gradient(175deg, #f7cf33, #eebb12 70%, #d9a50c);
+    border: 3px solid #17130b;
+    outline: 3px solid #e2ae10;
+    box-shadow: 0 12px 22px rgba(0, 0, 0, 0.5), inset 0 0 18px rgba(130, 84, 0, 0.35);
+    font-family: var(--font-mukta), system-ui, sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+    color: #17130b;
+  }
+
+  .sr-board::before,
+  .sr-board::after {
+    content: "";
+    position: absolute;
+    bottom: calc(100% + 6px);
+    width: 4px;
+    height: 12rem;
+    background: repeating-linear-gradient(180deg, #2b2a26 0 6px, #8d897c 6px 8px, #2b2a26 8px 10px);
+  }
+
+  .sr-board::before { left: 14%; }
+  .sr-board::after { right: 14%; }
+
+  /* A photograph pinned to the wall, named in pen on its white border. */
+  .sr-print {
+    position: relative;
+    display: block;
+    padding: 0.6rem 0.6rem 0.75rem;
+    text-align: left;
+    background: #f6f1e4;
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.35), 0 16px 26px rgba(0, 0, 0, 0.45);
+    rotate: var(--tilt, 0deg);
+    transform-origin: 50% 0;
+    transition: rotate 260ms ease-out, box-shadow 260ms ease-out;
+  }
+
+  .sr-print::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    z-index: 2;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff9d8c, #c2281c 50%, #6c0f09);
+    box-shadow: 2px 4px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .sr-print:not(:disabled):hover,
+  .sr-print:focus-visible {
+    rotate: 0deg;
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.35), 0 24px 36px rgba(0, 0, 0, 0.5);
+  }
+
+  .sr-print:focus-visible,
+  .sr-pen:focus-visible,
+  .sr-slip-link:focus-visible,
+  .sr-send:focus-visible {
+    outline: 3px solid #ffb35c;
+    outline-offset: 3px;
+  }
+
+  .sr-print:disabled { cursor: not-allowed; }
+  .sr-print:disabled img { filter: grayscale(1) brightness(0.7); }
+
+  /* A rubber stamp: worn ink, a little crooked. Colour comes from the use. */
+  .sr-stamp {
+    display: inline-block;
+    padding: 0.15em 0.5em 0.1em;
+    border: 2.5px solid currentColor;
+    border-radius: 3px;
+    font-family: var(--font-courier-prime), monospace;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    rotate: -7deg;
+  }
+
+  .sr-hand { font-family: var(--font-kalam), cursive; font-weight: 700; color: #1f2a52; }
+  .sr-type { font-family: var(--font-courier-prime), monospace; color: #4e4030; }
+  .sr-read { font-family: var(--font-mukta), system-ui, sans-serif; color: #2a2420; }
+
+  .sr-slip-link {
+    display: inline-block;
+    padding: 0.5rem 0.9rem 0.4rem;
+    background: #f1e8cf;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
+    font-family: var(--font-kalam), cursive;
+    font-weight: 700;
+    font-size: 15px;
+    color: #1f2a52;
+    rotate: -1.5deg;
+  }
+
+  /* The statement sheet: ruled foolscap with a red margin. */
+  .sr-sheet {
+    background:
+      linear-gradient(90deg, transparent 2.1rem, rgba(176, 52, 46, 0.45) 2.1rem 2.18rem, transparent 2.18rem),
+      repeating-linear-gradient(180deg, transparent 0 calc(1.75rem - 1px), rgba(60, 90, 140, 0.2) calc(1.75rem - 1px) 1.75rem),
+      #f7f1df;
+    background-attachment: local;
+    box-shadow: -10px 18px 44px rgba(0, 0, 0, 0.6);
+    color: #2a2420;
+  }
+
+  /* Writing a question: a pen line on the sheet, not a box. */
+  .sr-line {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid #1f2a52;
+    padding: 0.3rem 0.1rem 0.1rem;
+    font-family: var(--font-kalam), cursive;
+    font-weight: 700;
+    font-size: 17px;
+    color: #1f2a52;
+    outline: none;
+  }
+
+  .sr-line::placeholder { color: #62667c; opacity: 1; font-weight: 400; }
+  .sr-line:focus { border-bottom-color: #b8560f; box-shadow: 0 2px 0 #b8560f; }
+
+  /* Something said or asked, in pen, that can be picked. */
+  .sr-pen {
+    font-family: var(--font-kalam), cursive;
+    font-weight: 700;
+    text-align: left;
+    color: #1f2a52;
+    text-decoration: underline transparent 2px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 150ms;
+  }
+
+  .sr-pen:hover:not(:disabled) { text-decoration-color: currentColor; }
+  .sr-pen:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* The request desk: the booking office window above, its teak counter
+     below, worn pale where people lean. */
+  .sr-counter {
+    background:
+      radial-gradient(ellipse 60% 26rem at 45% 26rem, rgba(255, 196, 120, 0.2), transparent 75%),
+      repeating-linear-gradient(91deg, rgba(0, 0, 0, 0.09) 0 2px, transparent 2px 23px, rgba(255, 220, 170, 0.035) 23px 25px, transparent 25px 61px),
+      #4a2c1a;
+  }
+
+  .sr-window {
+    position: relative;
+    height: 13.5rem;
+    overflow: hidden;
+    /* The record room behind: lamplight, then shelf boards, then the spines
+       of the ledgers, in three widths that never line up. */
+    background:
+      radial-gradient(ellipse 42% 120% at 50% 20%, rgba(255, 200, 112, 0.5), rgba(255, 170, 80, 0.14) 55%, rgba(10, 6, 4, 0.72) 100%),
+      repeating-linear-gradient(180deg, transparent 0 58px, #4b2f1b 58px 63px, rgba(0, 0, 0, 0.65) 63px 76px),
+      repeating-linear-gradient(90deg, #5b2320 0 19px, #2b1411 19px 21px, #6b5a3a 21px 33px, #2d2416 33px 35px, transparent 35px 71px),
+      repeating-linear-gradient(90deg, #2f4a3c 0 16px, #15221b 16px 18px, #7a6842 18px 41px, #2d2416 41px 43px, #4a2030 43px 57px, #1d0c12 57px 59px);
+    border-bottom: 16px solid #7a4c2b;
+    box-shadow: 0 10px 18px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Brass bars, with the gap at the bottom that hands pass through. */
+  .sr-bars {
+    position: absolute;
+    inset: 0 0 2.6rem;
+    border-bottom: 7px solid #a57c34;
+    background: repeating-linear-gradient(90deg, transparent 0 34px, #6e4f1c 34px, #e0bb68 37px, #8a6526 41px, transparent 41px 46px);
+    filter: drop-shadow(3px 4px 3px rgba(0, 0, 0, 0.55));
+  }
+
+  /* The register: ledger paper, a cloth spine, more pages under it. */
+  .sr-register {
+    background:
+      linear-gradient(90deg, transparent 3.4rem, rgba(176, 52, 46, 0.4) 3.4rem 3.48rem, transparent 3.48rem),
+      #f3ead0;
+    border-left: 14px solid #7c1d1b;
+    box-shadow: 0 3px 0 #d8caa4, 0 6px 0 #efe4c6, 0 9px 0 #cdbd94, 0 24px 34px rgba(0, 0, 0, 0.55);
+  }
+
+  .sr-row {
+    display: grid;
+    grid-template-columns: 2.2rem 1fr;
+    align-items: baseline;
+    column-gap: 1.1rem;
+    padding: 0.5rem 1rem 0.4rem 0.5rem;
+    border-bottom: 1px solid rgba(60, 90, 140, 0.25);
+    cursor: pointer;
+    position: relative;
+  }
+
+  .sr-row:hover { background: rgba(255, 190, 90, 0.2); }
+  .sr-row:has(:checked) { background: rgba(255, 190, 90, 0.35); }
+  .sr-row:has(:focus-visible) { outline: 3px solid #b8560f; outline-offset: -3px; }
+
+  /* The old card ticket, nipped at both ends. The mask would cut off a
+     box-shadow, so the shadow goes on the wrapper. */
+  .sr-ticket-wrap { filter: drop-shadow(0 7px 8px rgba(0, 0, 0, 0.5)); rotate: var(--tilt, 0deg); }
+
+  .sr-ticket {
+    padding: 0.9rem 1.5rem;
+    background: linear-gradient(170deg, #ecd9a8, #dfc68a);
+    mask:
+      radial-gradient(circle 9px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 9px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
+  }
+
+  .sr-send {
+    padding: 0.6rem 1.2rem 0.5rem;
+    background: #1f4a37;
+    color: #fff6e0;
+    font-family: var(--font-mukta), system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow: 0 4px 0 #0f2b1f;
+    transition: translate 120ms, box-shadow 120ms;
+  }
+
+  .sr-send:hover:not(:disabled) { background: #275c45; }
+  .sr-send:active:not(:disabled) { translate: 0 3px; box-shadow: 0 1px 0 #0f2b1f; }
+  .sr-send:disabled { background: #b9ad8c; color: #40382a; box-shadow: none; cursor: not-allowed; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sr-print,
+  .sr-send { transition: none; }
+}

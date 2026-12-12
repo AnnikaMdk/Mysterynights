@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useTheme } from "@/components/ThemeProvider";
+import StationCounter from "@/components/requests/StationCounter";
+import TempleCounter from "@/components/requests/TempleCounter";
 import type { RequestMenuRow } from "@/lib/types";
 
 /**
@@ -29,7 +32,15 @@ export type RequestDeskProps = {
   backLabel?: string;
 };
 
-export default function RequestDesk({
+/** The two Indian themes have their own; the others share this one. */
+export default function RequestDesk(props: RequestDeskProps) {
+  const { theme } = useTheme();
+  if (theme === "bazaar") return <StationCounter {...props} />;
+  if (theme === "pichwai") return <TempleCounter {...props} />;
+  return <Desk {...props} />;
+}
+
+function Desk({
   menu,
   choice,
   onChoose,

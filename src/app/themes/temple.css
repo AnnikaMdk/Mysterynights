@@ -4,21 +4,6 @@
  */
 
 @layer components {
-  /* Sandstone walls, and a table spread with a
-     cream temple cloth, its border woven in red and gold. */
-  .tr-room {
-    background:
-      linear-gradient(180deg, transparent 0 210px, #6a4a2a 210px 220px, transparent 220px),
-      linear-gradient(180deg, transparent 0 236px, #a8322a 236px 244px, #d8a83a 244px 248px, #a8322a 248px 254px, transparent 254px),
-      radial-gradient(ellipse 85% 60% at 50% 55%, #f6eedb 0%, #ece0c4 60%, #ddcca6 100%) 0 254px / 100% 100% no-repeat,
-      linear-gradient(180deg, #d9c49c 0%, #cdb48a 210px);
-    background-color: #e8dcbf;
-  }
-
-  .tr-lamp {
-    background: radial-gradient(ellipse 50% 35% at 28% 62%, rgba(255, 190, 100, 0.18), transparent 70%);
-  }
-
   .tr-item .tr-shadow {
     position: absolute;
     left: 0.75rem;
@@ -62,9 +47,8 @@
   }
 
   .tr-hand {
-    font-family: var(--font-kalam), cursive;
-    font-weight: 700;
-    color: #3a1f10;
+    font-family: var(--font-tiro), "Noto Serif", serif;
+    color: #5a1a17;
   }
 
   /* The palm-leaf manuscript: carved boards, the stack, the top leaf. */
@@ -89,7 +73,7 @@
   }
 
   .tr-leaf {
-    border-radius: 999px / 40%;
+    border-radius: 10px / 50%;
     background:
       repeating-linear-gradient(0deg, transparent 0 9px, rgba(120, 80, 30, 0.12) 9px 10px),
       linear-gradient(180deg, #ecd8a4, #dcc184);
@@ -98,7 +82,7 @@
 
   .tr-hole {
     position: absolute;
-    top: 48%;
+    top: 46%;
     width: 7px;
     height: 7px;
     border-radius: 50%;
@@ -107,10 +91,10 @@
 
   .tr-string {
     position: absolute;
-    left: 9%;
-    right: 9%;
-    top: 0.75rem;
-    bottom: 1.25rem;
+    left: calc(7% + 2px);
+    right: calc(7% + 2px);
+    top: 40%;
+    bottom: 0;
     border-left: 2px solid #a8322a;
     border-right: 2px solid #a8322a;
     pointer-events: none;

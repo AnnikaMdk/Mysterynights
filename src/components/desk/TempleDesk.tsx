@@ -17,16 +17,34 @@ import PinboardLink from "@/components/PinboardLink";
 import type { DeskItem } from "@/lib/types";
 import type { DeskProps } from "@/components/desk/types";
 import SlidesFirst from "@/components/desk/SlidesFirst";
+import { DeskTable, Pile, Scatter } from "@/components/desk/DeskSpread";
+import { Niche } from "./temple/Arch";
+
+/** What a pile is, in a label painted on the cloth. */
+function Label({ heading, note, count }: { heading: string; note?: string; count?: number }) {
+  return (
+    <p className="tn-cart">
+      <span className="tn-ink text-[18px] leading-none">{heading}</span>
+      {note && (
+        <span className="tn-read text-[11.5px] font-semibold">
+          {note}
+          {count !== undefined ? ` · ${count}` : ""}
+        </span>
+      )}
+    </p>
+  );
+}
 
 /**
- * Old India's desk: the temple's record room at dusk. Sandstone walls, a
- * window onto the lit temple, and a low table spread with a temple cloth.
- * Files are palm-leaf manuscripts between carved boards, scenes are maps
- * painted on cloth, locks are carved brass locks on teak boxes, devices
- * are kept in sandalwood caskets, and the notepad is a writing slate.
+ * Old India's desk: the temple's record room at dusk. The lit temple shows
+ * through an arch in the wall, and the case is laid out on a painted cloth
+ * on the floor: a lotus pond, with a woven border round it. Files are
+ * palm-leaf manuscripts, scenes are maps painted on cloth, locks are brass
+ * fish locks on teak boxes, devices are kept in sandalwood caskets, and the
+ * notepad is a writing slate.
  *
- * The same words and the same layout as the 1947 desk (NoirDesk), and the
- * same props: it renders and nothing else.
+ * The same words as the 1947 desk (NoirDesk), and the same props: it
+ * renders and nothing else.
  */
 export default function TempleDesk({
   player,
@@ -62,6 +80,8 @@ export default function TempleDesk({
   const locks = items.filter((i) => i.kind === "lock");
   const devices = items.filter((i) => i.kind === "device");
 
+  const others = plans.length + locks.length + devices.length > 0;
+
   const groups: { key: string; heading: string; note: string; of: DeskItem[] }[] = [
     { key: "folders", heading: "THE FILES", note: "READ THEM", of: folders },
     { key: "plans", heading: "THE SCENES", note: "SEARCH THEM", of: plans },
@@ -70,26 +90,31 @@ export default function TempleDesk({
   ];
 
   return (
-    <main className="tr-room relative min-h-screen overflow-hidden">
-      <div aria-hidden className="tr-lamp pointer-events-none absolute inset-0" />
-      {grain && (
-        <div aria-hidden className="grain pointer-events-none absolute inset-0" />
-      )}
+    <main className="relative flex min-h-screen flex-col overflow-hidden">
+      {grain && <div aria-hidden className="grain pointer-events-none absolute inset-0 z-10" />}
 
       <SettingsMenu />
 
       <Notebook showStud={false} />
       <StoryBeats />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 py-12 pr-16 sm:px-6 sm:py-14 sm:pr-20">
-        <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--th-brass)]/30 pb-4">
+      <div className="tn-wall">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 pt-10 pb-8 pr-16 sm:px-6 sm:pr-20">
+          {/* The temple at dusk, through an arch standing on the skirting. */}
+          <div aria-hidden className="absolute bottom-0 left-1/2 hidden w-[11.5rem] -translate-x-1/2 xl:block">
+            <Niche band="#1f5a5a">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a frame of our own film, already the right size */}
+              <img src="/themes/pichwai/opening/pw190.webp" alt="" className="h-full w-full object-cover" />
+            </Niche>
+          </div>
+        <header className="relative flex flex-wrap items-start justify-between gap-6">
           <div>
-            <p className="typewriter text-[12px] tracking-[0.18em] text-[var(--th-mute-warm)]">
+            <p className="typewriter text-[12px] tracking-[0.18em] text-[#4f3018]">
               {place
                 ? (place.subtitle ?? "").toUpperCase()
                 : `THE TABLE${session ? ` · ${session.name.toUpperCase()}` : ""}`}
             </p>
-            <h1 className="typewriter mt-1 text-xl leading-tight tracking-[0.1em] text-[var(--th-text-bright)] sm:text-3xl sm:tracking-[0.1em]">
+            <h1 className="typewriter mt-1 max-w-[22rem] text-2xl leading-tight tracking-[0.1em] text-[#4a1512] sm:text-4xl sm:tracking-[0.1em]">
               {place
                 ? place.title.toUpperCase()
                 : player
@@ -98,57 +123,75 @@ export default function TempleDesk({
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-            <span className="flex items-center gap-2 font-mono text-[12px] text-[var(--th-mute-warm)]">
-              <span
-                className={`inline-block h-2 w-2 rounded-full ${
-                  live ? "animate-pulse bg-[var(--th-ok)]" : "bg-[var(--th-danger)]"
-                }`}
-              />
-              {live ? "LIVE" : "OFFLINE"}
-            </span>
-            {place && (
-              <Link href="/table" className="btn btn-ghost btn-sm">
-                ‹ YOUR DESK
-              </Link>
-            )}
-            {hasMap && (
-              <Link href="/map" className="btn btn-primary btn-sm">
-                THE MAP
-              </Link>
-            )}
-            {isAdmin && (
-              <Link href="/manager" className="btn btn-danger btn-sm">
-                CONTROL ROOM
-              </Link>
-            )}
-            {showEvidence && (
-              <button
-                type="button"
-                onClick={() => setDrawer(true)}
-                className="btn btn-ghost btn-sm"
-              >
-                EVIDENCE
-              </button>
-            )}
-            <BagButton here={place?.id ?? null} className="btn btn-ghost btn-sm" />
-            <PinboardLink label="THE BOARD" className="btn btn-ghost btn-sm" />
-            {showInterviews && (
-              <Link href="/interviews" className="btn btn-ghost btn-sm">
-                INTERVIEW ROOM
-              </Link>
-            )}
-            {showRequests && (
-              <Link href="/requests" className="btn btn-ghost btn-sm">
-                REQUEST DESK
-              </Link>
-            )}
-            {showStandings && (
-              <Link href="/scoreboard" className="btn btn-ghost btn-sm">
-                STANDINGS
-              </Link>
-            )}
-          </div>
+          {/* Where to go from the desk: palm-leaf strips on red threads. The
+              words are the same as on every desk. */}
+          <nav aria-label="Leave the desk" className="w-full max-w-[23rem]">
+              <p className="flex items-center gap-2 tn-read text-[12px] font-semibold tracking-[0.12em] text-[#4a2a18]">
+                <span
+                  className={`inline-block h-2 w-2 rounded-full ${
+                    live ? "animate-pulse bg-[#2f8a4a]" : "bg-[#a3221f]"
+                  }`}
+                />
+                {live ? "LIVE" : "OFFLINE"}
+              </p>
+              <ul className="tn-strips mt-2">
+                {place && (
+                  <li>
+                    <Link href="/table" className="tn-strip">
+                      ‹ YOUR DESK
+                    </Link>
+                  </li>
+                )}
+                {hasMap && (
+                  <li>
+                    <Link href="/map" className="tn-strip">
+                      THE MAP
+                    </Link>
+                  </li>
+                )}
+                {isAdmin && (
+                  <li>
+                    <Link href="/manager" className="tn-strip" data-red>
+                      CONTROL ROOM
+                    </Link>
+                  </li>
+                )}
+                {showEvidence && (
+                  <li>
+                    <button type="button" onClick={() => setDrawer(true)} className="tn-strip">
+                      EVIDENCE
+                    </button>
+                  </li>
+                )}
+                <li>
+                  <BagButton here={place?.id ?? null} className="tn-strip" />
+                </li>
+                <li>
+                  <PinboardLink label="THE BOARD" className="tn-strip" />
+                </li>
+                {showInterviews && (
+                  <li>
+                    <Link href="/interviews" className="tn-strip">
+                      INTERVIEW ROOM
+                    </Link>
+                  </li>
+                )}
+                {showRequests && (
+                  <li>
+                    <Link href="/requests" className="tn-strip">
+                      REQUEST DESK
+                    </Link>
+                  </li>
+                )}
+                {showStandings && (
+                  <li>
+                    <Link href="/scoreboard" className="tn-strip">
+                      STANDINGS
+                    </Link>
+                  </li>
+                )}
+              </ul>
+          </nav>
         </header>
 
         {error && (
@@ -156,19 +199,28 @@ export default function TempleDesk({
             {error} — have you run every file in supabase/, in order?
           </p>
         )}
+        </div>
+      </div>
 
+      <div className="tn-floor relative flex-1">
+        <div className="mx-auto max-w-7xl px-2 py-6 pr-14 sm:px-6 sm:py-9 sm:pr-20">
         {!busy && !place && (
-          <DeskAccusation stage={stage} filed={filed} waitingOn={waitingOn} />
+          <div className="mb-6 bg-[#fbf3df] [--th-err-lit:#8c1712] [--th-ink-mute:#33241a] [&>a]:mt-0">
+            <DeskAccusation stage={stage} filed={filed} waitingOn={waitingOn} />
+          </div>
         )}
 
+          <div className="tn-cloth p-3 pb-10 sm:p-8 sm:pb-12">
         {busy ? (
-          <p className="typewriter mt-24 text-center text-xs tracking-[0.18em] text-[var(--th-mute)]">
+          <p className="typewriter py-24 text-center text-sm tracking-[0.18em] text-[#f4e6c3]">
             SEARCHING THE DRAWER…
           </p>
         ) : briefingUnread > 0 ? (
-          <SlidesFirst count={briefingUnread} />
+          <div className="pb-20">
+              <SlidesFirst count={briefingUnread} />
+            </div>
         ) : items.length === 0 ? (
-          <div className="mt-20 flex flex-col items-center text-center">
+          <div className="py-16 flex flex-col items-center text-center">
             <div className="paper animate-[riseIn_.6s_ease-out] w-full max-w-md rotate-[-1deg] p-7 shadow-[0_20px_50px_rgba(0,0,0,.8)] sm:p-8">
               <div className="relative z-10">
                 <p className="typewriter text-[12px] tracking-[0.12em] text-[var(--th-label)]">
@@ -191,68 +243,74 @@ export default function TempleDesk({
             </div>
           </div>
         ) : (
-          <div className="mt-10 flex flex-col gap-12 sm:mt-12 sm:gap-14">
-            {groups
-              .filter((g) => g.of.length > 0)
-              .map((group) => (
-                <section key={group.key}>
-                  <p className="typewriter flex items-baseline gap-3 border-b border-[var(--th-brass)]/20 pb-2 text-[12px] tracking-[0.12em] text-[var(--th-label)]">
-                    {group.heading}
-                    <span className="text-[12px] tracking-[0.1em] text-[var(--th-mute)]">
-                      {group.note} · {group.of.length}
-                    </span>
-                  </p>
+          <DeskTable className="grid gap-x-12 gap-y-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)]">
+            {/* The files in piles on one side; everything else set down on
+                the other. A label by each says what it is. */}
+            {folders.length > 0 && (
+              <section className={others ? "" : "lg:col-span-2"}>
+                <Label heading={groups[0].heading} note={groups[0].note} count={folders.length} />
+                <div className="mt-6">
+                  <Pile
+                    itemWidth={256}
+                    narrowWidth={224}
+                    itemHeight={118}
+                    step={70}
+                    items={folders.map((f, i) => ({
+                      id: f.data.id,
+                      node: <PalmLeaf folder={f.data} index={i} isNew={justArrived.has(f.data.id)} />,
+                    }))}
+                  />
+                </div>
+              </section>
+            )}
 
-                  <div className="mt-8 flex flex-wrap items-start justify-center gap-x-8 gap-y-14 sm:justify-start sm:gap-x-10 sm:gap-y-16">
-                    {group.of.map((item: DeskItem, i: number) =>
-                      item.kind === "folder" ? (
-                        <PalmLeaf
-                          key={item.data.id}
-                          folder={item.data}
-                          index={i}
-                          isNew={justArrived.has(item.data.id)}
-                        />
-                      ) : item.kind === "floorplan" ? (
-                        <ClothMap
-                          key={item.data.id}
-                          plan={item.data}
-                          index={i}
-                          isNew={justArrived.has(item.data.id)}
-                        />
-                      ) : item.kind === "device" ? (
-                        <Casket
-                          key={item.data.id}
-                          device={item.data}
-                          index={i}
-                          isNew={justArrived.has(item.data.id)}
-                          opened={openedDevices.has(item.data.id)}
-                        />
-                      ) : (
-                        <BrassLock
-                          key={item.data.id}
-                          lock={item.data}
-                          index={i}
-                          isNew={justArrived.has(item.data.id)}
-                          solved={solvedLocks.has(item.data.id)}
-                        />
-                      ),
-                    )}
-                  </div>
-                </section>
-              ))}
+            {others && (
+              <div className="flex flex-col gap-12">
+                {groups.slice(1).filter((g) => g.of.length > 0).map((group) => (
+                  <section key={group.key}>
+                    <Label heading={group.heading} note={group.note} count={group.of.length} />
+                    <div className="mt-5">
+                      <Scatter
+                        start={folders.length}
+                        items={group.of.map((item, i) => ({
+                          id: item.data.id,
+                          node:
+                            item.kind === "floorplan" ? (
+                              <ClothMap plan={item.data} index={i} isNew={justArrived.has(item.data.id)} />
+                            ) : item.kind === "device" ? (
+                              <Casket
+                                device={item.data}
+                                index={i}
+                                isNew={justArrived.has(item.data.id)}
+                                opened={openedDevices.has(item.data.id)}
+                              />
+                            ) : item.kind === "lock" ? (
+                              <BrassLock
+                                lock={item.data}
+                                index={i}
+                                isNew={justArrived.has(item.data.id)}
+                                solved={solvedLocks.has(item.data.id)}
+                              />
+                            ) : null,
+                        }))}
+                      />
+                    </div>
+                  </section>
+                ))}
+              </div>
+            )}
 
-            {/* Yours, not theirs, and so not in any of the groups above. */}
-            <section>
-              <p className="typewriter border-b border-[var(--th-brass)]/20 pb-2 text-[12px] tracking-[0.12em] text-[var(--th-label)]">
-                YOUR OWN
-              </p>
-              <div className="mt-8 flex flex-wrap items-start justify-center gap-x-10 sm:justify-start">
-                <Slate index={0} />
+            {/* Yours, not theirs, and so not with any of the others. */}
+            <section className="lg:col-span-2">
+              <Label heading="YOUR OWN" />
+              <div className="mt-5">
+                <Scatter items={[{ id: "own-notepad", node: <Slate index={0} /> }]} />
               </div>
             </section>
-          </div>
+          </DeskTable>
         )}
-
+          </div>
+        </div>
       </div>
 
       {/* No onPin: on the desk the drawer is for reading what you have been
