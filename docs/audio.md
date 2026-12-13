@@ -1,8 +1,10 @@
 # Audio
 
+All the sound files are in `public/audio/`.
+
 ## Background music
 
-Drop these two here and the music turns on for anyone who enables it in the
+The music is two files in `public/audio/`. Put them there and the music turns on for anyone who enables it in the
 Field Kit menu:
 
 | File            | Plays on                                  |
@@ -25,7 +27,7 @@ browsers block audio before any interaction.
 | `pageflip.mp3`   | turning a page in a dossier; finding a hotspot  |
 | `page-tear.mp3`  | tearing a leaf out of your notepad              |
 
-These are registered in [`src/lib/sfx.ts`](../../src/lib/sfx.ts) and fire on a
+These are registered in [`src/lib/sfx.ts`](../src/lib/sfx.ts) and fire on a
 click, which is already the gesture browsers demand, so they never need
 unlocking. Unlike the music they are **on by default** — they only ever sound
 in response to something you just did. Each play uses a clone of a cached

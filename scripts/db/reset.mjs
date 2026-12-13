@@ -9,16 +9,22 @@
 
 import { join } from "node:path";
 import {
-  HERE, DB, sh, psql, psqlFile, legacyFiles, migrationFiles, SEEDS, waitForPostgres,
+  HERE, DB, psql, psqlFile, legacyFiles, migrationFiles, SEEDS, waitForPostgres,
+  PG_BIN, startDocker, startLocal,
 } from "./lib.mjs";
 
 const started = Date.now();
 const forceLegacy = process.argv.includes("--legacy");
 
-const up = sh("docker", ["compose", "-f", join(HERE, "compose.yml"), "up", "-d", "--wait"]);
-if (up.status !== 0) {
-  console.error(up.stderr || up.stdout);
-  console.error("Could not start the test database. Is Docker Desktop running?");
+try {
+  if (PG_BIN) startLocal();
+  else startDocker();
+} catch (e) {
+  console.error(e.message);
+  console.error(
+    "Could not start the test database. Is Docker Desktop running? With no " +
+      "Docker, set MN_PG_BIN to the bin folder of an installed PostgreSQL.",
+  );
   process.exit(1);
 }
 waitForPostgres();
@@ -33,7 +39,6 @@ const files = useLegacy ? legacyFiles() : migrations;
 try {
   psqlFile(join(HERE, "stubs.sql"));
   for (const f of files) psqlFile(f);
-  psqlFile(join(HERE, "seed-prep.sql"));
   for (const f of SEEDS) psqlFile(f);
 } catch (e) {
   console.error(e.message);

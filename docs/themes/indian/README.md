@@ -9,6 +9,21 @@ Two looks for Indian stories, ready for future cases. Either can be picked for a
 
 All the fonts can show Hindi.
 
+## The screens
+
+Since December 2026 both looks have their own desk, interview list, interview
+room and request desk. They are drawn as things from that world, not boxes.
+
+| Screen | Old India | Modern India |
+|---|---|---|
+| Desk | A painted lotus-pond cloth under a temple arch. Files are palm-leaf manuscripts, locks are brass temple locks. | A railway officer's desk: folders, photographs, padlocks and a briefcase |
+| Interview list | People in scalloped niches. A lit lamp means they are ready to talk. | Photographs pinned to a station wall |
+| Interview room | The person's picture under a garland, with the questions on a scroll | The person's picture, with a statement sheet over it |
+| Request desk | A red cloth account book (bahi-khata). Answers are on handmade paper with a seal. | A booking window with a register and tickets |
+
+To see them without signing in, run `npm run dev` and open `/sample/temple`
+or `/sample/station`. The text and people there are stand-ins.
+
 ## Old India
 
 ### The leaf transition
@@ -44,6 +59,11 @@ These are fine line drawings with a light wash of colour, like an engraving tint
 
 ### The train between screens
 
+**Switched off on 3 November 2026**, because it ran on every page. Modern
+India now arrives out of the fog, with its rain. To bring the train back, set
+`PLAY_TRAIN` to true in `src/components/FogTransition.tsx`. The rest of this
+part and the next describe it as it was made.
+
 A local of seven coaches rushes past, in about 1.5 seconds.
 
 1. **Departure:** the screen dims.
@@ -63,6 +83,10 @@ Screens tell the train they're still loading with one line, `useScreenLoading(lo
 ## Where it lives
 
 - `src/app/themes/indian.css` (Old India) and `src/app/themes/bazaar.css` (Modern India): the colours, and how each look paints buttons, paper, cards, forms, modals, slides, the desk, the pinboard and the Control Room.
+- `src/app/themes/temple.css` and `temple-rooms.css`, `station.css` and `station-rooms.css`: the desks, and the interview and request screens.
+- `src/components/desk/TempleDesk.tsx` with `desk/temple/`, and `StationDesk.tsx` with `desk/station/`.
+- `src/components/interview/temple/` and `interview/station/`; `src/components/requests/TempleCounter.tsx` and `StationCounter.tsx`.
+- `docs/themes/indian/cloth.mjs`: draws Old India's cloth, border, garland and bundles into `public/themes/pichwai/`. Run it with `node docs/themes/indian/cloth.mjs`.
 - `src/components/leaves/`: Old India's leaves.
 - `src/components/train/`: Modern India's train painting (`paint.js`), the pass and the wait on board (`TrainPass.tsx`), and the rain (`MonsoonRain.tsx`).
 - `public/themes/bazaar/coach-interior.webp`: the coach photograph.
@@ -118,14 +142,12 @@ CC-BY needs this credit to be visible to players somewhere, for example on a cre
 
 ## Still to do
 
-1. **Run `supabase/schema-v64.sql` in Supabase** before you pick an Indian theme for a case.
-2. **Watch the train at full speed** in `/preview/theme` with the app in front of you.
-3. **The coach photograph.** Check you have the right to use it before a case goes out with Modern India. The 3D models are credited below; CC-BY needs that credit shown to players.
-4. **The badge words.** The badge still uses the 1947 wording, "BUREAU OF RECORDS" and so on, in both Indian looks. These need your words.
-5. **The theme's name** is still "MODERN INDIA · BAZAAR" in the Control Room. It isn't a bazaar any more; tell me what to call it.
-6. **More screens could report loading.** The map, the requests and the files open without waiting for the train yet.
-7. **Not checked on a live case:** the whole night in either look, with real data.
-8. **The twine on the plan tile** sits over the "FLOOR PLAN" label, as it does in 1947.
+1. **A credits screen.** It doesn't exist yet, and CC-BY needs one before players see these looks.
+2. **The coach photograph.** Check you have the right to use it before a case goes out with Modern India. The 3D models are credited below; CC-BY needs that credit shown to players.
+3. **The badge words.** The badge still uses the 1947 wording, "BUREAU OF RECORDS" and so on, in both Indian looks. These need your words.
+4. **The theme's name** is still "MODERN INDIA · BAZAAR" in the Control Room. It isn't a bazaar any more; tell me what to call it.
+5. **More screens could report loading.** The map, the requests and the files open without waiting for the train yet.
+6. **Not checked on a live case:** the whole night in either look, with real data.
 
 ## New screen text, yours to reword
 

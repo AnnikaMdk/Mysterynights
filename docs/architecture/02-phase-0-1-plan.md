@@ -1,5 +1,7 @@
 # Phases 0 and 1 — implementation plan
 
+> **Done. Kept because code comments point here.** For what is true today, read [../STATUS.md](../STATUS.md).
+
 Follows `01-engine-proposal.md` and the decisions taken on it.
 
 **Phase 0** builds the safety net. **Phase 1** introduces the module registry

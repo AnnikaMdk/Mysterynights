@@ -34,12 +34,16 @@ export default function HouseRules({ playerId, sessionId }: HouseRulesProps) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    // localStorage only exists in the browser, so this has to wait for the
+    // first paint.
+    /* eslint-disable react-hooks/set-state-in-effect */
     try {
       setOpen(window.localStorage.getItem(seenKey(playerId, sessionId)) !== "1");
     } catch {
       setOpen(true);
     }
     setReady(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
   }, [playerId, sessionId]);
 
   if (!ready || !open) return null;
@@ -94,7 +98,7 @@ export default function HouseRules({ playerId, sessionId }: HouseRulesProps) {
             <strong className="text-[var(--th-text-on-surface)]">
               5. Decrypt Medical Records
             </strong>{" "}
-            Medical files are locked behind security prompts. Every passcode is hidden within the evidence you've already collected. If you're stuck, you missed a detail.
+            Medical files are locked behind security prompts. Every passcode is hidden within the evidence you&apos;ve already collected. If you&apos;re stuck, you missed a detail.
           </li>
           <li>
             <strong className="text-[var(--th-text-on-surface)]">

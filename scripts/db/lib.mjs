@@ -1,8 +1,14 @@
 // Shared by the test-database scripts. Talks to Postgres through `docker exec`
 // and the psql inside the container, so nothing needs installing here.
+//
+// With no Docker, it uses a PostgreSQL installed on this computer instead: a
+// throwaway server of its own, in the temp folder, on the same test port.
+// Never the server or the databases that installation already runs. Set
+// MN_PG_BIN to its bin folder, for example D:/Program Files/Postgresql/bin.
 
 import { spawnSync } from "node:child_process";
-import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { readdirSync, readFileSync, existsSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -18,20 +24,61 @@ export function sh(cmd, args, opts = {}) {
   return r;
 }
 
+/** The bin folder of a PostgreSQL on this computer, or null to use Docker. */
+export const PG_BIN = process.env.MN_PG_BIN || null;
+const PG_DATA = join(tmpdir(), "mn-testdb");
+const PG_PORT = "54329";
+
+const exe = (name) => join(PG_BIN, process.platform === "win32" ? `${name}.exe` : name);
+
+/** Start the throwaway local server, made fresh each time. */
+export function startLocal() {
+  const run = (name, args, opts) => {
+    const r = sh(exe(name), args, opts);
+    if (r.status !== 0) throw new Error(`${name} failed:\n${r.stderr || r.stdout}`);
+  };
+  stopLocal();
+  rmSync(PG_DATA, { recursive: true, force: true });
+  run("initdb", ["-D", PG_DATA, "-U", "postgres", "-A", "trust", "-E", "UTF8", "--locale=C"]);
+  // stdio ignored: the server would otherwise hold our pipes open for ever.
+  run("pg_ctl", [
+    "-D", PG_DATA, "-w", "-l", join(PG_DATA, "server.log"),
+    "-o", `-p ${PG_PORT} -c listen_addresses=127.0.0.1`, "start",
+  ], { stdio: "ignore" });
+}
+
+export function startDocker() {
+  const up = sh("docker", ["compose", "-f", join(HERE, "compose.yml"), "up", "-d", "--wait"]);
+  if (up.status !== 0) throw new Error(up.stderr || up.stdout);
+}
+
+export function stopLocal() {
+  if (!existsSync(join(PG_DATA, "postmaster.pid"))) return;
+  sh(exe("pg_ctl"), ["-D", PG_DATA, "-m", "immediate", "-w", "stop"], { stdio: "ignore" });
+}
+
+/** Run psql, in the container or against the local server. */
+function runPsql(args, opts) {
+  if (!PG_BIN) return sh("docker", ["exec", "-i", CONTAINER, "psql", ...args], opts);
+  return sh(exe("psql"), ["-h", "127.0.0.1", "-p", PG_PORT, ...args], {
+    ...opts,
+    env: { ...process.env, PGCLIENTENCODING: "UTF8" },
+  });
+}
+
 /** Run SQL text. Throws with psql's own message on the first error. */
-export function psql(sql, { db = DB, label = "sql" } = {}) {
-  const r = sh(
-    "docker",
-    ["exec", "-i", CONTAINER, "psql", "-X", "-q", "-v", "ON_ERROR_STOP=1",
-     "-At", "-U", "postgres", "-d", db],
+export function psql(sql, { db = DB, label = "sql", single = false } = {}) {
+  const r = runPsql(
+    ["-X", "-q", "-v", "ON_ERROR_STOP=1", "-At", "-U", "postgres", "-d", db, ...(single ? ["-1"] : [])],
     { input: sql },
   );
   if (r.status !== 0) {
     const err = new Error(`${label} failed:\n${(r.stderr || r.stdout).trim()}`);
-    err.psql = r.stderr;
+    err.psql = r.stderr.replace(/\r\n/g, "\n");
     throw err;
   }
-  return r.stdout;
+  // psql on Windows ends its lines with \r\n; in the container it does not.
+  return r.stdout.replace(/\r\n/g, "\n");
 }
 
 export function psqlFile(path, opts = {}) {
@@ -75,6 +122,7 @@ export const SEEDS = [
 ];
 
 export function waitForPostgres(tries = 60) {
+  if (PG_BIN) return; // pg_ctl -w has already waited.
   for (let i = 0; i < tries; i++) {
     const r = sh("docker", ["exec", CONTAINER, "pg_isready", "-U", "postgres", "-q"]);
     if (r.status === 0) {

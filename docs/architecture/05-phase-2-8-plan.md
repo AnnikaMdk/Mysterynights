@@ -1,5 +1,7 @@
 # Phases 2 to 8 — implementation plan
 
+> **Done, phases 2 to 8. Kept because the schema files point here.** For what is true today, read [../STATUS.md](../STATUS.md).
+
 Follows `01-engine-proposal.md` and `02-phase-0-1-plan.md`. Phase 0 (the
 golden run) and phase 1 (the module registry) are assumed done.
 

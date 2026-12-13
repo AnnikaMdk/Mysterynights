@@ -8,10 +8,21 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+# Start here
+
+All documents are in `docs/`. Read `docs/README.md`, then `docs/STATUS.md`
+(what works today) and `docs/AGENT-GUIDE.md` (how the code fits together, and
+how Annika works). Keep new documents in `docs/`. When you finish a piece of
+work, update `docs/STATUS.md`.
+
+Two rules that matter most: ask before you commit or push, and never change
+the game's words or story without Annika's approval.
+
 # Database changes
 
 Before writing SQL, read `docs/architecture/03-database-workflow.md`. Every
-change must pass `npm run db:golden` (Docker) before it is handed over. Check
+change must pass `npm run db:golden` (Docker, or a local PostgreSQL through
+`MN_PG_BIN`) before it is handed over. Check
 the highest `supabase/schema-vNN.sql` number first; two numbers have already
 been used twice. Once `supabase/migrations/` holds the baseline, use
 `npx supabase migration new` and never number a file by hand. One session

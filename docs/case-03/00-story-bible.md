@@ -25,8 +25,9 @@ from Central — Case File". This folder is that design in the app's format.
 | File | For |
 |---|---|
 | full-story.md | The whole story, and what is released when |
-| answer-key.md (and 09) | Answers, locks, endings, marking |
+| answer-key.md | Answers, locks, endings, marking |
 | whats-missing.md | What is still to do |
+| 11-image-prompts.md | Prompts for the pictures |
 | files/10–22 | People, with their interviews |
 | files/30–43 | Records and places |
 | files/44–49 | Personnel files, by request |

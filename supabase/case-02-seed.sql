@@ -6136,6 +6136,28 @@ on conflict (id) do update set
   interview_folder_id = excluded.interview_folder_id,
   counts_as = excluded.counts_as,
   sort_order = excluded.sort_order;
+-- Request the personnel file on Marcus Reed  [granted · draft]
+insert into public.storyline_requests
+  (id, storyline_id, label, is_granted, response,
+   available_from_beat_id, requires_request_id, interview_folder_id,
+   counts_as, sort_order)
+values ('0c2a000a-0000-4000-8000-000000000011'::uuid, '0c2a0001-0000-4000-8000-000000000001'::uuid,
+        'Request the personnel file on Marcus Reed', true,
+        'Personnel, to the investigation team.
+
+REED, Marcus James. Director of Tactical Operations. Fourteen years in uniform before this.
+
+Service record, the cover sheet from his last medical, and the tasking order he filed for Thursday night, which is in the file because he put it there himself.',
+        '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
+        'file', 110)
+on conflict (id) do update set
+  storyline_id = excluded.storyline_id, label = excluded.label,
+  is_granted = excluded.is_granted, response = excluded.response,
+  available_from_beat_id = excluded.available_from_beat_id,
+  requires_request_id = excluded.requires_request_id,
+  interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
+  sort_order = excluded.sort_order;
 -- Request a search of the tactical armory  [denied · draft]
 insert into public.storyline_requests
   (id, storyline_id, label, is_granted, response,
@@ -6151,6 +6173,28 @@ A second search would be a statement about a serving Director, in writing,
 with his name on it. Bring us something first.',
         '0c2a0007-0000-4000-8000-000000000012'::uuid, '0c2a000a-0000-4000-8000-000000000011'::uuid, null,
         null, 40)
+on conflict (id) do update set
+  storyline_id = excluded.storyline_id, label = excluded.label,
+  is_granted = excluded.is_granted, response = excluded.response,
+  available_from_beat_id = excluded.available_from_beat_id,
+  requires_request_id = excluded.requires_request_id,
+  interview_folder_id = excluded.interview_folder_id,
+  counts_as = excluded.counts_as,
+  sort_order = excluded.sort_order;
+-- Request the personnel file on Daniel Carter  [granted · draft]
+insert into public.storyline_requests
+  (id, storyline_id, label, is_granted, response,
+   available_from_beat_id, requires_request_id, interview_folder_id,
+   counts_as, sort_order)
+values ('0c2a000a-0000-4000-8000-000000000012'::uuid, '0c2a0001-0000-4000-8000-000000000001'::uuid,
+        'Request the personnel file on Daniel Carter', true,
+        'Personnel, to the investigation team.
+
+CARTER, Daniel Reid. Director of International Affairs. Eleven years, five languages, three commendations.
+
+Service record and the cover sheet from his last medical. His travel clearance is named in the record and is not in it.',
+        '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
+        'file', 120)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,
@@ -6291,50 +6335,6 @@ MORGAN, Victoria Anne. Head of Operations. Twenty-six years, nine of them in the
 Service record and the cover sheet from her last medical. The findings are on the terminal, behind her own details, as they are for everybody.',
         '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
         'file', 100)
-on conflict (id) do update set
-  storyline_id = excluded.storyline_id, label = excluded.label,
-  is_granted = excluded.is_granted, response = excluded.response,
-  available_from_beat_id = excluded.available_from_beat_id,
-  requires_request_id = excluded.requires_request_id,
-  interview_folder_id = excluded.interview_folder_id,
-  counts_as = excluded.counts_as,
-  sort_order = excluded.sort_order;
--- Request the personnel file on Marcus Reed  [granted · draft]
-insert into public.storyline_requests
-  (id, storyline_id, label, is_granted, response,
-   available_from_beat_id, requires_request_id, interview_folder_id,
-   counts_as, sort_order)
-values ('0c2a000a-0000-4000-8000-000000000011'::uuid, '0c2a0001-0000-4000-8000-000000000001'::uuid,
-        'Request the personnel file on Marcus Reed', true,
-        'Personnel, to the investigation team.
-
-REED, Marcus James. Director of Tactical Operations. Fourteen years in uniform before this.
-
-Service record, the cover sheet from his last medical, and the tasking order he filed for Thursday night, which is in the file because he put it there himself.',
-        '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
-        'file', 110)
-on conflict (id) do update set
-  storyline_id = excluded.storyline_id, label = excluded.label,
-  is_granted = excluded.is_granted, response = excluded.response,
-  available_from_beat_id = excluded.available_from_beat_id,
-  requires_request_id = excluded.requires_request_id,
-  interview_folder_id = excluded.interview_folder_id,
-  counts_as = excluded.counts_as,
-  sort_order = excluded.sort_order;
--- Request the personnel file on Daniel Carter  [granted · draft]
-insert into public.storyline_requests
-  (id, storyline_id, label, is_granted, response,
-   available_from_beat_id, requires_request_id, interview_folder_id,
-   counts_as, sort_order)
-values ('0c2a000a-0000-4000-8000-000000000012'::uuid, '0c2a0001-0000-4000-8000-000000000001'::uuid,
-        'Request the personnel file on Daniel Carter', true,
-        'Personnel, to the investigation team.
-
-CARTER, Daniel Reid. Director of International Affairs. Eleven years, five languages, three commendations.
-
-Service record and the cover sheet from his last medical. His travel clearance is named in the record and is not in it.',
-        '0c2a0007-0000-4000-8000-000000000012'::uuid, null, null,
-        'file', 120)
 on conflict (id) do update set
   storyline_id = excluded.storyline_id, label = excluded.label,
   is_granted = excluded.is_granted, response = excluded.response,

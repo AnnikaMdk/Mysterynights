@@ -1,6 +1,6 @@
 # What's missing — Platform 9
 
-Updated 6 November 2026. **This folder (docs/case-03) is now the pack.**
+Updated 13 December 2026. **This folder (docs/case-03) is now the pack.**
 Edit here, not in Downloads, then rebuild the seed.
 
 ## Done in the pack
@@ -61,30 +61,11 @@ Still to do:
 
 ## Still to do: you
 
-- **Pictures:**
-  - the 13 people's figures;
-  - the map (India, close up on the south and west);
-  - evidence photos: the Locker 114 photo, the Gymkhana photos, the
-    waybill, the rain-cape collar, the spanner, and the timetable page.
-- **Evidence clues** (the EVIDENCE tab). A starting list:
-
-  | Clue | From |
-  |---|---|
-  | Khaki waterproof fibres under the fingernails | Postmortem |
-  | Squared edge, about 3 cm | Postmortem |
-  | Jaw width 3.1 cm | Weapon memo |
-  | Staff room opens with the GRP master key | Weapon memo |
-  | Camera 14 dark at 23:10 | CCTV log |
-  | No camera on the staff exit | CCTV log |
-  | Berth 6, TTE quota, no-show | Reservation chart |
-  | Receipts on a roll loaded 9 Nov | Receipts |
-  | V.I. Traders registered 2 Nov | Venkat's trade file |
-  | "GRP. Chennai Central. Senior." | Locker 114 photo |
-  | "Bad knee. He walked like it hurt." | Sunita |
-  | Kit MAS-07 | Godown |
-  | "Put the youngest one on it." | Rao's phone |
-  | Four raids called off or empty | Menon's officer profile |
-
+- **Three pictures:** Arun, Babu and Ramulu. The other eleven people, the
+  map, the Locker 114 photo and the Gymkhana photo are in. The prompts are
+  in `11-image-prompts.md`.
+- **The 12 evidence clues** are written in `04-evidence.md` and are in the
+  seed. Read them, and change what you like.
 - **The voice note as sound** (optional; the app has no audio player yet).
 - **Read every new line and change what you like.** All of it is draft.
 

@@ -1,21 +1,34 @@
 # The database workflow
 
 How to change the database without breaking a live night. Written with
-phase 0, 31 October 2026.
+phase 0, 31 October 2026. Updated 13 December 2026.
 
 ---
 
 ## 1. The test database
 
-A throwaway Postgres 15 in Docker. It never touches Supabase.
+A throwaway Postgres. It never touches Supabase.
 
 | Command | What it does | Time |
 |---|---|---|
 | `npm run db:reset` | Builds the test database from nothing: Supabase stubs, every migration, the Falling Star seed. | ~25 s |
 | `npm run db:golden` | Reset, play the scripted night on the old engine and on the rules engine, run the leak test, the parity check and the rules test, compare each night with the expected result. | ~3 min |
+| `npm run db:bundle` | Writes `supabase/new-database/`: the whole database and the stories in a few files, for a **new** Supabase project. With `node scripts/db/bundle.mjs --test` it also runs them on the test database and checks every story. | ~30 s |
 | `npm run db:accept` | Makes the last run the new expected result. Only after a change **on purpose**. | instant |
 
-Docker Desktop must be running. Nothing else needs installing.
+**With Docker:** Docker Desktop must be running. It uses Postgres 15.
+
+**Without Docker:** set `MN_PG_BIN` to the `bin` folder of a PostgreSQL on
+this computer. The scripts start their own server in the temp folder, on port
+54329, and leave the installed one alone. On Annika's computer (no Docker
+since December 2026) that is:
+
+```powershell
+$env:MN_PG_BIN = "D:/Program Files/Postgresql/bin"
+```
+
+That one is PostgreSQL 18, so it is newer than Supabase's. The results match,
+but check that new SQL doesn't use anything newer than Postgres 15.
 
 ### The files
 
@@ -23,7 +36,8 @@ Docker Desktop must be running. Nothing else needs installing.
 |---|---|
 | `scripts/db/compose.yml` | The container, `mn-testdb`, on port 54329. |
 | `scripts/db/stubs.sql` | Test-only copies of the Supabase parts the SQL needs: `auth.users`, `auth.uid()`, storage, the realtime publication, the `anon` / `authenticated` roles. |
-| `scripts/db/seed-prep.sql` | Test-only. See §4, problem 2. |
+| `scripts/db/lib.mjs` | Starts the test database, with or without Docker, and runs SQL on it. |
+| `scripts/db/bundle.mjs` | Makes the files for a new Supabase project. |
 | `scripts/db/golden-run.mjs` | The scripted night. |
 | `scripts/db/leak-test.mjs` | Checks a player cannot read any answer. |
 | `scripts/db/parity.mjs` | Checks the item tables from schema-v65 say exactly what the old access tables say. |
@@ -33,6 +47,7 @@ Docker Desktop must be running. Nothing else needs installing.
 | `scripts/db/themes-test.mjs` | Looks as data: a look reaches the players of its case, and a look that tries to carry code or a strange font is refused. |
 | `scripts/db/builder-test.mjs` | The story checker finds each kind of problem in a broken story; test rooms stay out of the standings. |
 | `scripts/db/timeline-test.mjs` | The timeline module played through: handed out by a rule, wrong and right orders, its points, its events, a restart. |
+| `scripts/db/interviews-test.mjs` | Interview answers that wait, win, and hand things over (schema-v76). |
 | `scripts/db/compare.mjs` | Says where this run differs from the expected one. |
 | `scripts/db/golden/expected.json` | The agreed result. Committed. |
 | `scripts/db/golden/latest.json` | The last run. Not committed. |
@@ -76,6 +91,7 @@ Since schema-v68 the night is played twice, once on each engine
 
 **Not covered:**
 - The pinboard.
+- Supabase's own rule that a `DELETE` needs a `WHERE` (see schema-v75).
 - Slides that fire after a set time (`elapsed`). The run does not wait, so
   it cannot reach them. That is a blind spot, not a bug.
 
@@ -114,7 +130,7 @@ next `supabase/schema-vNN.sql`. Before writing one:
 
 ## 3. Still to do: the baseline (needs you)
 
-The test database is built today by replaying the 68 old files in order.
+The test database is built today by replaying the 82 old files in order.
 That passes, but it is not proof that it matches production. Production may
 have had a file run twice, out of order, or not at all.
 
@@ -141,7 +157,8 @@ Then I:
 
 ## 4. Problems phase 0 found
 
-Only problem 3 is fixed. The rest are your call.
+Problems 2, 3 and 5 are fixed. Problem 1 waits for the baseline, and 4 is
+Annika's call.
 
 **1. Two migrations were overwritten.**
 `schema-v53.sql` (the analyst: `lock_salvage`, `submit_salvage`) was
@@ -152,16 +169,15 @@ app still calls the analyst functions. I restored both lost files from git as
 the test build has them. The baseline dump will show whether production has
 them.
 
-**2. The seed cannot load into an empty database.**
+**2. The seed could not load into an empty database. Fixed 13 December
+2026:** the builder now writes each request after the one it needs, and the
+test database has no workaround any more. What was wrong:
 `case-02-seed.sql` inserts request 4 before request 11, and request 5 before
 request 12, but each needs the other to exist first. Your live database never
 notices, because the rows are already there from earlier runs. A new Supabase
-project, or a restore, would fail. The test database works around it in
-`seed-prep.sql`. The real fix is one line in `build-case-02-seed.py`: write
-requests in an order where each one comes after the one it needs.
+project, or a restore, would fail.
 
-**3. A player could read device passwords. Fixed in `schema-v63.sql`, not
-yet run in production.**
+**3. A player could read device passwords. Fixed in `schema-v63.sql`.**
 The `devices_read` policy gave a player the whole `devices` row once a
 device landed on the desk: `password`, `failure_text` and `late_hint`. One
 line in the browser console returned the phone code and the laptop password.
@@ -181,8 +197,7 @@ in `advance_session()`. Opening the next room moves the manager out, so
 only the last room each night is affected. Possible fixes: do not seat a
 manager when they open a room, or leave admins out of these counts.
 
-**5. Restarting a room leaves its bag full. Fixed in `schema-v65.sql`, not
-yet run in production.**
+**5. Restarting a room leaves its bag full. Fixed in `schema-v65.sql`.**
 Found 2 November 2026 by step 13. `restart_session()` clears every other
 thing a room has, but the bag came later (v62) and was never added to it.
 After a restart, the team still has what they carried, before any of it has

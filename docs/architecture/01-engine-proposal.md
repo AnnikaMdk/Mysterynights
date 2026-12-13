@@ -1,6 +1,9 @@
 # Mystery Nights as a story engine — proposal
 
-Status: **proposal only. Nothing has been changed.**
+Status: **built.** Phases 0 to 8 were finished in November 2026, without
+story versions or author roles, which Annika decided against. The text below
+is the proposal as it was written.
+
 Written 30 Oct 2026, from the repo at commit `a36a625` plus the uncommitted
 map / bag / switches work (schema up to v62).
 

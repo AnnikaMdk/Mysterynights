@@ -918,7 +918,23 @@ def emit_requests(w, requests, folder_ids, lock_ids, device_ids, slide_ns,
     w(f" where storyline_id = {q(STORYLINE_ID)}::uuid and id not in ({all_ids});")
     w("")
 
+    # A request that comes after another is written after it, whatever order
+    # the document has them in. Otherwise the foreign key refuses the seed on
+    # an empty database.
+    ordered, placed = [], set()
+    def place(r, seen=()):
+        if r["label"] in placed:
+            return
+        if r["label"] in seen:
+            sys.exit(f"Request {r['label']!r} ends up coming after itself.")
+        if r["after"] in by_label:
+            place(by_label[r["after"]], seen + (r["label"],))
+        placed.add(r["label"])
+        ordered.append(r)
     for r in requests:
+        place(r)
+
+    for r in ordered:
         rid = ids[r["label"]]
         beat_ref = "null"
         if r["from_slide"]:

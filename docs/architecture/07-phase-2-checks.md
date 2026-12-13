@@ -1,5 +1,7 @@
 # Phase 2 — the checks
 
+> **Old. The checks from the day phase 2 was finished.** For what is true today, read [../STATUS.md](../STATUS.md).
+
 Branch `phase-2-items`, 2 November 2026. Three new schema files, v65 to v67,
 and the screens that read them.
 

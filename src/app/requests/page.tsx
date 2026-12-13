@@ -48,11 +48,8 @@ export default function RequestsPage() {
   }, []);
 
   useEffect(() => {
-    if (sessionLoading) return;
-    if (!session) {
-      setLoaded(true);
-      return;
-    }
+    if (sessionLoading || !session) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- it only sets state once the answer is back
     void load();
   }, [session, sessionLoading, load]);
 
@@ -104,7 +101,8 @@ export default function RequestsPage() {
       onChoose={setChoice}
       onSubmit={submit}
       justAnswered={justAnswered}
-      loaded={loaded}
+      // With no case there is nothing to wait for.
+      loaded={loaded || (!sessionLoading && !session)}
       busy={busy}
       error={error}
       backHref={back.href}

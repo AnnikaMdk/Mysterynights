@@ -1,5 +1,7 @@
 # Phase 1 — where it starts
 
+> **Done. Kept for the record.** For what is true today, read [../STATUS.md](../STATUS.md).
+
 Written 31 October 2026, after phase 0. Read with `02-phase-0-1-plan.md`, §2.
 
 Phase 1 changes code only. It does not need the baseline dump or any schema

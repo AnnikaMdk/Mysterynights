@@ -61,3 +61,6 @@ __pycache__/
 # Test database: the latest golden run is local; expected.json is committed.
 scripts/db/golden/latest.json
 /docs/themes/indian/film/out/
+
+# Made by npm run db:bundle, for a new Supabase project.
+/supabase/new-database/

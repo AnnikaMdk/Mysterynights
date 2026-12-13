@@ -5,6 +5,11 @@ help. Written 3 November 2026, at the end of phases 0 to 8.
 
 The steps are in order. Do them top to bottom the first time.
 
+> **Old. Kept for the record.** These were the one-time steps for putting the
+> new engine live. The code was merged into `master` in November 2026. For
+> today's steps read [../MANUAL.md](../MANUAL.md) and
+> [../STATUS.md](../STATUS.md).
+
 ---
 
 ## 1. Where everything is

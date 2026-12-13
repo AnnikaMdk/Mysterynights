@@ -1,5 +1,7 @@
 # Phase 1 — the checks
 
+> **Old. The checks from the day phase 1 was finished.** For what is true today, read [../STATUS.md](../STATUS.md).
+
 Branch `phase-1-modules`, 31 October 2026. No test runner, as agreed: the
 registry checks itself when it loads, and the rest is below.
 
