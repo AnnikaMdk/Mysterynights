@@ -51,6 +51,9 @@ to run again.
 
 ## Checked on 13 December 2026
 
+- The root README now explains the game experience, player and manager roles,
+  themes, cases, architecture, setup and project status.
+
 | Check | Result |
 |---|---|
 | Types (`npx tsc --noEmit`) | Clean |
